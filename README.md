@@ -1,93 +1,234 @@
 # Installation Guide
 
+|![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br/><br/> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br/> <br/>Future Networks <br/> Cloud and Software |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 
-## Getting started
+| D1.6.1 Simpl-Open Installation Guide |
+|--------------------------------------|
+| **SC1**                              |
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+## Document Control Information
 
-## Add your files
+| Settings         | Value                                  |
+|------------------|----------------------------------------|
+| Document Title:  | D1.6.1 Simpl-Open Installation Guide   |
+| Project Title:   | SC1                                    |
+| Document Author: | Sovereign-X                            |
+| Doc. Version:    | 0.1                                    |
+| Sensitivity:     | Limited                                |
+| Date:            | 28 Jun 2024                            |
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
+## Document Approver(s) and Reviewer(s):
 
-```
-cd existing_repo
-git remote add origin https://code.europa.eu/simpl/simpl-open/documentation/installation-guide.git
-git branch -M main
-git push -uf origin main
-```
+> **📘️** *NOTE: All Approvers are required. Records of each approver must be maintained. All Reviewers in the list are considered required unless explicitly listed as Optional.*
 
-## Integrate with your tools
+| Name | Role | Action               | Date |
+|------|------|----------------------|------|
+|      |      | _<Approve / Review>_ |      |
 
-- [ ] [Set up project integrations](https://code.europa.eu/simpl/simpl-open/documentation/installation-guide/-/settings/integrations)
+## Document history:
 
-## Collaborate with your team
+The Document Author is authorised to make the following types of changes to the document without requiring that the document be re-approved:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+- Editorial, formatting, and spelling
+- Clarification
 
-## Test and Deploy
+<br>
+To request a change to this document, contact the Document Author or Owner.
 
-Use the built-in continuous integration in GitLab.
+Changes to this document are summarized in the following table in reverse chronological order (latest version first).
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/index.html)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+| Revision | Date        | Created by  | Short Description of Changes |
+|----------|-------------|-------------|------------------------------|
+| 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration       |
 
-***
 
-# Editing this README
+<!-- TOC -->
+* [Installation Guide](#installation-guide)
+  * [Document Control Information](#document-control-information)
+  * [Document Approver(s) and Reviewer(s):](#document-approvers-and-reviewers)
+  * [Document history:](#document-history)
+* [Overview Simpl-Open product](#overview-simpl-open-product)
+* [Simpl-Open agents architecture overview](#simpl-open-agents-architecture-overview)
+* [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
+  * [Dataspace Installation Overview](#dataspace-installation-overview)
+  * [Pre-requisites](#pre-requisites)
+    * [Hardware/Software requirements](#hardwaresoftware-requirements)
+      * [Hardware requirements](#hardware-requirements)
+      * [Middleware](#middleware)
+      * [Platform Requirements](#platform-requirements)
+    * [Tools requirements](#tools-requirements)
+    * [Supported Configuration](#supported-configuration)
+  * [Version changes list](#version-changes-list)
+  * [Governance agent installation](#governance-agent-installation)
+    * [Installation description](#installation-description)
+    * [Artefacts links](#artefacts-links)
+    * [Troubleshooting](#troubleshooting)
+  * [Data provider agent installation](#data-provider-agent-installation)
+    * [Installation description](#installation-description-1)
+    * [Artefacts links](#artefacts-links-1)
+    * [Troubleshooting](#troubleshooting-1)
+  * [Application provider agent installation](#application-provider-agent-installation)
+    * [Installation description](#installation-description-2)
+    * [Artefacts links](#artefacts-links-2)
+    * [Troubleshooting](#troubleshooting-2)
+  * [Infrastructure provider agent installation](#infrastructure-provider-agent-installation)
+    * [Installation description](#installation-description-3)
+    * [Artefacts links](#artefacts-links-3)
+    * [Troubleshooting](#troubleshooting-3)
+  * [Data consumer agent installation](#data-consumer-agent-installation)
+    * [Installation description](#installation-description-4)
+    * [Artefacts links](#artefacts-links-4)
+    * [Troubleshooting](#troubleshooting-4)
+  * [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
+    * [Testing artefacts](#testing-artefacts)
+    * [FAQ](#faq)
+<!-- TOC -->
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+# Overview Simpl-Open product
+_Insert here the overview from Architecture doc overview_
 
-## Suggestions for a good README
+# Simpl-Open agents architecture overview
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+![Components arhitecture](images/arhitecture.png)
 
-## Name
-Choose a self-explaining name for your project.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+![Integration tier](images/integration.png)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+# Simpl-Open Agents Deployment
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Dataspace Installation Overview
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+**Simpl-Open Agents high-level installation steps:**
+1. Install the Governance Authority agent.
+2. Configure EJBCA component to generate the needed certificates for the the Governance Authority TLS gateway communications to work with any other participants.
+3. Proceed with the Data Provider on-boarding process using the Governance Authority On-boarding front-end.
+4. At the end of the process, the Data provider certificates can be downloaded and are to be used later for the configuration of the Data provider agent.
+5. Install a Data Provider agent.
+6. Check Data Provider Catalogue front-end can connect to the Governance Authority Catalogue for a search.
+7. Redo the steps 3. to 7. for the Data Consumer.
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Pre-requisites
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+### Hardware/Software requirements
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+#### Hardware requirements
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Supported OS - any of the supported versions of Windows, macOS or Linux
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Governance Authority:
+- CPU - tbd 
+- RAM - tbd 
+- Memory - tbd 
+- Node size - tbd 
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Data Provider:
+- CPU - tbd 
+- RAM - tbd 
+- Memory - tbd 
+- Node size - tbd
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Application Provider:
+- CPU - tbd
+- RAM - tbd
+- Memory - tbd
+- Node size - tbd
 
-## License
-For open source projects, say how it is licensed.
+Infrastructure Provider
+- CPU - tbd
+- RAM - tbd
+- Memory - tbd
+- Node size - tbd
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Consumer:
+- CPU - tbd
+- RAM - tbd
+- Memory - tbd
+- Node size - tbd
+
+
+#### Middleware
+
+#### Platform Requirements
+- "Vanilla" Kubernetes
+
+### Tools requirements
+
+| Tool                |        Version        | Description                                                                                                                                                                                  |
+|---------------------|:---------------------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Git                 |   2.47.x or higher    | Version control system for tracking and managing changes to agents https://git-scm.com/downloads                                                                                             |
+| Helm                |   3.14.x or higher    | Package Manager for Kubernetes https://github.com/helm/helm/releases                                                                                                                         |
+| Kubernetes Cluster  |    1.29.x or newer    | Other version *might* work but tests were performed using 1.29.x version                                                                                                                     |
+| Argo CD             |    2.11.x or newer    | Used as GitOps tool . App of apps concept. <br/> Other version *might* work but tests were performed using 2.11.x version. <br/> Image used: `quay.io/argoproj/argocd:v2.11.3`               |
+| DNS sub-domain name |          N/A          | This domain will be used to address all services of the agent. <br/> example: `*.authority1.int.simpl-europe.eu`                                                                             |
+| nginx-ingress       |    1.10.x or newer    | Used as ingress controller. <br/> Other version *might* work but tests were performed using 1.10.x version. <br/> Image used: `registry.k8s.io/ingress-nginx/controller:v1.10.0`             |
+| cert-manager        |    1.15.x or newer    | Used for automatic cert management. <br/> Other version *might* work but tests were performed using 1.15.x version. <br/> Image used: `quay.io/jetstack/cert-manager-controller::v1.15.3`    |
+| Hashicorp Vault     |    1.17.x or newer    | Other version *might* work but tests were performed using 1.17.x version. <br/> Image used: `hashicorp/vault:1.17.2`                                                                         |
+| nfs-provisioner     |    4.0.x or newer     | Backend for *Read/Write many* volumes. <br/> Other version *might* work but tests were performed using 4.0.x version. <br/> Image used: `registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8` |
+
+### Supported Configuration
+
+## Version changes list
+
+| Required artifact             | Version | Link | Summary |
+|-------------------------------|---------|------|---------|
+| Governance authority          |         |      |         |
+| Data Consumer agent           |         |      |         |
+| Data provider agent           |         |      |         |
+| Infrastructure provider agent |         |      |         |
+| Application provider agent    |         |      |         |
+
+## Governance agent installation
+
+### Installation description
+
+### Artefacts links
+
+### Troubleshooting
+
+## Data provider agent installation
+
+### Installation description
+
+### Artefacts links
+
+### Troubleshooting
+
+## Application provider agent installation
+
+### Installation description
+
+### Artefacts links
+
+### Troubleshooting
+
+## Infrastructure provider agent installation
+
+### Installation description
+
+### Artefacts links
+
+### Troubleshooting
+
+## Data consumer agent installation
+
+### Installation description
+
+### Artefacts links
+
+### Troubleshooting
+
+## Deployment validation and Testing topics
+
+### Testing artefacts
+
+Link to Integration team manual test cases export form Jira and link to automated test case suite in GitLab artefact repositories
+
+### FAQ
+Issues FAQ
+
+Troubleshooting tools, test tools and case to support troubleshooting
+
+Known issues list
