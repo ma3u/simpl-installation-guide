@@ -11,14 +11,14 @@
 
 ## Document Control Information
 
-| Settings         | Value                                  |
-|------------------|----------------------------------------|
-| Document Title:  | D1.6.1 Simpl-Open Installation Guide   |
-| Project Title:   | SC1                                    |
-| Document Author: | Sovereign-X                            |
-| Doc. Version:    | 0.1                                    |
-| Sensitivity:     | Limited                                |
-| Date:            | 28 Jun 2024                            |
+| Settings         | Value                                |
+|------------------|--------------------------------------|
+| Document Title:  | D1.6.1 Simpl-Open Installation Guide |
+| Project Title:   | SC1                                  |
+| Document Author: | Sovereign-X                          |
+| Doc. Version:    | 1.0                                  |
+| Sensitivity:     | Limited                              |
+| Date:            | 20 Jan 2025                          |
 
 ## Document Approver(s) and Reviewer(s):
 
@@ -72,6 +72,7 @@ Changes to this document are summarized in the following table in reverse chrono
     * [8. Data Consumer consumes an infrastructure resource](#8-data-consumer-consumes-an-infrastructure-resource)
     * [9. Data Consumer consumes a bundled infrastructure and dataset offer](#9-data-consumer-consumes-a-bundled-infrastructure-and-dataset-offer)
   * [Version changes list](#version-changes-list)
+  * [Components Changelogs](#components-changelogs)
   * [Common components installation](#common-components-installation)
     * [Installation description](#installation-description)
     * [Artefacts link](#artefacts-link)
@@ -165,6 +166,14 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 # Simpl-Open agents architecture overview
 
 ![Components arhitecture](images/architecture.png)
+
+
+
+
+
+
+
+
 
 
 
@@ -320,29 +329,50 @@ Consumer:
 
   1. Prerequisites
      - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority
+  2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority.
+     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#1-accessing-the-catalogue-ui)
+     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#2-search-for-a-valid-document)
   3. Select the dataset offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning the dataset
-  4. Upon signature of the contract, the Data Provider agent sends back a link to the dataset to the Data Consumer end-user (to define how exactly)
-  5. The Data Consumer end-user click the dataset link and downloads the dataset on his (local) computer
+     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#3-initiate-a-contract-offer)
+     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#4-respond-to-the-contract-offer)
+  4. After contract acceptance, start the transfer and complete the data destination form.
+     - [Transfer start](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+     - [Example of data offering data destination form for transferring an S3 bucket object](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+     - [Transfer process status](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+  5. The Data Consumer end-user accesses the object based on transferring offer.
   
 ### 8. Data Consumer consumes an infrastructure resource
 
   1. Prerequisites
      - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the infrastructure catalogue on the Gov. Authority
-  3. Select the VM offer in the infrastructure catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the VM infrastructure offering
-  4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, and provides the link to the VM (to define how) back to the Data Consumer end user
-  5. The Data Consumer end-user connects to the VM
+  2. From the Data Consumer, search with the catalogue front-end the infrastructure catalogue on the Gov. Authority.
+      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#1-accessing-the-catalogue-ui)
+      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#2-search-for-a-valid-document)
+  3. Select the VM offer in the infrastructure catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the VM infrastructure offering.
+      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#3-initiate-a-contract-offer)
+      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#4-respond-to-the-contract-offer)
+  4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, and sends an email back to the Data Consumer end-user with the link to the VM.
+     - [Transfer start](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+     - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#infrastructure-offering-data-destination-form)
+     - [Transfer process status](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+  5. The Data Consumer end-user follows the email instructions to connect to the VM.
 
 ### 9. Data Consumer consumes a bundled infrastructure and dataset offer
 
   1. Prerequisites
     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority
+      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#1-accessing-the-catalogue-ui)
+      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#2-search-for-a-valid-document)
   3. Select the dataset bundled offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the data offering
+      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#3-initiate-a-contract-offer)
+      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#4-respond-to-the-contract-offer)
   4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, loaded with an analytics application and the dataset, and provides the link to the VM (to define how) back to the Data Consumer end user
-  5. The Data Consumer end-user accesses the provisioned OVH cloud VM
-  6. The Data Consumer opens the analytics application and can see the dataset available
+      - [Transfer start](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#infrastructure-offering-data-destination-form)
+      - [Transfer process status](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+  5. The Data Consumer end-user follows the email instructions to connect to the provisioned OVH cloud VM.
+  6. The Data Consumer opens the analytics application and can see the dataset available.
 
 ## Version changes list
 
@@ -354,7 +384,7 @@ Consumer:
 | Data provider agent           | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/tree/v1.0.0?ref_type=tags        |
 | Infrastructure provider agent | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/tree/v1.0.0?ref_type=tags        |
 
-**Components Changelogs**
+## Components Changelogs
 
 [//]: # (TODO: change readme link to pdf document reference once pipeline completed)
 
@@ -390,26 +420,7 @@ Consumer:
 | Infrastructure-Crossplane                                                                     | Data/Infra Provider                                             | 1.0.0                  |                                                                                                                               |
 | Contract-Consumption-be                                                                       | Consumer                                                        | 1.2.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads     |
 | Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.7                  | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads         |
-| Elastic Operator Container                                                                    | Common                                                          | 0.0.1                  |                                                                                                                               |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+| Elastic Operator Container                                                                    | Common                                                          | 0.0.1                  |                                                                                                                              
 
 
 ## Common components installation
@@ -471,9 +482,17 @@ tbd
 
 ### Installation description
 
+[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
+[Infra Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider#dataprovider-agent)
+
 ### Artefacts link
 
+[Infra Provider Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases)
+
 ### Troubleshooting
+
+[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
+[Infra Provider Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider#troubleshooting)
 
 ## Data consumer agent installation
 
