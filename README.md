@@ -158,12 +158,35 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 
 
 
+
+
+
+
+
+
+
 ![Overview](images/overview2.png)
 
 
 
 
+
+
+
+
+
+
+
+
+
 # Simpl-Open agents architecture overview
+
+
+
+
+
+
+
 
 ![Components arhitecture](images/architecture.png)
 
@@ -273,8 +296,8 @@ Consumer:
   1. Prerequisites
      - [Common components installed](#1-set-up-common-components)
   2. [Install/deploy a Governance Authority agent](#installation-description)
-  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/0.7.x/EJBCA.md?ref_type=heads#ejbca-configuration---simplca-and-onboardingca) 
-  4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/main#create-onboarding-procedure-for-participants)
+  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/EJBCA.md?ref_type=heads#ejbca-configuration---simplca-and-onboardingca) 
+  4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#authority)
   5. [Load in the Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/README.md?ref_type=heads%29#upload-schema-and-ontology-in-federated-catalog):
      - Vocabulary definition
      - [Schema for infra](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/yaml2shape/service-offering/infrastructure-offeringShape.ttl?ref_type=heads%29)
@@ -289,8 +312,8 @@ Consumer:
       - [Data Provider Agent Installation](#data-provider-agent-installation)
       - [Infrastructure Provider Agent Installation](#infrastructure-provider-agent-installation)
       - [Application Provider Agent Installation](#application-provider-agent-installation)
-  3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/documentation/user-manual)
-  4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/documentation/user-manual)
+  3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
+  4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
   5. Provider user, on the on-boarding front-end, can then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents). Download the Credential, access the credential from the authority's frontend at: `<authority-frontend>/onboarding/application/onboarding-status`
   6. Configure the downloaded credentials in the deployed Provider. Upload the Credential to the Participant Agent, use the participant's frontend at:  `<participant-frontend>/participant-utility`
 
@@ -298,20 +321,18 @@ Consumer:
 [//]: # (TODO: link below steps to actions from user manual)
   1. Prerequisites
      - [Installed and onboarded infrastructure provider agent](#3-set-up-a-provider-participant)
-  2. [Prepare with the Provider Service Description (SD) tool new infrastructure (VM) offer.](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/feature/SIMPL-7724?ref_type=heads#create-self-description-document-using-sd-tool-2)
-  3. [Sign it with the Infrastructure Provider credentials](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/feature/SIMPL-7724?ref_type=heads#sign-self-description-document-using-catalogue-ui-2) 
-  4. [Load it in the Governance Authority infrastructure catalogue via the SD tool front-end on the Infrastructure Provider, connecting to the Gov. Authority infrastructure catalogue](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/feature/SIMPL-7724?ref_type=heads#upload-signed-self-description-document-into-infrastructure-catalogue)
-  5. Search the catalogues to verify the infrastructure offerings is there, using the catalogue search front-end on the Provider
+  2. [Prepare with the Provider Service Description (SD) tool new infrastructure (VM) offer.](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/README.md?ref_type=heads#self-description-creation-ui)
+  3. [Publish created self-description to the catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/README.md?ref_type=heads#submission)
+  4. Search the catalogues to verify the infrastructure offerings is there, using the catalogue search front-end on the Provider.
 
 
 ### 5. Set-up Data Provider Catalogue Offerings
 [//]: # (TODO: link below steps to actions from user manual)
   1. Prerequisites
      - [Installed and onboarded data provider agent](#3-set-up-a-provider-participant)
-  2. [Prepare with the Data Provider Service Description (SD) tool new data set offer](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/feature/SIMPL-7724?ref_type=heads#create-self-description-document-using-sd-tool)
-  3. [Sign it with the Data Provider credentials](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/feature/SIMPL-7724?ref_type=heads#sign-self-description-document-using-catalogue-ui)
-  4. [Load it in the Governance Authority data catalogue via the SD tool front-end on the Data Provider, connecting to the Gov. Authority infrastructure catalogue](https://code.europa.eu/simpl/simpl-open/documentation/user-manual/-/tree/feature/SIMPL-7724?ref_type=heads#upload-signed-self-description-document-into-data-catalogue)
-  5. Search the catalogues to verify the data offerings are there, using the catalogue search front-end on the Provider
+  2. [Prepare with the Data Provider Service Description (SD) tool new data set offer](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/README.md?ref_type=heads#self-description-creation-ui)
+  3. [Publish created self-description to the catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/README.md?ref_type=heads#submission)
+  4. Search the catalogues to verify the data offerings are there, using the catalogue search front-end on the Provider
 
 ### 6. Set-up a Data Consumer
 
@@ -320,8 +341,8 @@ Consumer:
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
   2. Install/deploy a Data Consumer agent
      - [Data Consumer Agent Installation](#data-consumer-agent-installation)
-  3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/documentation/user-manual)
-  4. The Governance Authority then approves, via the on-boarding front-end the Data Consumer application. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/documentation/user-manual)
+  3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
+  4. The Governance Authority then approves, via the on-boarding front-end the Data Consumer application. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
   5. Data Consumer user, on the on-boarding front-end, can then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents). Download the Credential, access the credential from the authority's frontend at: `<authority-frontend>/onboarding/application/onboarding-status`
   6. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent, use the participant's frontend at:  `<participant-frontend>/participant-utility`
 
@@ -399,12 +420,12 @@ Consumer:
 | Identity Provider                                                                             | Governance Authority                                            | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/identity-provider/-/blob/main/changelog.md?ref_type=heads             |
 | Authentication Provider                                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/authentication_provider/-/blob/main/changelog.md?ref_type=heads       |
 | SIMPL Cloud Gateway                                                                           | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-cloud-gateway/-/blob/main/changelog.md?ref_type=heads           |
-| SIMPL FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/changelog.md?ref_type=heads                      |
+| SIMPL FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.7                  | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/changelog.md?ref_type=heads                      |
 | User & Roles                                                                                  | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/users-roles/-/blob/main/changelog.md?ref_type=heads                   |
-| TLS Gateway                                                                                   | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/tls-gateway/-/blob/main/changelog.md?ref_type=heads                   |
+| TLS Gateway                                                                                   | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/tls-gateway/-/blob/main/changelog.md?ref_type=heads                   |
 | Security Attribute Provider                                                                   | Governance Authority                                            | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/security-attributes-provider/-/blob/main/changelog.md?ref_type=heads  |
 | Redis                                                                                         | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | Bitnami Chart: 19.6.0  | https://github.com/bitnami/charts/tree/redis/19.6.0/bitnami/redis                                                             |
-| Filebeat                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 0.1.7                  | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads         |
+| Filebeat                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 0.1.9                  | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads         |
 | catalogue-client-frontend                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-catalogue-client/-/blob/main/CHANGELOG.md?ref_type=heads |
 | SD creation wizard api (SD creator backend)                                                   | Data/Infra Provider                                             | 1.4.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/changelog.md?ref_type=heads            |
 | SD creator frontend (new UI)                                                                  | Data/Infra Provider                                             | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/main/CHANGELOG.md?ref_type=heads            |
@@ -415,11 +436,11 @@ Consumer:
 | simpl-files                                                                                   | Data/Infra Provider                                             | 0.0.2                  |                                                                                                                               |
 | Signer (Stubs)                                                                                | Data/Infra Provider, <br/> Consumer                             | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/stubs/-/blob/main/CHANGELOG.md?ref_type=heads            |
 | Contract Manager                                                                              | Data/Infra Provider, <br/> Consumer                             | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/contract/-/blob/main/CHANGELOG.md?ref_type=heads         |
-| Infrastructure-be                                                                             | Data/Infra Provider                                             | 0.1.6                  |                                                                                                                               |
-| Infrastructure-fe                                                                             | Data/Infra Provider                                             | 0.1.6                  |                                                                                                                               |
+| Infrastructure-be                                                                             | Data/Infra Provider                                             | 0.1.9                  |                                                                                                                               |
+| Infrastructure-fe                                                                             | Data/Infra Provider                                             | 0.1.9                  |                                                                                                                               |
 | Infrastructure-Crossplane                                                                     | Data/Infra Provider                                             | 1.0.0                  |                                                                                                                               |
 | Contract-Consumption-be                                                                       | Consumer                                                        | 1.2.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads     |
-| Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.7                  | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads         |
+| Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.9                  | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads         |
 | Elastic Operator Container                                                                    | Common                                                          | 0.0.1                  |                                                                                                                              
 
 
@@ -524,8 +545,6 @@ tbd
 
 https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads
 
-Link to Integration team manual test cases export form Jira and link to automated test case suite in GitLab artefact repositories
-
 ## FAQ
 
 ### General FAQ
@@ -570,8 +589,4 @@ Link to Integration team manual test cases export form Jira and link to automate
   2. `What is the purpose of the ManagementCA certificate, and how can I obtain it?`
      1. The ManagementCA certificate is used as the truststore for secure communications.
      2. Download it from the Admin Dashboard under CA Structure & CRL.
-     3. Save the file in JKS format and securely store the password used during download.   
-
-Troubleshooting tools, test tools and case to support troubleshooting
-
-Known issues list
+     3. Save the file in JKS format and securely store the password used during download.
