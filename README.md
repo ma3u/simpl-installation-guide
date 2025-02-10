@@ -16,9 +16,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 1.0                                  |
+| Doc. Version:    | 1.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 20 Jan 2025                          |
+| Date:            | 10 Feb 2025                          |
 
 ## Document Approver(s) and Reviewer(s):
 
@@ -40,10 +40,11 @@ To request a change to this document, contact the Document Author or Owner.
 
 Changes to this document are summarized in the following table in reverse chronological order (latest version first).
 
-| Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                        |
-|----------|-------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section.  |
-| 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                              |
+| Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
+|----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1.1      | 10 Feb 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
+| 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section. |
+| 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                             |
 
 
 <!-- TOC -->
@@ -210,43 +211,35 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 
 #### Hardware requirements
 
-Supported OS - any of the supported versions of Windows, macOS or Linux
+Supported OS - any of the officially supported versions of Windows, macOS or Linux
 
-Common components:
-  - CPU - tbd
-  - RAM - tbd
-  - Memory - tbd
-  - Node size - tbd
+Common components minimum requirements:
+  - CPU - 8
+  - RAM - 32 GB
+  - Non-shared Memory - 300 GB
+  - Node size - 3 worker nodes
 
-Governance Authority:
-  - CPU - tbd
-  - RAM - tbd
-  - Memory - tbd
-  - Node size - tbd
+Governance Authority minimum requirements:
+  - CPU - 2
+  - RAM - 10 GB
+  - Non-shared Memory - 50 GB
+  - Node size - 3 worker nodes
 
-Data Provider:
-  - CPU - tbd
-  - RAM - tbd
-  - Memory - tbd
-  - Node size - tbd
+Data Provider minimum requirements:
+  - CPU - 4
+  - RAM - 8 GB
+  - Memory 
+    - Non-shared - 35 GB 
+    - Shared - 2 GB 
+  - Node size - 3 worker nodes
 
-Application Provider:
-  - CPU - tbd
-  - RAM - tbd
-  - Memory - tbd
-  - Node size - tbd
-
-Infrastructure Provider
-  - CPU - tbd
-  - RAM - tbd
-  - Memory - tbd
-  - Node size - tbd
-
-Consumer:
-  - CPU - tbd
-  - RAM - tbd
-  - Memory - tbd
-  - Node size - tbd
+Consumer minimum requirements:
+  - CPU - 2
+  - RAM - 6 GB
+  - Memory 
+    - Non shared - 20 GB
+    - Shared - 2 GB
+  - Node size - 3 worker nodes
 
 
 #### Middleware
@@ -296,29 +289,33 @@ Consumer:
   1. Prerequisites
      - [Common components installed](#1-set-up-common-components)
   2. [Install/deploy a Governance Authority agent](#installation-description)
-  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/EJBCA.md?ref_type=heads#ejbca-configuration---simplca-and-onboardingca) 
-  4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#authority)
+  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/1.0.x/EJBCA.md?ref_type=heads#ejbca-configuration---simplca-and-onboardingca) 
+  4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/1.0.x/ONBOARD.md?ref_type=heads#authority)
   5. [Load in the Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/README.md?ref_type=heads%29#upload-schema-and-ontology-in-federated-catalog):
      - Vocabulary definition
      - [Schema for infra](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/yaml2shape/service-offering/infrastructure-offeringShape.ttl?ref_type=heads%29)
      - [Schema for data](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/yaml2shape/service-offering/data-offeringShape.ttl?ref_type=heads%29)
 
 ### 3. Set-up a Provider Participant
-
   1. Prerequisites:
      - [Common components installed](#1-set-up-common-components)
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
+     - [Follow Crossplane Installation Recommendations](https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/documents/InstallGuide.md?ref_type=heads)
   2. Install/deploy a Provider agent
       - [Data Provider Agent Installation](#data-provider-agent-installation)
       - [Infrastructure Provider Agent Installation](#infrastructure-provider-agent-installation)
       - [Application Provider Agent Installation](#application-provider-agent-installation)
-  3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
-  4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
-  5. Provider user, on the on-boarding front-end, can then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents). Download the Credential, access the credential from the authority's frontend at: `<authority-frontend>/onboarding/application/onboarding-status`
-  6. Configure the downloaded credentials in the deployed Provider. Upload the Credential to the Participant Agent, use the participant's frontend at:  `<participant-frontend>/participant-utility`
+  3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/1.0.x/ONBOARD.md?ref_type=heads#participant)
+  4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/1.0.x/ONBOARD.md?ref_type=heads#3-the-notary-reviews-and-approves-the-onboarding-request)
+  5. The Governance Authority generates key pair and CSR on the participant's frontend. 
+     - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#4-generate-the-key-pair)
+     - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#5-generate-the-certificate-signing-request-csr)
+  6. Provider Participant user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority). 
+     - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#6-upload-the-csr-to-the-authority-website)
+     - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#7-download-the-credential-from-the-authority-website)
+  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#8-upload-the-credential-to-the-participant-agent) 
 
 ### 4. Set-up Infrastructure Provider Catalogue Offerings
-[//]: # (TODO: link below steps to actions from user manual)
   1. Prerequisites
      - [Installed and onboarded infrastructure provider agent](#3-set-up-a-provider-participant)
   2. [Prepare with the Provider Service Description (SD) tool new infrastructure (VM) offer.](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/README.md?ref_type=heads#self-description-creation-ui)
@@ -327,7 +324,6 @@ Consumer:
 
 
 ### 5. Set-up Data Provider Catalogue Offerings
-[//]: # (TODO: link below steps to actions from user manual)
   1. Prerequisites
      - [Installed and onboarded data provider agent](#3-set-up-a-provider-participant)
   2. [Prepare with the Data Provider Service Description (SD) tool new data set offer](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/README.md?ref_type=heads#self-description-creation-ui)
@@ -341,25 +337,30 @@ Consumer:
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
   2. Install/deploy a Data Consumer agent
      - [Data Consumer Agent Installation](#data-consumer-agent-installation)
-  3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
-  4. The Governance Authority then approves, via the on-boarding front-end the Data Consumer application. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#participant)
-  5. Data Consumer user, on the on-boarding front-end, can then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents). Download the Credential, access the credential from the authority's frontend at: `<authority-frontend>/onboarding/application/onboarding-status`
-  6. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent, use the participant's frontend at:  `<participant-frontend>/participant-utility`
+  3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/1.0.x/ONBOARD.md?ref_type=heads#participant)
+  4. The Governance Authority review and approves, via the on-boarding front-end the Data Consumer application. [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/1.0.x/ONBOARD.md?ref_type=heads#3-the-notary-reviews-and-approves-the-onboarding-request)
+  5. The Governance Authority generates key pair and CSR on the participant's frontend. 
+     - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#4-generate-the-key-pair)
+     - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#5-generate-the-certificate-signing-request-csr) 
+  6. Data Consumer user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents). 
+     - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#6-upload-the-csr-to-the-authority-website)
+     - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#7-download-the-credential-from-the-authority-website)
+  7. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/charts/-/blob/develop/doc/1.1.0/ONBOARD.md?ref_type=heads#8-upload-the-credential-to-the-participant-agent)
 
 ### 7. Data Consumer consumes directly a data resource
 
   1. Prerequisites
      - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority.
-     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#1-accessing-the-catalogue-ui)
-     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#2-search-for-a-valid-document)
+     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
+     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
   3. Select the dataset offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning the dataset
-     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#3-initiate-a-contract-offer)
-     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#4-respond-to-the-contract-offer)
+     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
+     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
   4. After contract acceptance, start the transfer and complete the data destination form.
-     - [Transfer start](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
-     - [Example of data offering data destination form for transferring an S3 bucket object](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
-     - [Transfer process status](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+     - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
+     - [Example of data offering data destination form for transferring an S3 bucket object](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#data-offerings)
+     - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
   5. The Data Consumer end-user accesses the object based on transferring offer.
   
 ### 8. Data Consumer consumes an infrastructure resource
@@ -367,15 +368,15 @@ Consumer:
   1. Prerequisites
      - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the infrastructure catalogue on the Gov. Authority.
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#2-search-for-a-valid-document)
+      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
+      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
   3. Select the VM offer in the infrastructure catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the VM infrastructure offering.
-      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#4-respond-to-the-contract-offer)
+      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
+      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
   4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, and sends an email back to the Data Consumer end-user with the link to the VM.
-     - [Transfer start](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
-     - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#infrastructure-offering-data-destination-form)
-     - [Transfer process status](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
+      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
+      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
   5. The Data Consumer end-user follows the email instructions to connect to the VM.
 
 ### 9. Data Consumer consumes a bundled infrastructure and dataset offer
@@ -383,31 +384,29 @@ Consumer:
   1. Prerequisites
     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#2-search-for-a-valid-document)
+      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
+      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
   3. Select the dataset bundled offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the data offering
-      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#4-respond-to-the-contract-offer)
+      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
+      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
   4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, loaded with an analytics application and the dataset, and provides the link to the VM (to define how) back to the Data Consumer end user
-      - [Transfer start](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/feature/pre-release-S10/README.md?ref_type=heads#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://confluence.simplprogramme.eu/display/SIMPL/70+-+Auto+PDF+generation+from+MD+pipeline)
+      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
+      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
+      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
   5. The Data Consumer end-user follows the email instructions to connect to the provisioned OVH cloud VM.
   6. The Data Consumer opens the analytics application and can see the dataset available.
 
 ## Version changes list
 
-| Required artifact             | Version | Link                                                                                                        | 
-|-------------------------------|---------|-------------------------------------------------------------------------------------------------------------|
-| Common components             | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/tree/v1.0.0?ref_type=tags    |
-| Governance authority          | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/tree/v1.0.0?ref_type=tags |
-| Data Consumer agent           | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/tree/v1.0.0?ref_type=tags             |
-| Data provider agent           | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/tree/v1.0.0?ref_type=tags        |
-| Infrastructure provider agent | 1.0.0   | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/tree/v1.0.0?ref_type=tags        |
+| Required artifact             | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                       | 
+|-------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| Common components             | 1.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases    |
+| Governance authority          | 1.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases |
+| Data Consumer agent           | 1.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases             |
+| Data provider agent           | 1.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
+| Infrastructure provider agent | 1.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
 
 ## Components Changelogs
-
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
 
 | Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                     |
 |-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------------|
@@ -441,15 +440,18 @@ Consumer:
 | Infrastructure-Crossplane                                                                     | Data/Infra Provider                                             | 1.0.0                  |                                                                                                                               |
 | Contract-Consumption-be                                                                       | Consumer                                                        | 1.2.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads     |
 | Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.9                  | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads         |
-| Elastic Operator Container                                                                    | Common                                                          | 0.0.1                  |                                                                                                                              
+| Elastic Operator Container                                                                    | Common                                                          | 0.0.1                  |                                                                                                                               |
+| Common Agent                                                                                  | -                                                               | 1.1.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/develop/changelog.md?ref_type=heads       |
+| Governance Agent                                                                              | -                                                               | 1.1.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/develop/changelog.md?ref_type=heads    |
+| Data/Infra Provider Agent                                                                     | -                                                               | 1.1.2                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads              |
+| Data Consumer Agent                                                                           | -                                                               | 1.1.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                   |
 
 
 ## Common components installation
 
 ### Installation description
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Common Components Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/README.md?ref_type=heads#common-components-repo)
+[Common Components Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
 
 ### Artefacts link
 
@@ -463,8 +465,7 @@ tbd
 
 ### Installation description
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Governance Authority Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/README.md?ref_type=heads#governance-authority-agent)
+[Governance Authority Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/README.md?ref_type=heads)
 
 ### Artefacts link
 
@@ -472,15 +473,13 @@ tbd
 
 ### Troubleshooting
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Governance Authority Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority#troubleshooting)
+[Governance Authority Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/README.md?ref_type=heads#troubleshooting)
 
 ## Data provider agent installation
 
 ### Installation description
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Data Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider#dataprovider-agent)
+[Data Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads)
 
 ### Artefacts link
 
@@ -488,10 +487,12 @@ tbd
 
 ### Troubleshooting
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Data Provider Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider#troubleshooting)
+[Data Provider Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads#troubleshooting)
 
 ## Application provider agent installation
+
+> **📘️** *NOTE: This part of the documentation is not yet complete, as the corresponding feature is still under development. We will provide updates as soon as more details become available.*
+
 
 ### Installation description
 
@@ -501,26 +502,19 @@ tbd
 
 ## Infrastructure provider agent installation
 
-### Installation description
+> **📘️** *NOTE: This part of the documentation is not yet complete, as the corresponding feature is still under development. We will provide updates as soon as more details become available.*
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Infra Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider#dataprovider-agent)
+### Installation description
 
 ### Artefacts link
 
-[Infra Provider Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases)
-
 ### Troubleshooting
-
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Infra Provider Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider#troubleshooting)
 
 ## Data consumer agent installation
 
 ### Installation description
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Data Consumer Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/consumer#consumer-agent)
+[Data Consumer Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads)
 
 ### Artefacts link
 
@@ -528,8 +522,7 @@ tbd
 
 ### Troubleshooting
 
-[//]: # (TODO: change readme link to pdf document reference once pipeline completed)
-[Data Consumer Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/consumer#troubleshooting)
+[Data Consumer Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads#troubleshooting)
 
 # Deployment validation and Testing topics
 
