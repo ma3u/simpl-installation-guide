@@ -46,6 +46,7 @@ Changes to this document are summarized in the following table in reverse chrono
 | 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section. |
 | 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                             |
 
+
 <!-- TOC -->
 * [Installation Guide](#installation-guide)
   * [Document Control Information](#document-control-information)
@@ -102,13 +103,16 @@ Changes to this document are summarized in the following table in reverse chrono
     * [Manual test cases](#manual-test-cases)
     * [Automated tests](#automated-tests)
       * [Onboarding](#onboarding)
+  * [Troubleshooting](#troubleshooting-6)
+    * [Known issues list](#known-issues-list)
   * [FAQ](#faq)
     * [General FAQ](#general-faq)
     * [Common Components FAQ](#common-components-faq)
     * [Governance Authority FAQ](#governance-authority-faq)
     * [Data Space Participant FAQ](#data-space-participant-faq)
-  * [Credits](#credits)
+* [Credits](#credits)
 <!-- TOC -->
+
 
 # Overview Simpl-Open product
 With the ongoing exponential growth of data, there is a pressing need within the European Union to provide access to resilient and competitive data storage and processing capacities for both the private and the public sector. 
@@ -537,6 +541,15 @@ tbd
 
 https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads
 
+## Troubleshooting
+
+### Known issues list
+
+| Issue                          | Component                | Description                                                                                                                                           |
+|--------------------------------|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Data transfer input validation | contract-consumption-be  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/USER_README.md?ref_type=heads#possible-issues |
+|                                |                          |                                                                                                                                                       |
+
 ## FAQ
 
 ### General FAQ
@@ -583,7 +596,7 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
      2. Download it from the Admin Dashboard under CA Structure & CRL.
      3. Save the file in JKS format and securely store the password used during download.
 
-## Credits
+# Credits
 
 SIMPL-Open uses open source technologies to develop the data spaces. All the credits for each of the SIMPL-Open component are defined in the table below.
 
