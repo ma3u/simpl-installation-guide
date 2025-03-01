@@ -46,7 +46,6 @@ Changes to this document are summarized in the following table in reverse chrono
 | 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section. |
 | 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                             |
 
-
 <!-- TOC -->
 * [Installation Guide](#installation-guide)
   * [Document Control Information](#document-control-information)
