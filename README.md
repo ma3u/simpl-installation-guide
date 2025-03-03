@@ -569,7 +569,6 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
   1. `How do I set up the Common Components?`
      1. Install and deploy the shared infrastructure components needed for all agents. [Install/Deploy Common Components](#common-components-installation)
 
-
 ### Governance Authority FAQ
 
   1. `What is the Governance Authority Agent?`
