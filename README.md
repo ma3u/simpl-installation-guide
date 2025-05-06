@@ -18,7 +18,7 @@
 | Document Author: | Sovereign-X                          |
 | Doc. Version:    | 1.3                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 18 Apr 2025                          |
+| Date:            | 06 May 2025                          |
 
 ## Document Approver(s) and Reviewer(s):
 
@@ -42,7 +42,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1.3      | 18 Apr 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
+| 1.3      | 06 May 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
 | 1.1      | 10 Feb 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
 | 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section. |
 | 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                             |
