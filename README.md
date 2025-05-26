@@ -356,15 +356,15 @@ Consumer minimum requirements:
   1. Prerequisites
      - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority.
-     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
+     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
+     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
   3. Select the dataset offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning the dataset
-     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
+     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
+     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
   4. After contract acceptance, start the transfer and complete the data destination form.
-     - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-     - [Example of data offering data destination form for transferring an S3 bucket object](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#data-offerings)
-     - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
+     - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
+     - [Example of data offering data destination form for transferring an S3 bucket object](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#data-offerings)
+     - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
   5. The Data Consumer end-user accesses the object based on transferring offer.
   
 ### 8. Data Consumer consumes an infrastructure resource
@@ -372,15 +372,15 @@ Consumer minimum requirements:
   1. Prerequisites
      - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the infrastructure catalogue on the Gov. Authority.
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
+      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
+      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
   3. Select the VM offer in the infrastructure catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the VM infrastructure offering.
-      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
+      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
+      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
   4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, and sends an email back to the Data Consumer end-user with the link to the VM.
-      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
+      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
+      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
+      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
   5. The Data Consumer end-user follows the email instructions to connect to the VM.
 
 ### 9. Data Consumer consumes a bundled infrastructure and dataset offer
@@ -388,15 +388,15 @@ Consumer minimum requirements:
   1. Prerequisites
     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
   2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
+      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
+      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
   3. Select the dataset bundled offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the data offering
-      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
+      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
+      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
   4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, loaded with an analytics application and the dataset, and provides the link to the VM (to define how) back to the Data Consumer end user
-      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
+      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
+      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
+      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
   5. The Data Consumer end-user follows the email instructions to connect to the provisioned OVH cloud VM.
   6. The Data Consumer opens the analytics application and can see the dataset available.
 
@@ -414,8 +414,8 @@ Consumer minimum requirements:
 
 | Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                            |
 |-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
-| xsfc-catalogue - Neo4J, <br/> xsfc-catalogue - fc-postgres, <br/> xsfc-catalogue - fc-service | Governance Authority                                            | 1.0.2                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
-| catalogue query mapper adapter                                                                | Governance Authority                                            | 1.0.2                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
+| xfsc-catalogue - Neo4J, <br/> xfsc-catalogue - fc-postgres, <br/> xfsc-catalogue - fc-service | Governance Authority                                            | 1.0.7                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
+| catalogue query mapper adapter                                                                | Governance Authority                                            | 1.0.6                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
 | EJBCA                                                                                         | Governance Authority                                            | Keyfactor Chart: 1.0.7 | https://github.com/Keyfactor/ejbca-community-helm                                                                                    |
 | Keycloak                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | Bitnami Chart: 22.2.5  | https://github.com/bitnami/charts/tree/keycloak/22.2.5/bitnami/keycloak                                                              |
 | PostgreSQL                                                                                    | Common                                                          | 1.14.0                 | https://opensource.zalando.com/postgres-operator/                                                                                    |
@@ -435,7 +435,7 @@ Consumer minimum requirements:
 | SD creator frontend (new UI)                                                                  | Data/Infra Provider                                             | 1.1.1                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/main/CHANGELOG.md?ref_type=heads                   |
 | SD creation wizard api validation                                                             | Data/Infra Provider                                             | 1.9.1                  | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-validation-api-be/-/blob/main/changelog.md?ref_type=heads        |
 | Signer Service Backend                                                                        | Data/Infra Provider, <br/> Consumer                             | 0.0.4                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-signer/-/blob/main/CHANGELOG.md?ref_type=heads                  |
-| xsfc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | 1.9.1                  | https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/changelog.md?ref_type=heads                  |
+| xfsc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | 1.9.1                  | https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/changelog.md?ref_type=heads                  |
 | edcconnectoradapter                                                                           | Data/Infra Provider, <br/> Consumer                             | 1.1.2                  | https://code.europa.eu/simpl/simpl-open/development/data1/edcconnectoradapter/-/blob/main/CHANGELOG.md?ref_type=heads                |
 | simpl-edc                                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.0.5                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-edc/-/blob/main/CHANGELOG.md?ref_type=heads                     |
 | simpl-files                                                                                   | Data/Infra Provider                                             | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/simpl-files/-/blob/main/CHANGELOG.md?ref_type=heads                        |
@@ -609,7 +609,7 @@ SIMPL-Open uses open source technologies to develop the data spaces. All the cre
 
 | Component                                                                                     | Agent                                                           | Credits                                                                                                                      |
 |-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
-| xsfc-catalogue - Neo4J, <br/> xsfc-catalogue - fc-postgres, <br/> xsfc-catalogue - fc-service | Governance Authority                                            | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CREDITS.pdf?ref_type=heads       |
+| xfsc-catalogue - Neo4J, <br/> xfsc-catalogue - fc-postgres, <br/> xfsc-catalogue - fc-service | Governance Authority                                            | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CREDITS.pdf?ref_type=heads       |
 | catalogue query mapper adapter                                                                | Governance Authority                                            | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads      |
 | EJBCA                                                                                         | Governance Authority                                            | https://github.com/Keyfactor/ejbca-community-helm/tree/v1.0.3?tab=readme-ov-file#license                                     |
 | Keycloak                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://github.com/bitnami/charts/tree/keycloak/22.2.5/bitnami/keycloak#license                                              |
@@ -630,7 +630,7 @@ SIMPL-Open uses open source technologies to develop the data spaces. All the cre
 | SD creator frontend (new UI)                                                                  | Data/Infra Provider                                             | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/main/CREDITS.pdf?ref_type=heads            |
 | SD creation wizard api validation                                                             | Data/Infra Provider                                             | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-validation-api-be/-/blob/main/CREDITS.pdf?ref_type=heads |
 | Signer Service Backend                                                                        | Data/Infra Provider, <br/> Consumer                             |                                                                                                                              |
-| xsfc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | https://code.europa.eu/simpl/simpl-open/development/data1/xsfc-advsearch-be/-/blob/main/CREDITS.pdf?ref_type=heads           |
+| xfsc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/CREDITS.pdf?ref_type=heads           |
 | edcconnectoradapter                                                                           | Data/Infra Provider, <br/> Consumer                             |                                                                                                                              |
 | simpl-edc                                                                                     | Data/Infra Provider, <br/> Consumer                             | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-edc/-/blob/main/CREDITS.pdf?ref_type=heads              |
 | simpl-files                                                                                   | Data/Infra Provider                                             |                                                                                                                              |
