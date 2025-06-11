@@ -222,7 +222,7 @@ Common components minimum requirements:
     - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 300 GB
-  - Worker nodes sizing:
+  - Worker nodes sizing (by node):
     - CPU: 8
     - RAM: 32 GB
 
@@ -231,7 +231,7 @@ Governance Authority minimum requirements:
     - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 50 GB
-  - Worker nodes sizing:
+  - Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 10 GB
 
@@ -241,7 +241,7 @@ Data Provider minimum requirements:
     - Persistent volumes:
       - ReadWriteOnce: 35 GB
       - ReadWriteMany: 2 GB
-  - Worker nodes sizing:
+  - Worker nodes sizing (by node):
     - CPU: 4
     - RAM: 8 GB
 
@@ -251,7 +251,7 @@ Consumer minimum requirements:
     - Persistent volumes:
       - ReadWriteOnce: 20 GB
       - ReadWriteMany: 2 GB
-  - Worker nodes sizing:
+  - Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 6 GB
 
