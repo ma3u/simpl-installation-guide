@@ -218,32 +218,42 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 Supported OS - any of the officially supported versions of Windows, macOS or Linux
 
 Common components minimum requirements:
-  - CPU - 8
-  - RAM - 32 GB
-  - Non-shared Memory - 300 GB
-  - Node size - 3 worker nodes
+  - Kubernetes Cluster sizing:
+    - Worker nodes: 3
+    - Persistent volumes:
+      - ReadWriteOnce: 300 GB
+  - Worker nodes sizing (by node):
+    - CPU: 8
+    - RAM: 32 GB
 
 Governance Authority minimum requirements:
-  - CPU - 2
-  - RAM - 10 GB
-  - Non-shared Memory - 50 GB
-  - Node size - 3 worker nodes
+  - Kubernetes Cluster sizing:
+    - Worker nodes: 3
+    - Persistent volumes:
+      - ReadWriteOnce: 50 GB
+  - Worker nodes sizing (by node):
+    - CPU: 2
+    - RAM: 10 GB
 
 Data Provider minimum requirements:
-  - CPU - 4
-  - RAM - 8 GB
-  - Memory 
-    - Non-shared - 35 GB 
-    - Shared - 2 GB 
-  - Node size - 3 worker nodes
+  - Kubernetes Cluster sizing:
+    - Worker nodes: 3
+    - Persistent volumes:
+      - ReadWriteOnce: 35 GB
+      - ReadWriteMany: 2 GB
+  - Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 8 GB
 
 Consumer minimum requirements:
-  - CPU - 2
-  - RAM - 6 GB
-  - Memory 
-    - Non shared - 20 GB
-    - Shared - 2 GB
-  - Node size - 3 worker nodes
+  - Kubernetes Cluster sizing:
+    - Worker nodes: 3
+    - Persistent volumes:
+      - ReadWriteOnce: 20 GB
+      - ReadWriteMany: 2 GB
+  - Worker nodes sizing (by node):
+    - CPU: 2
+    - RAM: 6 GB
 
 
 #### Middleware
