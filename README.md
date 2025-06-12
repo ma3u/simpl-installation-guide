@@ -218,7 +218,7 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 Supported OS - any of the officially supported versions of Windows, macOS or Linux
 
 Common components minimum requirements:
-  - Kubernetes Cluser sizing:
+  - Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 300 GB
@@ -227,7 +227,7 @@ Common components minimum requirements:
     - RAM: 32 GB
 
 Governance Authority minimum requirements:
-  - Kubernetes Cluser sizing:
+  - Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 50 GB
@@ -236,7 +236,7 @@ Governance Authority minimum requirements:
     - RAM: 10 GB
 
 Data Provider minimum requirements:
-  - Kubernetes Cluser sizing:
+  - Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 35 GB
@@ -246,7 +246,7 @@ Data Provider minimum requirements:
     - RAM: 8 GB
 
 Consumer minimum requirements:
-  - Kubernetes Cluser sizing:
+  - Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 20 GB
