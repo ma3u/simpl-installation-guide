@@ -414,11 +414,11 @@ Consumer minimum requirements:
 
 | Required artifact             | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                       | 
 |-------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Common components             | 1.3.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases    |
-| Governance authority          | 1.3.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases |
-| Data Consumer agent           | 1.3.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases             |
-| Data provider agent           | 1.3.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
-| Infrastructure provider agent | 1.3.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
+| Common components             | 2.0.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases    |
+| Governance authority          | 2.0.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases |
+| Data Consumer agent           | 2.0.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases             |
+| Data provider agent           | 2.0.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
+| Infrastructure provider agent | 2.0.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
 
 ## Components Changelogs
 
@@ -461,10 +461,10 @@ Consumer minimum requirements:
 | Kafka                                                                                         | Common                                                          | 1.0.1                  | https://code.europa.eu/simpl/simpl-open/development/common-components/kafka/-/blob/main/changelog.md?ref_type=heads                  |
 | Vault                                                                                         | Common                                                          | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/common-components/vault/-/blob/main/CHANGELOG.md?ref_type=heads                  |
 | Notification                                                                                  | Common                                                          | 0.0.3                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads    |
-| Common Agent                                                                                  | -                                                               | 1.3.2                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
-| Governance Agent                                                                              | -                                                               | 1.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
-| Data/Infra Provider Agent                                                                     | -                                                               | 1.3.2                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
-| Data Consumer Agent                                                                           | -                                                               | 1.3.2                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
+| Common Agent                                                                                  | -                                                               | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
+| Governance Agent                                                                              | -                                                               | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
+| Data/Infra Provider Agent                                                                     | -                                                               | 2.0.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
+| Data Consumer Agent                                                                           | -                                                               | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
 
 ## Common components installation
 
