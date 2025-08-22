@@ -514,6 +514,13 @@ tbd
 
 ## Troubleshooting
 
+### ArgoCD
+
+| Issue                          | Solutions                |
+|--------------------------------|--------------------------|
+| ![alt text](./images/Troubleshooting/argocd_out_of_sync.png) | In ArgoCD, click on the Sync Apps Button, the following panel will appear on the right side ![alt text](./images/Troubleshooting/argocd_sync_prune_all_apps.png) Check the PRUNE option and click on ALL in the Apps section and click on the sync button |
+
+
 ### Known issues list
 
 | Issue                          | Component                | Description                                                                                                                                           |
