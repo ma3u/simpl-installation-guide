@@ -155,7 +155,7 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 
 ## Simpl-Open agents architecture overview
 
-![Components arhitecture](images/architecture.png)
+![Components arhitecture](images/architecture_2.png))
 
 # Simpl-Open Agents Deployment
 
