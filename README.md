@@ -257,6 +257,10 @@ Consumer minimum requirements:
     - CPU: 2
     - RAM: 6 GB
 
+Setting key **resourcePreset** in values of every agent:
+  - "default": preset, request CPU and RAM for every application
+  - "low": set the requests to 0 for every application and allow low usage of resources
+
 
 #### Middleware
 
