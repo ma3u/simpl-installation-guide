@@ -247,7 +247,7 @@ Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring 
 ### 1. Set-up Common Components
 
 1. This is a prerequisite for any agents deployment.
-[Install/Deploy Common Components](#common-components-installation)
+[Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -268,7 +268,7 @@ Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring 
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
      - [Follow Crossplane Installation Recommendations](https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/documents/InstallGuide.md?ref_type=heads)
   2. Install/deploy a Provider agent
-      - [Data Provider Agent Installation](#data-provider-agent-installation)
+      - [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads)
       - [Infrastructure Provider Agent Installation](#infrastructure-provider-agent-installation)
       - [Application Provider Agent Installation](#application-provider-agent-installation)
   3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#participant)
@@ -303,7 +303,7 @@ Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring 
      - [Common components installed](#1-set-up-common-components)
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
   2. Install/deploy a Data Consumer agent
-     - [Data Consumer Agent Installation](#data-consumer-agent-installation)
+     - [Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads)
   3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#participant)
   4. The Governance Authority review and approves, via the on-boarding front-end the Data Consumer application. [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
   5. The Governance Authority generates key pair and CSR on the participant's frontend.
