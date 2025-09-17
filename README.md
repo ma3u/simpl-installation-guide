@@ -60,8 +60,10 @@ Changes to this document are summarized in the following table in reverse chrono
   * [Pre-requisites](#pre-requisites)
     * [Hardware/Software requirements](#hardwaresoftware-requirements)
       * [Hardware requirements](#hardware-requirements)
-      * [Middleware](#middleware)
+        * [Experimental environment](#experimental-environment)
+        * [Production-like environment](#production-like-environment)
       * [Platform Requirements](#platform-requirements)
+    * [Skills requirements](#skills-requirements)
     * [Tools requirements](#tools-requirements)
     * [Supported Configuration](#supported-configuration)
   * [Dataspace Installation Overview](#dataspace-installation-overview)
@@ -214,66 +216,116 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 
 ### Hardware/Software requirements
 
-#### Hardware requirements
-
 Supported OS - any of the officially supported versions of Windows, macOS or Linux
 
+#### Hardware requirements
+Below are presented the hardware requirements for two different usage scenario:
+- If you want to experiment with Simpl-Open in a minimalistic environment, please refer to section [Experimental environment](#experimental-environment)
+- If you want to test and deploy Simpl-Open at scale, please refer to section [Production-like environment](#production-like-environment)
+
+##### Experimental environment
+
+The requirements presented in this section only considers idle resources without any load on them (which should be sufficient for a single person doing manual experiments).
+
+All components should be deployed as single instance (without replicas, HA, performance).
+
+Storage figures are highly dependent on Elastic configuration: the above figure is given for a retention limit configured to 10 GB. All the rest only requires 1 GB.
+
+
 Common components minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 1
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Governance Authority + Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Data Provider + Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Consumer minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+
+##### Production-like environment
+
+Common components minimum requirements:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 300 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 300 GB
+- Worker nodes sizing (by node):
     - CPU: 8
     - RAM: 32 GB
 
 Governance Authority minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 50 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 50 GB
+- Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 10 GB
 
 Data Provider minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 35 GB
-      - ReadWriteMany: 2 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 35 GB
+        - ReadWriteMany: 2 GB
+- Worker nodes sizing (by node):
     - CPU: 4
     - RAM: 8 GB
 
 Consumer minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 20 GB
-      - ReadWriteMany: 2 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 20 GB
+        - ReadWriteMany: 2 GB
+- Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 6 GB
 
+#### Platform Requirements
+- "Vanilla" Kubernetes
 
-#### Middleware
+### Skills requirements
 
-  - **Basic Knowledge of Kubernetes and ArgoCD** <br>
+- **Basic Knowledge of Kubernetes and ArgoCD** <br>
   Familiarity with Kubernetes concepts, including pods, services, deployments, and namespaces.
   Understanding of ArgoCD basics, such as application synchronization and managing GitOps workflows.
 
-  - **Previous Administration Experience (Optional but Recommended)**<br>
+- **Previous Administration Experience (Optional but Recommended)**<br>
   Hands-on experience with administering Kubernetes clusters and managing ArgoCD configurations is highly recommended.
 
-  - **Understanding of TLS (Transport Layer Security)** <br>
+- **Understanding of TLS (Transport Layer Security)** <br>
   Knowledge of TLS principles, including certificate generation, management, and usage for secure communications.
 
-  - **Familiarity with ELK Stack for Monitoring** <br>
+- **Familiarity with ELK Stack for Monitoring** <br>
   Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
-
-#### Platform Requirements
-- "Vanilla" Kubernetes
 
 ### Tools requirements
 
