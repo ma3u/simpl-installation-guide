@@ -637,6 +637,11 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
        3. Peer review processes to ensure data quality and value for participants.
   4. `How scalable is Simpl-Open?`
      1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+  5. `Would it be possible for a contributor to use self-signed CA?`
+     1. Supporting Self-signed CA is not supported by Simpl-Open because:
+        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+        - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ### Common Components FAQ
 
