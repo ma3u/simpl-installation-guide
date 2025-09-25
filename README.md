@@ -1,3 +1,9 @@
+__WARNING__
+
+Hashicorp Vault is [now under a BSL license](https://www.hashicorp.com/en/license-faq) which can cause non-compliance issues in specific use cases.
+The team is actively working on mitigating this and will report back on this [GitLab issue](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/issues/2).
+Until then, study their license to make sure your usage complies with their terms and conditions.
+
 # Installation Guide
 
 |![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br/><br/> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br/> <br/>Future Networks <br/> Cloud and Software |
@@ -567,6 +573,11 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
        3. Peer review processes to ensure data quality and value for participants.
   4. `How scalable is Simpl-Open?`
      1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+  5. `Would it be possible for a contributor to use self-signed CA?`
+     1. Supporting Self-signed CA is not supported by Simpl-Open because:
+        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+        - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ### Common Components FAQ
 
