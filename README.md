@@ -76,12 +76,7 @@ Changes to this document are summarized in the following table in reverse chrono
     * [1. Set-up Common Components](#1-set-up-common-components)
     * [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
     * [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
-    * [4. Set-up Infrastructure Provider Catalogue Offerings](#4-set-up-infrastructure-provider-catalogue-offerings)
-    * [5. Set-up Data Provider Catalogue Offerings](#5-set-up-data-provider-catalogue-offerings)
-    * [6. Set-up a Data Consumer](#6-set-up-a-data-consumer)
-    * [7. Data Consumer consumes directly a data resource](#7-data-consumer-consumes-directly-a-data-resource)
-    * [8. Data Consumer consumes an infrastructure resource](#8-data-consumer-consumes-an-infrastructure-resource)
-    * [9. Data Consumer consumes a bundled infrastructure and dataset offer](#9-data-consumer-consumes-a-bundled-infrastructure-and-dataset-offer)
+    * [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
   * [Version changes list](#version-changes-list)
   * [Components Changelogs](#components-changelogs)
   * [Common components installation](#common-components-installation)
@@ -315,6 +310,10 @@ Consumer minimum requirements:
     - CPU: 2
     - RAM: 6 GB
 
+Setting key **resourcePreset** in values of every agent:
+  - "default": preset, request CPU and RAM for every application
+  - "low": set the requests to 0 for every application and allow low usage of resources
+
 #### Platform Requirements
 - "Vanilla" Kubernetes
 
@@ -386,24 +385,9 @@ Consumer minimum requirements:
   6. Provider Participant user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority). 
      - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
      - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#7-download-the-credential-from-the-authority-website)
-  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent) 
+  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
 
-### 4. Set-up Infrastructure Provider Catalogue Offerings
-  1. Prerequisites
-     - [Installed and onboarded infrastructure provider agent](#3-set-up-a-provider-participant)
-  2. [Prepare with the Provider Service Description (SD) tool new infrastructure (VM) offer.](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#self-description-creation-ui)
-  3. [Publish created self-description to the catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#submission)
-  4. Search the catalogues to verify the infrastructure offerings is there, using the catalogue search front-end on the Provider.
-
-
-### 5. Set-up Data Provider Catalogue Offerings
-  1. Prerequisites
-     - [Installed and onboarded data provider agent](#3-set-up-a-provider-participant)
-  2. [Prepare with the Data Provider Service Description (SD) tool new data set offer](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#self-description-creation-ui)
-  3. [Publish created self-description to the catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#submission)
-  4. Search the catalogues to verify the data offerings are there, using the catalogue search front-end on the Provider
-
-### 6. Set-up a Data Consumer
+### 4. Set-up a Data Consumer
 
   1. Prerequisites
      - [Common components installed](#1-set-up-common-components)
@@ -420,54 +404,6 @@ Consumer minimum requirements:
       - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#7-download-the-credential-from-the-authority-website)
   7. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
 
-### 7. Data Consumer consumes directly a data resource
-
-  1. Prerequisites
-     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority.
-     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
-  3. Select the dataset offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning the dataset
-     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
-  4. After contract acceptance, start the transfer and complete the data destination form.
-     - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-     - [Example of data offering data destination form for transferring an S3 bucket object](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#data-offerings)
-     - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
-  5. The Data Consumer end-user accesses the object based on transferring offer.
-  
-### 8. Data Consumer consumes an infrastructure resource
-
-  1. Prerequisites
-     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the infrastructure catalogue on the Gov. Authority.
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
-  3. Select the VM offer in the infrastructure catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the VM infrastructure offering.
-      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
-  4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, and sends an email back to the Data Consumer end-user with the link to the VM.
-      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
-  5. The Data Consumer end-user follows the email instructions to connect to the VM.
-
-### 9. Data Consumer consumes a bundled infrastructure and dataset offer
-
-  1. Prerequisites
-    - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
-  3. Select the dataset bundled offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the data offering
-      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
-  4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, loaded with an analytics application and the dataset, and provides the link to the VM (to define how) back to the Data Consumer end user
-      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
-  5. The Data Consumer end-user follows the email instructions to connect to the provisioned OVH cloud VM.
-  6. The Data Consumer opens the analytics application and can see the dataset available.
 
 ## Version changes list
 
@@ -519,10 +455,10 @@ Consumer minimum requirements:
 | Kafka                                                                                         | Common                                                          | 1.0.1                  | https://code.europa.eu/simpl/simpl-open/development/common-components/kafka/-/blob/main/changelog.md?ref_type=heads                  |
 | Vault                                                                                         | Common                                                          | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/common-components/vault/-/blob/main/CHANGELOG.md?ref_type=heads                  |
 | Notification                                                                                  | Common                                                          | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads    |
-| Common Agent                                                                                  | -                                                               | 2.1.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
-| Governance Agent                                                                              | -                                                               | 2.1.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
-| Data/Infra Provider Agent                                                                     | -                                                               | 2.1.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
-| Data Consumer Agent                                                                           | -                                                               | 2.1.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
+| Common Agent                                                                                  | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
+| Governance Agent                                                                              | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
+| Data/Infra Provider Agent                                                                     | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
+| Data Consumer Agent                                                                           | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
 
 ## Common components installation
 
@@ -637,6 +573,11 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
        3. Peer review processes to ensure data quality and value for participants.
   4. `How scalable is Simpl-Open?`
      1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+  5. `Would it be possible for a contributor to use self-signed CA?`
+     1. Supporting Self-signed CA is not supported by Simpl-Open because:
+        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+        - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ### Common Components FAQ
 
