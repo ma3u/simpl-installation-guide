@@ -1,11 +1,19 @@
+__WARNING__
+
+Hashicorp Vault is [now under a BSL license](https://www.hashicorp.com/en/license-faq) which can cause non-compliance issues in specific use cases.
+The team is actively working on mitigating this and will report back on this [GitLab issue](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/issues/2).
+Until then, study their license to make sure your usage complies with their terms and conditions.
+
 # Installation Guide
 
 |![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 
+
 | D1.6.1 Simpl-Open Installation Guide |
 |--------------------------------------|
 | **SC1**                              |
+
 
 ## Document Control Information
 
@@ -14,9 +22,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 2.2                                  |
+| Doc. Version:    | 2.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 08 Sep 2025                          |
+| Date:            | 17 Jul 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,7 +48,6 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 2.2      | 08 Sep 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
 | 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
 | 2.0      | 12 Jun 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
 | 1.3      | 06 May 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
@@ -59,8 +66,10 @@ Changes to this document are summarized in the following table in reverse chrono
   * [Prerequisites](#prerequisites)
     * [Hardware And Software requirements](#hardware-and-software-requirements)
       * [Hardware requirements](#hardware-requirements)
-      * [Middleware](#middleware)
+        * [Experimental environment](#experimental-environment)
+        * [Production-like environment](#production-like-environment)
       * [Platform Requirements](#platform-requirements)
+    * [Skills requirements](#skills-requirements)
     * [Tools requirements](#tools-requirements)
     * [Supported Configuration](#supported-configuration)
   * [Dataspace Installation Overview](#dataspace-installation-overview)
@@ -175,71 +184,120 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 
 ### Hardware And Software requirements
 
-#### Hardware requirements
+Supported OS - any of the officially supported versions of Windows, macOS or Linux
 
-Supported OS - any of the officially supported versions of Windows, macOS or Linux may be used to perform the SIMPL platform installation
+#### Hardware requirements
+Below are presented the hardware requirements for two different usage scenario:
+- If you want to experiment with Simpl-Open in a minimalistic environment, please refer to section [Experimental environment](#experimental-environment)
+- If you want to test and deploy Simpl-Open at scale, please refer to section [Production-like environment](#production-like-environment)
+
+##### Experimental environment
+
+The requirements presented in this section only considers idle resources without any load on them (which should be sufficient for a single person doing manual experiments).
+
+All components should be deployed as single instance (without replicas, HA, performance).
+
+Storage figures are highly dependent on Elastic configuration: the above figure is given for a retention limit configured to 10 GB. All the rest only requires 1 GB.
+
 
 Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 1
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
 
-- Kubernetes Cluster sizing
-  - Worker nodes: 3 with the following capacity per node
+Governance Authority + Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Data Provider + Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Consumer minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+
+##### Production-like environment
+
+Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 3
+    - Persistent volumes:
+        - ReadWriteOnce: 300 GB
+- Worker nodes sizing (by node):
     - CPU: 8
     - RAM: 32 GB
-  - Persistent volumes:
-    - ReadWriteOnce: 300 GB
 
 Governance Authority minimum requirements:
-
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3 with the following capacity per node
+    - Worker nodes: 3
+    - Persistent volumes:
+        - ReadWriteOnce: 50 GB
+- Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 10 GB
-  - Persistent volumes:
-    - ReadWriteOnce: 50 GB
 
 Data Provider minimum requirements:
-
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3 with the following capacity per node
+    - Worker nodes: 3
+    - Persistent volumes:
+        - ReadWriteOnce: 35 GB
+        - ReadWriteMany: 2 GB
+- Worker nodes sizing (by node):
     - CPU: 4
     - RAM: 8 GB
-  - Persistent volumes:
-    - ReadWriteOnce: 35 GB
-    - ReadWriteMany: 2 GB
 
-Data Consumer minimum requirements:
-
+Consumer minimum requirements:
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3 with the following capacity per node
+    - Worker nodes: 3
+    - Persistent volumes:
+        - ReadWriteOnce: 20 GB
+        - ReadWriteMany: 2 GB
+- Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 6 GB
-  - Persistent volumes:
-    - ReadWriteOnce: 20 GB
-    - ReadWriteMany: 2 GB
 
 Setting key **resourcePreset** in values of every agent:
+  - "default": preset, request CPU and RAM for every application
+  - "low": set the requests to 0 for every application and allow low usage of resources
 
-- "default": preset, request CPU and RAM for every application
-- "low": set the requests to 0 for every application and allow low usage of resources
+#### Platform Requirements
+- "Vanilla" Kubernetes
 
-#### Middleware
+### Skills requirements
 
-  - **Basic Knowledge of Kubernetes and ArgoCD** <br>
+- **Basic Knowledge of Kubernetes and ArgoCD** <br>
   Familiarity with Kubernetes concepts, including pods, services, deployments, and namespaces.
   Understanding of ArgoCD basics, such as application synchronization and managing GitOps workflows.
 
-  - **Previous Administration Experience (Optional but Recommended)**<br>
+- **Previous Administration Experience (Optional but Recommended)**<br>
   Hands-on experience with administering Kubernetes clusters and managing ArgoCD configurations is highly recommended.
 
-  - **Understanding of TLS (Transport Layer Security)** <br>
+- **Understanding of TLS (Transport Layer Security)** <br>
   Knowledge of TLS principles, including certificate generation, management, and usage for secure communications.
 
-  - **Familiarity with ELK Stack for Monitoring** <br>
+- **Familiarity with ELK Stack for Monitoring** <br>
   Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
-
-#### Platform Requirements
-
-- "Vanilla" Kubernetes
 
 ### Tools requirements
 
@@ -263,8 +321,7 @@ Setting key **resourcePreset** in values of every agent:
 
 ### 1. Set-up Common Components
 
-1. This is a prerequisite for any agents deployment.
-[Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
+1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -318,58 +375,58 @@ Setting key **resourcePreset** in values of every agent:
 
 ## Version changes list
 
-| Required artifact             | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                       |
+| Required artifact             | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                       | 
 |-------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Common components             | 2.2.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases    |
-| Governance authority          | 2.2.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases |
-| Data Consumer agent           | 2.2.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases             |
-| Data provider agent           | 2.2.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
-| Infrastructure provider agent | 2.2.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
+| Common components             | 2.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases    |
+| Governance authority          | 2.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases |
+| Data Consumer agent           | 2.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases             |
+| Data provider agent           | 2.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
+| Infrastructure provider agent | 2.1.x                                                                          | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases        |
 
 ## Components Changelogs
 
 | Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                            |
 |-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|--------------------------------------------------------------------------------------------------------------------------------------|
 | xfsc-catalogue - Neo4J, <br/> xfsc-catalogue - fc-postgres, <br/> xfsc-catalogue - fc-service | Governance Authority                                            | 1.0.7                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
-| catalogue query mapper adapter                                                                | Governance Authority                                            | 1.0.10                 | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
+| catalogue query mapper adapter                                                                | Governance Authority                                            | 1.0.9                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads              |
 | EJBCA                                                                                         | Governance Authority                                            | Keyfactor Chart: 1.0.7 | https://github.com/Keyfactor/ejbca-community-helm                                                                                    |
 | Keycloak                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | Bitnami Chart: 22.2.5  | https://github.com/bitnami/charts/tree/keycloak/22.2.5/bitnami/keycloak                                                              |
 | PostgreSQL                                                                                    | Common                                                          | 1.14.0                 | https://opensource.zalando.com/postgres-operator/                                                                                    |
-| Onboarding                                                                                    | Governance Authority                                            | 2.3.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/onboarding/-/blob/main/CHANGELOG.md?ref_type=heads                           |
-| Identity Provider                                                                             | Governance Authority                                            | 2.3.2                  | https://code.europa.eu/simpl/simpl-open/development/iaa/identity-provider/-/blob/main/changelog.md?ref_type=heads                    |
-| Authentication Provider                                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.3.4                  | https://code.europa.eu/simpl/simpl-open/development/iaa/authentication_provider/-/blob/main/changelog.md?ref_type=heads              |
-| tier1-gateway (old SIMPL Cloud Gateway)                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/tier1-gateway/-/blob/main/changelog.md?ref_type=heads                        |
-| SIMPL FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/changelog.md?ref_type=heads                             |
-| User & Roles                                                                                  | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.3.2                  | https://code.europa.eu/simpl/simpl-open/development/iaa/users-roles/-/blob/main/changelog.md?ref_type=heads                          |
-| tier2-gateway (old TLS Gateway)                                                               | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/tier2-gateway/-/blob/main/changelog.md?ref_type=heads                        |
-| Security Attribute Provider                                                                   | Governance Authority                                            | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/security-attributes-provider/-/blob/main/changelog.md?ref_type=heads         |
-| Redis                                                                                         | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | Bitnami Chart: 19.6.0  | https://github.com/bitnami/charts/tree/redis/19.6.0/bitnami/redis                                                                    |
-| Filebeat                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 0.1.16                 | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads                |
-| catalogue-client-frontend                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.2.4                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-catalogue-client/-/blob/main/CHANGELOG.md?ref_type=heads        |
-| SD creation wizard api (SD creator backend)                                                   | Data/Infra Provider                                             | 1.13.0                 | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/changelog.md?ref_type=heads                   |
-| SD creator frontend (new UI)                                                                  | Data/Infra Provider                                             | 1.2.1                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/main/CHANGELOG.md?ref_type=heads                   |
-| SD creation wizard api validation                                                             | Data/Infra Provider                                             | 1.12.0                 | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-validation-api-be/-/blob/main/changelog.md?ref_type=heads        |
+| Onboarding                                                                                    | Governance Authority                                            | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/onboarding/-/blob/main/CHANGELOG.md?ref_type=heads                           |
+| Identity Provider                                                                             | Governance Authority                                            | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/identity-provider/-/blob/main/changelog.md?ref_type=heads                    |
+| Authentication Provider                                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/authentication_provider/-/blob/main/changelog.md?ref_type=heads              |
+| tier1-gateway (old SIMPL Cloud Gateway)                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/tier1-gateway/-/blob/main/changelog.md?ref_type=heads                        |
+| SIMPL FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.0.1                  | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/changelog.md?ref_type=heads                             |
+| User & Roles                                                                                  | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/users-roles/-/blob/main/changelog.md?ref_type=heads                          |
+| tier2-gateway (old TLS Gateway)                                                               | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/tier2-gateway/-/blob/main/changelog.md?ref_type=heads                        |
+| Security Attribute Provider                                                                   | Governance Authority                                            | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/iaa/security-attributes-provider/-/blob/main/changelog.md?ref_type=heads         |
+| Redis                                                                                         | Common                                                          | Bitnami Chart: 19.6.0  | https://github.com/bitnami/charts/tree/redis/19.6.0/bitnami/redis                                                                    |
+| Filebeat                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 0.1.15                 | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads                |
+| catalogue-client-frontend                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.2.1                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-catalogue-client/-/blob/main/CHANGELOG.md?ref_type=heads        |
+| SD creation wizard api (SD creator backend)                                                   | Data/Infra Provider                                             | 1.12.2                 | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/changelog.md?ref_type=heads                   |
+| SD creator frontend (new UI)                                                                  | Data/Infra Provider                                             | 1.1.1                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/main/CHANGELOG.md?ref_type=heads                   |
+| SD creation wizard api validation                                                             | Data/Infra Provider                                             | 1.10.0                 | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-validation-api-be/-/blob/main/changelog.md?ref_type=heads        |
 | Signer Service Backend                                                                        | Data/Infra Provider, <br/> Consumer                             | 0.0.4                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-signer/-/blob/main/CHANGELOG.md?ref_type=heads                  |
-| xfsc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | 1.12.0                 | https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/changelog.md?ref_type=heads                  |
-| edcconnectoradapter                                                                           | Data/Infra Provider, <br/> Consumer                             | 1.4.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/edcconnectoradapter/-/blob/main/CHANGELOG.md?ref_type=heads                |
-| simpl-edc                                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.0.10                 | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-edc/-/blob/main/CHANGELOG.md?ref_type=heads                     |
+| xfsc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | 1.11.1                 | https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/changelog.md?ref_type=heads                  |
+| edcconnectoradapter                                                                           | Data/Infra Provider, <br/> Consumer                             | 1.3.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/edcconnectoradapter/-/blob/main/CHANGELOG.md?ref_type=heads                |
+| simpl-edc                                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.0.7                  | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-edc/-/blob/main/CHANGELOG.md?ref_type=heads                     |
 | simpl-files                                                                                   | Data/Infra Provider                                             | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/simpl-files/-/blob/main/CHANGELOG.md?ref_type=heads                        |
-| Signer (Stubs)                                                                                | Data/Infra Provider, <br/> Consumer                             | 2.0.1                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/stubs/-/blob/main/CHANGELOG.md?ref_type=heads                   |
-| Contract Manager                                                                              | Data/Infra Provider, <br/> Consumer                             | 2.0.2                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/contract/-/blob/main/CHANGELOG.md?ref_type=heads                |
+| Signer (Stubs)                                                                                | Data/Infra Provider, <br/> Consumer                             | 1.0.3                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/stubs/-/blob/main/CHANGELOG.md?ref_type=heads                   |
+| Contract Manager                                                                              | Data/Infra Provider, <br/> Consumer                             | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/contract/-/blob/main/CHANGELOG.md?ref_type=heads                |
 | Gitea                                                                                         | Data/Infra Provider                                             | Gitea Chart: 10.4.1    | https://dl.gitea.com/charts                                                                                                          |
-| Infrastructure-be                                                                             | Data/Infra Provider                                             | 1.0.5                  | https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-be/-/blob/main/CHANGELOG.md?ref_type=heads         |
-| Infrastructure-fe                                                                             | Data/Infra Provider                                             | 0.2.7                  | https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-fe/-/blob/main/CHANGELOG.md?ref_type=heads         |
-| Infrastructure-Crossplane                                                                     | Data/Infra Provider                                             | 1.2.1                  | https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/CHANGELOG.md?ref_type=heads |
-| Contract-Consumption-be                                                                       | Consumer                                                        | 1.9.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads            |
-| Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.16                 | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads                |
+| Infrastructure-be                                                                             | Data/Infra Provider                                             | 1.0.4                  | https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-be/-/blob/main/CHANGELOG.md?ref_type=heads         |
+| Infrastructure-fe                                                                             | Data/Infra Provider                                             | 0.2.6                  | https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-fe/-/blob/main/CHANGELOG.md?ref_type=heads         |
+| Infrastructure-Crossplane                                                                     | Data/Infra Provider                                             | 1.2.0                  | https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/CHANGELOG.md?ref_type=heads |
+| Contract-Consumption-be                                                                       | Consumer                                                        | 1.7.0                  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads            |
+| Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.15                 | https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads                |
 | Elastic Operator Container                                                                    | Common                                                          | Elastic Chart: 2.16.1  |                                                                                                                                      |
-| Kafka                                                                                         | Common                                                          | 1.0.2                  | https://code.europa.eu/simpl/simpl-open/development/common-components/kafka/-/blob/main/changelog.md?ref_type=heads                  |
-| Vault                                                                                         | Common                                                          | 1.2.1                  | https://code.europa.eu/simpl/simpl-open/development/common-components/vault/-/blob/main/CHANGELOG.md?ref_type=heads                  |
-| Notification                                                                                  | Common                                                          | 2.0.1                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads    |
-| Common Agent                                                                                  | -                                                               | 2.2.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
-| Governance Agent                                                                              | -                                                               | 2.2.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
-| Data/Infra Provider Agent                                                                     | -                                                               | 2.2.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
-| Data Consumer Agent                                                                           | -                                                               | 2.2.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
+| Kafka                                                                                         | Common                                                          | 1.0.1                  | https://code.europa.eu/simpl/simpl-open/development/common-components/kafka/-/blob/main/changelog.md?ref_type=heads                  |
+| Vault                                                                                         | Common                                                          | 1.0.0                  | https://code.europa.eu/simpl/simpl-open/development/common-components/vault/-/blob/main/CHANGELOG.md?ref_type=heads                  |
+| Notification                                                                                  | Common                                                          | 2.0.0                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads    |
+| Common Agent                                                                                  | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
+| Governance Agent                                                                              | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
+| Data/Infra Provider Agent                                                                     | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
+| Data Consumer Agent                                                                           | -                                                               | 2.1.3                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
 
 ## Common components installation
 
@@ -491,6 +548,11 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
        3. Peer review processes to ensure data quality and value for participants.
   4. `How scalable is Simpl-Open?`
      1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+  5. `Would it be possible for a contributor to use self-signed CA?`
+     1. Supporting Self-signed CA is not supported by Simpl-Open because:
+        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+        - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ### Common Components FAQ
 
