@@ -1,6 +1,12 @@
+__WARNING__
+
+Hashicorp Vault is [now under a BSL license](https://www.hashicorp.com/en/license-faq) which can cause non-compliance issues in specific use cases.
+The team is actively working on mitigating this and will report back on this [GitLab issue](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/issues/2).
+Until then, study their license to make sure your usage complies with their terms and conditions.
+
 # Installation Guide
 
-|![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br/><br/> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br/> <br/>Future Networks <br/> Cloud and Software |
+|![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 
@@ -20,7 +26,7 @@
 | Sensitivity:     | Limited                              |
 | Date:            | 10 Oct 2025                          |
 
-## Document Approver(s) and Reviewer(s):
+## Document Approver(s) and Reviewer(s)
 
 > **📘️** *NOTE: All Approvers are required. Records of each approver must be maintained. All Reviewers in the list are considered required unless explicitly listed as Optional.*
 
@@ -28,7 +34,7 @@
 |------|------|----------------------|------|
 |      |      | _<Approve / Review>_ |      |
 
-## Document history:
+## Document history
 
 The Document Author is authorised to make the following types of changes to the document without requiring that the document be re-approved:
 
@@ -53,28 +59,25 @@ Changes to this document are summarized in the following table in reverse chrono
 <!-- TOC -->
 * [Installation Guide](#installation-guide)
   * [Document Control Information](#document-control-information)
-  * [Document Approver(s) and Reviewer(s):](#document-approvers-and-reviewers)
-  * [Document history:](#document-history)
-* [Overview Simpl-Open product](#overview-simpl-open-product)
-* [Simpl-Open agents architecture overview](#simpl-open-agents-architecture-overview)
+  * [Document Approver(s) and Reviewer(s)](#document-approvers-and-reviewers)
+  * [Document history](#document-history)
+  * [Overview Simpl-Open product](#overview-simpl-open-product)
+  * [Simpl-Open agents architecture overview](#simpl-open-agents-architecture-overview)
 * [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
-  * [Pre-requisites](#pre-requisites)
-    * [Hardware/Software requirements](#hardwaresoftware-requirements)
+  * [Prerequisites](#prerequisites)
+    * [Hardware And Software requirements](#hardware-and-software-requirements)
       * [Hardware requirements](#hardware-requirements)
-      * [Middleware](#middleware)
+        * [Experimental environment](#experimental-environment)
+        * [Production-like environment](#production-like-environment)
       * [Platform Requirements](#platform-requirements)
+    * [Skills requirements](#skills-requirements)
     * [Tools requirements](#tools-requirements)
     * [Supported Configuration](#supported-configuration)
   * [Dataspace Installation Overview](#dataspace-installation-overview)
     * [1. Set-up Common Components](#1-set-up-common-components)
     * [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
     * [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
-    * [4. Set-up Infrastructure Provider Catalogue Offerings](#4-set-up-infrastructure-provider-catalogue-offerings)
-    * [5. Set-up Data Provider Catalogue Offerings](#5-set-up-data-provider-catalogue-offerings)
-    * [6. Set-up a Data Consumer](#6-set-up-a-data-consumer)
-    * [7. Data Consumer consumes directly a data resource](#7-data-consumer-consumes-directly-a-data-resource)
-    * [8. Data Consumer consumes an infrastructure resource](#8-data-consumer-consumes-an-infrastructure-resource)
-    * [9. Data Consumer consumes a bundled infrastructure and dataset offer](#9-data-consumer-consumes-a-bundled-infrastructure-and-dataset-offer)
+    * [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
   * [Version changes list](#version-changes-list)
   * [Components Changelogs](#components-changelogs)
   * [Common components installation](#common-components-installation)
@@ -107,6 +110,7 @@ Changes to this document are summarized in the following table in reverse chrono
     * [Automated tests](#automated-tests)
       * [Onboarding](#onboarding)
   * [Troubleshooting](#troubleshooting-6)
+    * [ArgoCD](#argocd)
     * [Known issues list](#known-issues-list)
   * [FAQ](#faq)
     * [General FAQ](#general-faq)
@@ -116,80 +120,46 @@ Changes to this document are summarized in the following table in reverse chrono
 * [Credits](#credits)
 <!-- TOC -->
 
+## Overview Simpl-Open product
 
-# Overview Simpl-Open product
-With the ongoing exponential growth of data, there is a pressing need within the European Union to provide access to resilient and competitive data storage and processing capacities for both the private and the public sector. 
-In particular, the European Commission aims to address the need for more data sharing and decentralised data processing closer to the user (at the edge). 
+With the ongoing exponential growth of data, there is a pressing need within the European Union to provide access to resilient and competitive data storage and processing capacities for both the private and the public sector.
+In particular, the European Commission aims to address the need for more data sharing and decentralised data processing closer to the user (at the edge).
 It is also critical to deploy EU data services in the public and private sectors to grant Europe a leading status as a data-driven society and improve data usage within the European Union.
-The data services of various organisations within the same industry sector should be abstracted into sector-specific data spaces. 
+The data services of various organisations within the same industry sector should be abstracted into sector-specific data spaces.
 This could bring several benefits, such as greater productivity, improvements in health and well-being, adaptation to environment and climate change, transparent governance and convenient public services.
-To support the above-mentioned objectives, the European Commission is creating an open source, multi-vendor, large-scale, modular and interoperable middleware called "Simpl-Open". 
+To support the above-mentioned objectives, the European Commission is creating an open source, multi-vendor, large-scale, modular and interoperable middleware called "Simpl-Open".
 Simpl-Open will be the basis for a European Cloud Federation enabling the operation and interconnection within and in between various European data spaces and the safe migration of the users to the cloud.
-Simpl-Open will federate data, application, and infrastructure across the European Union with secure, resilient, energy efficient, and accessible cloud-to-edge capabilities. 
-It will allow EU stakeholders to pool together resources to create more business value, increase resource usage efficiency, and reduce costs and duplication of efforts. 
-Simpl-Open considers both the public sector as well as EU business as core stakeholders. 
+Simpl-Open will federate data, application, and infrastructure across the European Union with secure, resilient, energy efficient, and accessible cloud-to-edge capabilities.
+It will allow EU stakeholders to pool together resources to create more business value, increase resource usage efficiency, and reduce costs and duplication of efforts.
+Simpl-Open considers both the public sector as well as EU business as core stakeholders.
 Using the features provided by Simpl-Open, an open marketplace for EU resources will be created that enables energy-efficient reuse of efforts achieved by other EU participants.
 
 The following figure displays how the architecture vision of Simpl-Open maps the five actor groups (see definition in Actors section) and different data spaces:
 
-
-
-
-
 ![Overview](images/overview1.png)
 
-
-
-
-
-
-At the core of data spaces lie the five types of actors that Simpl-Open considers. 
-These actors are a symbolic representation of a distributed network of cooperating parties in an open ecosystem. 
-Simpl-Open, represented by the Simpl-Open Agent, spans across these actors, enabling asset sharing between them. 
-It provides common services on which data spaces can be built. 
-Simpl-Open stays agnostic to the specifics of a particular data space, allowing additional data space specific services to be added on top of Simpl-Open. 
+At the core of data spaces lie the five types of actors that Simpl-Open considers.
+These actors are a symbolic representation of a distributed network of cooperating parties in an open ecosystem.
+Simpl-Open, represented by the Simpl-Open Agent, spans across these actors, enabling asset sharing between them.
+It provides common services on which data spaces can be built.
+Simpl-Open stays agnostic to the specifics of a particular data space, allowing additional data space specific services to be added on top of Simpl-Open.
 This added layer can, for example, contain standards on data representation, enforce common quality certifications, or define peer review rules to assess data quality.
 The data space specific services tailor the ecosystem beyond simple sharing of assets; they make sure those assets become valuable to participants.
 
-Simpl-Open does not only aim to be used to build data spaces, it also creates interoperability between data spaces. 
-As multiple data spaces incorporate Simpl-Open, data spaces become more connected. 
-This enables services to cross the boundaries of specific data spaces. 
-Such services will initially be more limited, as Simpl-Open cannot capture the details of all different data spaces. 
-It will be up to the user to deal with the specifics of each data space in interpreting the assets that it obtains. 
-To make this illustrative view more tangible, the following figure presents an example of how a set of distributed actors might interconnect to form a data space. 
-It is important to note that this figure displays one possible scenario of many possible ways different participants might interact. 
-The number of participants in a data space or the number of stakeholders behind a single actor is only limited by its technical feasibility. 
-This implies that large numbers of participants and stakeholders can interacts simultaneously. 
+Simpl-Open does not only aim to be used to build data spaces, it also creates interoperability between data spaces.
+As multiple data spaces incorporate Simpl-Open, data spaces become more connected.
+This enables services to cross the boundaries of specific data spaces.
+Such services will initially be more limited, as Simpl-Open cannot capture the details of all different data spaces.
+It will be up to the user to deal with the specifics of each data space in interpreting the assets that it obtains.
+To make this illustrative view more tangible, the following figure presents an example of how a set of distributed actors might interconnect to form a data space.
+It is important to note that this figure displays one possible scenario of many possible ways different participants might interact.
+The number of participants in a data space or the number of stakeholders behind a single actor is only limited by its technical feasibility.
+This implies that large numbers of participants and stakeholders can interacts simultaneously.
 The Simpl-Open Agent in the figure serves as an abstract component that actors need to deploy to become part of the data space.
-
-
-
-
-
-
-
-
-
-
 
 ![Overview](images/overview2.png)
 
-
-
-
-
-
-
-
-
-
-
-
-
-# Simpl-Open agents architecture overview
-
-
-
+## Simpl-Open agents architecture overview
 
 
 
@@ -211,70 +181,124 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 
 # Simpl-Open Agents Deployment
 
-## Pre-requisites
+## Prerequisites
 
-### Hardware/Software requirements
-
-#### Hardware requirements
+### Hardware And Software requirements
 
 Supported OS - any of the officially supported versions of Windows, macOS or Linux
 
+#### Hardware requirements
+Below are presented the hardware requirements for two different usage scenario:
+- If you want to experiment with Simpl-Open in a minimalistic environment, please refer to section [Experimental environment](#experimental-environment)
+- If you want to test and deploy Simpl-Open at scale, please refer to section [Production-like environment](#production-like-environment)
+
+##### Experimental environment
+
+The requirements presented in this section only considers idle resources without any load on them (which should be sufficient for a single person doing manual experiments).
+
+All components should be deployed as single instance (without replicas, HA, performance).
+
+Storage figures are highly dependent on Elastic configuration: the above figure is given for a retention limit configured to 10 GB. All the rest only requires 1 GB.
+
+
 Common components minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 1
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Governance Authority + Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Data Provider + Common components minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+Consumer minimum requirements:
+- Kubernetes Cluster sizing:
+    - Worker nodes: 2
+    - Persistent volumes:
+        - ReadWriteOnce: 11 GB
+- Worker nodes sizing (by node):
+    - CPU: 4
+    - RAM: 16 GB
+
+
+##### Production-like environment
+
+Common components minimum requirements:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 300 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 300 GB
+- Worker nodes sizing (by node):
     - CPU: 8
     - RAM: 32 GB
 
 Governance Authority minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 50 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 50 GB
+- Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 10 GB
 
 Data Provider minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 35 GB
-      - ReadWriteMany: 2 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 35 GB
+        - ReadWriteMany: 2 GB
+- Worker nodes sizing (by node):
     - CPU: 4
     - RAM: 8 GB
 
 Consumer minimum requirements:
-  - Kubernetes Cluster sizing:
+- Kubernetes Cluster sizing:
     - Worker nodes: 3
     - Persistent volumes:
-      - ReadWriteOnce: 20 GB
-      - ReadWriteMany: 2 GB
-  - Worker nodes sizing (by node):
+        - ReadWriteOnce: 20 GB
+        - ReadWriteMany: 2 GB
+- Worker nodes sizing (by node):
     - CPU: 2
     - RAM: 6 GB
 
-
-#### Middleware
-
-  - **Basic Knowledge of Kubernetes and ArgoCD** <br>
-  Familiarity with Kubernetes concepts, including pods, services, deployments, and namespaces.
-  Understanding of ArgoCD basics, such as application synchronization and managing GitOps workflows.
-
-  - **Previous Administration Experience (Optional but Recommended)**<br>
-  Hands-on experience with administering Kubernetes clusters and managing ArgoCD configurations is highly recommended.
-
-  - **Understanding of TLS (Transport Layer Security)** <br>
-  Knowledge of TLS principles, including certificate generation, management, and usage for secure communications.
-
-  - **Familiarity with ELK Stack for Monitoring** <br>
-  Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
+Setting key **resourcePreset** in values of every agent:
+  - "default": preset, request CPU and RAM for every application
+  - "low": set the requests to 0 for every application and allow low usage of resources
 
 #### Platform Requirements
 - "Vanilla" Kubernetes
+
+### Skills requirements
+
+- **Basic Knowledge of Kubernetes and ArgoCD** <br>
+  Familiarity with Kubernetes concepts, including pods, services, deployments, and namespaces.
+  Understanding of ArgoCD basics, such as application synchronization and managing GitOps workflows.
+
+- **Previous Administration Experience (Optional but Recommended)**<br>
+  Hands-on experience with administering Kubernetes clusters and managing ArgoCD configurations is highly recommended.
+
+- **Understanding of TLS (Transport Layer Security)** <br>
+  Knowledge of TLS principles, including certificate generation, management, and usage for secure communications.
+
+- **Familiarity with ELK Stack for Monitoring** <br>
+  Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
 
 ### Tools requirements
 
@@ -298,14 +322,14 @@ Consumer minimum requirements:
 
 ### 1. Set-up Common Components
 
-1. Prerequisite for agents deployment. [Install/Deploy Common Components](#common-components-installation)
+1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
 
 ### 2. Set-up the Dataspace Governance Authority
 
   1. Prerequisites
      - [Common components installed](#1-set-up-common-components)
   2. [Install/deploy a Governance Authority agent](#installation-description)
-  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/EJBCA.md) 
+  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/EJBCA.md)
   4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#authority)
   5. [Load in the Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/tree/main/documents#upload-schema-and-ontology-in-federated-catalog):
      - Vocabulary definition
@@ -313,104 +337,42 @@ Consumer minimum requirements:
      - [Schema for data](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/yaml2shape/service-offering/data-offeringShape.ttl?ref_type=heads%29)
 
 ### 3. Set-up a Provider Participant
+
   1. Prerequisites:
      - [Common components installed](#1-set-up-common-components)
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
      - [Follow Crossplane Installation Recommendations](https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/documents/InstallGuide.md?ref_type=heads)
   2. Install/deploy a Provider agent
-      - [Data Provider Agent Installation](#data-provider-agent-installation)
+      - [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads)
       - [Infrastructure Provider Agent Installation](#infrastructure-provider-agent-installation)
       - [Application Provider Agent Installation](#application-provider-agent-installation)
   3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#participant)
   4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
-  5. The Governance Authority generates key pair and CSR on the participant's frontend. 
+  5. The Governance Authority generates key pair and CSR on the participant's frontend.
      - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#4-generate-the-key-pair)
      - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#5-generate-the-certificate-signing-request-csr)
-  6. Provider Participant user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority). 
+  6. Provider Participant user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority).
      - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
      - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#7-download-the-credential-from-the-authority-website)
-  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent) 
+  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
 
-### 4. Set-up Infrastructure Provider Catalogue Offerings
-  1. Prerequisites
-     - [Installed and onboarded infrastructure provider agent](#3-set-up-a-provider-participant)
-  2. [Prepare with the Provider Service Description (SD) tool new infrastructure (VM) offer.](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#self-description-creation-ui)
-  3. [Publish created self-description to the catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#submission)
-  4. Search the catalogues to verify the infrastructure offerings is there, using the catalogue search front-end on the Provider.
-
-
-### 5. Set-up Data Provider Catalogue Offerings
-  1. Prerequisites
-     - [Installed and onboarded data provider agent](#3-set-up-a-provider-participant)
-  2. [Prepare with the Data Provider Service Description (SD) tool new data set offer](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#self-description-creation-ui)
-  3. [Publish created self-description to the catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/documents/README.md#submission)
-  4. Search the catalogues to verify the data offerings are there, using the catalogue search front-end on the Provider
-
-### 6. Set-up a Data Consumer
+### 4. Set-up a Data Consumer
 
   1. Prerequisites
      - [Common components installed](#1-set-up-common-components)
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
   2. Install/deploy a Data Consumer agent
-     - [Data Consumer Agent Installation](#data-consumer-agent-installation)
+     - [Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads)
   3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#participant)
   4. The Governance Authority review and approves, via the on-boarding front-end the Data Consumer application. [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
-  5. The Governance Authority generates key pair and CSR on the participant's frontend. 
+  5. The Governance Authority generates key pair and CSR on the participant's frontend.
       - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#4-generate-the-key-pair)
-      - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#5-generate-the-certificate-signing-request-csr) 
-  6. Data Consumer user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents). 
+      - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#5-generate-the-certificate-signing-request-csr)
+  6. Data Consumer user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents).
       - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
       - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#7-download-the-credential-from-the-authority-website)
   7. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
 
-### 7. Data Consumer consumes directly a data resource
-
-  1. Prerequisites
-     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority.
-     - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-     - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
-  3. Select the dataset offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning the dataset
-     - [Select the dataset](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-     - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
-  4. After contract acceptance, start the transfer and complete the data destination form.
-     - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-     - [Example of data offering data destination form for transferring an S3 bucket object](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#data-offerings)
-     - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
-  5. The Data Consumer end-user accesses the object based on transferring offer.
-  
-### 8. Data Consumer consumes an infrastructure resource
-
-  1. Prerequisites
-     - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the infrastructure catalogue on the Gov. Authority.
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
-  3. Select the VM offer in the infrastructure catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the VM infrastructure offering.
-      - [Select the infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
-  4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, and sends an email back to the Data Consumer end-user with the link to the VM.
-      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
-  5. The Data Consumer end-user follows the email instructions to connect to the VM.
-
-### 9. Data Consumer consumes a bundled infrastructure and dataset offer
-
-  1. Prerequisites
-    - [Installed and onboarded data consumer agent](#6-set-up-a-data-consumer)
-  2. From the Data Consumer, search with the catalogue front-end the data catalogue on the Gov. Authority
-      - [Access Catalogue UI](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#1-accessing-the-catalogue-ui)
-      - [Search Data Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#2-search-for-a-valid-document)
-  3. Select the dataset bundled offer in the data catalogue, and get, accept and sign (simple approval dumb signature) a contract with the Data Provider for the provisioning and use of the data offering
-      - [Select the boundled infrastructure offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#3-initiate-a-contract-offer)
-      - [Accept the contract offering](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#4-respond-to-the-contract-offer)
-  4. Upon signature of the contract, the Data Provider agent provisions a VM in an OVH cloud tenant, loaded with an analytics application and the dataset, and provides the link to the VM (to define how) back to the Data Consumer end user
-      - [Transfer start](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#5-start-the-transfer)
-      - [Example of infra offering data destination form](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#infrastructure-offering-data-destination-form)
-      - [Transfer process status](https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/documents/USER_README.md#6-transfer-process-status)
-  5. The Data Consumer end-user follows the email instructions to connect to the provisioned OVH cloud VM.
-  6. The Data Consumer opens the analytics application and can see the dataset available.
 
 ## Version changes list
 
@@ -561,6 +523,13 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
 
 ## Troubleshooting
 
+### ArgoCD
+
+| Issue                                                        | Solutions                                                                                                                                                                                                                                                 |
+|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![alt text](./images/Troubleshooting/argocd_out_of_sync.png) | In ArgoCD, click on the Sync Apps Button, the following panel will appear on the right side ![alt text](./images/Troubleshooting/argocd_sync_prune_all_apps.png) Check the PRUNE option and click on ALL in the Apps section and click on the sync button |
+
+
 ### Known issues list
 
 | Issue                          | Component                | Description                                                                                                                                           |
@@ -582,6 +551,11 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
        3. Peer review processes to ensure data quality and value for participants.
   4. `How scalable is Simpl-Open?`
      1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+  5. `Would it be possible for a contributor to use self-signed CA?`
+     1. Supporting Self-signed CA is not supported by Simpl-Open because:
+        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+        - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ### Common Components FAQ
 
@@ -601,7 +575,6 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
   5. `I am experiencing an error in the installation process. How to solve it?`
      1. [Troubleshooting Governance Authority](#troubleshooting-1)
 
-    
 ### Data Space Participant FAQ
 
   1. `How do I install the SuperAdmin certificate in my browser?`
