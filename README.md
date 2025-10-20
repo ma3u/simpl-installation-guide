@@ -284,6 +284,7 @@ Setting key **resourcePreset** in values of every agent:
 
 #### Platform Requirements
 - "Vanilla" Kubernetes
+- If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services 
 
 ### Skills requirements
 
