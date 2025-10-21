@@ -284,7 +284,9 @@ Setting key **resourcePreset** in values of every agent:
 
 #### Platform Requirements
 - "Vanilla" Kubernetes
-- If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services 
+- If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services
+  - one external IP is required by ingress
+  - two extra IP is required by agents (one for each TLS gateway)
 
 ### Skills requirements
 
@@ -428,7 +430,7 @@ Setting key **resourcePreset** in values of every agent:
 | Notification                                                                                  | Common                                                          | 2.0.2                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads    |
 | PGAdmin                                                                                       | Common                                                          | 1.47.0                 | https://artifacthub.io/packages/helm/runix/pgadmin4                                                                                  |
 | Common Agent                                                                                  | -                                                               | 2.3.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
-| Governance Agent                                                                              | -                                                               | 2.3.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
+| Governance Agent                                                                              | -                                                               | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
 | Data/Infra Provider Agent                                                                     | -                                                               | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
 | Data Consumer Agent                                                                           | -                                                               | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
 
