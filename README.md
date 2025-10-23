@@ -284,6 +284,9 @@ Setting key **resourcePreset** in values of every agent:
 
 #### Platform Requirements
 - "Vanilla" Kubernetes
+- If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services
+  - one external IP is required by ingress
+  - two extra IP is required by agents (one for each TLS gateway)
 
 ### Skills requirements
 
@@ -322,15 +325,15 @@ Setting key **resourcePreset** in values of every agent:
 
 ### 1. Set-up Common Components
 
-1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
+1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md)
 
 ### 2. Set-up the Dataspace Governance Authority
 
   1. Prerequisites
      - [Common components installed](#1-set-up-common-components)
   2. [Install/deploy a Governance Authority agent](#installation-description)
-  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/EJBCA.md)
-  4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#authority)
+  3. [Configure the Governance Authority credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/EJBCA.md)
+  4. [Dataspace Governance Authority Onboarding Procedure](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#authority)
   5. [Load in the Catalogue](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/tree/main/documents#upload-schema-and-ontology-in-federated-catalog):
      - Vocabulary definition
      - [Schema for infra](https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-sd-schemas/-/blob/main/yaml2shape/service-offering/infrastructure-offeringShape.ttl?ref_type=heads%29)
@@ -343,18 +346,18 @@ Setting key **resourcePreset** in values of every agent:
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
      - [Follow Crossplane Installation Recommendations](https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/documents/InstallGuide.md?ref_type=heads)
   2. Install/deploy a Provider agent
-      - [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads)
+      - [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md)
       - [Infrastructure Provider Agent Installation](#infrastructure-provider-agent-installation)
       - [Application Provider Agent Installation](#application-provider-agent-installation)
-  3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#participant)
-  4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
+  3. On the Governance authority, via the on-boarding front-end, onboard a Provider participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#participant)
+  4. The Governance Authority then approves, via the on-boarding front-end the Provider application [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
   5. The Governance Authority generates key pair and CSR on the participant's frontend.
-     - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#4-generate-the-key-pair)
-     - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#5-generate-the-certificate-signing-request-csr)
+     - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md4-generate-the-key-pair)
+     - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#5-generate-the-certificate-signing-request-csr)
   6. Provider Participant user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority).
-     - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
-     - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#7-download-the-credential-from-the-authority-website)
-  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
+     - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
+     - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#7-download-the-credential-from-the-authority-website)
+  7. Configure the downloaded credentials in the deployed Provider Participant. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
 
 ### 4. Set-up a Data Consumer
 
@@ -362,16 +365,16 @@ Setting key **resourcePreset** in values of every agent:
      - [Common components installed](#1-set-up-common-components)
      - [Existing Governance Authority with Created Onboarder Procedures](#2-set-up-the-dataspace-governance-authority)
   2. Install/deploy a Data Consumer agent
-     - [Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads)
-  3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#participant)
-  4. The Governance Authority review and approves, via the on-boarding front-end the Data Consumer application. [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
+     - [Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+  3. On the Governance authority, via the on-boarding front-end, onboard a Data Consumer participant. [Onboarding a Participant](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#participant)
+  4. The Governance Authority review and approves, via the on-boarding front-end the Data Consumer application. [Authority Approval](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#3-the-notary-reviews-and-approves-the-onboarding-request)
   5. The Governance Authority generates key pair and CSR on the participant's frontend.
-      - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#4-generate-the-key-pair)
-      - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#5-generate-the-certificate-signing-request-csr)
+      - [Key-pair generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#4-generate-the-key-pair)
+      - [CRS generation](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#5-generate-the-certificate-signing-request-csr)
   6. Data Consumer user, on the on-boarding front-end, uploads the CSR and then download its credentials (certificate to connect to Gov. Authority or other dataspace participants agents).
-      - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
-      - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#7-download-the-credential-from-the-authority-website)
-  7. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/documents/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
+      - [Upload CSR](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#6-upload-the-csr-to-the-authority-website)
+      - [Download the Credential](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#7-download-the-credential-from-the-authority-website)
+  7. Configure the downloaded credentials in the deployed Data Consumer. Upload the Credential to the Participant Agent. [Uploading the credentials](https://code.europa.eu/simpl/simpl-open/development/iaa/documentation/-/blob/main/versioned_docs/2.5.x/user-manual/ONBOARD.md#8-upload-the-credential-to-the-participant-agent)
 
 
 ## Version changes list
@@ -427,7 +430,7 @@ Setting key **resourcePreset** in values of every agent:
 | Notification                                                                                  | Common                                                          | 2.0.2                  | https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads    |
 | PGAdmin                                                                                       | Common                                                          | 1.47.0                 | https://artifacthub.io/packages/helm/runix/pgadmin4                                                                                  |
 | Common Agent                                                                                  | -                                                               | 2.3.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads                 |
-| Governance Agent                                                                              | -                                                               | 2.3.0                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
+| Governance Agent                                                                              | -                                                               | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads              |
 | Data/Infra Provider Agent                                                                     | -                                                               | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads                     |
 | Data Consumer Agent                                                                           | -                                                               | 2.3.1                  | https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads                          |
 
@@ -435,7 +438,7 @@ Setting key **resourcePreset** in values of every agent:
 
 ### Installation description
 
-[Common Components Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/README.md)
+[Common Components Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md)
 
 ### Artefacts link
 
@@ -449,7 +452,7 @@ tbd
 
 ### Installation description
 
-[Governance Authority Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/README.md?ref_type=heads)
+[Governance Authority Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
 
 ### Artefacts link
 
@@ -457,13 +460,13 @@ tbd
 
 ### Troubleshooting
 
-[Governance Authority Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/README.md?ref_type=heads#troubleshooting)
+[Governance Authority Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md#troubleshooting)
 
 ## Data provider agent installation
 
 ### Installation description
 
-[Data Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads)
+[Data Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
 
 ### Artefacts link
 
@@ -471,7 +474,7 @@ tbd
 
 ### Troubleshooting
 
-[Data Provider Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/README.md?ref_type=heads#troubleshooting)
+[Data Provider Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md#troubleshooting)
 
 ## Application provider agent installation
 
@@ -497,7 +500,7 @@ tbd
 
 ### Installation description
 
-[Data Consumer Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads)
+[Data Consumer Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
 
 ### Artefacts link
 
@@ -505,7 +508,7 @@ tbd
 
 ### Troubleshooting
 
-[Data Consumer Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/README.md?ref_type=heads#troubleshooting)
+[Data Consumer Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads#troubleshooting)
 
 # Deployment validation and Testing topics
 
@@ -532,10 +535,10 @@ https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob
 
 ### Known issues list
 
-| Issue                          | Component                | Description                                                                                                                                           |
-|--------------------------------|--------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Data transfer input validation | contract-consumption-be  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/USER_README.md?ref_type=heads#possible-issues |
-|                                |                          |                                                                                                                                                       |
+| Issue                          | Component                | Description                                                                                                                                                          |
+|--------------------------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Data transfer input validation | contract-consumption-be  | https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues  |
+|                                |                          |                                                                                                                                                                      |
 
 ## FAQ
 
