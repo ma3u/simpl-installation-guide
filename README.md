@@ -60,22 +60,45 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [1. Set-up Common Components](#1-set-up-common-components)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
+      - [Components Changelogs](#components-changelogs)
     - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
+      - [Components Changelogs](#components-changelogs)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
-  - [Components Changelogs](#components-changelogs)
+  - [Version changes list](#version-changes-list)
+  - [Common components installation](#common-components-installation)
+    - [Installation description](#installation-description)
+    - [Artefacts link](#artefacts-link)
+  - [Governance agent installation](#governance-agent-installation)
+    - [Installation description](#installation-description)
+    - [Artefacts link](#artefacts-link)
+    - [Troubleshooting](#troubleshooting)
+  - [Data provider agent installation](#data-provider-agent-installation)
+    - [Installation description](#installation-description)
+    - [Artefacts link](#artefacts-link)
+  - [Application provider agent installation](#application-provider-agent-installation)
+    - [Installation description](#installation-description)
+    - [Artefacts link](#artefacts-link)
+    - [Troubleshooting](#troubleshooting)
+  - [Infrastructure provider agent installation](#infrastructure-provider-agent-installation)
+    - [Installation description](#installation-description)
+    - [Artefacts link](#artefacts-link)
+    - [Troubleshooting](#troubleshooting)
+  - [Data consumer agent installation](#data-consumer-agent-installation)
+    - [Installation description](#installation-description)
+    - [Artefacts link](#artefacts-link)
+    - [Troubleshooting](#troubleshooting)
 - [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
   - [Testing artefacts](#testing-artefacts)
     - [Manual test cases](#manual-test-cases)
     - [Automated tests](#automated-tests)
       - [Onboarding](#onboarding)
-  - [Troubleshooting](#troubleshooting)
     - [Known issues list](#known-issues-list)
   - [FAQ](#faq)
     - [General FAQ](#general-faq)
     - [Common Components FAQ](#common-components-faq)
     - [Governance Authority FAQ](#governance-authority-faq)
     - [Data Space Participant FAQ](#data-space-participant-faq)
-  - [Credits](#credits)
+- [Credits](#credits)
 <!-- /TOC -->
 
 ## Overview Simpl-Open product
@@ -164,24 +187,7 @@ In case you want more detailled information on the releases of the DataSpace Gov
 
 #### Components Changelogs
 
-| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Governance Agent                                                                              | -                                                               | 2.3.1                  | <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/changelog.md?ref_type=heads>              |
-| xfsc-catalogue - Neo4J, <br/> xfsc-catalogue - fc-postgres, <br/> xfsc-catalogue - fc-service | Governance Authority                                            | 1.0.11                 | <https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads>              |
-| catalogue query mapper adapter                                                                | Governance Authority                                            | 1.0.13                 | <https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-fc-service/-/blob/main/CHANGELOG.md?ref_type=heads>              |
-| EJBCA                                                                                         | Governance Authority                                            | Keyfactor Chart: 1.0.7 | <https://github.com/Keyfactor/ejbca-community-helm>                                                                                    |
-| Keycloak                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | Bitnami Chart: 22.2.5  | <https://github.com/bitnami/charts/tree/keycloak/22.2.5/bitnami/keycloak>                                                              |
-| Onboarding                                                                                    | Governance Authority                                            | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/onboarding/-/blob/main/CHANGELOG.md?ref_type=heads>                           |
-| Identity Provider                                                                             | Governance Authority                                            | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/identity-provider/-/blob/main/changelog.md?ref_type=heads>                    |
-| Authentication Provider                                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.4.2                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/authentication_provider/-/blob/main/changelog.md?ref_type=heads>              |
-| tier1-gateway (old SIMPL Cloud Gateway)                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/tier1-gateway/-/blob/main/changelog.md?ref_type=heads>                        |
-| SIMPL FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/changelog.md?ref_type=heads>                             |
-| User & Roles                                                                                  | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/users-roles/-/blob/main/changelog.md?ref_type=heads>                          |
-| tier2-gateway (old TLS Gateway)                                                               | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/tier2-gateway/-/blob/main/changelog.md?ref_type=heads>                        |
-| tier2-proxy                                                                                   | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 1.0.1                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/tier2-proxy/-/blob/main/CHANGELOG.md?ref_type=heads>                          |
-| Security Attribute Provider                                                                   | Governance Authority                                            | 2.4.0                  | <https://code.europa.eu/simpl/simpl-open/development/iaa/security-attributes-provider/-/blob/main/changelog.md?ref_type=heads>         |
-| Redis                                                                                         | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 0.9.1                  | <https://github.com/joeferner/redis-commander>                                                                                         |
-| Filebeat                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | 0.1.18                 | <https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads>                |
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance_authority_change_logs.md>
 
 ### 3. Set-up a Provider Participant
 
@@ -199,24 +205,7 @@ In case you want more detailled information on the releases of the Infrastructur
 
 #### Components Changelogs
 
-| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Data/Infra Provider Agent                                                                     | -                                                               | 2.3.1                  | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/changelog.md?ref_type=heads>                     |
-| catalogue-client-frontend                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.2.7                  | <https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-catalogue-client/-/blob/main/CHANGELOG.md?ref_type=heads>        |
-| SD creation wizard api (SD creator backend)                                                   | Data/Infra Provider                                             | 1.15.2                 | <https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/main/changelog.md?ref_type=heads>                   |
-| SD creator frontend (new UI)                                                                  | Data/Infra Provider                                             | 1.2.4                  | <https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/main/CHANGELOG.md?ref_type=heads>                   |
-| SD creation wizard api validation                                                             | Data/Infra Provider                                             | 1.14.0                 | <https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-validation-api-be/-/blob/main/changelog.md?ref_type=heads>        |
-| Signer Service Backend                                                                        | Data/Infra Provider, <br/> Consumer                             | 0.0.5                  | <https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-signer/-/blob/main/CHANGELOG.md?ref_type=heads>                  |
-| xfsc-advsearch-be                                                                             | Data/Infra Provider, <br/> Consumer                             | 1.14.2                 | <https://code.europa.eu/simpl/simpl-open/development/data1/xfsc-advsearch-be/-/blob/main/changelog.md?ref_type=heads>                  |
-| edcconnectoradapter                                                                           | Data/Infra Provider, <br/> Consumer                             | 1.6.0                  | <https://code.europa.eu/simpl/simpl-open/development/data1/edcconnectoradapter/-/blob/main/CHANGELOG.md?ref_type=heads>                |
-| simpl-edc                                                                                     | Data/Infra Provider, <br/> Consumer                             | 1.0.11                 | <https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-edc/-/blob/main/CHANGELOG.md?ref_type=heads>                     |
-| simpl-files                                                                                   | Data/Infra Provider                                             | 1.1.0                  | <https://code.europa.eu/simpl/simpl-open/development/data1/simpl-files/-/blob/main/CHANGELOG.md?ref_type=heads>                        |
-| Signer (Stubs)                                                                                | Data/Infra Provider, <br/> Consumer                             | 2.0.2                  | <https://code.europa.eu/simpl/simpl-open/development/contract-billing/stubs/-/blob/main/CHANGELOG.md?ref_type=heads>                   |
-| Contract Manager                                                                              | Data/Infra Provider, <br/> Consumer                             | 2.0.9                  | <https://code.europa.eu/simpl/simpl-open/development/contract-billing/contract/-/blob/main/CHANGELOG.md?ref_type=heads>                |
-| Gitea                                                                                         | Data/Infra Provider                                             | Gitea Chart: 10.4.1    | <https://dl.gitea.com/charts>                                                                                                          |
-| Infrastructure-be                                                                             | Data/Infra Provider                                             | 1.0.7                  | <https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-be/-/blob/main/CHANGELOG.md?ref_type=heads>         |
-| Infrastructure-fe                                                                             | Data/Infra Provider                                             | 1.0.0                  | <https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-fe/-/blob/main/CHANGELOG.md?ref_type=heads>         |
-| Infrastructure-Crossplane                                                                     | Data/Infra Provider                                             | 2.1.3                  | <https://code.europa.eu/simpl/simpl-open/development/infrastructure/infrastructure-crossplane/-/blob/main/CHANGELOG.md?ref_type=heads> |
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_provider_change_logs.md>
 
 ### 4. Set-up a Data Consumer
 
