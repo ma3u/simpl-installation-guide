@@ -98,7 +98,7 @@ Changes to this document are summarized in the following table in reverse chrono
     - [Common Components FAQ](#common-components-faq)
     - [Governance Authority FAQ](#governance-authority-faq)
     - [Data Space Participant FAQ](#data-space-participant-faq)
-  - [Credits](#credits)
+- [Credits](#credits)
 <!-- /TOC -->
 
 ## Overview Simpl-Open product
@@ -286,7 +286,6 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 <https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads>
 
-
 ### Known issues list
 
 | Issue                          | Component                | Description                                                                                                                                                          |
@@ -343,3 +342,4 @@ A consumer aims at using data, applications and infrastructure shared by provide
 ## Credits
 
 SIMPL-Open uses open source technologies to develop the data spaces. All the credits for each of the SIMPL-Open component are defined in the table below.
+[Credits](./Credits.md)
