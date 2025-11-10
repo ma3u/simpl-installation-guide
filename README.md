@@ -158,7 +158,24 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 ### 1. Set-up Common Components
 
-1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md>)
+The Common Components are the basis required by all the others SIMPL-Open Middleware agents.
+
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)  
+
+In case you want more detailled information on the releases of the Common Components  <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
+
+#### Components Changelogs
+
+| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
+|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| Common Agent                                                                                  | -                                                               | 2.3.0                  | <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads>                 |
+| PostgreSQL                                                                                    | Common                                                          | 1.14.0                 | <https://opensource.zalando.com/postgres-operator>                                                                                     |
+| Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.18                 | <https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads>                |
+| Elastic Operator Container                                                                    | Common                                                          | Elastic Chart: 3.0.0   |                                                                                                                                        |
+| Kafka                                                                                         | Common                                                          | 1.2.0                  | <https://code.europa.eu/simpl/simpl-open/development/common-components/kafka/-/blob/main/changelog.md?ref_type=heads>                  |
+| OpenBao                                                                                       | Common                                                          | 1.0.0                  |                                                                                                                                        |
+| Notification                                                                                  | Common                                                          | 2.0.2                  | <https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads>    |
+| PGAdmin                                                                                       | Common                                                          | 1.47.0                 | <https://artifacthub.io/packages/helm/runix/pgadmin4>                                                                                  |
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -194,83 +211,14 @@ Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
-## Version changes list
+[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads) In case you want more detailled information on the releases of the Data Consumer agent <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
-| Required artifact             | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                       |
-|-------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Common components             | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>    |
-| Governance authority>         | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases> |
-| Data Consumer agent           | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>             |
-| Data provider agent           | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
-| Infrastructure provider agent | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
+## Components Changelogs
 
-## Common components installation
-
-### Installation description
-
-[Common Components Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md)
-
-### Artefacts link
-
-[Common Components Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases)
-
-## Governance agent installation
-
-### Installation description
-
-[Governance Authority Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
-
-### Artefacts link
-
-[Governance Authority Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases)
-
-### Troubleshooting
-
-[Governance Authority Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md#troubleshooting)
-
-## Data provider agent installation
-
-### Installation description
-
-[Data Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
-
-### Artefacts link
-
-[Data Provider Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases)
-
-## Application provider agent installation
-
-> **📘️** *NOTE: This part of the documentation is not yet complete, as the corresponding feature is still under development. We will provide updates as soon as more details become available.*
-
-### Installation description
-
-### Artefacts link
-
-### Troubleshooting
-
-## Infrastructure provider agent installation
-
-> **📘️** *NOTE: This part of the documentation is not yet complete, as the corresponding feature is still under development. We will provide updates as soon as more details become available.*
-
-### Installation description
-
-### Artefacts link
-
-### Troubleshooting
-
-## Data consumer agent installation
-
-### Installation description
-
-[Data Consumer Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
-
-### Artefacts link
-
-[Data Consumer Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases)
-
-### Troubleshooting
-
-[Data Consumer Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads#troubleshooting)
+| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
+|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| Data Consumer Agent                                                                           | -                                                               | 2.3.1                  | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads>                          |
+| Contract-Consumption-be                                                                       | Consumer                                                        | 1.11.0                 | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads>            |
 
 # Deployment validation and Testing topics
 
@@ -285,6 +233,8 @@ A consumer aims at using data, applications and infrastructure shared by provide
 #### Onboarding
 
 <https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads>
+
+## Troubleshooting
 
 ### Known issues list
 
@@ -341,5 +291,6 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 ## Credits
 
-SIMPL-Open uses open source technologies to develop the data spaces. All the credits for each of the SIMPL-Open component are defined in the table below.
+SIMPL-Open uses open source technologies to develop the data spaces.
+All the credits for each of the SIMPL-Open component are defined following this link.
 [Credits](./Credits.md)
