@@ -1,11 +1,11 @@
 # Installation Guide
 
-|![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg) | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
 
 | D1.6.1 Simpl-Open Installation Guide |
 |--------------------------------------|
-| _SC1_                              |
+| _SC1_                                |
 
 ## Document Control Information
 
@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 2.3                                  |
+| Doc. Version:    | 2.4                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 10 Oct 2025                          |
+| Date:            | 14 Nov 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
 | 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
 | 2.0      | 12 Jun 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
@@ -196,13 +197,13 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 ## Version changes list
 
-| Required artifact             | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                       |
-|-------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
-| Common components             | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>    |
-| Governance authority>         | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases> |
-| Data Consumer agent           | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>             |
-| Data provider agent           | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
-| Infrastructure provider agent | 2.3.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
+| Required artifact              | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                         |
+|--------------------------------|--------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
+| Common components              | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>    |
+| Governance authority           | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases> |
+| Data Consumer agent            | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>             |
+| Data provider agent            | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
+| Infrastructure provider agent  | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
 
 ## Common components installation
 
@@ -289,9 +290,9 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 ### Known issues list
 
-| Issue                          | Component                | Description                                                                                                                                                          |
-|--------------------------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues>  |
+| Issue                          | Component                | Description                                                                                                                                                           |
+|--------------------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues> |
 
 ## FAQ
 
