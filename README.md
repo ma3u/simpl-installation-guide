@@ -71,14 +71,13 @@ Changes to this document are summarized in the following table in reverse chrono
     - [Manual test cases](#manual-test-cases)
     - [Automated tests](#automated-tests)
       - [Onboarding](#onboarding)
-  - [Troubleshooting](#troubleshooting)
     - [Known issues list](#known-issues-list)
   - [FAQ](#faq)
     - [General FAQ](#general-faq)
     - [Common Components FAQ](#common-components-faq)
     - [Governance Authority FAQ](#governance-authority-faq)
     - [Data Space Participant FAQ](#data-space-participant-faq)
-  - [Credits](#credits)
+- [Credits](#credits)
 <!-- /TOC -->
 
 ## Overview Simpl-Open product
