@@ -1,11 +1,11 @@
 # Installation Guide
 
-|![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg)                | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
-|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg) | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
 
 | D1.6.1 Simpl-Open Installation Guide |
 |--------------------------------------|
-| _SC1_                              |
+| _SC1_                                |
 
 ## Document Control Information
 
@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 2.3                                  |
+| Doc. Version:    | 2.4                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 10 Oct 2025                          |
+| Date:            | 14 Nov 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
 | 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
 | 2.0      | 12 Jun 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
@@ -64,41 +65,20 @@ Changes to this document are summarized in the following table in reverse chrono
     - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
       - [Components Changelogs](#components-changelogs)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
-  - [Version changes list](#version-changes-list)
-  - [Common components installation](#common-components-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-  - [Governance agent installation](#governance-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
-  - [Data provider agent installation](#data-provider-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-  - [Application provider agent installation](#application-provider-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
-  - [Infrastructure provider agent installation](#infrastructure-provider-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
-  - [Data consumer agent installation](#data-consumer-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
+      - [Components Changelogs](#components-changelogs)
 - [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
   - [Testing artefacts](#testing-artefacts)
     - [Manual test cases](#manual-test-cases)
     - [Automated tests](#automated-tests)
       - [Onboarding](#onboarding)
+  - [Troubleshooting](#troubleshooting)
     - [Known issues list](#known-issues-list)
   - [FAQ](#faq)
     - [General FAQ](#general-faq)
     - [Common Components FAQ](#common-components-faq)
     - [Governance Authority FAQ](#governance-authority-faq)
     - [Data Space Participant FAQ](#data-space-participant-faq)
-- [Credits](#credits)
+  - [Credits](#credits)
 <!-- /TOC -->
 
 ## Overview Simpl-Open product
@@ -158,24 +138,7 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 ### 1. Set-up Common Components
 
-The Common Components are the basis required by all the others SIMPL-Open Middleware agents.
-
-This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)  
-
-In case you want more detailled information on the releases of the Common Components  <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
-
-#### Components Changelogs
-
-| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Common Agent                                                                                  | -                                                               | 2.3.0                  | <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/changelog.md?ref_type=heads>                 |
-| PostgreSQL                                                                                    | Common                                                          | 1.14.0                 | <https://opensource.zalando.com/postgres-operator>                                                                                     |
-| Elastic Search, <br/> Kibana, <br/> Logstash, <br/> Metricbeat, <br/> Heartbeat               | Common                                                          | 0.1.18                 | <https://code.europa.eu/simpl/simpl-open/development/monitoring/eck-monitoring/-/blob/main/CHANGELOG.md?ref_type=heads>                |
-| Elastic Operator Container                                                                    | Common                                                          | Elastic Chart: 3.0.0   |                                                                                                                                        |
-| Kafka                                                                                         | Common                                                          | 1.2.0                  | <https://code.europa.eu/simpl/simpl-open/development/common-components/kafka/-/blob/main/changelog.md?ref_type=heads>                  |
-| OpenBao                                                                                       | Common                                                          | 1.0.0                  |                                                                                                                                        |
-| Notification                                                                                  | Common                                                          | 2.0.2                  | <https://code.europa.eu/simpl/simpl-open/development/contract-billing/notification-service/-/blob/main/CHANGELOG.md?ref_type=heads>    |
-| PGAdmin                                                                                       | Common                                                          | 1.47.0                 | <https://artifacthub.io/packages/helm/runix/pgadmin4>                                                                                  |
+1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md>)
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -238,9 +201,9 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 ### Known issues list
 
-| Issue                          | Component                | Description                                                                                                                                                          |
-|--------------------------------|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues>  |
+| Issue                          | Component                | Description                                                                                                                                                           |
+|--------------------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues> |
 
 ## FAQ
 
