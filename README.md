@@ -60,12 +60,13 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [1. Set-up Common Components](#1-set-up-common-components)
+      - [Components Changelogs](#components-changelogs)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
-      - [Components Changelogs](#components-changelogs)
+      - [Components Changelogs](#components-changelogs-1)
     - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
-      - [Components Changelogs](#components-changelogs)
+      - [Components Changelogs](#components-changelogs-2)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
-      - [Components Changelogs](#components-changelogs)
+      - [Components Changelogs](#components-changelogs-3)
 - [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
   - [Testing artefacts](#testing-artefacts)
     - [Manual test cases](#manual-test-cases)
@@ -137,7 +138,11 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 ### 1. Set-up Common Components
 
-1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md>)
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md>)
+
+#### Components Changelogs
+
+Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components_change_logs.md>
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -177,10 +182,7 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 ## Components Changelogs
 
-| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Data Consumer Agent                                                                           | -                                                               | 2.3.1                  | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads>                          |
-| Contract-Consumption-be                                                                       | Consumer                                                        | 1.11.0                 | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads>            |
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
 
 # Deployment validation and Testing topics
 
