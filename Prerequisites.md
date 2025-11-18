@@ -31,6 +31,8 @@ Below are presented the hardware requirements for two different usage scenario:
 The requirements presented in this section only considers idle resources without any load on them (which should be sufficient for a single person doing manual experiments).
 
 All components should be deployed as single instance (without replicas, HA, performance).
+In all the following steps with will required value file for the deployment the variable "resourcePreset" will have to be set to low.  
+
 
 Storage figures are highly dependent on Elastic configuration: the above figure is given for a retention limit configured to 10 GB. All the rest only requires 1 GB.
 
