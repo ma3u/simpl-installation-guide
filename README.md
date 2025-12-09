@@ -189,7 +189,7 @@ In case you want more detailled information on the releases of the Infrastructur
 
 #### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_provider_change_logs.md>
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/documentation/installation-guide/-/blob/main/data_provider_change_logs.md>
 
 ### 4. Set-up a Data Consumer
 
