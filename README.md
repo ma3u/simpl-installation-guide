@@ -171,7 +171,7 @@ In case you want more detailled information on the releases of the DataSpace Gov
 
 #### Components Changelogs
 
-Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance_authority_change_logs.md>
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/CHANGELOG.md>
 
 ### 3. Set-up a Provider Participant
 
