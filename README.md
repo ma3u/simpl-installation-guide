@@ -150,6 +150,14 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 ## Prerequisites
 
 SIMPL-Open uses open source technologies to develop the data spaces.
+
+The present installation guide is to be used to deploy the SIMPL middleware on a Kubernetes platform. Nevertheless the SIMPL middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
+
+In case of :
+
+- virtual machines and bare bone system it will be necessary to start from the source code.
+- docker platform it will be possible to start from the provided OCI containers images
+
 All the credits for each of the SIMPL-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
