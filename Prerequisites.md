@@ -11,10 +11,6 @@
   - [Tools requirements](#tools-requirements)
 <!-- /TOC -->
 
-SIMPL-Open uses open source technologies to develop the data spaces.
-All the credits for each of the SIMPL-Open component are defined following this link.
-[Prerequisites : Hardware, software and tooling](./Prerequisites.md)
-
 ## Hardware And Software requirements
 
 Supported OS - any of the officially supported versions of Windows, macOS or Linux
