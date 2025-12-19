@@ -287,13 +287,6 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 <https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads>
 
-
-### Known issues list
-
-| Issue                          | Component                | Description                                                                                                                                                           |
-|--------------------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues> |
-
 ## FAQ
 
 ### General FAQ
