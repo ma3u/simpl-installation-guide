@@ -326,7 +326,7 @@ A consumer aims at using data, applications and infrastructure shared by provide
   2. `What is the prerequisite for governance authority installation`
      1. [Common components installed](#1-set-up-common-components)
   3. `What are the OpenBao related tasks during installation?`
-     1. [OpenBao related tasks](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority#OpenBao-related-tasks)
+     1. [OpenBao related tasks](hhttps://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/user-manual/Using_OpenBao.md)
   4. `Are there additional steps after deployment?`
      1. Yes. Points 3-5 from [Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority) describe the required steps to complete the governance authority set-up with post-installation configuration.
 
@@ -334,7 +334,7 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
   1. `How do I install the SuperAdmin certificate in my browser?`
      1. Download the SuperAdmin certificate in PKCS#12 (*.p12) format.
-     2. Follow browser-specific steps to import the certificate: [Example for Firefox](https://doc.primekey.com/ejbca-cloud/ejbca-cloud-aws/quick-start-guide/import-certificate-to-mozilla-firefox)
+     2. Follow browser-specific steps to import the certificate: [Example for Firefox](https://docs.keyfactor.com/ejbca-cloud/latest/import-certificate-to-mozilla-firefox)
      3. Restart the browser if the certificate is not immediately recognized.
   2. `What is the purpose of the ManagementCA certificate, and how can I obtain it?`
      1. The ManagementCA certificate is used as the truststore for secure communications.
