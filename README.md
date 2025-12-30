@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 2.4                                  |
+| Doc. Version:    | 3.0                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 14 Nov 2025                          |
+| Date:            | 19 Dec 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
 | 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
@@ -62,32 +63,12 @@ Changes to this document are summarized in the following table in reverse chrono
     - [1. Set-up Common Components](#1-set-up-common-components)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
       - [Components Changelogs](#components-changelogs)
+    - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
+      - [Components Changelogs](#components-changelogs-1)
     - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
-      - [Components Changelogs](#components-changelogs)
+      - [Components Changelogs](#components-changelogs-2)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
-  - [Version changes list](#version-changes-list)
-  - [Common components installation](#common-components-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-  - [Governance agent installation](#governance-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
-  - [Data provider agent installation](#data-provider-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-  - [Application provider agent installation](#application-provider-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
-  - [Infrastructure provider agent installation](#infrastructure-provider-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
-  - [Data consumer agent installation](#data-consumer-agent-installation)
-    - [Installation description](#installation-description)
-    - [Artefacts link](#artefacts-link)
-    - [Troubleshooting](#troubleshooting)
+      - [Components Changelogs](#components-changelogs-3)
 - [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
   - [Testing artefacts](#testing-artefacts)
     - [Manual test cases](#manual-test-cases)
@@ -99,7 +80,7 @@ Changes to this document are summarized in the following table in reverse chrono
     - [Common Components FAQ](#common-components-faq)
     - [Governance Authority FAQ](#governance-authority-faq)
     - [Data Space Participant FAQ](#data-space-participant-faq)
-  - [Credits](#credits)
+- [Credits](#credits)
 <!-- /TOC -->
 
 ## Overview Simpl-Open product
@@ -201,89 +182,17 @@ In case you want more detailled information on the releases of the Infrastructur
 
 #### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/documentation/installation-guide/-/blob/main/data_provider_change_logs.md>
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_provider_change_logs.md>
 
 ### 4. Set-up a Data Consumer
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
-## Version changes list
+[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads) In case you want more detailled information on the releases of the Data Consumer agent <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
-| Required artifact              | Version <br/> (patch version omitted as no technical differences between them) | Link                                                                                         |
-|--------------------------------|--------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
-| Common components              | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>    |
-| Governance authority           | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases> |
-| Data Consumer agent            | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>             |
-| Data provider agent            | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
-| Infrastructure provider agent  | 2.4.x                                                                          | <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>        |
+## Components Changelogs
 
-## Common components installation
-
-### Installation description
-
-[Common Components Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md)
-
-### Artefacts link
-
-[Common Components Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases)
-
-## Governance agent installation
-
-### Installation description
-
-[Governance Authority Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
-
-### Artefacts link
-
-[Governance Authority Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases)
-
-### Troubleshooting
-
-[Governance Authority Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md#troubleshooting)
-
-## Data provider agent installation
-
-### Installation description
-
-[Data Provider Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
-
-### Artefacts link
-
-[Data Provider Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases)
-
-## Application provider agent installation
-
-> **📘️** *NOTE: This part of the documentation is not yet complete, as the corresponding feature is still under development. We will provide updates as soon as more details become available.*
-
-### Installation description
-
-### Artefacts link
-
-### Troubleshooting
-
-## Infrastructure provider agent installation
-
-> **📘️** *NOTE: This part of the documentation is not yet complete, as the corresponding feature is still under development. We will provide updates as soon as more details become available.*
-
-### Installation description
-
-### Artefacts link
-
-### Troubleshooting
-
-## Data consumer agent installation
-
-### Installation description
-
-[Data Consumer Installation Guide](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
-
-### Artefacts link
-
-[Data Consumer Release Page](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases)
-
-### Troubleshooting
-
-[Data Consumer Troubleshooting Section](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads#troubleshooting)
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
 
 # Deployment validation and Testing topics
 
@@ -331,7 +240,7 @@ A consumer aims at using data, applications and infrastructure shared by provide
   2. `What is the prerequisite for governance authority installation`
      1. [Common components installed](#1-set-up-common-components)
   3. `What are the OpenBao related tasks during installation?`
-     1. [OpenBao related tasks](hhttps://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/user-manual/Using_OpenBao.md)
+     1. [OpenBao related tasks](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/user-manual/Using_OpenBao.md)
   4. `Are there additional steps after deployment?`
      1. Yes. Points 3-5 from [Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority) describe the required steps to complete the governance authority set-up with post-installation configuration.
 
@@ -348,4 +257,6 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 ## Credits
 
-SIMPL-Open uses open source technologies to develop the data spaces. All the credits for each of the SIMPL-Open component are defined in the table below.
+SIMPL-Open uses open source technologies to develop the data spaces.
+All the credits for each of the SIMPL-Open component are defined following this link.
+[Credits](./Credits.md)
