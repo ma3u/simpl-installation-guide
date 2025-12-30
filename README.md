@@ -61,6 +61,7 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [1. Set-up Common Components](#1-set-up-common-components)
+    - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
       - [Components Changelogs](#components-changelogs)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
       - [Components Changelogs](#components-changelogs-1)
@@ -130,6 +131,14 @@ The Simpl-Open Agent in the figure serves as an abstract component that actors n
 ## Prerequisites
 
 SIMPL-Open uses open source technologies to develop the data spaces.
+
+The present installation guide is to be used to deploy the SIMPL middleware on a Kubernetes platform. Nevertheless the SIMPL middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
+
+In case of :
+
+- virtual machines and bare bone system it will be necessary to start from the source code.
+- docker platform it will be possible to start from the provided OCI containers images
+
 All the credits for each of the SIMPL-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
@@ -139,11 +148,11 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 ### 1. Set-up Common Components
 
-This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md>)
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
 
 #### Components Changelogs
 
-Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components_change_logs.md>
+Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -155,7 +164,7 @@ In case you want more detailled information on the releases of the DataSpace Gov
 
 #### Components Changelogs
 
-Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance_authority_change_logs.md>
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/CHANGELOG.md>
 
 ### 3. Set-up a Provider Participant
 
@@ -199,14 +208,6 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
 <https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads>
 
-## Troubleshooting
-
-### Known issues list
-
-| Issue                          | Component                | Description                                                                                                                                                           |
-|--------------------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues> |
-
 ## FAQ
 
 ### General FAQ
@@ -239,7 +240,7 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
   2. `What is the prerequisite for governance authority installation`
      1. [Common components installed](#1-set-up-common-components)
   3. `What are the OpenBao related tasks during installation?`
-     1. [OpenBao related tasks](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority#OpenBao-related-tasks)
+     1. [OpenBao related tasks](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/user-manual/Using_OpenBao.md)
   4. `Are there additional steps after deployment?`
      1. Yes. Points 3-5 from [Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority) describe the required steps to complete the governance authority set-up with post-installation configuration.
 
@@ -247,7 +248,7 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
   1. `How do I install the SuperAdmin certificate in my browser?`
      1. Download the SuperAdmin certificate in PKCS#12 (*.p12) format.
-     2. Follow browser-specific steps to import the certificate: [Example for Firefox](https://doc.primekey.com/ejbca-cloud/ejbca-cloud-aws/quick-start-guide/import-certificate-to-mozilla-firefox)
+     2. Follow browser-specific steps to import the certificate: [Example for Firefox](https://docs.keyfactor.com/ejbca-cloud/latest/import-certificate-to-mozilla-firefox)
      3. Restart the browser if the certificate is not immediately recognized.
   2. `What is the purpose of the ManagementCA certificate, and how can I obtain it?`
      1. The ManagementCA certificate is used as the truststore for secure communications.
