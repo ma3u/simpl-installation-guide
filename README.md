@@ -61,20 +61,18 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [1. Set-up Common Components](#1-set-up-common-components)
+        - [Components Changelogs](#components-changelogs-1)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
-      - [Components Changelogs](#components-changelogs)
-    - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
-      - [Components Changelogs](#components-changelogs-1)
-    - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
       - [Components Changelogs](#components-changelogs-2)
-    - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
+    - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
       - [Components Changelogs](#components-changelogs-3)
+    - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
+      - [Components Changelogs](#components-changelogs-4)
 - [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
   - [Testing artefacts](#testing-artefacts)
     - [Manual test cases](#manual-test-cases)
     - [Automated tests](#automated-tests)
       - [Onboarding](#onboarding)
-    - [Known issues list](#known-issues-list)
   - [FAQ](#faq)
     - [General FAQ](#general-faq)
     - [Common Components FAQ](#common-components-faq)
@@ -190,7 +188,7 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 [Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads) In case you want more detailled information on the releases of the Data Consumer agent <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
-## Components Changelogs
+### Components Changelogs
 
 Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
 
