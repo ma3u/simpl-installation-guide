@@ -61,23 +61,19 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [1. Set-up Common Components](#1-set-up-common-components)
-        - [Components Changelogs](#components-changelogs-1)
+        - [Components Changelogs](#components-changelogs)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
-      - [Components Changelogs](#components-changelogs-2)
+      - [Components Changelogs](#components-changelogs-1)
     - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
-      - [Components Changelogs](#components-changelogs-3)
+      - [Components Changelogs](#components-changelogs-2)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
-      - [Components Changelogs](#components-changelogs-4)
+      - [Components Changelogs](#components-changelogs-3)
 - [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
   - [Testing artefacts](#testing-artefacts)
     - [Manual test cases](#manual-test-cases)
     - [Automated tests](#automated-tests)
       - [Onboarding](#onboarding)
   - [FAQ](#faq)
-    - [General FAQ](#general-faq)
-    - [Common Components FAQ](#common-components-faq)
-    - [Governance Authority FAQ](#governance-authority-faq)
-    - [Data Space Participant FAQ](#data-space-participant-faq)
 - [Credits](#credits)
 <!-- /TOC -->
 
@@ -208,50 +204,21 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
 ## FAQ
 
-### General FAQ
-
-  1. `What are data spaces, and how do they relate to Simpl-Open?`
-     1. Data spaces are sector-specific ecosystems where organizations within the same industry can share and process data. Simpl-Open acts as a foundational layer for building and interconnecting these spaces, offering common services while allowing for additional customization specific to each data space.
-  2. `How does Simpl-Open ensure interoperability between data spaces?`
-     1. By being incorporated into multiple data spaces, Simpl-Open creates connections between them, enabling cross-space services. While these services may initially be limited, Simpl-Open allows stakeholders to deal with data space specifics when interpreting shared assets.
-  3. `What types of customizations are possible with Simpl-Open?`
-       1. Standards for data representation.
-       2. Quality certifications.
-       3. Peer review processes to ensure data quality and value for participants.
-  4. `How scalable is Simpl-Open?`
-     1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
-  5. `Would it be possible for a contributor to use self-signed CA?`
-     1. Supporting Self-signed CA is not supported by Simpl-Open because:
-        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
-        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
-        - Using let's encrypt only requires to configure cert-manager + external-dns only.
-
-### Common Components FAQ
-
-  1. `How do I set up the Common Components?`
-     1. Install and deploy the shared infrastructure components needed for all agents. [Install/Deploy Common Components](#1-set-up-common-components)
-
-### Governance Authority FAQ
-
-  1. `What is the Governance Authority Agent?`
-     1. The data space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular data space.
-  2. `What is the prerequisite for governance authority installation`
-     1. [Common components installed](#1-set-up-common-components)
-  3. `What are the OpenBao related tasks during installation?`
-     1. [OpenBao related tasks](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/user-manual/Using_OpenBao.md)
-  4. `Are there additional steps after deployment?`
-     1. Yes. Points 3-5 from [Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority) describe the required steps to complete the governance authority set-up with post-installation configuration.
-
-### Data Space Participant FAQ
-
-  1. `How do I install the SuperAdmin certificate in my browser?`
-     1. Download the SuperAdmin certificate in PKCS#12 (*.p12) format.
-     2. Follow browser-specific steps to import the certificate: [Example for Firefox](https://docs.keyfactor.com/ejbca-cloud/latest/import-certificate-to-mozilla-firefox)
-     3. Restart the browser if the certificate is not immediately recognized.
-  2. `What is the purpose of the ManagementCA certificate, and how can I obtain it?`
-     1. The ManagementCA certificate is used as the truststore for secure communications.
-     2. Download it from the Admin Dashboard under CA Structure & CRL.
-     3. Save the file in JKS format and securely store the password used during download.
+1. `What are data spaces, and how do they relate to Simpl-Open?`
+   1. Data spaces are sector-specific ecosystems where organizations within the same industry can share and process data. Simpl-Open acts as a foundational layer for building and interconnecting these spaces, offering common services while allowing for additional customization specific to each data space.
+2. `How does Simpl-Open ensure interoperability between data spaces?`
+   1. By being incorporated into multiple data spaces, Simpl-Open creates connections between them, enabling cross-space services. While these services may initially be limited, Simpl-Open allows stakeholders to deal with data space specifics when interpreting shared assets.
+3. `What types of customizations are possible with Simpl-Open?`
+     1. Standards for data representation.
+     2. Quality certifications.
+     3. Peer review processes to ensure data quality and value for participants.
+4. `How scalable is Simpl-Open?`
+   1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+5. `Would it be possible for a contributor to use self-signed CA?`
+   1. Supporting Self-signed CA is not supported by Simpl-Open because:
+      - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+      - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+      - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ## Credits
 
