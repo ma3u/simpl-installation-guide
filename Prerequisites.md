@@ -63,7 +63,7 @@ Data Provider + Common components minimum requirements:
   - CPU: 4
   - RAM: 16 GB
 
-Consumer minimum requirements:
+Consumer + Common components minimum requirements:
 
 - Kubernetes Cluster sizing:
   - Worker nodes: 2
