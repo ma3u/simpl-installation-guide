@@ -172,8 +172,6 @@ Install/deploy a Provider agent
   
 In case you want more detailled information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
-In case you want more detailled information on the releases of the Infrastructure Provider <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
-
 #### Components Changelogs
 
 Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_provider_change_logs.md>
