@@ -77,48 +77,9 @@ Changes to this document are summarized in the following table in reverse chrono
 - [Credits](#credits)
 <!-- /TOC -->
 
-## Overview Simpl-Open product
+## Architecture overview Simpl-Open product
 
-With the ongoing exponential growth of data, there is a pressing need within the European Union to provide access to resilient and competitive data storage and processing capacities for both the private and the public sector.
-In particular, the European Commission aims to address the need for more data sharing and decentralised data processing closer to the user (at the edge).
-It is also critical to deploy EU data services in the public and private sectors to grant Europe a leading status as a data-driven society and improve data usage within the European Union.
-The data services of various organisations within the same industry sector should be abstracted into sector-specific data spaces.
-This could bring several benefits, such as greater productivity, improvements in health and well-being, adaptation to environment and climate change, transparent governance and convenient public services.
-To support the above-mentioned objectives, the European Commission is creating an open source, multi-vendor, large-scale, modular and interoperable middleware called "Simpl-Open".
-Simpl-Open will be the basis for a European Cloud Federation enabling the operation and interconnection within and in between various European data spaces and the safe migration of the users to the cloud.
-Simpl-Open will federate data, application, and infrastructure across the European Union with secure, resilient, energy efficient, and accessible cloud-to-edge capabilities.
-It will allow EU stakeholders to pool together resources to create more business value, increase resource usage efficiency, and reduce costs and duplication of efforts.
-Simpl-Open considers both the public sector as well as EU business as core stakeholders.
-Using the features provided by Simpl-Open, an open marketplace for EU resources will be created that enables energy-efficient reuse of efforts achieved by other EU participants.
-
-The following figure displays how the architecture vision of Simpl-Open maps the five actor groups (see definition in Actors section) and different data spaces:
-
-![Overview](images/overview1.png)
-
-At the core of data spaces lie the five types of actors that Simpl-Open considers.
-These actors are a symbolic representation of a distributed network of cooperating parties in an open ecosystem.
-Simpl-Open, represented by the Simpl-Open Agent, spans across these actors, enabling asset sharing between them.
-It provides common services on which data spaces can be built.
-Simpl-Open stays agnostic to the specifics of a particular data space, allowing additional data space specific services to be added on top of Simpl-Open.
-This added layer can, for example, contain standards on data representation, enforce common quality certifications, or define peer review rules to assess data quality.
-The data space specific services tailor the ecosystem beyond simple sharing of assets; they make sure those assets become valuable to participants.
-
-Simpl-Open does not only aim to be used to build data spaces, it also creates interoperability between data spaces.
-As multiple data spaces incorporate Simpl-Open, data spaces become more connected.
-This enables services to cross the boundaries of specific data spaces.
-Such services will initially be more limited, as Simpl-Open cannot capture the details of all different data spaces.
-It will be up to the user to deal with the specifics of each data space in interpreting the assets that it obtains.
-To make this illustrative view more tangible, the following figure presents an example of how a set of distributed actors might interconnect to form a data space.
-It is important to note that this figure displays one possible scenario of many possible ways different participants might interact.
-The number of participants in a data space or the number of stakeholders behind a single actor is only limited by its technical feasibility.
-This implies that large numbers of participants and stakeholders can interacts simultaneously.
-The Simpl-Open Agent in the figure serves as an abstract component that actors need to deploy to become part of the data space.
-
-![Overview](images/overview2.png)
-
-## Simpl-Open agents architecture overview
-
-![Components arhitecture](images/architecture.png)
+[Architecure overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
 
 ## Simpl-Open Agents Deployment
 
