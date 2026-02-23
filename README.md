@@ -55,8 +55,7 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Document Control Information](#document-control-information)
   - [Document Approver(s) and Reviewer(s)](#document-approvers-and-reviewers)
   - [Document history](#document-history)
-  - [Overview Simpl-Open product](#overview-simpl-open-product)
-  - [Simpl-Open agents architecture overview](#simpl-open-agents-architecture-overview)
+  - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
   - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
@@ -68,12 +67,7 @@ Changes to this document are summarized in the following table in reverse chrono
       - [Components Changelogs](#components-changelogs-2)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
       - [Components Changelogs](#components-changelogs-3)
-- [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
-  - [Testing artefacts](#testing-artefacts)
-    - [Manual test cases](#manual-test-cases)
-    - [Automated tests](#automated-tests)
-      - [Onboarding](#onboarding)
-  - [FAQ](#faq)
+- [FAQ](#faq)
 - [Credits](#credits)
 <!-- /TOC -->
 
@@ -146,20 +140,6 @@ A consumer aims at using data, applications and infrastructure shared by provide
 ### Components Changelogs
 
 Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
-
-# Deployment validation and Testing topics
-
-## Testing artefacts
-
-### Manual test cases
-
-[Manual Test Cases Documents](documents/manual_test_cases.pdf)
-
-### Automated tests
-
-#### Onboarding
-
-<https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads>
 
 ## FAQ
 
