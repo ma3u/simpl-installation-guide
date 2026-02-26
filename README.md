@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 2.4                                  |
+| Doc. Version:    | 3.0                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 14 Nov 2025                          |
+| Date:            | 19 Dec 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
 | 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
@@ -54,80 +55,39 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Document Control Information](#document-control-information)
   - [Document Approver(s) and Reviewer(s)](#document-approvers-and-reviewers)
   - [Document history](#document-history)
-  - [Overview Simpl-Open product](#overview-simpl-open-product)
-  - [Simpl-Open agents architecture overview](#simpl-open-agents-architecture-overview)
+  - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
   - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [1. Set-up Common Components](#1-set-up-common-components)
+        - [Components Changelogs](#components-changelogs)
     - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
-      - [Components Changelogs](#components-changelogs)
+      - [Components Changelogs](#components-changelogs-1)
     - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
-      - [Components Changelogs](#components-changelogs)
+      - [Components Changelogs](#components-changelogs-2)
     - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
-      - [Components Changelogs](#components-changelogs)
-- [Deployment validation and Testing topics](#deployment-validation-and-testing-topics)
-  - [Testing artefacts](#testing-artefacts)
-    - [Manual test cases](#manual-test-cases)
-    - [Automated tests](#automated-tests)
-      - [Onboarding](#onboarding)
-    - [Known issues list](#known-issues-list)
-  - [FAQ](#faq)
-    - [General FAQ](#general-faq)
-    - [Common Components FAQ](#common-components-faq)
-    - [Governance Authority FAQ](#governance-authority-faq)
-    - [Data Space Participant FAQ](#data-space-participant-faq)
+      - [Components Changelogs](#components-changelogs-3)
+- [FAQ](#faq)
 - [Credits](#credits)
 <!-- /TOC -->
 
-## Overview Simpl-Open product
+## Architecture overview Simpl-Open product
 
-With the ongoing exponential growth of data, there is a pressing need within the European Union to provide access to resilient and competitive data storage and processing capacities for both the private and the public sector.
-In particular, the European Commission aims to address the need for more data sharing and decentralised data processing closer to the user (at the edge).
-It is also critical to deploy EU data services in the public and private sectors to grant Europe a leading status as a data-driven society and improve data usage within the European Union.
-The data services of various organisations within the same industry sector should be abstracted into sector-specific data spaces.
-This could bring several benefits, such as greater productivity, improvements in health and well-being, adaptation to environment and climate change, transparent governance and convenient public services.
-To support the above-mentioned objectives, the European Commission is creating an open source, multi-vendor, large-scale, modular and interoperable middleware called "Simpl-Open".
-Simpl-Open will be the basis for a European Cloud Federation enabling the operation and interconnection within and in between various European data spaces and the safe migration of the users to the cloud.
-Simpl-Open will federate data, application, and infrastructure across the European Union with secure, resilient, energy efficient, and accessible cloud-to-edge capabilities.
-It will allow EU stakeholders to pool together resources to create more business value, increase resource usage efficiency, and reduce costs and duplication of efforts.
-Simpl-Open considers both the public sector as well as EU business as core stakeholders.
-Using the features provided by Simpl-Open, an open marketplace for EU resources will be created that enables energy-efficient reuse of efforts achieved by other EU participants.
-
-The following figure displays how the architecture vision of Simpl-Open maps the five actor groups (see definition in Actors section) and different data spaces:
-
-![Overview](images/overview1.png)
-
-At the core of data spaces lie the five types of actors that Simpl-Open considers.
-These actors are a symbolic representation of a distributed network of cooperating parties in an open ecosystem.
-Simpl-Open, represented by the Simpl-Open Agent, spans across these actors, enabling asset sharing between them.
-It provides common services on which data spaces can be built.
-Simpl-Open stays agnostic to the specifics of a particular data space, allowing additional data space specific services to be added on top of Simpl-Open.
-This added layer can, for example, contain standards on data representation, enforce common quality certifications, or define peer review rules to assess data quality.
-The data space specific services tailor the ecosystem beyond simple sharing of assets; they make sure those assets become valuable to participants.
-
-Simpl-Open does not only aim to be used to build data spaces, it also creates interoperability between data spaces.
-As multiple data spaces incorporate Simpl-Open, data spaces become more connected.
-This enables services to cross the boundaries of specific data spaces.
-Such services will initially be more limited, as Simpl-Open cannot capture the details of all different data spaces.
-It will be up to the user to deal with the specifics of each data space in interpreting the assets that it obtains.
-To make this illustrative view more tangible, the following figure presents an example of how a set of distributed actors might interconnect to form a data space.
-It is important to note that this figure displays one possible scenario of many possible ways different participants might interact.
-The number of participants in a data space or the number of stakeholders behind a single actor is only limited by its technical feasibility.
-This implies that large numbers of participants and stakeholders can interacts simultaneously.
-The Simpl-Open Agent in the figure serves as an abstract component that actors need to deploy to become part of the data space.
-
-![Overview](images/overview2.png)
-
-## Simpl-Open agents architecture overview
-
-![Components arhitecture](images/architecture.png)
+[Architecure overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
 
 ## Simpl-Open Agents Deployment
 
 ## Prerequisites
 
 SIMPL-Open uses open source technologies to develop the data spaces.
+
+The present installation guide is to be used to deploy the SIMPL middleware on a Kubernetes platform. Nevertheless the SIMPL middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
+
+In case of :
+
+- virtual machines and bare bone system it will be necessary to start from the source code.
+- docker platform it will be possible to start from the provided OCI containers images
+
 All the credits for each of the SIMPL-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
@@ -137,7 +97,11 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 ### 1. Set-up Common Components
 
-1. This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/%20deployment-guide/README.md>)
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
+
+#### Components Changelogs
+
+Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
 
 ### 2. Set-up the Dataspace Governance Authority
 
@@ -149,7 +113,7 @@ In case you want more detailled information on the releases of the DataSpace Gov
 
 #### Components Changelogs
 
-Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance_authority_change_logs.md>
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/CHANGELOG.md>
 
 ### 3. Set-up a Provider Participant
 
@@ -163,8 +127,6 @@ Install/deploy a Provider agent
   
 In case you want more detailled information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
-In case you want more detailled information on the releases of the Infrastructure Provider <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
-
 #### Components Changelogs
 
 Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_provider_change_logs.md>
@@ -175,81 +137,27 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 [Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads) In case you want more detailled information on the releases of the Data Consumer agent <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
-## Components Changelogs
+### Components Changelogs
 
-| Component                                                                                     | Agent                                                           | Version                | Changelog                                                                                                                              |
-|-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| Data Consumer Agent                                                                           | -                                                               | 2.3.1                  | <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/changelog.md?ref_type=heads>                          |
-| Contract-Consumption-be                                                                       | Consumer                                                        | 1.11.0                 | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/changelog.md?ref_type=heads>            |
-
-# Deployment validation and Testing topics
-
-## Testing artefacts
-
-### Manual test cases
-
-[Manual Test Cases Documents](documents/manual_test_cases.pdf)
-
-### Automated tests
-
-#### Onboarding
-
-<https://code.europa.eu/simpl/simpl-open/testing/simpl-integration-testing/-/blob/develop/postman-onboarding/onboarding_collection.json?ref_type=heads>
-
-## Troubleshooting
-
-### Known issues list
-
-| Issue                          | Component                | Description                                                                                                                                                           |
-|--------------------------------|--------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Data transfer input validation | contract-consumption-be  | <https://code.europa.eu/simpl/simpl-open/development/data1/contract-consumption-be/-/blob/main/documents/user-manual/User%20Manual.md?ref_type=heads#possible-issues> |
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
 
 ## FAQ
 
-### General FAQ
-
-  1. `What are data spaces, and how do they relate to Simpl-Open?`
-     1. Data spaces are sector-specific ecosystems where organizations within the same industry can share and process data. Simpl-Open acts as a foundational layer for building and interconnecting these spaces, offering common services while allowing for additional customization specific to each data space.
-  2. `How does Simpl-Open ensure interoperability between data spaces?`
-     1. By being incorporated into multiple data spaces, Simpl-Open creates connections between them, enabling cross-space services. While these services may initially be limited, Simpl-Open allows stakeholders to deal with data space specifics when interpreting shared assets.
-  3. `What types of customizations are possible with Simpl-Open?`
-       1. Standards for data representation.
-       2. Quality certifications.
-       3. Peer review processes to ensure data quality and value for participants.
-  4. `How scalable is Simpl-Open?`
-     1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
-  5. `Would it be possible for a contributor to use self-signed CA?`
-     1. Supporting Self-signed CA is not supported by Simpl-Open because:
-        - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
-        - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
-        - Using let's encrypt only requires to configure cert-manager + external-dns only.
-
-### Common Components FAQ
-
-  1. `How do I set up the Common Components?`
-     1. Install and deploy the shared infrastructure components needed for all agents. [Install/Deploy Common Components](#1-set-up-common-components)
-
-### Governance Authority FAQ
-
-  1. `What is the Governance Authority Agent?`
-     1. The data space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular data space.
-  2. `What is the prerequisite for governance authority installation`
-     1. [Common components installed](#1-set-up-common-components)
-  3. `What are the OpenBao related tasks during installation?`
-     1. [OpenBao related tasks](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority#OpenBao-related-tasks)
-  4. `Are there additional steps after deployment?`
-     1. Yes. Points 3-5 from [Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority) describe the required steps to complete the governance authority set-up with post-installation configuration.
-
-### Data Space Participant FAQ
-
-  1. `How do I install the SuperAdmin certificate in my browser?`
-     1. Download the SuperAdmin certificate in PKCS#12 (*.p12) format.
-     2. Follow browser-specific steps to import the certificate: [Example for Firefox](https://doc.primekey.com/ejbca-cloud/ejbca-cloud-aws/quick-start-guide/import-certificate-to-mozilla-firefox)
-     3. Restart the browser if the certificate is not immediately recognized.
-  2. `What is the purpose of the ManagementCA certificate, and how can I obtain it?`
-     1. The ManagementCA certificate is used as the truststore for secure communications.
-     2. Download it from the Admin Dashboard under CA Structure & CRL.
-     3. Save the file in JKS format and securely store the password used during download.
+1. `What are data spaces, and how do they relate to Simpl-Open?`
+   1. Data spaces are sector-specific ecosystems where organizations within the same industry can share and process data. Simpl-Open acts as a foundational layer for building and interconnecting these spaces, offering common services while allowing for additional customization specific to each data space.
+2. `How does Simpl-Open ensure interoperability between data spaces?`
+   1. By being incorporated into multiple data spaces, Simpl-Open creates connections between them, enabling cross-space services. While these services may initially be limited, Simpl-Open allows stakeholders to deal with data space specifics when interpreting shared assets.
+3. `What types of customizations are possible with Simpl-Open?`
+     1. Standards for data representation.
+     2. Quality certifications.
+     3. Peer review processes to ensure data quality and value for participants.
+4. `How scalable is Simpl-Open?`
+   1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+5. `Would it be possible for a contributor to use self-signed CA?`
+   1. Supporting Self-signed CA is not supported by Simpl-Open because:
+      - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+      - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+      - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ## Credits
 
