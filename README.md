@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 3.0                                  |
+| Doc. Version:    | 3.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 19 Dec 2025                          |
+| Date:            | 06 Mar 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 3.1      | 06 Mar 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
@@ -99,6 +100,8 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
 
+In case you want more detailed information on the releases of the Common <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
+
 #### Components Changelogs
 
 Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
@@ -109,7 +112,7 @@ The Data Space participant that is accountable for creating, developing, operati
 
 [Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
 
-In case you want more detailled information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
+In case you want more detailed information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
 
 #### Components Changelogs
 
@@ -125,21 +128,23 @@ Install/deploy a Provider agent
 - Infrastructure Provider Agent Installation
 - Application Provider Agent Installation
   
-In case you want more detailled information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
+In case you want more detailed information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
 #### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_provider_change_logs.md>
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/CHANGELOG.md>
 
 ### 4. Set-up a Data Consumer
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
-[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads) In case you want more detailled information on the releases of the Data Consumer agent <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
+[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+
+In case you want more detailed information on the releases of the Data Consumer <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
 ### Components Changelogs
 
-Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/CHANGELOG.md>
 
 ## FAQ
 
