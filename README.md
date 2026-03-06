@@ -100,6 +100,8 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
 
+In case you want more detailed information on the releases of the Common <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
+
 #### Components Changelogs
 
 Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
@@ -110,7 +112,7 @@ The Data Space participant that is accountable for creating, developing, operati
 
 [Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
 
-In case you want more detailled information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
+In case you want more detailed information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
 
 #### Components Changelogs
 
