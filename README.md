@@ -135,11 +135,13 @@ Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
-[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads) In case you want more detailled information on the releases of the Data Consumer agent <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
+[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+
+In case you want more detailed information on the releases of the Data Consumer <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
 ### Components Changelogs
 
-Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data_consumer_change_logs.md>
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/CHANGELOG.md>
 
 ## FAQ
 
