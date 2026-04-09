@@ -57,16 +57,17 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Document Approver(s) and Reviewer(s)](#document-approvers-and-reviewers)
   - [Document history](#document-history)
   - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
+  - [Actors Simpl-Open product](#actors-simpl-open-product)
   - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
-    - [1. Set-up Common Components](#1-set-up-common-components)
+    - [Set-up Common Components](#set-up-common-components)
         - [Components Changelogs](#components-changelogs)
-    - [2. Set-up the Dataspace Governance Authority](#2-set-up-the-dataspace-governance-authority)
+    - [Set-up the Dataspace Governance Authority](#set-up-the-dataspace-governance-authority)
       - [Components Changelogs](#components-changelogs-1)
-    - [3. Set-up a Provider Participant](#3-set-up-a-provider-participant)
+    - [Set-up a Provider Participant](#set-up-a-provider-participant)
       - [Components Changelogs](#components-changelogs-2)
-    - [4. Set-up a Data Consumer](#4-set-up-a-data-consumer)
+    - [Set-up a Data Consumer](#set-up-a-data-consumer)
       - [Components Changelogs](#components-changelogs-3)
 - [FAQ](#faq)
 - [Credits](#credits)
@@ -75,6 +76,10 @@ Changes to this document are summarized in the following table in reverse chrono
 ## Architecture overview Simpl-Open product
 
 [Architecure overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
+
+## Actors Simpl-Open product
+
+[Actors](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#31-actors>)
 
 ## Simpl-Open Agents Deployment
 
@@ -96,7 +101,7 @@ All the credits for each of the SIMPL-Open component are defined following this 
 
 **Simpl-Open Agents high-level installation steps:**
 
-### 1. Set-up Common Components
+### Set-up Common Components
 
 This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
 
@@ -106,7 +111,7 @@ In case you want more detailed information on the releases of the Common <https:
 
 Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
 
-### 2. Set-up the Dataspace Governance Authority
+### Set-up the Dataspace Governance Authority
 
 The Data Space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular Data Space.
 
@@ -118,7 +123,7 @@ In case you want more detailed information on the releases of the DataSpace Gove
 
 Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/CHANGELOG.md>
 
-### 3. Set-up a Provider Participant
+### Set-up a Provider Participant
 
 A provider offering data, applications, infrastructure resources and services to the consumers or any other type of participant to enable them to process the data provided by the data providers.
 
@@ -134,7 +139,7 @@ In case you want more detailed information on the releases of the Provider Parti
 
 Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/CHANGELOG.md>
 
-### 4. Set-up a Data Consumer
+### Set-up a Data Consumer
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
