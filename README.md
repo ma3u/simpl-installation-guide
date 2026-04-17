@@ -154,20 +154,20 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 ## FAQ
 
 1. `What are data spaces, and how do they relate to Simpl-Open?`
-   1. Data spaces are sector-specific ecosystems where organizations within the same industry can share and process data. Simpl-Open acts as a foundational layer for building and interconnecting these spaces, offering common services while allowing for additional customization specific to each data space.
+   </br> Data spaces are sector-specific ecosystems where organizations within the same industry can share and process data. Simpl-Open acts as a foundational layer for building and interconnecting these spaces, offering common services while allowing for additional customization specific to each data space.
 2. `How does Simpl-Open ensure interoperability between data spaces?`
-   1. By being incorporated into multiple data spaces, Simpl-Open creates connections between them, enabling cross-space services. While these services may initially be limited, Simpl-Open allows stakeholders to deal with data space specifics when interpreting shared assets.
+   </br> By being incorporated into multiple data spaces, Simpl-Open creates connections between them, enabling cross-space services. While these services may initially be limited, Simpl-Open allows stakeholders to deal with data space specifics when interpreting shared assets.
 3. `What types of customizations are possible with Simpl-Open?`
-     1. Standards for data representation.
-     2. Quality certifications.
-     3. Peer review processes to ensure data quality and value for participants.
+   </br> Standards for data representation.
+   </br> Quality certifications.
+   </br> Peer review processes to ensure data quality and value for participants.
 4. `How scalable is Simpl-Open?`
-   1. Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+   </br> Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
 5. `Would it be possible for a contributor to use self-signed CA?`
-   1. Supporting Self-signed CA is not supported by Simpl-Open because:
-      - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
-      - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
-      - Using let's encrypt only requires to configure cert-manager + external-dns only.
+   </br> Supporting Self-signed CA is not supported by Simpl-Open because:
+     - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+     - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+     - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ## Credits
 
