@@ -75,7 +75,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecure overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
+[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
 
 ## Actors Simpl-Open product
 
