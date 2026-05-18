@@ -16,7 +16,7 @@
 | Document Author: | Sovereign-X                          |
 | Doc. Version:    | 3.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 06 Mar 2025                          |
+| Date:            | 24 Apr 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 3.1      | 24 Apr 2025 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
@@ -57,6 +58,7 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Document history](#document-history)
   - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
   - [Actors Simpl-Open product](#actors-simpl-open-product)
+  - [Release Version Strategy](#release-version-strategy)
   - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
   - [Prerequisites](#prerequisites)
   - [Dataspace Installation Overview](#dataspace-installation-overview)
@@ -74,11 +76,20 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecure overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
+[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
 
 ## Actors Simpl-Open product
 
 [Actors](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#31-actors>)
+
+## Release Version Strategy
+
+The components, agents, and documentation of Simpl-Open use the standard versioning strategy [SemVer2.0](https://semver.org/spec/v2.0.0.html).
+
+The version number is generated as follows: **MAJOR.MINOR.PATCH**:
+- MAJOR version when incompatible API changes are made
+- MINOR version when functionality in a backwards-compatible manner is added
+- PATCH version when backwards-compatible bug fixes are made
 
 ## Simpl-Open Agents Deployment
 
