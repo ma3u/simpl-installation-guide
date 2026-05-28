@@ -86,11 +86,13 @@ Consumer + Common components minimum requirements:
 
 #### Production-like environment
 
+The requirements presented in this section and the worker nodes for each agent depending on the environment. It is not mandatory for all agent to use 3 nodes (only common agent may require 3 nodes). 
+
 Common components minimum requirements:
 
 - Kubernetes Cluster sizing:
 
-  - Worker nodes: 3
+  - Worker nodes: 1-3
     - Persistent volumes:
       - ReadWriteOnce: 300 GB
 - Worker nodes sizing (by node):
@@ -100,7 +102,7 @@ Common components minimum requirements:
 Governance Authority minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3
+  - Worker nodes: 1-3
   - Persistent volumes:
     - ReadWriteOnce: 50 GB
 - Worker nodes sizing (by node):
@@ -110,7 +112,7 @@ Governance Authority minimum requirements:
 Data Provider minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3
+  - Worker nodes: 1-3
   - Persistent volumes:
     - ReadWriteOnce: 35 GB
     - ReadWriteMany: 2 GB
@@ -121,7 +123,7 @@ Data Provider minimum requirements:
 Consumer minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3
+  - Worker nodes: 1-3
   - Persistent volumes:
     - ReadWriteOnce: 20 GB
     - ReadWriteMany: 2 GB
