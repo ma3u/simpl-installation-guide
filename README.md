@@ -60,12 +60,12 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
   - [Actors Simpl-Open product](#actors-simpl-open-product)
   - [Release Version Strategy](#release-version-strategy)
+  - [Simpl-Open Deployment](#simpl-open-deployment)
+  - [Prerequisites](#prerequisites)
   - [Simpl-Open Individual Component Installation](#simpl-open-individual-component-installation)
     - [Mandatory Component](#mandatory-component)
     - [Optional Component](#optional-component)
   - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
-  - [Prerequisites](#prerequisites)
-  - [Dataspace Installation Overview](#dataspace-installation-overview)
     - [Set-up Common Components](#set-up-common-components)
         - [Components Changelogs](#components-changelogs)
     - [Set-up the Dataspace Governance Authority](#set-up-the-dataspace-governance-authority)
@@ -80,7 +80,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
+[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#2-simpl-open-high-level-overview>)
 
 ## Actors Simpl-Open product
 
@@ -95,19 +95,7 @@ The version number is generated as follows: **MAJOR.MINOR.PATCH**:
 - MINOR version when functionality in a backwards-compatible manner is added
 - PATCH version when backwards-compatible bug fixes are made
 
-## Simpl-Open Individual Component Installation
-
-**Simpl-Open Individual Component installation steps:**
-
-### Mandatory Component
-
-
-
-### Optional Component
-
-[Optional Component Installation](./optional_component_installation.md)
-
-## Simpl-Open Agents Deployment
+## Simpl-Open Deployment
 
 ## Prerequisites
 
@@ -123,7 +111,24 @@ In case of :
 All the credits for each of the SIMPL-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
-## Dataspace Installation Overview
+## Simpl-Open Individual Component Installation
+
+**Simpl-Open Individual Component installation steps:**
+
+### Mandatory Component
+
+[Mandatory Component Installation](./mandatory_component_installation.md)
+
+### Optional Component
+
+The optional component are used for development purposes only. The list of optional components is as follows:
+- Redis Commander
+- RedPanda
+- PgAdmin
+- MailPit
+
+
+## Simpl-Open Agents Deployment
 
 **Simpl-Open Agents high-level installation steps:**
 
