@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 3.1                                  |
+| Doc. Version:    | 4.0                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 24 Apr 2025                          |
+| Date:            | 25 Jun 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,6 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 4.0      | 25 Jun 2025 | Sovereign-X | Updated components version                                                                                                                                                                         |
 | 3.1      | 24 Apr 2025 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
