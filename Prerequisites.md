@@ -186,10 +186,11 @@ External DNS makes Kubernetes resources discoverable via public DNS server. it r
 
 In a broader sense, External DNS allows you to control DNS records dynamically via Kubernetes resources in a DNS provider-agnostic way.
 
+While we recommend strongly to use external-dns to manage your DNS entries using automation, one could achieve a manual DNS setup.
 
 #### Installation
 
-**Current version is 0.15.0.**
+**Current version is 0.19.1.**
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
    A new "OVH Application" has beel created with the name **"external-dns-new"**
