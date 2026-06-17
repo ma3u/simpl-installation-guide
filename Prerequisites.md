@@ -158,6 +158,25 @@ Setting key _resourcePreset_ in values of every agent:
 
 ## Tools requirements
 
+### Recommended installation order
+
+Install the prerequisite tools in the following order:
+
+1. Git
+2. Helm
+3. Kubernetes Cluster
+4. nginx-ingress
+5. cert-manager
+6. nfs-provisioner
+7. Argo CD
+
+Argo CD must be installed after the other prerequisite tools, because part of its configuration depends on parameters and resources created by them.
+
+Additional configuration details for some components are described later in this document:
+- [External DNS](#external-dns)
+- [NFS Server for provisioning RWX PVs](#nfs-server-for-provisioning-rwx-pvs)
+- [Certificates](#certificates)
+
 | Tool                |     Version      | Description                                                                                                                                                                                                                                               | Official page                                                                                                                                                                           |
 |---------------------|:----------------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Git                 | 2.47.x or higher | Version control system for tracking and managing changes to agents                                                                                                                                                                                        | [Official Git documentation](https://git-scm.com)                                                                                                                                       |
