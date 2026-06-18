@@ -104,8 +104,8 @@ Governance Authority minimum requirements:
   - Persistent volumes:
     - ReadWriteOnce: 50 GB
 - Worker nodes sizing (by node):
-  - CPU: 2
-  - RAM: 10 GB
+  - CPU: 4
+  - RAM: 16 GB
 
 Data Provider minimum requirements:
 
@@ -116,7 +116,7 @@ Data Provider minimum requirements:
     - ReadWriteMany: 2 GB
 - Worker nodes sizing (by node):
   - CPU: 4
-  - RAM: 8 GB
+  - RAM: 16 GB
 
 Consumer minimum requirements:
 
@@ -126,8 +126,8 @@ Consumer minimum requirements:
     - ReadWriteOnce: 20 GB
     - ReadWriteMany: 2 GB
 - Worker nodes sizing (by node):
-  - CPU: 2
-  - RAM: 6 GB
+  - CPU: 4
+  - RAM: 16 GB
 
 Setting key _resourcePreset_ in values of every agent:
 
