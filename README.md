@@ -16,7 +16,7 @@
 | Document Author: | Sovereign-X                          |
 | Doc. Version:    | 4.0                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 10 Jun 2026                          |
+| Date:            | 26 Jun 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,7 +40,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 4.0      | 10 Jun 2026 | Sovereign-X | Updated components version. Add individual component installation                                                                                                                                  |
+| 4.0      | 26 Jun 2025 | Sovereign-X | Updated components version                                                                                                                                                                         |
 | 3.1      | 24 Apr 2026 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
@@ -194,6 +194,11 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
    </br> Peer review processes to ensure data quality and value for participants.
 4. `How scalable is Simpl-Open?`
    </br> Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
+5. `Would it be possible for a contributor to use self-signed CA?`
+   </br> Supporting Self-signed CA is not supported by Simpl-Open because:
+     - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+     - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+     - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ## Credits
 
