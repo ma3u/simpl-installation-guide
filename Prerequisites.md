@@ -9,6 +9,7 @@
     - [Platform Requirements](#platform-requirements)
   - [Skills requirements](#skills-requirements)
   - [Tools requirements](#tools-requirements)
+    - [Recommended installation order](#recommended-installation-order)
   - [Tools administration](#tools-administration)
     - [External DNS](#external-dns)
       - [Installation](#installation)
@@ -86,13 +87,11 @@ Consumer + Common components minimum requirements:
 
 #### Production-like environment
 
-The requirements presented in this section and the worker nodes for each agent depending on the environment. It is not mandatory for all agent to use 3 nodes (only common agent may require 3 nodes). 
-
 Common components minimum requirements:
 
 - Kubernetes Cluster sizing:
 
-  - Worker nodes: 1-3
+  - Worker nodes: 3
     - Persistent volumes:
       - ReadWriteOnce: 300 GB
 - Worker nodes sizing (by node):
@@ -102,34 +101,34 @@ Common components minimum requirements:
 Governance Authority minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 1-3
+  - Worker nodes: 3
   - Persistent volumes:
     - ReadWriteOnce: 50 GB
 - Worker nodes sizing (by node):
-  - CPU: 4
-  - RAM: 16 GB
+  - CPU: 2
+  - RAM: 10 GB
 
 Data Provider minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 1-3
+  - Worker nodes: 3
   - Persistent volumes:
     - ReadWriteOnce: 35 GB
     - ReadWriteMany: 2 GB
 - Worker nodes sizing (by node):
   - CPU: 4
-  - RAM: 16 GB
+  - RAM: 8 GB
 
 Consumer minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 1-3
+  - Worker nodes: 3
   - Persistent volumes:
     - ReadWriteOnce: 20 GB
     - ReadWriteMany: 2 GB
 - Worker nodes sizing (by node):
-  - CPU: 4
-  - RAM: 16 GB
+  - CPU: 2
+  - RAM: 6 GB
 
 Setting key _resourcePreset_ in values of every agent:
 
@@ -160,16 +159,35 @@ Setting key _resourcePreset_ in values of every agent:
 
 ## Tools requirements
 
-| Tool                |     Version      | Description                                                                                                                                                                                                                                               | Official page                                                                                                                                                                                  |
-|---------------------|:----------------:|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Git                 | 2.47.x or higher | Version control system for tracking and managing changes to agents                                                                                                                                                                                        | [Official Git documentation](https://git-scm.com)                                                                                                                                              |
-| Helm                | 3.14.x or higher | Package Manager for Kubernetes                                                                                                                                                                                                                            | [Official Helm documentation](https://helm.sh)                                                                                                                                                 |
-| Kubernetes Cluster  | 1.33.x or newer  | Kubernetes cluster provided via OVH. Other versions may work; tested with 1.33.x.                                                                                                                                                                         | [Official kubernetes documentation](https://kubernetes.io/docs/concepts/overview)                                                                                                              |
-| Argo CD             |  3.2.x or newer  | GitOps continuous delivery (App-of-Apps pattern). <br/> Image: `quay.io/argoproj/argocd:v3.2.1`                                                                                                                                                           | [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable/?_gl=1*1mlwt96*_ga*MTg1Mjk2OTUwMC4xNzc3NTUzMjg5*_ga_5Z1VTPDL73*czE3Nzc1NTMyODkkbzEkZzAkdDE3Nzc1NTMyOTQkajU1JGwwJGgw0) |
-| DNS sub-domain name |       N/A        | This domain will be used to address all services of the agent. <br/> example: `*.authority1.int.simpl-europe.eu`                                                                                                                                          |                                                                                                                                                                                                |
-| nginx-ingress       | 1.13.x or newer  | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. <br/> Recommend setting up custom error page. <br/> Image: `registry.k8s.io/ingress-nginx/controller:v1.13.7` | [Official nginx documentation](https://docs.nginx.com/nginx-ingress-controller/install/helm/open-source)                                                                                       |
-| cert-manager        | 1.19.x or newer  | Tool that automates HTTPS certificates inside Kubernetes cluster. It keeps certificates renewed and it integrates directly with ingress-nginx. <br/> Image: `quay.io/jetstack/cert-manager-controller:v1.19.1`                                            | [Official cert-manager documentation](https://cert-manager.io/docs/)                                                                                                                           |
-| nfs-provisioner     |  4.0.x or newer  | Backend for _Read/Write many_ volumes. <br/> Other version _might_ work but tests were performed using 4.0.x version. <br/> Image used: `registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8`                                                              | [Official nfs-provisioner documentation](https://github.com/kubernetes-sigs/nfs-ganesha-server-and-external-provisioner/tree/HEAD/charts/nfs-server-provisioner#nfs-server-provisioner)        |
+### Recommended installation order
+
+Install the prerequisite tools in the following order:
+
+1. Git
+2. Helm
+3. Kubernetes Cluster
+4. nginx-ingress
+5. cert-manager
+6. nfs-provisioner
+7. Argo CD
+
+Argo CD must be installed after the other prerequisite tools, because part of its configuration depends on parameters and resources created by them.
+
+Additional configuration details for some components are described later in this document:
+- [External DNS](#external-dns)
+- [NFS Server for provisioning RWX PVs](#nfs-server-for-provisioning-rwx-pvs)
+- [Certificates](#certificates)
+
+| Tool               |     Version      |   Type    | Description                                                                                                                                                                                                                                                          | Official page                                                                                                                                                                            |
+|--------------------|:----------------:|:---------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Git                | 2.47.x or higher | Optional  | Version control system for tracking and managing changes to agents                                                                                                                                                                                                   | [Official Git documentation](https://git-scm.com)                                                                                                                                        |
+| Helm               | 3.14.x or higher | Optional  | Package Manager for Kubernetes                                                                                                                                                                                                                                       | [Official Helm documentation](https://helm.sh)                                                                                                                                           |
+| Kubernetes Cluster | 1.33.x or newer  | Mandatory | Kubernetes cluster provided via OVH. Other versions may work; tested with 1.33.x.                                                                                                                                                                                    | [Official kubernetes documentation](https://kubernetes.io/docs/concepts/overview)                                                                                                        |
+| Argo CD            |  3.2.x or newer  | Mandatory | GitOps continuous delivery (App-of-Apps pattern). <br/> Image: `quay.io/argoproj/argocd:v3.2.1`                                                                                                                                                                      | [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable)                                                                                                                |
+| nginx-ingress      | 1.13.x or newer  | Mandatory | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. <br/> Recommend setting up custom error page. <br/> Image: `registry.k8s.io/ingress-nginx/controller:v1.13.7`            | [Official nginx documentation](https://docs.nginx.com/nginx-ingress-controller/install/helm/open-source)                                                                                 |
+| cert-manager       | 1.19.x or newer  | Mandatory | Tool that automates HTTPS certificates inside Kubernetes cluster. It keeps certificates renewed and it integrates directly with ingress-nginx. <br/> Image: `quay.io/jetstack/cert-manager-controller:v1.19.1`                                                       | [Official cert-manager documentation](https://cert-manager.io/docs)                                                                                                                      |
+| nfs-provisioner    |  4.0.x or newer  | Mandatory | Backend for _Read/Write many_ volumes. <br/> Other version _might_ work but tests were performed using 4.0.x version. <br/> Image used: `registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8`                                                                         | [Official nfs-provisioner documentation](https://github.com/kubernetes-sigs/nfs-ganesha-server-and-external-provisioner/tree/HEAD/charts/nfs-server-provisioner#nfs-server-provisioner)  |
+| external-dns       | 0.19.1 or newer  | Optional  | Used for automated DNS entry/subdomain creation and deletion via OVH API. This domain will be used to address all services and ingresses of the agent. Example pattern: `*.{namespaceTag}.{domainSuffix}`. Image: `registry.k8s.io/external-dns/external-dns:0.19.1` | [Official external-dns documentation](https://kubernetes-sigs.github.io/external-dns/latest)                                                                                             |
 
 ## Tools administration
 
@@ -192,7 +210,7 @@ While we recommend strongly to use external-dns to manage your DNS entries using
 
 #### Installation
 
-**Current version is 0.19.1.**
+**Current version is 0.15.0.**
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
    A new "OVH Application" has beel created with the name **"external-dns-new"**
@@ -293,10 +311,6 @@ spec:
 
 #### Introduction
 The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
-
-Supporting Self-signed CA is not supported by Simpl-Open because:
-- Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
-- Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
 
 **Let's Encrypt**
 
