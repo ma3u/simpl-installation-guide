@@ -293,6 +293,10 @@ spec:
 #### Introduction
 The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
 
+Supporting Self-signed CA is not supported by Simpl-Open because:
+- Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+- Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
+
 **Let's Encrypt**
 
 Let's Encrypt is a free, automated, and open Certificate Authority (CA) that aims to create a more secure and privacy-respecting web by encouraging the adoption of HTTPS. Let's Encrypt provides X.509 certificates for TLS encryption via an automated domain validation process.
