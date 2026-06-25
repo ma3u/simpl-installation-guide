@@ -8,8 +8,8 @@
       - [Production-like environment](#production-like-environment)
     - [Platform Requirements](#platform-requirements)
   - [Skills requirements](#skills-requirements)
+  - [Recommended installation order](#recommended-installation-order)
   - [Tools requirements](#tools-requirements)
-    - [Recommended installation order](#recommended-installation-order)
   - [Tools administration](#tools-administration)
     - [External DNS](#external-dns)
       - [Installation](#installation)
@@ -87,6 +87,8 @@ Consumer + Common components minimum requirements:
 
 #### Production-like environment
 
+The requirements presented in this section and the worker nodes for each agent depending on the environment. It is not mandatory for all agent to use 3 nodes (only common agent may require 3 nodes).The requirements presented in this section and the worker nodes for each agent depending on the environment. It is not mandatory for all agent to use 3 nodes (only common agent may require 3 nodes).
+
 Common components minimum requirements:
 
 - Kubernetes Cluster sizing:
@@ -101,34 +103,34 @@ Common components minimum requirements:
 Governance Authority minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3
+  - Worker nodes: 1-3
   - Persistent volumes:
     - ReadWriteOnce: 50 GB
 - Worker nodes sizing (by node):
-  - CPU: 2
-  - RAM: 10 GB
+  - CPU: 4
+  - RAM: 16 GB
 
 Data Provider minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3
+  - Worker nodes: 1-3
   - Persistent volumes:
     - ReadWriteOnce: 35 GB
     - ReadWriteMany: 2 GB
 - Worker nodes sizing (by node):
-  - CPU: 4
-  - RAM: 8 GB
+  - CPU: 8
+  - RAM: 16 GB
 
 Consumer minimum requirements:
 
 - Kubernetes Cluster sizing:
-  - Worker nodes: 3
+  - Worker nodes: 1-3
   - Persistent volumes:
     - ReadWriteOnce: 20 GB
     - ReadWriteMany: 2 GB
 - Worker nodes sizing (by node):
-  - CPU: 2
-  - RAM: 6 GB
+  - CPU: 4
+  - RAM: 16 GB
 
 Setting key _resourcePreset_ in values of every agent:
 
@@ -157,9 +159,7 @@ Setting key _resourcePreset_ in values of every agent:
 - **Familiarity with ELK Stack for Monitoring** <br>
   Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
 
-## Tools requirements
-
-### Recommended installation order
+## Recommended installation order
 
 Install the prerequisite tools in the following order:
 
@@ -177,6 +177,8 @@ Additional configuration details for some components are described later in this
 - [External DNS](#external-dns)
 - [NFS Server for provisioning RWX PVs](#nfs-server-for-provisioning-rwx-pvs)
 - [Certificates](#certificates)
+
+## Tools requirements
 
 | Tool               |     Version      |   Type    | Description                                                                                                                                                                                                                                                          | Official page                                                                                                                                                                            |
 |--------------------|:----------------:|:---------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -210,7 +212,7 @@ While we recommend strongly to use external-dns to manage your DNS entries using
 
 #### Installation
 
-**Current version is 0.15.0.**
+**Current version is 0.19.1.**
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
    A new "OVH Application" has beel created with the name **"external-dns-new"**
@@ -311,6 +313,10 @@ spec:
 
 #### Introduction
 The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
+
+Supporting Self-signed CA is not supported by Simpl-Open because:
+- Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
+- Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
 
 **Let's Encrypt**
 
