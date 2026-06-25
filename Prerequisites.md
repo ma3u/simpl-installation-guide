@@ -8,8 +8,8 @@
       - [Production-like environment](#production-like-environment)
     - [Platform Requirements](#platform-requirements)
   - [Skills requirements](#skills-requirements)
-  - [Recommended installation order](#recommended-installation-order)
   - [Tools requirements](#tools-requirements)
+    - [Recommended installation order](#recommended-installation-order)
   - [Tools administration](#tools-administration)
     - [External DNS](#external-dns)
       - [Installation](#installation)
@@ -159,7 +159,9 @@ Setting key _resourcePreset_ in values of every agent:
 - **Familiarity with ELK Stack for Monitoring** <br>
   Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
 
-## Recommended installation order
+## Tools requirements
+
+### Recommended installation order
 
 Install the prerequisite tools in the following order:
 
@@ -177,8 +179,6 @@ Additional configuration details for some components are described later in this
 - [External DNS](#external-dns)
 - [NFS Server for provisioning RWX PVs](#nfs-server-for-provisioning-rwx-pvs)
 - [Certificates](#certificates)
-
-## Tools requirements
 
 | Tool               |     Version      |   Type    | Description                                                                                                                                                                                                                                                          | Official page                                                                                                                                                                            |
 |--------------------|:----------------:|:---------:|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
