@@ -355,26 +355,142 @@ To take advantage of these tools together, follow these high-level steps:
 5. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
 
 #### Deployment
-Deployment of mentioned tools are already automated via terraform. All what needs to be done is execution of 'terragrunt apply' for each instance of cluster in helm folder. Nginx and cert-manager helm charts need to be updated with fleet config after deployment.
-
+Deployment of mentioned tools as [NGINX](https://artifacthub.io/packages/helm/ingress-nginx/ingress-nginx) and [cert-manager](https://artifacthub.io/packages/helm/cert-manager/cert-manager) can be configured via helm chart. 
 
 **Let's encrypt http and dns-01 solver**
 
 By default, let's encrypt is set up with http solver. In case there are issues with it we can deploy let's encrypt with dns-01 solver.
 
-![lets-encrypt1](images/Prerequisites/lets-encrypt1.png)
+```yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-http # Add you custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: acme-production-issuer-http01-account-key
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-staging-http # Add you custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: acme-production-issuer-http01-account-key
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+```
+
+For dns solver we have to deploy additional cert-manager validation hook provided by OVH. In order to deploy it please see [this](https://artifacthub.io/packages/helm/cert-manager/cert-manager) documentation.
 
 In order to deploy dns-01 solver we need to set up let's encrypt with proper solver configuration:
 
-![lets-encrypt2](images/Prerequisites/lets-encrypt2.png)
+```yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-prod-dns # Add you custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: example-prod-dns # Your secret with OVH keys
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+    - dns01:
+        webhook:
+          config:
+            authenticationMethod: application
+            applicationKeyRef:
+              key: applicationKey
+              name: ovh-credentials
+            applicationSecretRef:
+              key: applicationSecret
+              name: ovh-credentials
+            applicationConsumerKeyRef:
+              key: consumerKey
+              name: ovh-credentials
+            endpoint: ovh-eu
+          groupName: example
+          solverName: ovh
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-staging-dns # Add custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: example-prod-dns # Your secret with OVH keys
+    server: https://acme-staging-v02.api.letsencrypt.org/directory 
+    solvers:
+    - dns01:
+        webhook:
+          config:
+            authenticationMethod: application
+            applicationKeyRef:
+              key: applicationKey
+              name: ovh-credentials
+            applicationSecretRef:
+              key: applicationSecret
+              name: ovh-credentials
+            applicationConsumerKeyRef:
+              key: consumerKey
+              name: ovh-credentials
+            endpoint: ovh-eu
+          groupName: example
+          solverName: ovh
+---
+# Permissions for webhook in k8s cluster to access secret
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cert-manager-webhook-ovh
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["example-ovh-credentials"] # Name of the secret
+    verbs: ["get", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cert-manager-webhook-ovh
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cert-manager-webhook-ovh
+subjects:
+  - kind: ServiceAccount
+    name: cert-manager-ovh-webhook-cert-manager-webhook-ovh
+    namespace: cert-manager
+```
 
-After that we have to deploy additional cert-manager validation hook provided by OVH. In order to deploy it please see this documentation.
-
-Credentials for dns-01 are already generated and present in our admin (vault)[https://vault.tools.simpl-europe.eu/ui/vault/secrets/admin/kv/admin-tools/details?version=4]. There is no need to create new one. Application secret is stored as an Secret resource and referenced in ClusterIssuer config.
+Application secret is stored as an Secret resource and referenced in ClusterIssuer config.
 
 In order to use http or dns-01 solver we need to include them in annotations of Ingress resource per application:
 
-![nginx1](images/Prerequisites/nginx1.png)
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: example-prod-dns #Name of the cluster issuer
+...
+```
 
 **Conclusion**
 
