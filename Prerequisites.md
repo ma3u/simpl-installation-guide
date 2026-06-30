@@ -310,6 +310,10 @@ spec:
 #### Introduction
 The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
 
+**Cluster Issuer**
+
+Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership.
+
 **Let's Encrypt**
 
 Let's Encrypt is a free, automated, and open Certificate Authority (CA) that aims to create a more secure and privacy-respecting web by encouraging the adoption of HTTPS. Let's Encrypt provides X.509 certificates for TLS encryption via an automated domain validation process.
@@ -359,7 +363,7 @@ Deployment of mentioned tools as [NGINX](https://artifacthub.io/packages/helm/in
 
 **Let's encrypt http and dns-01 solver**
 
-By default, let's encrypt is set up with http solver. In case there are issues with it we can deploy let's encrypt with dns-01 solver.
+By default, let's encrypt is set up with http solver:
 
 ```yaml
 apiVersion: cert-manager.io/v1
@@ -392,6 +396,8 @@ spec:
         ingress:
           class: nginx
 ```
+
+The majority of Let’s Encrypt certificates are issued using HTTP validation, which allows for the easy installation of certificates on a single server. However, HTTP validation is not always suitable for issuing certificates for use on load-balanced websites, nor can it be used to issue wildcard certificates. In that casde dns solver has to be deployed.
 
 For dns solver we have to deploy additional cert-manager validation hook provided by OVH. In order to deploy it please see [this](https://artifacthub.io/packages/helm/cert-manager/cert-manager) documentation.
 
