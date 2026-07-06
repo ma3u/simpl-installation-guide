@@ -87,8 +87,6 @@ Consumer + Common components minimum requirements:
 
 #### Production-like environment
 
-The requirements presented in this section and the worker nodes for each agent depending on the environment. It is not mandatory for all agent to use 3 nodes (only common agent may require 3 nodes).The requirements presented in this section and the worker nodes for each agent depending on the environment. It is not mandatory for all agent to use 3 nodes (only common agent may require 3 nodes).
-
 Common components minimum requirements:
 
 - Kubernetes Cluster sizing:
@@ -208,11 +206,10 @@ External DNS makes Kubernetes resources discoverable via public DNS server. it r
 
 In a broader sense, External DNS allows you to control DNS records dynamically via Kubernetes resources in a DNS provider-agnostic way.
 
-While we recommend strongly to use external-dns to manage your DNS entries using automation, one could achieve a manual DNS setup.
 
 #### Installation
 
-**Current version is 0.19.1.**
+**Current version is 0.15.0.**
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
    A new "OVH Application" has beel created with the name **"external-dns-new"**
@@ -318,6 +315,10 @@ Supporting Self-signed CA is not supported by Simpl-Open because:
 - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
 - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
 
+**Cluster Issuer**
+
+Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership.
+
 **Let's Encrypt**
 
 Let's Encrypt is a free, automated, and open Certificate Authority (CA) that aims to create a more secure and privacy-respecting web by encouraging the adoption of HTTPS. Let's Encrypt provides X.509 certificates for TLS encryption via an automated domain validation process.
@@ -363,26 +364,144 @@ To take advantage of these tools together, follow these high-level steps:
 5. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
 
 #### Deployment
-Deployment of mentioned tools are already automated via terraform. All what needs to be done is execution of 'terragrunt apply' for each instance of cluster in helm folder. Nginx and cert-manager helm charts need to be updated with fleet config after deployment.
-
+Deployment of mentioned tools as [NGINX](https://artifacthub.io/packages/helm/ingress-nginx/ingress-nginx) and [cert-manager](https://artifacthub.io/packages/helm/cert-manager/cert-manager) can be configured via helm chart. 
 
 **Let's encrypt http and dns-01 solver**
 
-By default, let's encrypt is set up with http solver. In case there are issues with it we can deploy let's encrypt with dns-01 solver.
+By default, let's encrypt is set up with http solver:
 
-![lets-encrypt1](images/Prerequisites/lets-encrypt1.png)
+```yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-http # Add you custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: acme-production-issuer-http01-account-key
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-staging-http # Add you custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: acme-production-issuer-http01-account-key
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    solvers:
+    - http01:
+        ingress:
+          class: nginx
+```
+
+The majority of Let’s Encrypt certificates are issued using HTTP validation, which allows for the easy installation of certificates on a single server. However, HTTP validation is not always suitable for issuing certificates for use on load-balanced websites, nor can it be used to issue wildcard certificates. In that casde dns solver has to be deployed.
+
+For dns solver we have to deploy additional cert-manager validation hook provided by OVH. In order to deploy it please see [this](https://artifacthub.io/packages/helm/cert-manager/cert-manager) documentation.
 
 In order to deploy dns-01 solver we need to set up let's encrypt with proper solver configuration:
 
-![lets-encrypt2](images/Prerequisites/lets-encrypt2.png)
+```yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-prod-dns # Add you custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: example-prod-dns # Your secret with OVH keys
+    server: https://acme-v02.api.letsencrypt.org/directory
+    solvers:
+    - dns01:
+        webhook:
+          config:
+            authenticationMethod: application
+            applicationKeyRef:
+              key: applicationKey
+              name: ovh-credentials
+            applicationSecretRef:
+              key: applicationSecret
+              name: ovh-credentials
+            applicationConsumerKeyRef:
+              key: consumerKey
+              name: ovh-credentials
+            endpoint: ovh-eu
+          groupName: example
+          solverName: ovh
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: example-staging-dns # Add custom name
+spec:
+  acme:
+    email: example@example.eu # Add your custom email address
+    privateKeySecretRef:
+      name: example-prod-dns # Your secret with OVH keys
+    server: https://acme-staging-v02.api.letsencrypt.org/directory 
+    solvers:
+    - dns01:
+        webhook:
+          config:
+            authenticationMethod: application
+            applicationKeyRef:
+              key: applicationKey
+              name: ovh-credentials
+            applicationSecretRef:
+              key: applicationSecret
+              name: ovh-credentials
+            applicationConsumerKeyRef:
+              key: consumerKey
+              name: ovh-credentials
+            endpoint: ovh-eu
+          groupName: example
+          solverName: ovh
+---
+# Permissions for webhook in k8s cluster to access secret
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cert-manager-webhook-ovh
+rules:
+  - apiGroups: [""]
+    resources: ["secrets"]
+    resourceNames: ["example-ovh-credentials"] # Name of the secret
+    verbs: ["get", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cert-manager-webhook-ovh
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cert-manager-webhook-ovh
+subjects:
+  - kind: ServiceAccount
+    name: cert-manager-ovh-webhook-cert-manager-webhook-ovh
+    namespace: cert-manager
+```
 
-After that we have to deploy additional cert-manager validation hook provided by OVH. In order to deploy it please see this documentation.
-
-Credentials for dns-01 are already generated and present in our admin (vault)[https://vault.tools.simpl-europe.eu/ui/vault/secrets/admin/kv/admin-tools/details?version=4]. There is no need to create new one. Application secret is stored as an Secret resource and referenced in ClusterIssuer config.
+Application secret is stored as an Secret resource and referenced in ClusterIssuer config.
 
 In order to use http or dns-01 solver we need to include them in annotations of Ingress resource per application:
 
-![nginx1](images/Prerequisites/nginx1.png)
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: example-prod-dns #Name of the cluster issuer
+...
+```
 
 **Conclusion**
 
