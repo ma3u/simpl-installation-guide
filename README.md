@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 3.1                                  |
+| Doc. Version:    | 4.0                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 24 Apr 2025                          |
+| Date:            | 26 Jun 2025                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,7 +40,8 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 3.1      | 24 Apr 2025 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
+| 4.0      | 26 Jun 2025 | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                    |
+| 3.1      | 24 Apr 2026 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
 | 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
@@ -59,9 +60,12 @@ Changes to this document are summarized in the following table in reverse chrono
   - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
   - [Actors Simpl-Open product](#actors-simpl-open-product)
   - [Release Version Strategy](#release-version-strategy)
-  - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
+  - [Simpl-Open Deployment](#simpl-open-deployment)
   - [Prerequisites](#prerequisites)
-  - [Dataspace Installation Overview](#dataspace-installation-overview)
+  - [Simpl-Open Individual Component Installation](#simpl-open-individual-component-installation)
+    - [Mandatory Component](#mandatory-component)
+    - [Optional Component](#optional-component)
+  - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
     - [Set-up Common Components](#set-up-common-components)
         - [Components Changelogs](#components-changelogs)
     - [Set-up the Dataspace Governance Authority](#set-up-the-dataspace-governance-authority)
@@ -76,7 +80,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#3-simpl-open-description>)
+[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#2-simpl-open-high-level-overview>)
 
 ## Actors Simpl-Open product
 
@@ -91,7 +95,7 @@ The version number is generated as follows: **MAJOR.MINOR.PATCH**:
 - MINOR version when functionality in a backwards-compatible manner is added
 - PATCH version when backwards-compatible bug fixes are made
 
-## Simpl-Open Agents Deployment
+## Simpl-Open Deployment
 
 ## Prerequisites
 
@@ -107,7 +111,24 @@ In case of :
 All the credits for each of the SIMPL-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
-## Dataspace Installation Overview
+## Simpl-Open Individual Component Installation
+
+**Simpl-Open Individual Component installation steps:**
+
+### Mandatory Component
+
+[Mandatory Component Installation](./mandatory_component_installation.md)
+
+### Optional Component
+
+The optional component are used for development purposes only. The list of optional components is as follows:
+- Redis Commander
+- RedPanda
+- PgAdmin
+- MailPit
+
+
+## Simpl-Open Agents Deployment
 
 **Simpl-Open Agents high-level installation steps:**
 
@@ -173,11 +194,6 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
    </br> Peer review processes to ensure data quality and value for participants.
 4. `How scalable is Simpl-Open?`
    </br> Simpl-Open supports scenarios involving large numbers of participants and stakeholders. The number of participants is only limited by technical feasibility.
-5. `Would it be possible for a contributor to use self-signed CA?`
-   </br> Supporting Self-signed CA is not supported by Simpl-Open because:
-     - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
-     - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
-     - Using let's encrypt only requires to configure cert-manager + external-dns only.
 
 ## Credits
 
