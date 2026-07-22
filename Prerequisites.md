@@ -254,8 +254,23 @@ We installed an NFS server directly into the cluster, using  **nfs-ganesha-serve
 
 #### Installation
 
+First check your StorageClass on k8s server and pick one which is going to be used:
+
 ```shell
-helm -n nfs-server install nfs-server nfs-ganesha-server-and-external-provisioner/nfs-server-provisioner --set persistence.enabled=true --set persistence.storageClass=csi-cinder-high-speed --set persistence.size=10Gi
+kubectl get storageclass
+```
+
+Add and update repository:
+
+```shell
+helm repo add nfs-ganesha-server-and-external-provisioner https://kubernetes-sigs.github.io/nfs-ganesha-server-and-external-provisioner/
+helm repo update
+```
+
+Install helm chart and replace `<your-storage-class>` with value you picked in the first step:
+
+```shell
+helm -n nfs-server install nfs-server nfs-ganesha-server-and-external-provisioner/nfs-server-provisioner --create-namespace --set persistence.enabled=true --set persistence.storageClass=<your-storage-class> --set persistence.size=10Gi
 ```
 
 Where:
