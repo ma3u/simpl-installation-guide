@@ -99,16 +99,16 @@ The version number is generated as follows: **MAJOR.MINOR.PATCH**:
 
 ## Prerequisites
 
-SIMPL-Open uses open source technologies to develop the data spaces.
+Simpl-Open uses open source technologies to develop the data spaces.
 
-The present installation guide is to be used to deploy the SIMPL middleware on a Kubernetes platform. Nevertheless the SIMPL middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
+The present installation guide is to be used to deploy the Simpl middleware on a Kubernetes platform. Nevertheless the Simpl middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
 
 In case of :
 
 - virtual machines and bare bone system it will be necessary to start from the source code.
 - docker platform it will be possible to start from the provided OCI containers images
 
-All the credits for each of the SIMPL-Open component are defined following this link.
+All the credits for each of the Simpl-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
 ## Simpl-Open Individual Component Installation
@@ -197,6 +197,6 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
 ## Credits
 
-SIMPL-Open uses open source technologies to develop the data spaces.
-All the credits for each of the SIMPL-Open component are defined following this link.
+Simpl-Open uses open source technologies to develop the data spaces.
+All the credits for each of the Simpl-Open component are defined following this link.
 [Credits](./Credits.md)
