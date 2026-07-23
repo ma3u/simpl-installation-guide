@@ -80,11 +80,11 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#2-simpl-open-high-level-overview>)
+[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/foundations/architecture/-/blob/main/README.md?ref_type=heads>)
 
 ## Actors Simpl-Open product
 
-[Actors](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#31-actors>)
+[Actors](<https://code.europa.eu/simpl/simpl-open/foundations/architecture/-/blob/main/actors.md>)
 
 ## Release Version Strategy
 
