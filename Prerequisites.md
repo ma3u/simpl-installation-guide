@@ -526,3 +526,4 @@ metadata:
 
 The integration of Let's Encrypt, NGINX, and Cert-Manager in a Kubernetes cluster provides a powerful and secure solution for managing TLS certificates at scale.
 By automating the certificate lifecycle, you can ensure that your applications are always protected by valid and up-to-date certificates while minimizing manual intervention and costs.
+
