@@ -1,6 +1,6 @@
 # Credits
 
-All the credits for each of the SIMPL-Open component are defined in the table below.
+All the credits for each of the Simpl-Open component are defined in the table below.
 
 | Component                                                                                     | Agent                                                           | Credits                                                                                                                     |
 |-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
@@ -12,8 +12,8 @@ All the credits for each of the SIMPL-Open component are defined in the table be
 | Onboarding                                                                                    | Governance Authority                                            | https://code.europa.eu/simpl/simpl-open/development/iaa/onboarding/-/blob/main/CREDITS.pdf?ref_type=heads                   |
 | Identity Provider                                                                             | Governance Authority                                            | https://code.europa.eu/simpl/simpl-open/development/iaa/identity-provider/-/blob/main/CREDITS.pdf?ref_type=heads            |
 | Authentication Provider                                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/authentication_provider/-/blob/main/CREDITS.pdf?ref_type=heads      |
-| tier1-gateway (old SIMPL Cloud Gateway)                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/tier1-gateway/-/blob/main/CREDITS.pdf?ref_type=heads                |
-| SIMPL FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/CREDITS.pdf?ref_type=heads                     |
+| tier1-gateway (old Simpl Cloud Gateway)                                                       | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/tier1-gateway/-/blob/main/CREDITS.pdf?ref_type=heads                |
+| Simpl FE                                                                                      | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/simpl-fe/-/blob/main/CREDITS.pdf?ref_type=heads                     |
 | User & Roles                                                                                  | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/users-roles/-/blob/main/CREDITS.pdf?ref_type=heads                  |
 | tier2-gateway (old TLS Gateway)                                                               | Governance Authority, <br/> Data/Infra Provider, <br/> Consumer | https://code.europa.eu/simpl/simpl-open/development/iaa/tier2-gateway/-/blob/main/CREDITS.pdf?ref_type=heads                |
 | Security Attribute Provider                                                                   | Governance Authority                                            | https://code.europa.eu/simpl/simpl-open/development/iaa/security-attributes-provider/-/blob/main/CREDITS.pdf?ref_type=heads |
