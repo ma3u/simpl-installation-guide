@@ -134,25 +134,25 @@ The optional component are used for development purposes only. The list of optio
 
 ### Set-up Common Components
 
-This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.4/README.md?ref_type=tags)
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the Common <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
 
 #### Components Changelogs
 
-Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.4/CHANGELOG.md?ref_type=tags>
+Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/CHANGELOG.md?ref_type=tags>
 
 ### Set-up the Dataspace Governance Authority
 
 The Data Space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular Data Space.
 
-[Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.0/README.md?ref_type=tags)
+[Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
 
 #### Components Changelogs
 
-Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.0/CHANGELOG.md?ref_type=tags>
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
 ### Set-up a Provider Participant
 
@@ -160,7 +160,7 @@ A provider offering data, applications, infrastructure resources and services to
 
 Install/deploy a Provider agent
 
-- [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.0/README.md?ref_type=tags)
+- [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/README.md?ref_type=tags)
 - Infrastructure Provider Agent Installation
 - Application Provider Agent Installation
   
@@ -168,7 +168,7 @@ In case you want more detailed information on the releases of the Provider Parti
 
 #### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.0/CHANGELOG.md?ref_type=tags>
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
 ### Set-up a Data Consumer
 
