@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 4.0                                  |
+| Doc. Version:    | 4.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 26 Jun 2025                          |
+| Date:            | 31 Jul 2026                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,7 +40,8 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 4.0      | 26 Jun 2025 | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                    |
+| 4.1      | 31 Jul 2026 | Sovereign-X | Documentation bug fixing.                                                                                                                                                                          |
+| 4.0      | 26 Jun 2026 | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                    |
 | 3.1      | 24 Apr 2026 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
