@@ -2,7 +2,7 @@
 
 | Component                        | Agent                               | Version             | Changelog                                                                                                                             |
 |----------------------------------|-------------------------------------|---------------------|---------------------------------------------------------------------------------------------------------------------------------------|
-| Data/Infra Provider Agent        | -                                   | 4.0.0               | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags                     |
+| Data/Infra Provider Agent        | -                                   | 4.0.1               | https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags                     |
 | Catalogue Client FE              | Data/Infra Provider, <br/> Consumer | 2.6.0               | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-catalogue-client/-/blob/v2.6.0/CHANGELOG.md?ref_type=tags        |
 | SD Creation Wizard BE            | Data/Infra Provider                 | 1.27.3              | https://code.europa.eu/simpl/simpl-open/development/data1/sdtooling-api-be/-/blob/v1.28.1/CHANGELOG.md?ref_type=tags                  |
 | SD Creator FE                    | Data/Infra Provider                 | 1.13.1              | https://code.europa.eu/simpl/simpl-open/development/gaia-x-edc/simpl-sd-ui/-/blob/v1.13.1/CHANGELOG.md?ref_type=tags                  |

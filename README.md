@@ -134,49 +134,49 @@ The optional component are used for development purposes only. The list of optio
 
 ### Set-up Common Components
 
-This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the Common <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
 
 #### Components Changelogs
 
-Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
+Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/CHANGELOG.md?ref_type=tags>
 
 ### Set-up the Dataspace Governance Authority
 
 The Data Space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular Data Space.
 
-[Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+[Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
 
 #### Components Changelogs
 
-Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/CHANGELOG.md>
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
 ### Set-up a Provider Participant
 
 A provider offering data, applications, infrastructure resources and services to the consumers or any other type of participant to enable them to process the data provided by the data providers.
 
-[Install/deploy a Data Provider Agent](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md)
+[Install/deploy a Data Provider Agent](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/README.md?ref_type=tags)
   
 In case you want more detailed information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
 #### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/CHANGELOG.md>
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
 ### Set-up a Data Consumer
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
-[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/v4.0.1/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the Data Consumer <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
 ### Components Changelogs
 
-Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/CHANGELOG.md>
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags >
 
 ## FAQ
 
