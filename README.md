@@ -158,11 +158,7 @@ Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/develo
 
 A provider offering data, applications, infrastructure resources and services to the consumers or any other type of participant to enable them to process the data provided by the data providers.
 
-Install/deploy a Provider agent
-
-- [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md)
-- Infrastructure Provider Agent Installation
-- Application Provider Agent Installation
+[Install/deploy a Data Provider Agent](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md)
   
 In case you want more detailed information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
