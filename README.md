@@ -14,9 +14,9 @@
 | Document Title:  | D1.6.1 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
-| Doc. Version:    | 4.0                                  |
+| Doc. Version:    | 4.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 26 Jun 2025                          |
+| Date:            | 31 Jul 2026                          |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -40,7 +40,8 @@ Changes to this document are summarized in the following table in reverse chrono
 
 | Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
 |----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 4.0      | 26 Jun 2025 | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                    |
+| 4.1      | 31 Jul 2026 | Sovereign-X | Documentation bug fixing.                                                                                                                                                                          |
+| 4.0      | 26 Jun 2026 | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                    |
 | 3.1      | 24 Apr 2026 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
 | 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
 | 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
@@ -80,11 +81,11 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#2-simpl-open-high-level-overview>)
+[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/foundations/architecture/-/blob/main/README.md?ref_type=heads>)
 
 ## Actors Simpl-Open product
 
-[Actors](<https://code.europa.eu/simpl/simpl-open/architecture/-/blob/master/functional_and_technical_architecture_specifications/Functional-and-Technical-Architecture-Specifications.md?ref_type=heads#31-actors>)
+[Actors](<https://code.europa.eu/simpl/simpl-open/foundations/architecture/-/blob/main/actors.md>)
 
 ## Release Version Strategy
 
@@ -99,16 +100,16 @@ The version number is generated as follows: **MAJOR.MINOR.PATCH**:
 
 ## Prerequisites
 
-SIMPL-Open uses open source technologies to develop the data spaces.
+Simpl-Open uses open source technologies to develop the data spaces.
 
-The present installation guide is to be used to deploy the SIMPL middleware on a Kubernetes platform. Nevertheless the SIMPL middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
+The present installation guide is to be used to deploy the Simpl middleware on a Kubernetes platform. Nevertheless the Simpl middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
 
 In case of :
 
 - virtual machines and bare bone system it will be necessary to start from the source code.
 - docker platform it will be possible to start from the provided OCI containers images
 
-All the credits for each of the SIMPL-Open component are defined following this link.
+All the credits for each of the Simpl-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
 ## Simpl-Open Individual Component Installation
@@ -134,53 +135,49 @@ The optional component are used for development purposes only. The list of optio
 
 ### Set-up Common Components
 
-This is a prerequisite for any agents deployment. [Install/Deploy Common Components](<https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/documents/deployment-guide/README.md>)
+This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the Common <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
 
 #### Components Changelogs
 
-Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/main/CHANGELOG.md>
+Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/CHANGELOG.md?ref_type=tags>
 
 ### Set-up the Dataspace Governance Authority
 
 The Data Space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular Data Space.
 
-[Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+[Install/deploy a Governance Authority agent](https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
 
 #### Components Changelogs
 
-Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/main/CHANGELOG.md>
+Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
 ### Set-up a Provider Participant
 
 A provider offering data, applications, infrastructure resources and services to the consumers or any other type of participant to enable them to process the data provided by the data providers.
 
-Install/deploy a Provider agent
-
-- [Data Provider Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/documents/deployment-guide/README.md)
-- Infrastructure Provider Agent Installation
-- Application Provider Agent Installation
+[Install/deploy a Data Provider Agent](https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/README.md?ref_type=tags)
   
 In case you want more detailed information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
 #### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/main/CHANGELOG.md>
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
 ### Set-up a Data Consumer
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
-[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/documents/deployment-guide/README.md?ref_type=heads)
+[Data Consumer Agent Installation](https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/v4.0.1/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the Data Consumer <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
 ### Components Changelogs
 
-Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/main/CHANGELOG.md>
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags >
 
 ## FAQ
 
@@ -197,6 +194,6 @@ Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/a
 
 ## Credits
 
-SIMPL-Open uses open source technologies to develop the data spaces.
-All the credits for each of the SIMPL-Open component are defined following this link.
+Simpl-Open uses open source technologies to develop the data spaces.
+All the credits for each of the Simpl-Open component are defined following this link.
 [Credits](./Credits.md)

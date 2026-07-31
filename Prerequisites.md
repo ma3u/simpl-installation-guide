@@ -166,12 +166,22 @@ Install the prerequisite tools in the following order:
 1. Git
 2. Helm
 3. Kubernetes Cluster
-4. nginx-ingress
-5. cert-manager
-6. nfs-provisioner
-7. Argo CD
+4. Load Balancer
+5. nginx-ingress
+6. cert-manager
+7. nfs-provisioner
+8. Argo CD
 
 Argo CD must be installed after the other prerequisite tools, because part of its configuration depends on parameters and resources created by them.
+
+Provisioning of load balancer depends on who owns the network infrastructure around the Kubernetes cluster. Kubernetes itself doesn't include a load balancer, it relies on the environment or an add-on. Here's a breakdown by environment:
+
+|        Environment        |               Typical Load Balancer                 |                Notes               |
+|---------------------------|:---------------------------------------------------:|-----------------------------------:|
+|     Cloud provider        | Managed cloud load balancer                         | Easiest, automatically provisioned |
+|     Bare metal            | MetalLB, hardware LB, or external proxy             | No built-in cloud integration      |
+|     On-premises           | MetalLB, F5, Citrix ADC, HAProxy, NGINX, VMware NSX | Depends on existing infrastructure |
+|     Local cluster         | MetalLB, NodePort, port forwarding, tunnel          | Mainly for development             |
 
 Additional configuration details for some components are described later in this document:
 - [External DNS](#external-dns)
@@ -183,8 +193,9 @@ Additional configuration details for some components are described later in this
 | Git                | 2.47.x or higher | Optional  | Version control system for tracking and managing changes to agents                                                                                                                                                                                                   | [Official Git documentation](https://git-scm.com)                                                                                                                                        |
 | Helm               | 3.14.x or higher | Optional  | Package Manager for Kubernetes                                                                                                                                                                                                                                       | [Official Helm documentation](https://helm.sh)                                                                                                                                           |
 | Kubernetes Cluster | 1.33.x or newer  | Mandatory | Kubernetes cluster provided via OVH. Other versions may work; tested with 1.33.x.                                                                                                                                                                                    | [Official kubernetes documentation](https://kubernetes.io/docs/concepts/overview)                                                                                                        |
+| Load Balancer      |Provider dependent| Mandatory | K8S Component that distributes incoming requests.                                                                                                                                                                                                                    | [Official kubernetes documentation](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer)                                                           |
 | Argo CD            |  3.2.x or newer  | Mandatory | GitOps continuous delivery (App-of-Apps pattern). <br/> Image: `quay.io/argoproj/argocd:v3.2.1`                                                                                                                                                                      | [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable)                                                                                                                |
-| nginx-ingress      | 1.13.x or newer  | Mandatory | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. <br/> Recommend setting up custom error page. <br/> Image: `registry.k8s.io/ingress-nginx/controller:v1.13.7`            | [Official nginx documentation](https://docs.nginx.com/nginx-ingress-controller/install/helm/open-source)                                                                                 |
+| nginx-ingress      | 1.13.x or newer  | Mandatory | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. <br/> Recommend setting up custom error page. <br/> Image: `registry.k8s.io/ingress-nginx/controller:v1.13.7`            | [Official nginx documentation](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start)                                                                                          |
 | cert-manager       | 1.19.x or newer  | Mandatory | Tool that automates HTTPS certificates inside Kubernetes cluster. It keeps certificates renewed and it integrates directly with ingress-nginx. <br/> Image: `quay.io/jetstack/cert-manager-controller:v1.19.1`                                                       | [Official cert-manager documentation](https://cert-manager.io/docs)                                                                                                                      |
 | nfs-provisioner    |  4.0.x or newer  | Mandatory | Backend for _Read/Write many_ volumes. <br/> Other version _might_ work but tests were performed using 4.0.x version. <br/> Image used: `registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8`                                                                         | [Official nfs-provisioner documentation](https://github.com/kubernetes-sigs/nfs-ganesha-server-and-external-provisioner/tree/HEAD/charts/nfs-server-provisioner#nfs-server-provisioner)  |
 | external-dns       | 0.19.1 or newer  | Optional  | Used for automated DNS entry/subdomain creation and deletion via OVH API. This domain will be used to address all services and ingresses of the agent. Example pattern: `*.{namespaceTag}.{domainSuffix}`. Image: `registry.k8s.io/external-dns/external-dns:0.19.1` | [Official external-dns documentation](https://kubernetes-sigs.github.io/external-dns/latest)                                                                                             |
@@ -254,23 +265,8 @@ We installed an NFS server directly into the cluster, using  **nfs-ganesha-serve
 
 #### Installation
 
-First check your StorageClass on k8s server and pick one which is going to be used:
-
 ```shell
-kubectl get storageclass
-```
-
-Add and update repository:
-
-```shell
-helm repo add nfs-ganesha-server-and-external-provisioner https://kubernetes-sigs.github.io/nfs-ganesha-server-and-external-provisioner/
-helm repo update
-```
-
-Install helm chart and replace `<your-storage-class>` with value you picked in the first step:
-
-```shell
-helm -n nfs-server install nfs-server nfs-ganesha-server-and-external-provisioner/nfs-server-provisioner --create-namespace --set persistence.enabled=true --set persistence.storageClass=<your-storage-class> --set persistence.size=10Gi
+helm -n nfs-server install nfs-server nfs-ganesha-server-and-external-provisioner/nfs-server-provisioner --set persistence.enabled=true --set persistence.storageClass=csi-cinder-high-speed --set persistence.size=10Gi
 ```
 
 Where:
@@ -380,6 +376,14 @@ To take advantage of these tools together, follow these high-level steps:
 
 #### Deployment
 Deployment of mentioned tools as [NGINX](https://artifacthub.io/packages/helm/ingress-nginx/ingress-nginx) and [cert-manager](https://artifacthub.io/packages/helm/cert-manager/cert-manager) can be configured via helm chart. 
+
+After deplyoment of ingress-nginx server check if external ip via load balancer is provided:
+
+```shell
+kubectl get svc ingress-nginx-controller -n ingress-nginx -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
+```
+
+If there is no external ip provided than double check the helm ingress-nginx configuration and load balancer provisioning. 
 
 **Let's encrypt http and dns-01 solver**
 
