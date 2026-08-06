@@ -54,30 +54,30 @@ Changes to this document are summarized in the following table in reverse chrono
 | 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                             |
 
 <!-- TOC -->
-- [Installation Guide](#installation-guide)
-  - [Document Control Information](#document-control-information)
-  - [Document Approver(s) and Reviewer(s)](#document-approvers-and-reviewers)
-  - [Document history](#document-history)
-  - [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
-  - [Actors Simpl-Open product](#actors-simpl-open-product)
-  - [Release Version Strategy](#release-version-strategy)
-  - [Simpl-Open Deployment](#simpl-open-deployment)
-  - [Prerequisites](#prerequisites)
-  - [Simpl-Open Individual Component Installation](#simpl-open-individual-component-installation)
-    - [Mandatory Component](#mandatory-component)
-    - [Optional Component](#optional-component)
-  - [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
-    - [Set-up Common Components](#set-up-common-components)
-        - [Components Changelogs](#components-changelogs)
-    - [Set-up the Dataspace Governance Authority](#set-up-the-dataspace-governance-authority)
-      - [Components Changelogs](#components-changelogs-1)
-    - [Set-up a Provider Participant](#set-up-a-provider-participant)
-      - [Components Changelogs](#components-changelogs-2)
-    - [Set-up a Data Consumer](#set-up-a-data-consumer)
-      - [Components Changelogs](#components-changelogs-3)
-- [FAQ](#faq)
-- [Credits](#credits)
-<!-- /TOC -->
+* [Installation Guide](#installation-guide)
+  * [Document Control Information](#document-control-information)
+  * [Document Approver(s) and Reviewer(s)](#document-approvers-and-reviewers)
+  * [Document history](#document-history)
+  * [Architecture overview Simpl-Open product](#architecture-overview-simpl-open-product)
+  * [Actors Simpl-Open product](#actors-simpl-open-product)
+  * [Release Version Strategy](#release-version-strategy)
+  * [Simpl-Open Deployment](#simpl-open-deployment)
+    * [Prerequisites](#prerequisites)
+    * [Simpl-Open Individual Component Installation](#simpl-open-individual-component-installation)
+      * [Mandatory Component](#mandatory-component)
+      * [Optional Component](#optional-component)
+    * [Simpl-Open Agents Deployment](#simpl-open-agents-deployment)
+      * [Set-up Common Components](#set-up-common-components)
+        * [Components Changelogs](#components-changelogs)
+      * [Set-up the Dataspace Governance Authority](#set-up-the-dataspace-governance-authority)
+        * [Components Changelogs](#components-changelogs-1)
+      * [Set-up a Provider Participant](#set-up-a-provider-participant)
+        * [Components Changelogs](#components-changelogs-2)
+      * [Set-up a Data Consumer](#set-up-a-data-consumer)
+      * [Components Changelogs](#components-changelogs-3)
+  * [FAQ](#faq)
+  * [Credits](#credits)
+<!-- TOC -->
 
 ## Architecture overview Simpl-Open product
 
@@ -98,7 +98,9 @@ The version number is generated as follows: **MAJOR.MINOR.PATCH**:
 
 ## Simpl-Open Deployment
 
-## Prerequisites
+In the following sections, the installation steps for the Simpl-Open product are described. The first required step is follow the prerequisites.
+
+### Prerequisites
 
 Simpl-Open uses open source technologies to develop the data spaces.
 
@@ -112,15 +114,15 @@ In case of :
 All the credits for each of the Simpl-Open component are defined following this link.
 [Prerequisites : Hardware, software and tooling](./Prerequisites.md)
 
-## Simpl-Open Individual Component Installation
+### Simpl-Open Individual Component Installation
 
 **Simpl-Open Individual Component installation steps:**
 
-### Mandatory Component
+#### Mandatory Component
 
 [Mandatory Component Installation](./mandatory_component_installation.md)
 
-### Optional Component
+#### Optional Component
 
 The optional component are used for development purposes only. The list of optional components is as follows:
 - Redis Commander
@@ -129,21 +131,21 @@ The optional component are used for development purposes only. The list of optio
 - MailPit
 
 
-## Simpl-Open Agents Deployment
+### Simpl-Open Agents Deployment
 
 **Simpl-Open Agents high-level installation steps:**
 
-### Set-up Common Components
+#### Set-up Common Components
 
 This is a prerequisite for any agents deployment. [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/README.md?ref_type=tags)
 
 In case you want more detailed information on the releases of the Common <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/releases>
 
-#### Components Changelogs
+##### Components Changelogs
 
 Common Components Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/common_components/-/blob/v4.0.5/CHANGELOG.md?ref_type=tags>
 
-### Set-up the Dataspace Governance Authority
+#### Set-up the Dataspace Governance Authority
 
 The Data Space participant that is accountable for creating, developing, operating, maintaining and enforcing the governance framework for a particular Data Space.
 
@@ -151,11 +153,11 @@ The Data Space participant that is accountable for creating, developing, operati
 
 In case you want more detailed information on the releases of the DataSpace Governance Authority <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/releases>
 
-#### Components Changelogs
+##### Components Changelogs
 
 Governance Authority Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/governance-authority/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
-### Set-up a Provider Participant
+#### Set-up a Provider Participant
 
 A provider offering data, applications, infrastructure resources and services to the consumers or any other type of participant to enable them to process the data provided by the data providers.
 
@@ -163,11 +165,11 @@ A provider offering data, applications, infrastructure resources and services to
   
 In case you want more detailed information on the releases of the Provider Participant <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/releases>
 
-#### Components Changelogs
+##### Components Changelogs
 
 Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/data-provider/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags>
 
-### Set-up a Data Consumer
+#### Set-up a Data Consumer
 
 A consumer aims at using data, applications and infrastructure shared by providers. They can search for these and use them as allowed by the policies. For data, this means typically either using them online by utilising the infrastructure and applications provided by application and infrastructure providers, or if policy allows, download them for local usage.
 
@@ -175,7 +177,7 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 In case you want more detailed information on the releases of the Data Consumer <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/releases>
 
-### Components Changelogs
+#### Components Changelogs
 
 Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/development/agents/consumer/-/blob/v4.0.1/CHANGELOG.md?ref_type=tags >
 
