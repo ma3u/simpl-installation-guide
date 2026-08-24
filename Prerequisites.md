@@ -2,12 +2,12 @@
 
 <!-- TOC -->
 - [Prerequisites](#prerequisites)
+  - [Skills requirements](#skills-requirements)
   - [Hardware And Software requirements](#hardware-and-software-requirements)
     - [Hardware requirements](#hardware-requirements)
       - [Experimental environment](#experimental-environment)
       - [Production-like environment](#production-like-environment)
     - [Platform Requirements](#platform-requirements)
-  - [Skills requirements](#skills-requirements)
   - [Tools requirements](#tools-requirements)
     - [Recommended installation order](#recommended-installation-order)
   - [Tools administration](#tools-administration)
@@ -22,6 +22,21 @@
       - [Integration in Kubernetes Cluster](#integration-in-kubernetes-cluster)
       - [Deployment](#deployment)
 <!-- /TOC -->
+
+## Skills requirements
+
+- **Basic Knowledge of Kubernetes and ArgoCD** <br>
+  Familiarity with Kubernetes concepts, including pods, services, deployments, and namespaces.
+  Understanding of ArgoCD basics, such as application synchronization and managing GitOps workflows.
+
+- **Previous Administration Experience (Optional but Recommended)**<br>
+  Hands-on experience with administering Kubernetes clusters and managing ArgoCD configurations is highly recommended.
+
+- **Understanding of TLS (Transport Layer Security)** <br>
+  Knowledge of TLS principles, including certificate generation, management, and usage for secure communications.
+
+- **Familiarity with ELK Stack for Monitoring** <br>
+  Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
 
 ## Hardware And Software requirements
 
@@ -141,21 +156,6 @@ Setting key _resourcePreset_ in values of every agent:
 - If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services
   - one external IP is required by ingress
   - two extra IP is required by agents (one for each TLS gateway)
-
-## Skills requirements
-
-- **Basic Knowledge of Kubernetes and ArgoCD** <br>
-  Familiarity with Kubernetes concepts, including pods, services, deployments, and namespaces.
-  Understanding of ArgoCD basics, such as application synchronization and managing GitOps workflows.
-
-- **Previous Administration Experience (Optional but Recommended)**<br>
-  Hands-on experience with administering Kubernetes clusters and managing ArgoCD configurations is highly recommended.
-
-- **Understanding of TLS (Transport Layer Security)** <br>
-  Knowledge of TLS principles, including certificate generation, management, and usage for secure communications.
-
-- **Familiarity with ELK Stack for Monitoring** <br>
-  Basic understanding of Elasticsearch, Logstash, and Kibana (ELK) for monitoring and analyzing application logs.
 
 ## Tools requirements
 
