@@ -167,10 +167,11 @@ Install the prerequisite tools in the following order:
 2. Helm
 3. Kubernetes Cluster
 4. Load Balancer
-5. nginx-ingress
-6. cert-manager
-7. nfs-provisioner
-8. Argo CD
+5. Cluster Issuer
+6. nginx-ingress
+7. cert-manager
+8. nfs-provisioner
+9. Argo CD
 
 Argo CD must be installed after the other prerequisite tools, because part of its configuration depends on parameters and resources created by them.
 
@@ -222,11 +223,9 @@ While we recommend strongly to use external-dns to manage your DNS entries using
 
 #### Installation
 
-**Current version is 0.15.0.**
+The official external-dns installation guide for OVH can be find [here](https://github.com/kubernetes-sigs/external-dns/blob/master/docs/tutorials/ovh.md). 
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
-   A new "OVH Application" has beel created with the name **"external-dns-new"**
-   The keys for this application are stored in the DevOps Vault but can be also retrieved by an API call as described on the previous link
 
 2. Create "external-dns" namespace in the K8s cluster
 
@@ -240,12 +239,28 @@ kubectl -n external-dns create secret generic external-dns-ovh-keys --from-liter
 Install external-dns via Helm
 
 ```shell
-helm -n external-dns install external-dns oci://registry-1.docker.io/bitnamicharts/external-dns --set provider=ovh --set ovh.secretName=external-dns-ovh-keys  --set txtOwnerId=<K8S CLUSTER NAME>
+helm repo add external-dns https://kubernetes-sigs.github.io/external-dns/
+
+helm -n external-dns install external-dns external-dns/external-dns --version 1.22.0 --set provider=ovh --set ovh.secretName=external-dns-ovh-keys  --set txtOwnerId=<K8S CLUSTER NAME>
+```
+
+You can limit external-dns instance to maintain only certain domain or subdomain:
+
+For domain:
+```
+domainFilters:
+  - <DOMAIN>
+```
+
+For subdomain:
+```
+extraArgs:
+  - --zone-name-filter=<SUBDOMAIN>
 ```
 
 After the installation (if using the default values) the tool discovers all the ingresses and the services that are to be exposed,
 
-Services of type LoadBalancer must be annotated with `external-dns.alpha.kubernetes.io/hostname: <HOSTNAME>`
+Services of type LoadBalancer must be annotated with `external-dns.kubernetes.io/hostname: <HOSTNAME>`
 
 The parameter **txtOwnerId** sets the ownership of the DNS records, so that more external-dns instance acting on the same DNS zone do not collide as each instance knows what its record are and tries to manage only those.
 
@@ -322,7 +337,7 @@ spec:
 ### Certificates
 
 #### Introduction
-The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
+The below section explores the integration of four essential components in a Kubernetes (k8s) cluster: Cluster Issuer, Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
 
 Supporting Self-signed CA is not supported by Simpl-Open because:
 - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
@@ -330,7 +345,7 @@ Supporting Self-signed CA is not supported by Simpl-Open because:
 
 **Cluster Issuer**
 
-Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership.
+Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership. Cluster issuer should be installed as the first prerequisite before Let's Encrypt, Nginx and Cert-manager is deployed.
 
 **Let's Encrypt**
 
@@ -370,11 +385,12 @@ Cert-Manager is an open-source project that automates the management of TLS cert
 
 To take advantage of these tools together, follow these high-level steps:
 
-1. Install and configure Cert-Manager in your k8s cluster (either through Helm or manually).
-2. Create a CertificateRequest object in the k8s cluster to request a certificate for your Ingress resource.
-3. Configure your Ingress resources to use annotations provided by Cert-Manager to reference the appropriate CertificateRequest.
-4. Ensure that your ingress controller (e.g., NGINX) is configured to handle TLS traffic and trust Let's Encrypt issued certificates.
-5. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
+1. Install Cluster issuer in k8s cluster
+2. Install and configure Cert-Manager in your k8s cluster (either through Helm or manually).
+3. Create a CertificateRequest object in the k8s cluster to request a certificate for your Ingress resource.
+4. Configure your Ingress resources to use annotations provided by Cert-Manager to reference the appropriate CertificateRequest.
+5. Ensure that your ingress controller (e.g., NGINX) is configured to handle TLS traffic and trust Let's Encrypt issued certificates.
+6. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
 
 #### Deployment
 Deployment of mentioned tools as [NGINX](https://artifacthub.io/packages/helm/ingress-nginx/ingress-nginx) and [cert-manager](https://artifacthub.io/packages/helm/cert-manager/cert-manager) can be configured via helm chart. 
