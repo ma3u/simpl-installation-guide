@@ -183,10 +183,11 @@ Install the prerequisite tools in the following order:
 2. Helm
 3. Kubernetes Cluster
 4. Load Balancer
-5. nginx-ingress
-6. cert-manager
-7. nfs-provisioner
-8. Argo CD
+5. Cluster Issuer
+6. nginx-ingress
+7. cert-manager
+8. nfs-provisioner
+9. Argo CD
 
 Argo CD must be installed after the other prerequisite tools, because part of its configuration depends on parameters and resources created by them.
 
@@ -237,7 +238,7 @@ While we recommend strongly to use external-dns to manage your DNS entries using
 
 #### Installation
 
-**Current version is 0.15.0.**
+The official external-dns installation guide for OVH can be found at [upstream documentation](https://github.com/kubernetes-sigs/external-dns/blob/master/docs/tutorials/ovh.md).
 
 1. Generate `consumer key`, `application key` and `application secret` as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
    A new "OVH Application" has beel created with the name **"external-dns-new"**
@@ -254,12 +255,30 @@ kubectl -n external-dns create secret generic external-dns-ovh-keys --from-liter
 Install external-dns via Helm
 
 ```shell
-helm -n external-dns install external-dns oci://registry-1.docker.io/bitnamicharts/external-dns --set provider=ovh --set ovh.secretName=external-dns-ovh-keys  --set txtOwnerId=<K8S CLUSTER NAME>
+helm repo add external-dns https://kubernetes-sigs.github.io/external-dns/
+
+helm -n external-dns install external-dns external-dns/external-dns --version 1.22.0 --set provider=ovh --set ovh.secretName=external-dns-ovh-keys  --set txtOwnerId=<K8S CLUSTER NAME>
+```
+
+You can limit external-dns instance to maintain only certain domain or subdomain:
+
+For domain:
+
+```yaml
+domainFilters:
+  - <DOMAIN>
+```
+
+For subdomain:
+
+```yaml
+extraArgs:
+  - --zone-name-filter=<SUBDOMAIN>
 ```
 
 After the installation (if using the default values) the tool discovers all the ingresses and the services that are to be exposed,
 
-Services of type LoadBalancer must be annotated with `external-dns.alpha.kubernetes.io/hostname: <HOSTNAME>`
+Services of type LoadBalancer must be annotated with `external-dns.kubernetes.io/hostname: <HOSTNAME>`
 
 The parameter **txtOwnerId** sets the ownership of the DNS records, so that more external-dns instance acting on the same DNS zone do not collide as each instance knows what its record are and tries to manage only those.
 
@@ -269,6 +288,247 @@ Two types of synchronization are supported:
 2. **upsert-only**: create and update records as needed, never remove records without replacement **(default)**
 
 The tools are configured with the default (upsert-only) but can be easily modified via an Helm upgrade specifying (–set policy=sync) or directly editing the deployment.
+
+#### Verify External-DNS Installation
+
+Tested on helm chart version 1.23.0
+
+##### Verify that the Secret exists without printing its contents
+
+```bash
+kubectl get secret ovh-credentials -n external-dns
+```
+
+Expected:
+
+```text
+NAME              TYPE     DATA   AGE
+ovh-credentials   Opaque   3      ...
+```
+
+##### Verify ExternalDNS Helm release
+
+```bash
+helm list -n external-dns
+```
+
+Expected:
+
+```text
+NAME           NAMESPACE      REVISION   STATUS     CHART
+external-dns   external-dns   1          deployed   external-dns-1.23.0
+```
+
+##### Verify ExternalDNS Pod
+
+```bash
+kubectl get pods -n external-dns
+```
+
+Expected:
+
+```text
+NAME                            READY   STATUS    RESTARTS   AGE
+external-dns-xxxxxxxxxx-xxxxx   1/1     Running   0          ...
+```
+
+Hard check:
+
+```bash
+kubectl wait \
+  -n external-dns \
+  --for=condition=ready pod \
+  --all \
+  --timeout=180s
+```
+
+##### Verify ExternalDNS configuration
+
+Inspect the running arguments:
+
+```bash
+kubectl get deployment external-dns \
+  -n external-dns \
+  -o jsonpath='{.spec.template.spec.containers[0].args}'
+```
+
+##### Verify that the expected configuration is present
+
+```text
+--provider=ovh
+--source=ingress
+--source=service
+--domain-filter=example.com
+--registry=txt
+--txt-owner-id=...
+```
+
+The exact arguments depend on your values file.
+
+##### Verify ExternalDNS logs
+
+```bash
+kubectl logs \
+  -n external-dns \
+  -l app.kubernetes.io/name=external-dns \
+  --tail=200
+```
+
+Look for successful synchronization activity.
+
+For more detailed troubleshooting, temporarily use:
+
+```bash
+kubectl logs \
+  -n external-dns \
+  -l app.kubernetes.io/name=external-dns \
+  --tail=300
+```
+
+Successful logs should show that ExternalDNS can:
+
+```text
+connect to Kubernetes
+discover Ingress/Service resources
+discover the configured OVH DNS zone
+read existing records
+calculate changes
+apply changes
+```
+
+The exact wording varies by ExternalDNS version.
+
+##### ExternalDNS functional test
+
+This is the important ExternalDNS verification.
+
+Create an Ingress with an ExternalDNS hostname annotation.
+
+Example:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: verification
+  namespace: verification
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: app.example.com
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: app.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hello
+                port:
+                  number: 80
+```
+
+Apply:
+
+```bash
+kubectl apply -f verification-ingress.yaml
+```
+
+Verify:
+
+```bash
+kubectl get ingress verification -n verification
+```
+
+Expected:
+
+```text
+NAME           CLASS   HOSTS             ADDRESS        PORTS
+verification   nginx   app.example.com   <LB-IP/FQDN>  80
+```
+
+##### Verify ExternalDNS created the DNS record
+
+Check the OVH DNS zone using your preferred DNS tool.
+
+```bash
+dig +short app.example.com
+```
+
+Expected:
+
+```text
+<INGRESS_EXTERNAL_IP>
+```
+
+For example:
+
+```text
+203.0.113.25
+```
+
+You can also use:
+
+```bash
+nslookup app.example.com
+```
+
+Expected:
+
+```text
+Name:    app.example.com
+Address: 203.0.113.25
+```
+
+ExternalDNS's own documentation recommends checking that the provider record points to the LoadBalancer IP and then resolving the hostname with `dig`.
+
+##### Verify ExternalDNS TXT ownership record
+
+If the default TXT registry is being used:
+
+```bash
+dig TXT app.example.com
+```
+
+or inspect the DNS zone.
+
+You should find a TXT record associated with ExternalDNS ownership.
+
+The TXT registry is used by ExternalDNS to track ownership/metadata for managed records.
+
+This is a useful additional check because it proves ExternalDNS is not merely running—it is actually managing the DNS zone.
+
+##### Verify ExternalDNS from logs
+
+After creating the Ingress:
+
+```bash
+kubectl logs \
+  -n external-dns \
+  -l app.kubernetes.io/name=external-dns \
+  --since=5m
+```
+
+Look for activity mentioning:
+
+```text
+app.example.com
+```
+
+The ideal sequence is conceptually:
+
+```text
+source discovered app.example.com
+    ↓
+desired DNS endpoint calculated
+    ↓
+OVH provider change submitted
+    ↓
+record synchronized
+```
+
+The exact log messages depend on the ExternalDNS version and log level.
 
 ### NFS Server for provisioning RWX PVs
 
@@ -331,6 +591,281 @@ spec:
         claimName: <name_of_rwx_claim>
 ```
 
+#### Verify NFS-provisioner installation
+
+Tested on helm chart version 4.0.18
+
+##### Verify Helm
+
+```bash
+helm list -n nfs-server
+```
+
+Expected:
+
+```text
+NAME         NAMESPACE    STATUS     CHART
+nfs-server   nfs-server   deployed   nfs-server-provisioner-...
+```
+
+##### Verify StatefulSet
+
+```bash
+kubectl get statefulset -n nfs-server
+```
+
+Expected:
+
+```text
+NAME         READY   AGE
+nfs-server   1/1     ...
+```
+
+##### Verify Pod
+
+```bash
+kubectl get pods -n nfs-server -o wide
+```
+
+Expected:
+
+```text
+NAME           READY   STATUS    RESTARTS   AGE
+nfs-server-0   1/1     Running   0          ...
+```
+
+Hard check:
+
+```bash
+kubectl wait \
+  -n nfs-server \
+  --for=condition=ready pod/nfs-server-0 \
+  --timeout=180s
+```
+
+Expected:
+
+```text
+pod/nfs-server-0 condition met
+```
+
+##### Verify NFS Service
+
+```bash
+kubectl get svc -n nfs-server
+```
+
+Expected to contain a Service exposing NFS.
+
+For example:
+
+```text
+NAME         TYPE        CLUSTER-IP     PORT(S)
+nfs-server   ClusterIP   10.x.x.x       2049/TCP,...
+```
+
+The chart exposes NFS on port `2049` by default.
+
+##### Check NFS logs
+
+```bash
+kubectl logs -n nfs-server nfs-server-0 --tail=200
+```
+
+Successful logs should show the NFS server/provisioner starting without fatal errors.
+
+Check for errors:
+
+```bash
+kubectl logs -n nfs-server nfs-server-0 --tail=300 \
+  | grep -Ei 'error|fatal|panic'
+```
+
+The absence of recurring fatal errors is more reliable than looking for one exact startup string because log messages vary between image versions.
+
+##### Verify NFS dynamic provisioning
+
+This is the **important NFS test**.
+
+A Running NFS Pod does not prove that dynamic provisioning works.
+
+First identify the StorageClass:
+
+```bash
+kubectl get storageclass
+```
+
+Expected to contain your NFS StorageClass.
+
+For example:
+
+```text
+NAME        PROVISIONER                  RECLAIMPOLICY   VOLUMEBINDINGMODE
+nfs-client  example.com/nfs              Delete          Immediate
+```
+
+Use your actual StorageClass name below.
+
+Set a shell variable:
+
+```bash
+export NFS_STORAGE_CLASS=<your-nfs-storage-class>
+```
+
+##### Create a test PVC
+
+```bash
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-verification
+  namespace: verification
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: ${NFS_STORAGE_CLASS}
+  resources:
+    requests:
+      storage: 100Mi
+EOF
+```
+
+Verify:
+
+```bash
+kubectl get pvc nfs-verification -n verification
+```
+
+Expected:
+
+```text
+NAME                STATUS   VOLUME                                     CAPACITY   ACCESS MODES
+nfs-verification    Bound    pvc-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx   100Mi      RWX
+```
+
+The critical value is:
+
+```text
+STATUS = Bound
+```
+
+If it remains:
+
+```text
+Pending
+```
+
+do not continue.
+
+##### Verify PV
+
+```bash
+kubectl get pv
+```
+
+Expected:
+
+```text
+NAME                                       CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM
+pvc-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx   100Mi      RWX            Delete           Bound    verification/nfs-verification
+```
+
+##### Verify the NFS provisioner reacted
+
+```bash
+kubectl logs \
+  -n nfs-server \
+  nfs-server-0 \
+  --tail=200
+```
+
+You should see activity corresponding to the provisioning request.
+
+Again, do not depend on one exact log line. The strongest proof is:
+
+```text
+PVC = Bound
+PV  = Bound
+Pod can mount PVC
+Pod can write data
+```
+
+##### Verify NFS read/write functionality
+
+Create a Pod that mounts the PVC:
+
+```bash
+kubectl apply -f - <<'EOF'
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nfs-verification
+  namespace: verification
+spec:
+  containers:
+    - name: test
+      image: busybox:1.36
+      command:
+        - sh
+        - -c
+        - |
+          echo "NFS verification $(date)" > /mnt/test.txt
+          cat /mnt/test.txt
+          sleep 3600
+      volumeMounts:
+        - name: nfs
+          mountPath: /mnt
+  volumes:
+    - name: nfs
+      persistentVolumeClaim:
+        claimName: nfs-verification
+EOF
+```
+
+Verify:
+
+```bash
+kubectl get pod nfs-verification -n verification
+```
+
+Expected:
+
+```text
+NAME                READY   STATUS    RESTARTS   AGE
+nfs-verification    1/1     Running   0          ...
+```
+
+Read the file:
+
+```bash
+kubectl exec -n verification nfs-verification -- cat /mnt/test.txt
+```
+
+Expected:
+
+```text
+NFS verification Thu Oct ...
+```
+
+This proves:
+
+```text
+PVC
+ ↓
+PV
+ ↓
+NFS provisioner
+ ↓
+NFS server
+ ↓
+Pod
+ ↓
+read/write
+```
+
+The upstream NFS project itself recommends testing the provisioner through a PVC/Pod and verifying that storage is actually provisioned.
+
 ### Certificates
 
 #### Introduction
@@ -344,7 +879,7 @@ Supporting Self-signed CA is not supported by Simpl-Open because:
 
 ##### Cluster Issuer
 
-Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership.
+Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership. Cluster issuer should be installed as the first prerequisite before Let's Encrypt, Nginx and Cert-manager is deployed.
 
 ##### Let's Encrypt
 
@@ -384,11 +919,12 @@ Cert-Manager is an open-source project that automates the management of TLS cert
 
 To take advantage of these tools together, follow these high-level steps:
 
-1. Install and configure Cert-Manager in your k8s cluster (either through Helm or manually).
-2. Create a CertificateRequest object in the k8s cluster to request a certificate for your Ingress resource.
-3. Configure your Ingress resources to use annotations provided by Cert-Manager to reference the appropriate CertificateRequest.
-4. Ensure that your ingress controller (e.g., NGINX) is configured to handle TLS traffic and trust Let's Encrypt issued certificates.
-5. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
+1. Install Cluster issuer in k8s cluster
+2. Install and configure Cert-Manager in your k8s cluster (either through Helm or manually).
+3. Create a CertificateRequest object in the k8s cluster to request a certificate for your Ingress resource.
+4. Configure your Ingress resources to use annotations provided by Cert-Manager to reference the appropriate CertificateRequest.
+5. Ensure that your ingress controller (e.g., NGINX) is configured to handle TLS traffic and trust Let's Encrypt issued certificates.
+6. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
 
 #### Deployment
 
@@ -539,7 +1075,756 @@ metadata:
 ...
 ```
 
-##### Conclusion
+#### Verify Ingress-nginx installation
+
+Tested on helm chart version 4.15.1
+
+##### Verify Helm release
+
+```bash
+helm list -n ingress-nginx
+```
+
+Expected:
+
+```text
+NAME            NAMESPACE       REVISION   STATUS     CHART
+ingress-nginx   ingress-nginx   1          deployed   ingress-nginx-4.15.1
+```
+
+##### Verify Pods
+
+```bash
+kubectl get pods -n ingress-nginx -o wide
+```
+
+Expected:
+
+```text
+NAME                                        READY   STATUS    RESTARTS   AGE
+ingress-nginx-controller-xxxxxxxxxx-xxxxx   1/1     Running   0          1m
+```
+
+The important fields are:
+
+```text
+READY    1/1
+STATUS   Running
+```
+
+A convenient hard check is:
+
+```bash
+kubectl wait \
+  --namespace ingress-nginx \
+  --for=condition=ready pod \
+  --selector=app.kubernetes.io/component=controller \
+  --timeout=180s
+```
+
+Successful output:
+
+```text
+pod/ingress-nginx-controller-xxxxxxxxxx-xxxxx condition met
+```
+
+The official ingress-nginx documentation uses this readiness check.
+
+##### Verify the Service
+
+```bash
+kubectl get svc -n ingress-nginx
+```
+
+Expected:
+
+```text
+NAME                       TYPE           CLUSTER-IP     EXTERNAL-IP       PORT(S)
+ingress-nginx-controller   LoadBalancer   10.x.x.x      <PUBLIC-IP/FQDN>  80:xxxxx/TCP,443:xxxxx/TCP
+```
+
+The important field is:
+
+```text
+EXTERNAL-IP
+```
+
+It must eventually contain the OVH Load Balancer IP address or hostname.
+
+If it says:
+
+```text
+<pending>
+```
+
+the OVH LoadBalancer has not been provisioned yet.
+
+The ingress-nginx documentation explicitly recommends checking this field; on a real LoadBalancer-capable cluster, the EXTERNAL-IP should eventually be populated.
+
+On OVHcloud MKS, a Kubernetes `Service` with `type: LoadBalancer` causes the corresponding OVHcloud load balancer infrastructure to be created.
+
+Wait for it with:
+
+```bash
+kubectl get svc ingress-nginx-controller \
+  -n ingress-nginx \
+  -w
+```
+
+Press `Ctrl+C` after the external address appears.
+
+##### Verify NGINX controller logs
+
+```bash
+kubectl logs \
+  -n ingress-nginx \
+  -l app.kubernetes.io/component=controller \
+  --tail=100
+```
+
+Successful startup logs should contain messages indicating that NGINX has started and the controller is processing configuration.
+
+The exact log lines can change between controller releases, so the verification criterion should be:
+
+```text
+No CrashLoopBackOff
+No fatal startup error
+No repeated configuration/reload failures
+Controller remains Running
+```
+
+Check for obvious failures:
+
+```bash
+kubectl logs \
+  -n ingress-nginx \
+  -l app.kubernetes.io/component=controller \
+  --tail=200 | grep -Ei 'error|fatal|panic'
+```
+
+An empty result is preferable.
+
+##### Verify NGINX version
+
+```bash
+POD_NAME=$(kubectl get pods \
+  -n ingress-nginx \
+  -l app.kubernetes.io/name=ingress-nginx \
+  -l app.kubernetes.io/component=controller \
+  -o jsonpath='{.items[0].metadata.name}')
+
+kubectl exec "$POD_NAME" \
+  -n ingress-nginx \
+  -- /nginx-ingress-controller --version
+```
+
+Expected:
+
+```text
+NGINX Ingress controller
+...
+Version: v1.15.1
+```
+
+The official documentation provides the same type of version check.
+
+##### NGINX functional test
+
+Before involving ExternalDNS or cert-manager, prove that NGINX can route traffic.
+
+Create a temporary application:
+
+```bash
+kubectl create namespace verification
+kubectl create deployment hello \
+  --image=nginx \
+  -n verification
+
+kubectl expose deployment hello \
+  --port=80 \
+  --target-port=80 \
+  -n verification
+```
+
+Verify:
+
+```bash
+kubectl get pods -n verification
+kubectl get svc -n verification
+```
+
+Expected:
+
+```text
+hello-xxxxxxxxxx-xxxxx   1/1   Running
+```
+
+Create an Ingress:
+
+```bash
+kubectl create ingress hello \
+  --class=nginx \
+  --rule="hello.example.com/*=hello:80" \
+  -n verification
+```
+
+Verify:
+
+```bash
+kubectl get ingress -n verification
+```
+
+Expected:
+
+```text
+NAME     CLASS   HOSTS               ADDRESS        PORTS
+hello    nginx   hello.example.com   <LB ADDRESS>  80
+```
+
+At this point DNS may not resolve yet.
+
+For a local functional test, port-forward the ingress controller:
+
+```bash
+kubectl port-forward \
+  -n ingress-nginx \
+  svc/ingress-nginx-controller \
+  8080:80
+```
+
+In another terminal:
+
+```bash
+curl -H 'Host: hello.example.com' http://127.0.0.1:8080
+```
+
+Expected:
+
+```text
+<!DOCTYPE html>
+<html>
+...
+```
+
+The ingress-nginx documentation uses a similar `curl`-based verification to demonstrate that traffic reaches the controller.
+
+##### NGINX success criteria
+
+At this point:
+
+```text
+Pod                Running
+Service            LoadBalancer
+EXTERNAL-IP        assigned
+Ingress            created
+HTTP request       reaches nginx application
+```
+
+Only then continue to ExternalDNS/cert-manager integration.
+
+#### Verify cert-manager installation
+
+Tested on helm chart version 1.21.2
+
+##### Verify cert-manager CRDs
+
+```bash
+kubectl get crd | grep cert-manager.io
+```
+
+Expected resources include:
+
+```text
+certificaterequests.cert-manager.io
+certificates.cert-manager.io
+challenges.acme.cert-manager.io
+clusterissuers.cert-manager.io
+issuers.cert-manager.io
+orders.acme.cert-manager.io
+```
+
+Exact CRD names can vary with future releases, but the important resources should exist.
+
+##### Verify cert-manager Pods
+
+```bash
+kubectl get pods -n cert-manager
+```
+
+Expected:
+
+```text
+NAME                                       READY   STATUS    RESTARTS   AGE
+cert-manager-xxxxxxxxxx-xxxxx              1/1     Running   0          ...
+cert-manager-cainjector-xxxxxxxxxx-xxxxx   1/1     Running   0          ...
+cert-manager-webhook-xxxxxxxxxx-xxxxx      1/1     Running   0          ...
+```
+
+Hard check:
+
+```bash
+kubectl wait \
+  -n cert-manager \
+  --for=condition=ready pod \
+  --all \
+  --timeout=180s
+```
+
+Expected:
+
+```text
+pod/cert-manager-... condition met
+pod/cert-manager-cainjector-... condition met
+pod/cert-manager-webhook-... condition met
+```
+
+##### Verify cert-manager logs
+
+Controller:
+
+```bash
+kubectl logs \
+  -n cert-manager \
+  -l app.kubernetes.io/component=controller \
+  --tail=100
+```
+
+Webhook:
+
+```bash
+kubectl logs \
+  -n cert-manager \
+  -l app.kubernetes.io/component=webhook \
+  --tail=100
+```
+
+CA injector:
+
+```bash
+kubectl logs \
+  -n cert-manager \
+  -l app.kubernetes.io/component=cainjector \
+  --tail=100
+```
+
+Look for:
+
+```text
+ERROR
+FATAL
+panic
+connection refused
+```
+
+There should not be continuous errors.
+
+##### Verify cert-manager API/webhook functionality
+
+If `cmctl` is installed:
+
+```bash
+cmctl check api
+```
+
+Successful output should indicate that the cert-manager API is ready.
+
+If `cmctl` is not installed, Kubernetes-level verification can still be performed:
+
+```bash
+kubectl get pods -n cert-manager
+kubectl get validatingwebhookconfiguration | grep cert-manager
+kubectl get mutatingwebhookconfiguration | grep cert-manager
+```
+
+The cert-manager webhook must be Running and reachable before Certificate/Issuer processing can work.
+
+##### Let's Encrypt ClusterIssuer
+
+A `ClusterIssuer` is cluster-scoped and can be referenced by Ingress resources in different namespaces. cert-manager requires the referenced issuer to be in a Ready condition before it can issue certificates.
+
+For HTTP-01, NGINX must already be working and the hostname must resolve to the ingress controller's external address.
+
+##### Recommended: use Let's Encrypt staging first
+
+During installation/testing, use the Let's Encrypt staging endpoint first.
+
+This prevents accidental production rate-limit consumption.
+
+Example:
+
+```yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-staging
+spec:
+  acme:
+    email: <YOUR_EMAIL>
+    server: https://acme-staging-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-staging-account-key
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: nginx
+```
+
+Apply:
+
+```bash
+kubectl apply -f clusterissuer-staging.yaml
+```
+
+##### Verify ClusterIssuer
+
+```bash
+kubectl get clusterissuer
+```
+
+Expected:
+
+```text
+NAME                  READY   AGE
+letsencrypt-staging   True    ...
+```
+
+This is the important check:
+
+```text
+READY = True
+```
+
+Detailed verification:
+
+```bash
+kubectl describe clusterissuer letsencrypt-staging
+```
+
+Look for:
+
+```text
+Status:
+  Acme:
+    Last Registered Email: ...
+  Conditions:
+    Status: True
+    Type: Ready
+```
+
+A failed issuer will normally show a reason/message explaining the problem.
+
+##### Verify ClusterIssuer events
+
+```bash
+kubectl get events \
+  --all-namespaces \
+  --sort-by='.lastTimestamp' \
+  | grep -i letsencrypt
+```
+
+or:
+
+```bash
+kubectl describe clusterissuer letsencrypt-staging
+```
+
+Look for errors such as:
+
+```text
+Failed
+Error
+ACME
+connection refused
+DNS
+HTTP-01
+```
+
+##### Let's Encrypt production ClusterIssuer
+
+Once staging works, create the production issuer:
+
+```yaml
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-prod
+spec:
+  acme:
+    email: <YOUR_EMAIL>
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-prod-account-key
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: nginx
+```
+
+Apply:
+
+```bash
+kubectl apply -f clusterissuer-prod.yaml
+```
+
+Verify:
+
+```bash
+kubectl get clusterissuer letsencrypt-prod
+```
+
+Expected:
+
+```text
+NAME             READY   AGE
+letsencrypt-prod True    ...
+```
+
+#### Cert-manager End-to-end test
+
+Modify the Ingress to request a certificate:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: verification
+  namespace: verification
+  annotations:
+    external-dns.alpha.kubernetes.io/hostname: app.example.com
+    cert-manager.io/cluster-issuer: letsencrypt-staging
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - app.example.com
+      secretName: verification-tls
+  rules:
+    - host: app.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: hello
+                port:
+                  number: 80
+```
+
+cert-manager supports the `cert-manager.io/cluster-issuer` annotation for a `ClusterIssuer`, and the TLS secret is populated with the resulting certificate.
+
+Apply:
+
+```bash
+kubectl apply -f verification-ingress.yaml
+```
+
+##### Verify Certificate resource
+
+```bash
+kubectl get certificate -n verification
+```
+
+Expected:
+
+```text
+NAME              READY   SECRET             AGE
+verification-tls  True    verification-tls   ...
+```
+
+The most important field:
+
+```text
+READY = True
+```
+
+##### Verify Certificate details
+
+```bash
+kubectl describe certificate verification-tls -n verification
+```
+
+Look for:
+
+```text
+Status:
+  Conditions:
+    Type:    Ready
+    Status:  True
+```
+
+Also check:
+
+```bash
+kubectl get certificate verification-tls \
+  -n verification \
+  -o jsonpath='{.status.notAfter}'
+```
+
+This should return a certificate expiry timestamp.
+
+##### Verify ACME Order
+
+During issuance:
+
+```bash
+kubectl get orders -n verification
+```
+
+Expected after successful processing:
+
+```text
+NAME                       STATE     AGE
+verification-tls-xxxxx     valid     ...
+```
+
+The exact name is generated by cert-manager.
+
+If the order is stuck, inspect:
+
+```bash
+kubectl describe order <ORDER_NAME> -n verification
+```
+
+##### Verify ACME Challenge
+
+```bash
+kubectl get challenges -n verification
+```
+
+A successful challenge should eventually show:
+
+```text
+STATE = valid
+```
+
+Inspect it:
+
+```bash
+kubectl describe challenge <CHALLENGE_NAME> -n verification
+```
+
+For HTTP-01, verify that the temporary challenge Ingress/Pod can be reached externally.
+
+##### Verify cert-manager logs during issuance
+
+```bash
+kubectl logs \
+  -n cert-manager \
+  -l app.kubernetes.io/component=controller \
+  --since=10m
+```
+
+Search for the hostname:
+
+```bash
+kubectl logs \
+  -n cert-manager \
+  -l app.kubernetes.io/component=controller \
+  --since=10m \
+  | grep app.example.com
+```
+
+Successful processing should not contain a persistent failure for the Certificate/Order/Challenge.
+
+##### Verify the TLS Secret
+
+```bash
+kubectl get secret verification-tls -n verification
+```
+
+Expected:
+
+```text
+NAME              TYPE                DATA   AGE
+verification-tls  kubernetes.io/tls   2      ...
+```
+
+Verify the expected keys without displaying their contents:
+
+```bash
+kubectl get secret verification-tls \
+  -n verification \
+  -o jsonpath='{.type}{"\n"}'
+```
+
+Expected:
+
+```text
+kubernetes.io/tls
+```
+
+Verify that the keys exist:
+
+```bash
+kubectl get secret verification-tls \
+  -n verification \
+  -o jsonpath='{.data.tls\.crt}' | wc -c
+```
+
+and:
+
+```bash
+kubectl get secret verification-tls \
+  -n verification \
+  -o jsonpath='{.data.tls\.key}' | wc -c
+```
+
+Both should return a non-zero number.
+
+##### Final HTTPS verification
+
+Now test the complete stack:
+
+```bash
+curl -v https://app.example.com/
+```
+
+Successful output should include something similar to:
+
+```text
+* Connected to app.example.com
+* SSL connection using TLSv1.3
+* Server certificate:
+*  subject: ...
+*  issuer: ...
+< HTTP/2 200
+```
+
+The response body should contain the NGINX welcome page or your application's response.
+
+You can inspect only the certificate:
+
+```bash
+openssl s_client \
+  -connect app.example.com:443 \
+  -servername app.example.com \
+  </dev/null 2>/dev/null \
+  | openssl x509 -noout -issuer -subject -dates
+```
+
+Expected:
+
+```text
+issuer=...
+subject=CN = app.example.com
+notBefore=...
+notAfter=...
+```
+
+#### Recommended verification matrix
+
+| Component        | Installation check             | Functional check                 | Strongest proof                    |
+| ---------------- | ------------------------------ | -------------------------------- | ---------------------------------- |
+| NGINX Ingress    | Pod `Running`                  | `curl` through Ingress           | HTTP request reaches application   |
+| OVH LoadBalancer | Service `EXTERNAL-IP` assigned | Connect to IP/hostname           | HTTP traffic reaches NGINX         |
+| NFS              | Pod `Running`                  | PVC becomes `Bound`              | Pod can read/write mounted PVC     |
+| cert-manager     | Pods `Running`                 | Certificate becomes `Ready=True` | Valid TLS certificate in Secret    |
+| ClusterIssuer    | `READY=True`                   | ACME Order/Challenge succeeds    | Let's Encrypt certificate issued   |
+| ExternalDNS      | Pod `Running`                  | DNS record appears               | `dig` returns LoadBalancer IP      |
+| Complete stack   | All Pods healthy               | HTTPS request                    | DNS → LB → NGINX → app + valid TLS |
+
+#### Conclusion
 
 The integration of Let's Encrypt, NGINX, and Cert-Manager in a Kubernetes cluster provides a powerful and secure solution for managing TLS certificates at scale.
 By automating the certificate lifecycle, you can ensure that your applications are always protected by valid and up-to-date certificates while minimizing manual intervention and costs.
