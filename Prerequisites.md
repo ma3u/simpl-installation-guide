@@ -172,6 +172,11 @@ Setting key *resourcePreset* in values of every agent:
 - If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services
   - one external IP is required by ingress
   - two extra IP is required by agents (one for each TLS gateway)
+- **Publicly routable domain**: A publicly routable domain is required for the deployment. This domain is used to:
+  - create DNS records managed by [External DNS](#external-dns) (e.g. `*.{namespaceTag}.{domainSuffix}`)
+  - issue TLS certificates via [cert-manager](#certificates) using publicly trusted CAs (e.g. Let's Encrypt)
+  - define the `host` rules of all [nginx-ingress](#verify-ingress-nginx-installation) resources
+  The domain must be publicly resolvable so that external clients can reach the deployed services.
 
 ## Tools requirements
 
@@ -877,11 +882,29 @@ Supporting Self-signed CA is not supported by Simpl-Open because:
 - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
 - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
 
-##### Cluster Issuer
+#### Onboarding trust chain
+
+The **onboarding** trust chain is two levels:
+
+```text
+leaf (issued per agent)  →  OnBoardingCA (intermediate)  →  SimplCA (root)
+```
+
+Which CAs belong where:
+
+- **SimplCA** is the trust anchor (root). It must be present in the **trust store** of every relying party that validates issued certificates.
+- **OnBoardingCA** is the intermediate that signs the onboarding leaf certificates and is distributed to clients (via the chain / the AIA URL).
+- The **deployment issues** the leaf certificates (and manages OnBoardingCA) — operators do not issue these by hand.
+
+This onboarding PKI is **distinct** from the **ingress / application TLS** handled by Let's Encrypt + cert-manager described below, which is a separate, publicly-trusted certificate system.
+
+> **Prerequisite:** the **init containers of gateway/proxy components block until their certificate is issued**. Certificate readiness is therefore a hard prerequisite for those pods to start. A gateway/proxy pod stuck in an initContainer is usually a missing/unready certificate (see the agent deployment / troubleshooting guidance).
+
+#### Cluster Issuer
 
 Issuers, and ClusterIssuers, are Kubernetes resources that represent certificate authorities (CAs) that are able to generate signed certificates by honoring certificate signing requests. All cert-manager certificates require a referenced issuer that is in a ready condition to attempt to honor the request. In relation with cert-manger it's a configuration that tells cert-manager which CA to use and how to prove domain ownership. Cluster issuer should be installed as the first prerequisite before Let's Encrypt, Nginx and Cert-manager is deployed.
 
-##### Let's Encrypt
+#### Let's Encrypt
 
 Let's Encrypt is a free, automated, and open Certificate Authority (CA) that aims to create a more secure and privacy-respecting web by encouraging the adoption of HTTPS. Let's Encrypt provides X.509 certificates for TLS encryption via an automated domain validation process.
 
@@ -903,7 +926,7 @@ NGINX is a popular open-source web server and reverse proxy that can also functi
 3. Can act as a reverse proxy, enabling additional functionality like SSL termination and caching.
 4. Flexible configuration options to meet various use cases.
 
-##### Cert-Manager
+#### Cert-Manager
 
 Cert-Manager is an open-source project that automates the management of TLS certificates for Kubernetes applications using Let's Encrypt as its Certificate Authority. It works seamlessly with Ingress resources, ensuring your applications are always protected by valid and up-to-date certificates.
 
