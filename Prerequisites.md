@@ -172,6 +172,7 @@ Setting key *resourcePreset* in values of every agent:
 - If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services
   - one external IP is required by ingress
   - two extra IP is required by agents (one for each TLS gateway)
+  - any public certificate issuer compatible with cert-manager.
 - **Publicly routable domain**: A publicly routable domain is required for the deployment. This domain is used to:
   - create DNS records managed by [External DNS](#external-dns) (e.g. `*.{namespaceTag}.{domainSuffix}`)
   - issue TLS certificates via [cert-manager](#certificates) using publicly trusted CAs (e.g. Let's Encrypt)
@@ -875,9 +876,9 @@ The upstream NFS project itself recommends testing the provisioner through a PVC
 
 #### Introduction
 
-The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your applications by providing secure, automated, and scalable TLS/SSL certificates.
+The below section explores the integration of three essential components in a Kubernetes (k8s) cluster: Let's Encrypt, NGINX, and Cert-Manager. These tools contribute significantly to the security and functionality of your exposed applications by providing secure, automated, and scalable TLS/SSL certificates.
 
-Supporting Self-signed CA is not supported by Simpl-Open because:
+Self-signed CAs are currently supported by the monitoring service only for communication between applications within the cluster, for the following reasons:
 
 - Some are using global container CA bundle in /etc/ssl/pki but we have multiple images that behave differently in this regard
 - Some are using CACERT from within the JDK/JRE used, they have to be identified and managed to inject and trust the custom CA
@@ -1097,6 +1098,17 @@ metadata:
     cert-manager.io/cluster-issuer: example-prod-dns #Name of the cluster issuer
 ...
 ```
+
+##### Currently deployed cluster issuers in SIMPL OVH clusters
+
+These issuers are currently available to use:
+
+| ClusterIssuer | Recommended use | Explanation |
+|---|---|---|
+| `dev-actalis-http` | **Primary issuer for Ingresses and services (Actalis)** | Recommended as the default ClusterIssuer for issuing certificates for standard hostnames across Ingresses and services. Uses HTTP-01 validation, which requires the relevant hostname to be publicly reachable for challenge validation. |
+| `dev-prod-dns` | **Production wildcard certificates (Let's Encrypt)** | Use DNS-01 validation to issue wildcard certificates (e.g., `*.example.com`) for production. DNS-01 supports wildcard certificates and does not require the application endpoint to be publicly reachable for HTTP-01 validation. |
+| `dev-staging-dns` | **Testing with DNS-01 (Let's Encrypt)** | Use for testing certificate issuance and DNS validation in non-production environments. Certificates from a staging CA are generally not trusted by browsers and should not be used for public HTTPS. |
+| `dev-staging-http` | **Testing with HTTP-01 (Let's Encrypt)** | Use for testing certificate issuance and HTTP-01 challenge configuration in non-production environments. Certificates from a staging CA are generally not trusted by browsers and should not be used for public HTTPS. |
 
 #### Verify Ingress-nginx installation
 
@@ -1463,7 +1475,7 @@ The cert-manager webhook must be Running and reachable before Certificate/Issuer
 
 ##### Let's Encrypt ClusterIssuer
 
-A `ClusterIssuer` is cluster-scoped and can be referenced by Ingress resources in different namespaces. cert-manager requires the referenced issuer to be in a Ready condition before it can issue certificates.
+A `ClusterIssuer` is cluster-scoped and can be referenced by Ingress resources in different namespaces. cert-manager requires the referenced issuer to be in a Ready condition before it can issue certificates. Be aware that for Let's encrypt publicly routable domain is required.
 
 For HTTP-01, NGINX must already be working and the hostname must resolve to the ingress controller's external address.
 
