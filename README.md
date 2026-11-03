@@ -16,7 +16,7 @@
 | Document Author: | Sovereign-X                          |
 | Doc. Version:    | 4.1                                  |
 | Sensitivity:     | Limited                              |
-| Date:            | 31 Jul 2026                          |
+| Date:            | 5 Nov 2026                           |
 
 ## Document Approver(s) and Reviewer(s)
 
@@ -38,20 +38,20 @@ To request a change to this document, contact the Document Author or Owner.
 
 Changes to this document are summarized in the following table in reverse chronological order (latest version first).
 
-| Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                       |
-|----------|-------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 4.1      | 26 Oct 2026  | Sovereign-X | Updated components version.                                                                                                                                                                        |
-| 4.0      | 7 Jul 2026  | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                    |
-| 3.1      | 24 Apr 2026 | Sovereign-X | Updated architecture and components version                                                                                                                                                        |
-| 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                             |
-| 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                              |
-| 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                   |
-| 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                        |
-| 2.0      | 12 Jun 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                       |
-| 1.3      | 06 May 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
-| 1.1      | 10 Feb 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                              |
-| 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section. |
-| 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                             |
+| Revision | Date        | Created by  | Short Description of Changes                                                                                                                                                                        |
+|----------|-------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 4.1      | 5 Nov 2026  | Sovereign-X | Updated components version.                                                                                                                                                                         |
+| 4.0      | 7 Jul 2026  | Sovereign-X | Updated components version and add individual component installation. Documentation bug fixing.                                                                                                     |
+| 3.1      | 24 Apr 2026 | Sovereign-X | Updated architecture and components version                                                                                                                                                         |
+| 3.0      | 19 Dec 2025 | Sovereign-X | Updated architecture and components version. Documentation bug fixing.                                                                                                                              |
+| 2.4      | 14 Nov 2025 | Sovereign-X | Updated components version and refactoring the guide.                                                                                                                                               |
+| 2.3      | 10 Oct 2025 | Sovereign-X | Updated architecture, components version and moved some chapters to User Manual.                                                                                                                    |
+| 2.1      | 17 Jul 2025 | Sovereign-X | Updated components version.                                                                                                                                                                         |
+| 2.0      | 12 Jun 2025 | Sovereign-X | Updated architecture and components version.                                                                                                                                                        |
+| 1.3      | 06 May 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                               |
+| 1.1      | 10 Feb 2025 | Sovereign-X | Added generated pdf files. Updated links to newest documents version.                                                                                                                               |
+| 1.0      | 20 Jan 2025 | Sovereign-X | Update of prerequisites. Added installation overview and installation details. Added document for manual testing and link to automated tests for onboarding. Version changes list and faq section.  |
+| 0.1      | 28 Jun 2024 | Sovereign-X | SfR M6 first iteration                                                                                                                                                                              |
 
 <!-- TOC -->
 * [Installation Guide](#installation-guide)
