@@ -3,7 +3,7 @@
 | ![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg) | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
 |------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
 
-| D1.6.1 Simpl-Open Installation Guide |
+| D1.6.5 Simpl-Open Installation Guide |
 |--------------------------------------|
 | _SC1_                                |
 
@@ -11,7 +11,7 @@
 
 | Settings         | Value                                |
 |------------------|--------------------------------------|
-| Document Title:  | D1.6.1 Simpl-Open Installation Guide |
+| Document Title:  | D1.6.5 Simpl-Open Installation Guide |
 | Project Title:   | SC1                                  |
 | Document Author: | Sovereign-X                          |
 | Doc. Version:    | 4.1                                  |
