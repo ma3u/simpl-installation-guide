@@ -129,7 +129,7 @@ The optional component are used for development purposes only. The list of optio
 - PgAdmin - UI for Postgres
 - MailPit - mock SMTP server with UI
 
-These components can be enabled/disabled by values in Common Components agent - [manifest example](https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/common-components-chart/-/blob/main/documents/deployment-guide/ARGOCD_DEPLOYMENT.md?ref_type=heads#example-argocd-application-manifest)
+These components can be enabled/disabled by values in Common Components agent - [manifest example](https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/common-components-chart/-/blob/v4.1.0/documents/deployment-guide/ARGOCD_DEPLOYMENT.md?ref_type=tags#example-argocd-application-manifest-with-values-that-must-be-replaced)
 
 The exact part:
 
