@@ -81,7 +81,7 @@ Changes to this document are summarized in the following table in reverse chrono
 
 ## Architecture overview Simpl-Open product
 
-[Architecture overwiew](<https://code.europa.eu/simpl/simpl-open/foundations/architecture/-/blob/main/README.md?ref_type=heads>)
+[Architecture overview](<https://code.europa.eu/simpl/simpl-open/foundations/architecture/-/blob/main/README.md?ref_type=heads>)
 
 ## Actors Simpl-Open product
 
