@@ -73,10 +73,12 @@ Below are presented the hardware requirements for two different usage scenario:
 
 #### Experimental environment
 
-The requirements presented in this section only considers idle resources without any load on them (which should be sufficient for a single person doing manual experiments).
+The requirements presented in this section only consider idle resources without any load on them. This should be sufficient for a single person doing manual experiments.
+
+**Note:** an experimental environment is not a development environment. It is meant for evaluating and exploring the platform, not for continuous development. It does not account for concurrent users, CI/CD pipelines, automated test runs, or sustained workloads. Teams planning to develop on the platform should size their environment well beyond these figures.
 
 All components should be deployed as single instance (without replicas, HA, performance).
-In all the following steps with will required value file for the deployment the variable "resourcePreset" will have to be set to low.  
+In all the following steps with will required value file for the deployment the variable "resourcePreset" will have to be set to **low**.
 
 Storage figures are highly dependent on Elastic configuration: the above figure is given for a retention limit configured to 10 GB. All the rest only requires 1 GB.
 
