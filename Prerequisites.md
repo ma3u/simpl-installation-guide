@@ -179,6 +179,11 @@ Setting key *resourcePreset* in values of every agent:
 - If the cluster "Vanilla" Kubernetes is self-hosted, you need to install and configure a load balancer services
   - one external IP is required by ingress
   - two extra IP is required by agents (one for each TLS gateway)
+- **Publicly routable domain**: A publicly routable domain is required for the deployment. This domain is used to:
+  - create DNS records managed by [External DNS](#external-dns) (e.g. `*.{namespaceTag}.{domainSuffix}`)
+  - issue TLS certificates via [cert-manager](#certificates) using publicly trusted CAs (e.g. Let's Encrypt)
+  - define the `host` rules of all [nginx-ingress](#verify-ingress-nginx-installation) resources
+    The domain must be publicly resolvable so that external clients can reach the deployed services.
 
 ## Tools requirements
 
