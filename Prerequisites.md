@@ -12,15 +12,22 @@
     - [Recommended installation order](#recommended-installation-order)
   - [Tools administration](#tools-administration)
     - [External DNS](#external-dns)
+      - [Purpose of External DNS](#purpose-of-external-dns)
       - [Installation of External DNS](#installation-of-external-dns)
     - [NFS Server for provisioning RWX PVs](#nfs-server-for-provisioning-rwx-pvs)
-      - [Purpose](#purpose)
-      - [Installation of NFS Server Server](#installation-of-nfs-server)
+      - [Purpose of NFS Server](#purpose-of-nfs-server)
+      - [Installation of NFS Server](#installation-of-nfs-server)
       - [Usage](#usage)
     - [Certificates](#certificates)
       - [Introduction](#introduction)
+      - [Cluster Issuer](#cluster-issuer)
+      - [Let's Encrypt](#lets-encrypt)
+      - [NGINX](#nginx)
+      - [Cert-Manager](#cert-manager)
       - [Integration in Kubernetes Cluster](#integration-in-kubernetes-cluster)
       - [Deployment](#deployment)
+      - [Let's encrypt http and dns-01](#lets-encrypt-http-and-dns-01)
+      - [Conclusion](#conclusion)
 <!-- /TOC -->
 
 ## Skills requirements
@@ -182,7 +189,7 @@ Setting key *resourcePreset* in values of every agent:
 - **Publicly routable domain**: A publicly routable domain is required for the deployment. This domain is used to:
   - create DNS records managed by [External DNS](#external-dns) (e.g. `*.{namespaceTag}.{domainSuffix}`)
   - issue TLS certificates via [cert-manager](#certificates) using publicly trusted CAs (e.g. Let's Encrypt)
-  - define the `host` rules of all [nginx-ingress](#verify-ingress-nginx-installation) resources
+  - define the `host` rules of all nginx-ingress ingresses resources.
     The domain must be publicly resolvable so that external clients can reach the deployed services.
 
 ## Tools requirements
@@ -219,15 +226,15 @@ Additional configuration details for some components are described later in this
 
 | Tool | Version | Type | Description | Official page |
 | --- | :---: | :---: | --- | --- |
-| Git | 2.47.x or higher | Optional | Version control system for tracking and managing changes to agents | [Official Git documentation](https://git-scm.com) |
+| Git | 2.50.x or higher | Optional | Version control system for tracking and managing changes to agents | [Official Git documentation](https://git-scm.com) |
 | Helm | 3.14.x or higher | Optional | Package Manager for Kubernetes | [Official Helm documentation](https://helm.sh) |
 | Kubernetes Cluster | 1.33.x or newer | Mandatory | Kubernetes cluster provided via OVH. Other versions may work; tested with 1.33.x. | [Official kubernetes documentation](https://kubernetes.io/docs/concepts/overview) |
 | Load Balancer | Provider dependent | Mandatory | K8S Component that distributes incoming requests. | [Official kubernetes documentation](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer) |
-| Argo CD | 3.2.x or newer | Mandatory | GitOps continuous delivery (App-of-Apps pattern). Image: `quay.io/argoproj/argocd:v3.2.1` | [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable) |
-| nginx-ingress | 1.13.x or newer | Mandatory | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. Recommend setting up custom error page. Image: `registry.k8s.io/ingress-nginx/controller:v1.13.7` | [Official nginx documentation](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start) |
-| cert-manager | 1.19.x or newer | Mandatory | Tool that automates HTTPS certificates inside Kubernetes cluster. It keeps certificates renewed and it integrates directly with ingress-nginx. Image: `quay.io/jetstack/cert-manager-controller:v1.19.1` | [Official cert-manager documentation](https://cert-manager.io/docs) |
+| Argo CD | 3.6.x or newer | Mandatory | GitOps continuous delivery (App-of-Apps pattern). Image: `quay.io/argoproj/argocd:v3.6.1` | [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable) |
+| nginx-ingress | 1.15.x or newer | Mandatory | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. Recommend setting up custom error page. Image: `registry.k8s.io/ingress-nginx/controller:v1.15.1` | [Official nginx documentation](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start) |
+| cert-manager | 1.21.x or newer | Mandatory | Tool that automates HTTPS certificates inside Kubernetes cluster. It keeps certificates renewed and it integrates directly with ingress-nginx. Image: `quay.io/jetstack/cert-manager-controller:v1.21.1` | [Official cert-manager documentation](https://cert-manager.io/docs) |
 | nfs-provisioner | 4.0.x or newer | Mandatory | Backend for *Read/Write many* volumes. Other version *might* work but tests were performed using 4.0.x version. Image used: `registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8` | [Official nfs-provisioner documentation](https://github.com/kubernetes-sigs/nfs-ganesha-server-and-external-provisioner/tree/HEAD/charts/nfs-server-provisioner#nfs-server-provisioner) |
-| external-dns | 0.19.1 or newer | Optional | Used for automated DNS entry/subdomain creation and deletion via OVH API. This domain will be used to address all services and ingresses of the agent. Example pattern: `*.{namespaceTag}.{domainSuffix}`. Image: `registry.k8s.io/external-dns/external-dns:0.19.1` | [Official external-dns documentation](https://kubernetes-sigs.github.io/external-dns/latest) |
+| external-dns | 0.22.0 or newer | Optional | Used for automated DNS entry/subdomain creation and deletion via OVH API. This domain will be used to address all services and ingresses of the agent. Example pattern: `*.{namespaceTag}.{domainSuffix}`. Image: `registry.k8s.io/external-dns/external-dns:0.22.0` | [Official external-dns documentation](https://kubernetes-sigs.github.io/external-dns/latest) |
 
 ## Tools administration
 
@@ -241,7 +248,7 @@ Additional configuration details for some components are described later in this
 
 ### External DNS
 
-#### Purpose
+#### Purpose of External DNS
 
 External DNS makes Kubernetes resources discoverable via public DNS server. it retrieves a list of resources (Services, Ingresses, etc.) from the Kubernetes API to determine a desired list of DNS records, and configures the DNS providers accordingly.
 
@@ -251,7 +258,7 @@ While we recommend strongly to use external-dns to manage your DNS entries using
 
 #### Installation of External DNS
 
-**Current version is 0.15.0.**
+**Current version is 0.22.0.**
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
    A new "OVH Application" has beel created with the name **"external-dns-new"**
@@ -285,6 +292,8 @@ Two types of synchronization are supported:
 The tools are configured with the default (upsert-only) but can be easily modified via an Helm upgrade specifying (–set policy=sync) or directly editing the deployment.
 
 ### NFS Server for provisioning RWX PVs
+
+#### Purpose of NFS Server
 
 By default, the K8s clusters offer the possibility to provision block storage (RWO) Persistent Volumes using the pre-defined storage classes based on CSI Cynder provisioner (the driver used by OpenStack on which OVH cloud is based).
 The cloud provider offers a file sharing (NFS) service but is too expensive and probably overkill for the present needs.
@@ -384,7 +393,7 @@ Benefits:
 3. Support for the secure protocols TLS 1.2 and TLS 1.3.
 4. Encourages a more secure web by promoting the use of HTTPS.
 
-### NGINX
+#### NGINX
 
 NGINX is a popular open-source web server and reverse proxy that can also function as a load balancer, HTTP cache, and media server. In this context, it serves as an ingress controller for our k8s cluster, handling incoming traffic to our applications.
 
@@ -395,7 +404,7 @@ Benefits:
 3. Can act as a reverse proxy, enabling additional functionality like SSL termination and caching.
 4. Flexible configuration options to meet various use cases.
 
-### Cert-Manager
+#### Cert-Manager
 
 Cert-Manager is an open-source project that automates the management of TLS certificates for Kubernetes applications using Let's Encrypt as its Certificate Authority. It works seamlessly with Ingress resources, ensuring your applications are always protected by valid and up-to-date certificates.
 
