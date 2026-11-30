@@ -1,0 +1,62 @@
+# Simpl-Open Common Components 4.1.1 – local (kind) values
+# Apply with: kubectl apply -f 10-common.yaml   (or paste into Argo CD > NEW APP > EDIT AS YAML)
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: common-deployer
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://code.europa.eu/api/v4/projects/2270/packages/helm/stable
+    chart: common_components
+    targetRevision: 4.1.1
+    helm:
+      values: |
+        values:
+          branch: v4.1.1
+        resourcePreset: low                       # no CPU/memory requests
+        agentList:                                # namespaces without "-"
+          authorities: [authority]
+          consumers:   [consumer]
+          providers:   [provider]
+        project: default
+        namespaceTag: common
+        domainSuffix: simpl.test            # see 09-coredns.yaml
+        argocd:
+          appname: common
+          namespace: argocd
+        cluster:
+          address: https://kubernetes.default.svc
+          namespace: common
+          issuer: simpl-ca                        # local CA (02-local-ca.yaml)
+          internalIssuer: selfsigned
+          kubeStateHost: kube-state-metrics.kube-system.svc.cluster.local:8080
+        secrets:
+          role: simpl-role                        # MUST be <secretEngine>-role (openbao-config creates exactly that)
+          secretEngine: simpl                     # OpenBao KV engine, created by the chart
+        kafka:
+          ha: false
+          topic:
+            autocreate: true
+        pg_cluster:
+          ha: false
+        openbao:
+          ha: false
+        monitoring:
+          enabled: false                          # ELK needs ~6 GB more memory
+        mailpit:
+          enabled: true
+        redpanda:
+          enabled: true
+        pg_admin:
+          enabled: false
+        notification:
+          mail:
+            smtpHost: mailpit.common.svc.cluster.local
+            smtpUser: simpl
+            defaultReceiver: admin@simpl.local
+            healthCheck: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: common

@@ -1,0 +1,103 @@
+# Make every Simpl pod trust the local CA, without changing any Simpl chart.
+# 1. trust-manager builds a bundle (public CAs + local CA) as PEM and JKS in each listed
+#    namespace (selected by name: Argo CD strips custom labels from the
+#    namespaces the Simpl charts manage).
+# 2. A native Kubernetes MutatingAdmissionPolicy (GA since 1.36) mounts it into
+#    every container and init container there and points Java, OpenSSL, Node and Python at it.
+# 3. JAVA_TOOL_OPTIONS also carries memory settings for every JVM (lab sizing, see
+#    15-memory-tuning.yaml): capped metaspace and code cache, C1-only JIT, small thread
+#    stacks, and 2 visible CPUs so GC/compiler/Netty thread pools stay small.
+#    Neo4j (with its plugins) gets 512m metaspace; 256m ends in OutOfMemoryError: Metaspace. The heap keeps
+#    the JVM default (25 % of the container limit); 50 % caused OOM kills with the OTel agent.
+#    No GC is forced: images that pick their own GC on the command line would fail to start.
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: simpl-trust
+spec:
+  sources:
+    - useDefaultCAs: true
+    - secret:
+        name: simpl-root-ca
+        key: ca.crt
+    - secret:                       # only needed behind TLS-inspecting proxies (e.g. corporate SASE)
+        name: corporate-ca
+        key: ca.crt
+  target:
+    configMap:
+      key: ca-bundle.crt
+    additionalFormats:
+      jks:
+        key: truststore.jks        # password: changeit (trust-manager default)
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name   # built-in label; Argo CD can't strip it
+          operator: In
+          values: [argocd, common, common-vswh, authority, provider, consumer]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-inject-local-ca
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{
+            spec: Object.spec{
+              volumes: [Object.spec.volumes{
+                name: "simpl-trust",
+                configMap: Object.spec.volumes.configMap{name: "simpl-trust"}
+              }],
+              containers: object.spec.containers.map(c, Object.spec.containers{
+                name: c.name,
+                volumeMounts: [Object.spec.containers.volumeMounts{
+                  name: "simpl-trust", mountPath: "/etc/simpl-trust", readOnly: true
+                }],
+                env: [
+                  Object.spec.containers.env{name: "JAVA_TOOL_OPTIONS",
+                    value: "-Djavax.net.ssl.trustStore=/etc/simpl-trust/truststore.jks -Djavax.net.ssl.trustStorePassword=changeit -XX:MaxMetaspaceSize=" + (c.image.contains("neo4j") ? "512m" : "256m") + " -XX:ReservedCodeCacheSize=96m -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -Xss512k"},
+                  Object.spec.containers.env{name: "SSL_CERT_FILE", value: "/etc/simpl-trust/ca-bundle.crt"},
+                  Object.spec.containers.env{name: "NODE_EXTRA_CA_CERTS", value: "/etc/simpl-trust/ca-bundle.crt"},
+                  Object.spec.containers.env{name: "REQUESTS_CA_BUNDLE", value: "/etc/simpl-trust/ca-bundle.crt"},
+                  Object.spec.containers.env{name: "VAULT_CACERT", value: "/etc/simpl-trust/ca-bundle.crt"}
+                ]
+              }),
+              initContainers: (has(object.spec.initContainers) ? object.spec.initContainers : []).map(c, Object.spec.initContainers{
+                name: c.name,
+                volumeMounts: [Object.spec.initContainers.volumeMounts{
+                  name: "simpl-trust", mountPath: "/etc/simpl-trust", readOnly: true
+                }],
+                env: [
+                  Object.spec.initContainers.env{name: "JAVA_TOOL_OPTIONS",
+                    value: "-Djavax.net.ssl.trustStore=/etc/simpl-trust/truststore.jks -Djavax.net.ssl.trustStorePassword=changeit -XX:MaxMetaspaceSize=" + (c.image.contains("neo4j") ? "512m" : "256m") + " -XX:ReservedCodeCacheSize=96m -XX:TieredStopAtLevel=1 -XX:ActiveProcessorCount=2 -Xss512k"},
+                  Object.spec.initContainers.env{name: "SSL_CERT_FILE", value: "/etc/simpl-trust/ca-bundle.crt"},
+                  Object.spec.initContainers.env{name: "NODE_EXTRA_CA_CERTS", value: "/etc/simpl-trust/ca-bundle.crt"},
+                  Object.spec.initContainers.env{name: "REQUESTS_CA_BUNDLE", value: "/etc/simpl-trust/ca-bundle.crt"},
+                  Object.spec.initContainers.env{name: "VAULT_CACERT", value: "/etc/simpl-trust/ca-bundle.crt"}
+                ]
+              })
+            }
+          }
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-inject-local-ca
+spec:
+  policyName: simpl-inject-local-ca
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name   # built-in label; Argo CD can't strip it
+          operator: In
+          values: [argocd, common, common-vswh, authority, provider, consumer]

@@ -1,0 +1,44 @@
+# Simpl-Open Governance Authority 4.1.3 – local (kind) values
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: authority-deployer
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://code.europa.eu/api/v4/projects/2272/packages/helm/stable
+    chart: authority
+    targetRevision: 4.1.3
+    helm:
+      values: |
+        values:
+          branch: v4.1.3
+        project: default
+        namespaceTag:
+          authority: authority
+          common: common
+        domainSuffix: simpl.test
+        resourcePreset: low
+        argocd:
+          appname: authority
+          namespace: argocd
+        cluster:
+          address: https://kubernetes.default.svc
+          namespace: authority
+          commonToolsNamespace: common
+          issuer: simpl-ca
+        secrets:
+          role: simpl-role                 # MUST be <secretEngine>-role
+          secretEngine: simpl
+        authority_monitoring:
+          enabled: false                 # needs the ELK stack, disabled in Common
+        authority_iaa:
+          extraValues:
+            eidas:
+              enabled: false             # external eIDAS demo node not reachable/needed locally
+            development:
+              enableAutomaticInitialization: true   # replaces the 6 manual HTTP calls
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: authority

@@ -1,0 +1,41 @@
+# Local certificate authority for a Simpl-Open install without a public domain.
+# 1. "selfsigned"   – bootstrap issuer, also used as Simpl's internalIssuer
+# 2. simpl-root-ca  – a CA certificate signed by it, limited to *.simpl.test (cert-manager namespace)
+# 3. "simpl-ca"     – ClusterIssuer that signs every ingress certificate (Simpl's "issuer")
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: simpl-root-ca
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: Simpl-Open Local Root CA (simpl.test only)
+  secretName: simpl-root-ca
+  # The CA may only vouch for *.simpl.test. Trusting it on your Mac can't be
+  # misused for any other site, even though its key lives in the cluster.
+  nameConstraints:
+    critical: true
+    permitted:
+      dnsDomains: [simpl.test]
+  duration: 87600h # 10 years
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: selfsigned
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: simpl-ca
+spec:
+  ca:
+    secretName: simpl-root-ca

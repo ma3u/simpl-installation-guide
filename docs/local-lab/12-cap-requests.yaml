@@ -1,0 +1,43 @@
+# LAB ONLY: lower big memory *requests* (scheduling reservations) in the Simpl namespaces.
+# Several Simpl charts reserve 2 Gi per pod even with resourcePreset: low (Kafka, the
+# Gaia-X/EDC catalogue, schema and vocabulary managers). On a 16 GB laptop node the
+# scheduler then refuses pods although most memory is unused. Limits are not changed,
+# so pods can still use what they need.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-cap-memory-requests
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          object.spec.containers.filter(c,
+              has(c.resources) && has(c.resources.requests) && 'memory' in c.resources.requests &&
+              quantity(c.resources.requests['memory']).isGreaterThan(quantity('256Mi')))
+            .map(c, JSONPatch{
+              op: "replace",
+              path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/requests/memory",
+              value: "256Mi"
+            })
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-cap-memory-requests
+spec:
+  policyName: simpl-cap-memory-requests
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [common, authority, provider, consumer]
