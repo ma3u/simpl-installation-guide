@@ -8,7 +8,7 @@
 > | [Multi-cloud: STACKIT](./docs/multi-cloud-stackit.md) | every prerequisite mapped to STACKIT (German sovereign cloud) |
 > | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 37 findings, test levels, measurements, tested versions |
 > | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
-> | Proposed changes as diffs | [guide and fixes](https://github.com/ma3u/simpl-installation-guide/compare/upstream...docs/single-path-guide-and-install-fixes) · [security scanning](https://github.com/ma3u/simpl-installation-guide/compare/upstream...ci/image-vulnerability-scanning) |
+> | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) |
 
 # Installation Guide
 
