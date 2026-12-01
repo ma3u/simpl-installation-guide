@@ -58,6 +58,12 @@ k apply -f 04-namespaces.yaml
 k apply -f 03-trust.yaml
 k apply -f 12-cap-requests.yaml        # lab only: 2 Gi requests -> 256 Mi so 4 agents fit one node
 k apply -f 13-relax-probes.yaml         # lab only: slow emulated JVMs get ~10 min before liveness restarts
+k apply -f 20-single-node-affinity.yaml   # lab only: OpenBao injector replicas may share the single node
+k apply -f 15-memory-tuning.yaml        # lab only: limits/heap for the big JVMs (Kafka, EJBCA, Keycloak, Neo4j)
+k apply -f 23-postgres-failsafe.yaml    # lab only: Patroni failsafe mode, so a slow API server doesn't restart Postgres
+k apply -f 24-fix-kubectl-job-role.yaml # chart bug: ClusterRole name the Consumer secret-sync hook is bound to
+keycloak-optimized/build.sh             # pre-built Keycloak image (start --optimized) ...
+k apply -f 18-keycloak-optimized.yaml   # ... and the policy that switches the IAA Keycloaks to it
 
 echo "== RWX storage class 'nfs' (single node: in-cluster NFS server, as in the official guide)"
 ./05-storage.sh
@@ -81,7 +87,7 @@ k label namespace argocd simpl-trust=enabled --overwrite   # Argo CD also needs 
 h upgrade --install argocd argo/argo-cd -n argocd --wait --timeout 20m -f 07-argocd-values.yaml
 k apply -f 08-argocd-ingress.yaml
 
-echo "== DNS for *.127.0.0.1.nip.io inside the cluster + localhost:443 -> ingress"
+echo "== DNS for *.simpl.test: inside the cluster (CoreDNS), on the Mac (simpl-dns), localhost:443 -> ingress"
 sed "s/192\.168\.97\.200/${PREFIX}.200/" 09-coredns.yaml | k apply -f -   # ingress IP of this kind network
 k -n kube-system get deploy coredns -o jsonpath='{.spec.template.spec.volumes[0].configMap.items}' | grep -q simpl-hosts || \
   k -n kube-system patch deploy coredns --type json \
@@ -89,5 +95,13 @@ k -n kube-system get deploy coredns -o jsonpath='{.spec.template.spec.volumes[0]
 docker rm -f simpl-ingress-443 >/dev/null 2>&1 || true
 docker run -d --name simpl-ingress-443 --restart unless-stopped --network kind -p 127.0.0.1:443:443 \
   alpine/socat tcp-listen:443,fork,reuseaddr "tcp-connect:${PREFIX}.200:443" >/dev/null
+# Answers *.simpl.test with 127.0.0.1 for the Mac (macOS asks it via /etc/resolver/simpl.test, see below)
+docker rm -f simpl-dns >/dev/null 2>&1 || true
+docker run -d --name simpl-dns --restart unless-stopped -p 127.0.0.1:15353:53/udp -p 127.0.0.1:15353:53/tcp \
+  -v "$PWD/dns:/etc/coredns:ro" coredns/coredns:1.12.4 -conf /etc/coredns/Corefile >/dev/null
+[ -f /etc/resolver/simpl.test ] || echo "!! once: sudo mkdir -p /etc/resolver && printf 'nameserver 127.0.0.1\\nport 15353\\n' | sudo tee /etc/resolver/simpl.test"
+k -n cert-manager get secret simpl-root-ca -o jsonpath='{.data.ca\.crt}' | base64 -d > simpl-root-ca.crt
+echo "!! once, to trust the local CA (name-constrained to simpl.test):"
+echo "   security add-trusted-cert -r trustRoot -p ssl -k ~/Library/Keychains/login.keychain-db $PWD/simpl-root-ca.crt"
 
-echo "Done. Argo CD: https://argocd.127.0.0.1.nip.io  (admin password: kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath={.data.password} | base64 -d)"
+echo "Done. Argo CD: https://argocd.simpl.test  (admin password: kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath={.data.password} | base64 -d)"

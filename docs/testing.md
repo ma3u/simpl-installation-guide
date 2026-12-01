@@ -1,0 +1,45 @@
+# Testing the local Simpl-Open lab
+
+How to check that the installation works, from "pods are up" to "data moved from Provider to Consumer". Levels 1–3 pass today (1 Dec 2026). Level 4 needs the paused data-exchange services back (`docs/local-lab/22-pause-data-services.sh resume`).
+
+| Level | What it proves | How | Status |
+|---|---|---|---|
+| 1. Platform | Pods ready, DNS, trusted TLS, every endpoint answers | `docs/local-lab/check-endpoints.sh` | ✅ |
+| 2. Identity (tier 1) | Keycloak logins, gateway JWT checks, onboarding APIs | `docs/local-lab/50-onboard.sh all` (idempotent; reruns as a check) | ✅ |
+| 3. Trust (tier 2, mTLS) | Credentials installed, participants reach each other | echo + ping, see below | ✅ Provider↔Consumer, Provider→Authority |
+| 4. Data exchange | Publish an offer → find it → contract → transfer | official PSO Postman flows, see below | ⏸ services paused |
+
+## Level 3: echo and ping
+
+As `a.w` (realm `participant`) on `https://participant.be.<provider|consumer>.simpl.test`:
+
+- `GET /authApi/tier1/v2/echo` → `connectionStatus: CONNECTED`, own participant ID and identity attributes
+- `GET /authApi/tier1/v2/ping?fqdn=tls.participant.consumer.simpl.test` → the other participant's ID and identity attributes
+
+The same check is the **Echo** page in `https://participant.fe.<agent>.simpl.test/participant-utility`.
+
+## Level 4: official data-exchange flows (PSO Postman collection)
+
+Source: [simpl/pso/pso-test/pso-testing-postman-collection](https://code.europa.eu/simpl/pso/pso-test/pso-testing-postman-collection) (the Simpl test team's collection, public). Copies in [pso-postman/](https://code.europa.eu/simpl/pso/pso-test/pso-testing-postman-collection).
+
+1. **Data-Provider-SD-Publication-Flow**: GA schema (`/fc/schemas`, as `ga.manager`) → Provider user → access and usage policies (`/sdtooling-api/v1/policies/…`) → publish a self-description (`/sdtooling-api/v1/selfDescriptions/publications`).
+2. **Consumer-Search-And-Consume-Flow**: Consumer user with `SD_CONSUMER`/`DATA_SEARCHER` → search (`/xfsc-advsearch-be/v1/selfDescriptions`) → catalogue assets (`/contract-consumption/v1/connectorCatalog/assets`) → contract negotiation until `FINALIZED` → transfer until `FINALIZED`.
+
+Local values: `dp_base_url=https://participant.be.provider.simpl.test`, `consumer_base_url=https://participant.be.consumer.simpl.test`, `ga_base_url=https://authority.be.authority.simpl.test`, realms `participant` / `authority`, client `frontend-cli`. The Consumer environment file here is already localised. Passwords stay empty: fill them in Postman from `show-credentials.sh`. Run with Postman or `npx newman run <collection> -e <environment>`.
+
+Notes:
+- Step "Generate Mock Data" calls `https://postman-echo.com` (an outside service) for random names.
+- The flows need these paused services: Provider/Consumer `sd-*`, `xfsc-advsearch-be`, `contract-*`, `simpl-edc-deployment`, `edc-connector-adapter`, and the Authority's `xsfc-service`/`xsfc-neo4j` and schema manager.
+
+## Other official test repos (for reference)
+
+| Repo | Contents |
+|---|---|
+| [testing/simpl-test-automation](https://code.europa.eu/simpl/simpl-open/testing/simpl-test-automation) (branch `develop`) | 33 Cucumber features, incl. `s3CallbackEdcTransferFlowHappyPath.feature` (EDC transfer to S3) and infrastructure provisioning |
+| [testing/simpl-iaa-test-automation](https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation) (`develop`) | IAA API tests, with the OpenAPI specs they use |
+| [pso-test/pso-test-automation-unified](https://code.europa.eu/simpl/pso/pso-test/pso-test-automation-unified) (`develop`) | The test team's unified API/UI framework |
+| [testing/simple-api-conformance-testing](https://code.europa.eu/simpl/simpl-open/testing/simple-api-conformance-testing) | Checks OpenAPI files against the Simpl API guidelines (versions, headers, examples, licence) |
+
+## OpenAPI files
+
+[../openapi/](https://code.europa.eu/simpl): 13 specs downloaded from the running gateways (Authority, Provider, Consumer: onboarding, identity provider, security attributes, authentication provider, users & roles, gateway), plus `contract-consumption` and `sdtooling-validation` from their repos. The gateways don't expose a Swagger UI; open the YAML in https://editor.swagger.io or the VS Code OpenAPI extension. The SD tooling and advanced-search services generate their specs at runtime (`/v3/api-docs`), which is only reachable while they run.

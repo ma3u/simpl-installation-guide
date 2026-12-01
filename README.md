@@ -113,7 +113,17 @@ In case of :
 
 [Prerequisites: hardware, software and tooling](./Prerequisites.md)
 
-> **New to Simpl-Open?** Follow the [single-path installation guide](./docs/single-path-guide.md). It takes you from an empty cluster to a running data space in one sequence, with a check after every step, and can be tried on a laptop with the [local evaluation profile](./docs/local-lab/). Sizing and tuning for small clusters is described in [docs/performance-tuning.md](./docs/performance-tuning.md), and problems found during a real installation in [docs/installation-findings.md](./docs/installation-findings.md).
+> **New to Simpl-Open?** Follow the [single-path installation guide](./docs/single-path-guide.md). It takes you from an empty cluster to onboarded participants in 12 steps, with a check after every step, and can be tried on a laptop with the [local evaluation profile](./docs/local-lab/).
+>
+> | Document | Content |
+> |---|---|
+> | [docs/single-path-guide.md](./docs/single-path-guide.md) | All four agents + onboarding, step by step, tested end to end on Simpl-Open 4.1 |
+> | [docs/local-lab/](./docs/local-lab/) | Local profile: kind, private domain `simpl.test`, browser-trusted local CA, admission policies instead of chart changes, scripted onboarding |
+> | [docs/multi-cloud-stackit.md](./docs/multi-cloud-stackit.md) | Multi-cloud: every prerequisite mapped to STACKIT (German sovereign cloud) managed services |
+> | [docs/installation-findings.md](./docs/installation-findings.md) | 37 hands-on findings with evidence |
+> | [docs/performance-tuning.md](./docs/performance-tuning.md) | Sizing and tuning with measurements |
+> | [docs/testing.md](./docs/testing.md) | How to verify an installation: levels 1–4, official data-exchange test flows |
+> | [docs/versions.md](./docs/versions.md) | Which chart versions and 4.1 patches were tested |
 
 ### Simpl-Open Individual Component Installation
 

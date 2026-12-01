@@ -2,15 +2,15 @@
 
 This guide installs **Common Components, Governance Authority, Data Provider and Consumer**, and onboards both participants, on **one local Kubernetes cluster** (kind). Every step says what to run and how to check that it worked. It was written while actually doing the install on 30 Nov 2026. The configuration files are in [`docs/local-lab/`](local-lab/).
 
-> Want a cloud cluster instead of a laptop? Steps 4 onwards are the same. Only steps 2–3 change; see the official [prerequisites](../Prerequisites.md) for OVH and other clouds.
+> Want a cloud cluster instead of a laptop? Steps 4 onwards are the same. Only steps 2–3 change; see [STACKIT-PLAN.md](multi-cloud-stackit.md) for STACKIT, or the official prerequisites for OVH.
 
 | | |
 |---|---|
 | **Versions** | Common Components 4.1.1 · Governance Authority 4.1.3 · Data Provider 4.1.4 · Consumer 4.1.4 (IAA 1.9.25) |
 | **Platform tested** | macOS on Apple Silicon, OrbStack 2.2, kind 0.33 (Kubernetes 1.37), Helm 4.3, kubectl 1.37, Argo CD 3.6 |
-| **Laptop resources** | 10 CPU and about 16 GB RAM reserved for Docker. The Simpl images are amd64-only and run emulated on Apple Silicon, so stop other heavy containers first. |
+| **Laptop resources** | 10 CPU and **about 26 GB RAM** for the Docker VM (a 32 GB Mac). With less, run Common + Authority + one participant, or pause the data-exchange services after deploying (step 12). The Simpl images are amd64-only and run emulated on Apple Silicon, so stop other heavy containers first. |
 | **Time** | About 1 hour of your own work. The wait depends on your bandwidth, because about 10–15 GB of images get downloaded. |
-| **What's different from the official guide** | No public domain, no Let's Encrypt, no OVH: a local CA, `*.127.0.0.1.nip.io` names, MetalLB and in-cluster NFS and S3. Each workaround is marked with 🔧. |
+| **What's different from the official guide** | No public domain, no Let's Encrypt, no OVH: a private domain `simpl.test` with its own DNS, a name-constrained local CA that the browser trusts, MetalLB and in-cluster NFS and S3. Each workaround is marked with 🔧. |
 
 ---
 
@@ -22,6 +22,12 @@ This guide installs **Common Components, Governance Authority, Data Provider and
 4. [Install the platform prerequisites](#4-install-the-platform-prerequisites)
 5. [Open Argo CD](#5-open-argo-cd)
 6. [Deploy Common Components](#6-deploy-common-components)
+7. [Deploy the Governance Authority](#7-deploy-the-governance-authority)
+8. [Deploy the Data Provider](#8-deploy-the-data-provider)
+9. [Deploy the Consumer](#9-deploy-the-consumer)
+10. [Onboard Provider and Consumer](#10-onboard-provider-and-consumer)
+11. [Check that it all works](#11-check-that-it-all-works)
+12. [When something breaks](#12-when-something-breaks)
 7. [Deploy the Governance Authority](#7-deploy-the-governance-authority)
 8. [Deploy the Data Provider](#8-deploy-the-data-provider)
 9. [Deploy the Consumer](#9-deploy-the-consumer)
@@ -41,14 +47,14 @@ Decide these values once. All later files use them.
 | Governance Authority namespace | `authority` | Must be listed in Common's `agentList` *before* Common is deployed |
 | Data Provider namespace | `provider` | Same |
 | Consumer namespace | `consumer` | Same |
-| `domainSuffix` | `127.0.0.1.nip.io` | 🔧 Resolves to 127.0.0.1 on your laptop. Inside the cluster, CoreDNS redirects it to the ingress. |
+| `domainSuffix` | `simpl.test` | 🔧 Private domain (`.test` is reserved, never public). On the Mac a small DNS container answers it with 127.0.0.1; inside the cluster CoreDNS sends it to the ingress, and the tier-2 names to their own gateway IPs. No router DNS-rebind problems, unlike nip.io. |
 | Public certificate issuer (`issuer`) | `simpl-ca` | 🔧 A local CA instead of Let's Encrypt |
 | Internal issuer (`internalIssuer`) | `selfsigned` | Self-signed ClusterIssuer |
 | OpenBao role / KV engine | `simpl` / `simpl` | Any name. The Common chart creates them. |
 | Argo CD namespace / project | `argocd` / `default` | |
 | S3 endpoint / buckets | `http://s3.s3.svc.cluster.local:8333` · `provider-edc`, `consumer-edc`, `dagster-workflow-bucket` | 🔧 SeaweedFS in the cluster |
 
-The resulting URLs follow the pattern `https://<service>.<namespace>.127.0.0.1.nip.io`, for example `https://secrets.common.127.0.0.1.nip.io` for OpenBao.
+The resulting URLs follow the pattern `https://<service>.<namespace>.simpl.test`, for example `https://secrets.common.simpl.test` for OpenBao.
 
 ## 2. Install the tools
 
@@ -105,7 +111,7 @@ One script installs everything the official prerequisites ask for, adapted for a
 | kube-state-metrics | Referenced by Common's `kubeStateHost` | script |
 | 🔧 SeaweedFS (S3) + buckets | S3 storage for Provider and Consumer. MinIO no longer publishes images. | [06-s3.yaml](local-lab/06-s3.yaml) |
 | Argo CD 3.6 | Deploys all Simpl agents (app-of-apps) | [07-argocd-values.yaml](local-lab/07-argocd-values.yaml) |
-| 🔧 CoreDNS override + `simpl-ingress-443` proxy | `*.127.0.0.1.nip.io` works in the browser *and* inside the cluster | [09-coredns.yaml](local-lab/09-coredns.yaml) |
+| 🔧 CoreDNS override, `simpl-dns` (host DNS) + `simpl-ingress-443` proxy | `*.simpl.test` works in the browser *and* inside the cluster | [09-coredns.yaml](local-lab/09-coredns.yaml), [dns/Corefile](local-lab/dns/Corefile) |
 
 **Done when** every pod is Running or Completed, and the bundle holds about 150 CAs:
 
@@ -119,7 +125,17 @@ kubectl --context kind-simpl -n common get cm simpl-trust -o jsonpath='{.data.ca
 
 ## 5. Open Argo CD
 
-Open **https://argocd.127.0.0.1.nip.io**. Your browser will warn about the local CA; accept it, or import `docs/local-lab/simpl-root-ca.crt` (written by the prerequisites script) into your keychain. Log in as `admin` with:
+Two one-time steps on the Mac (the script prints them too): let macOS ask the lab DNS for `simpl.test`, and trust the local CA. The CA is **name-constrained to `simpl.test`**, so trusting it can't affect any other site.
+
+```bash
+sudo mkdir -p /etc/resolver && printf 'nameserver 127.0.0.1\nport 15353\n' | sudo tee /etc/resolver/simpl.test
+```
+
+```bash
+security add-trusted-cert -r trustRoot -p ssl -k ~/Library/Keychains/login.keychain-db docs/local-lab/simpl-root-ca.crt
+```
+
+Quit and reopen the browser (Firefox: set `security.enterprise_roots.enabled` to `true`). Then open **https://argocd.simpl.test** and log in as `admin` with:
 
 ```bash
 kubectl --context kind-simpl -n argocd get secret argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d; echo
@@ -149,4 +165,79 @@ Common Components provides OpenBao (secrets), Kafka (Strimzi), PostgreSQL (Zalan
 
 **Done when** the apps `common`, `common-openbao` and `common-vswh` are *Synced / Healthy*. Allow 30 minutes or more.
 
-<!-- remaining sections are filled in as the install is verified -->
+## 7. Deploy the Governance Authority
+
+[`20-authority.yaml`](local-lab/20-authority.yaml) creates the `authority-deployer` app. 🔧 It turns on **automatic initialisation** (`authority_iaa.extraValues.development.enableAutomaticInitialization: true`), which replaces the six manual HTTP calls of the IAA user manual, and turns off eIDAS and monitoring. It also pins the newest 4.1 patches of the IAA chart (see [VERSIONS.md](versions.md)).
+
+```bash
+kubectl --context kind-simpl apply -f 20-authority.yaml
+```
+
+```bash
+kubectl --context kind-simpl -n argocd patch application authority-deployer --type merge -p '{"operation":{"sync":{}}}'
+```
+
+**Done when** all pods in `authority` are ready (allow 20–30 minutes) and `e.j` can log in at https://authority.fe.authority.simpl.test/identity-provider. The demo users have no documented password: set one with `kcadm.sh` in `keycloak-0` (see [LOCAL-ACCESS.md](local-lab/ACCESS.md)).
+
+## 8. Deploy the Data Provider
+
+[`30-deploy-provider.sh`](local-lab/30-deploy-provider.sh) fills the two secrets the Provider needs *before* its first sync (the Kafka password from OpenBao and a Gitea admin password), applies [`30-provider.yaml`](local-lab/30-provider.yaml) and starts the sync.
+
+```bash
+./30-deploy-provider.sh
+```
+
+**Done when** all Provider pods are ready except `tier2-gateway`, `tier2-proxy` and `simpl-edc`: they wait for the credential from onboarding (step 10). Then map the tier-2 name in the cluster DNS:
+
+```bash
+./14-tier2-dns.sh
+```
+
+## 9. Deploy the Consumer
+
+[`40-deploy-consumer.sh`](local-lab/40-deploy-consumer.sh) applies [`40-consumer.yaml`](local-lab/40-consumer.yaml), starts the sync, writes the S3 settings for the EDC connector into OpenBao and maps the Consumer's tier-2 name.
+
+```bash
+./40-deploy-consumer.sh
+```
+
+**Done when** all Consumer pods are ready except the tier-2 and EDC pods, as for the Provider. If pods stay *Pending* with "Insufficient cpu" or the node runs out of memory, see step 12.
+
+## 10. Onboard Provider and Consumer
+
+A fresh Authority has **no onboarding templates**, so no participant can apply until someone creates them. [`50-onboard.sh`](local-lab/50-onboard.sh) does the whole flow through the same tier-1 APIs the web UIs use, and can be re-run safely:
+
+| Step | Who (role) | What |
+|---|---|---|
+| `templates` | `e.j` (T2IAA_M) | one template per participant type, with identity attributes and a PDF document |
+| `request <p>` | applicant (APPLICANT, realm `onboarding`) | registers, creates the request, uploads the PDF, submits |
+| `approve <p>` | `m.t` (NOTARY) | approves; the participant is created |
+| `credential <p>` | `a.w` (ONBOARDER_M) + applicant | keypair + CSR at the participant, CSR to the Authority, credential issued and installed |
+
+```bash
+./50-onboard.sh all
+```
+
+**Done when** the script ends with `credential consumer: installed` and the `tier2-gateway` and `tier2-proxy` pods of both participants become ready.
+
+## 11. Check that it all works
+
+```bash
+./check-endpoints.sh
+```
+
+It checks DNS, trusted TLS, HTTP and ready pods for every endpoint, and the tier-2 gateways from inside the cluster. Then the end-to-end trust test: as `a.w` on `https://participant.fe.provider.simpl.test/participant-utility`, the **Echo** page must say *CONNECTED*. The API calls (echo, ping Provider ↔ Consumer) and the official data-exchange test flows are in [tests/README.md](testing.md).
+
+## 12. When something breaks
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Pods *Pending*: "Insufficient cpu" / "Insufficient memory" | the charts request far more than they use | [`12-cap-requests.yaml`](local-lab/12-cap-requests.yaml) caps requests; recreate the pending pods |
+| Node killed (`OOMKilled`), many pods restart at once | all four agents need more than 26 GiB | `./22-pause-data-services.sh pause` (keeps IAA, pauses EDC/contract/catalogue), `resume` later |
+| Pod starts without its secrets (`vault:` placeholders in env) | the secrets webhook was down when the pod was created | [`17-fix-missed-vault-injection.sh`](local-lab/17-fix-missed-vault-injection.sh) |
+| Back end crash-loops: "Could not acquire change log lock" | a pod was killed during its Liquibase migration | [`19-release-liquibase-locks.sh`](local-lab/19-release-liquibase-locks.sh) |
+| Back end crash-loops: "column … already exists" | half-applied migration | [`21-reset-service-db.sh`](local-lab/21-reset-service-db.sh) (backs up first) |
+| Many back ends fail at the same second: "terminating connection due to administrator command" | Patroni restarted Postgres because the API server was slow | [`23-postgres-failsafe.yaml`](local-lab/23-postgres-failsafe.yaml) (already applied in step 4) |
+| A sync hangs on a hook job | Consumer: wrongly named ClusterRole; Authority: `import-ttl-job` waits for the paused catalogue | [`24-fix-kubectl-job-role.yaml`](local-lab/24-fix-kubectl-job-role.yaml); start `xsfc-service` + schema manager until the hook passes |
+
+All findings with evidence: [FINDINGS.md](installation-findings.md). All workarounds with measurements: [OPTIMIZATIONS.md](performance-tuning.md).

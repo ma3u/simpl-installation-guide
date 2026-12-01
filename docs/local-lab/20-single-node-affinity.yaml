@@ -1,0 +1,41 @@
+# LAB (single node): drop the pod anti-affinity of the OpenBao agent injector.
+# Its chart runs 2 replicas that must sit on different nodes, so on one node the second
+# replica stays Pending and common-openbao shows Degraded. Scaling to 1 replica by hand
+# doesn't last (Argo CD restores 2), so the anti-affinity is removed at pod creation
+# instead: both replicas run (about 30 MiB each).
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-single-node-affinity
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  matchConditions:
+    - name: openbao-injector-with-affinity
+      expression: >
+        has(object.metadata.labels) && object.metadata.labels.exists(k, k == 'app.kubernetes.io/name') &&
+        object.metadata.labels['app.kubernetes.io/name'] == 'openbao-agent-injector' &&
+        has(object.spec.affinity) && has(object.spec.affinity.podAntiAffinity)
+  failurePolicy: Ignore
+  reinvocationPolicy: Never
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: '[JSONPatch{op: "remove", path: "/spec/affinity/podAntiAffinity"}]'
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-single-node-affinity
+spec:
+  policyName: simpl-single-node-affinity
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [common]

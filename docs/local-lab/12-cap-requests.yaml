@@ -3,6 +3,11 @@
 # Gaia-X/EDC catalogue, schema and vocabulary managers). On a 16 GB laptop node the
 # scheduler then refuses pods although most memory is unused. Limits are not changed,
 # so pods can still use what they need.
+# CPU requests are capped the same way (> 50m -> 50m): with all four agents the requests
+# added up to 100 % of the 10 node CPUs while real use was ~2 CPUs, so the Consumer's
+# pods stayed Pending ("Insufficient cpu"). The IAA HPAs are fixed at 1..1 replicas, so a
+# lower request can't make them scale. Init containers (e.g. the vault-env copy step,
+# 100m-250m) count towards the pod's request too, so they are capped as well.
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
@@ -28,6 +33,29 @@ spec:
               path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/requests/memory",
               value: "256Mi"
             })
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          object.spec.containers.filter(c,
+              has(c.resources) && has(c.resources.requests) && 'cpu' in c.resources.requests &&
+              quantity(c.resources.requests['cpu']).isGreaterThan(quantity('50m')))
+            .map(c, JSONPatch{
+              op: "replace",
+              path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/requests/cpu",
+              value: "50m"
+            })
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          has(object.spec.initContainers) ?
+          object.spec.initContainers.filter(c,
+              has(c.resources) && has(c.resources.requests) && 'cpu' in c.resources.requests &&
+              quantity(c.resources.requests['cpu']).isGreaterThan(quantity('50m')))
+            .map(c, JSONPatch{
+              op: "replace",
+              path: "/spec/initContainers/" + string(object.spec.initContainers.indexOf(c)) + "/resources/requests/cpu",
+              value: "50m"
+            }) : []
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding

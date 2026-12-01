@@ -34,11 +34,14 @@ spec:
         secrets:
           role: simpl-role                 # MUST be <secretEngine>-role
           secretEngine: simpl
-          enabled: false                   # Crossplane/OVH provisioning stack, not needed locally
         consumer_monitoring:
           enabled: false                   # needs the ELK stack, disabled in Common
-        consumer_iaa:
+        consumer_iaa:                      # 4.1 patch newer than the 4.1.4 deployer pin (../VERSIONS.md)
+          targetRevision: 1.9.28
+          valuesBranch: v1.9.28
           extraValues:
+            apprise:
+              extraQueryParameters: "&mode=insecure"   # 1.9.27+ dropped it; Mailpit has no TLS on 587
             eidas:
               enabled: false               # external eIDAS demo node not needed locally
             development:
