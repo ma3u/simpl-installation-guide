@@ -1,0 +1,13 @@
+# LAB FIX (consumer-iaa 1.9.26-1.9.28): the Consumer wrapper chart creates the ClusterRole
+# 'consumer-kubectl-job-role""' (stray quotes in the template) but binds the job's service
+# account to 'kubectl-job-role'. The post-sync hook initialization-secrets-openbao
+# (development.enableAutoKeycloakSecretSync) then loops forever on "pods is forbidden", and
+# the hook blocks every later sync of the 'consumer' app (e.g. chart upgrades).
+# This creates the role the binding expects, with the same rules as the misnamed one.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: kubectl-job-role
+  labels:
+    simpl-lab/fix: kubectl-job-role-name
+rules: [{"apiGroups":[""],"resources":["pods","pods/exec","secrets","configmaps","services"],"verbs":["get","list","watch","create","update","patch","delete"]},{"apiGroups":["apps"],"resources":["deployments","statefulsets"],"verbs":["get","list","watch"]}]

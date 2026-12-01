@@ -1,0 +1,47 @@
+# LAB ONLY: give slow JVMs time to start. Under amd64 emulation (Apple Silicon) Simpl's
+# Spring Boot services miss their liveness probes and get killed in a loop before
+# they finish starting. This relaxes every container's liveness probe in the Simpl
+# namespaces: 10 s timeout, 20 s period, 30 failures (~10 min) before a restart.
+# Startup probes likewise get 10 s timeouts and up to 10 min (60 x 10 s) to succeed.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-relax-liveness
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          object.spec.containers.filter(c, has(c.livenessProbe))
+            .map(c, [
+              JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/livenessProbe/timeoutSeconds", value: 10},
+              JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/livenessProbe/periodSeconds", value: 20},
+              JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/livenessProbe/failureThreshold", value: 30}
+            ]).flatten() +
+          object.spec.containers.filter(c, has(c.startupProbe))
+            .map(c, [
+              JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/startupProbe/timeoutSeconds", value: 10},
+              JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/startupProbe/periodSeconds", value: 10},
+              JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/startupProbe/failureThreshold", value: 60}
+            ]).flatten()
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-relax-liveness
+spec:
+  policyName: simpl-relax-liveness
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [common, common-vswh, authority, provider, consumer]

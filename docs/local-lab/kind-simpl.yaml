@@ -1,0 +1,21 @@
+# kind cluster for a local Simpl-Open install (single node, room for ~250 pods)
+# Leader election is off: on a single, busy node it only causes controller restarts.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: simpl
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: KubeletConfiguration
+        maxPods: 250
+      - |
+        kind: ClusterConfiguration
+        controllerManager:
+          extraArgs:
+            - name: leader-elect
+              value: "false"
+        scheduler:
+          extraArgs:
+            - name: leader-elect
+              value: "false"

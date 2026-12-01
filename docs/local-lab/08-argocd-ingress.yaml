@@ -1,0 +1,21 @@
+# Argo CD UI at https://argocd.simpl.test (certificate from the local CA)
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd
+  namespace: argocd
+  annotations:
+    cert-manager.io/cluster-issuer: simpl-ca
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [argocd.simpl.test]
+      secretName: argocd-tls
+  rules:
+    - host: argocd.simpl.test
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: argocd-server, port: { number: 80 } }

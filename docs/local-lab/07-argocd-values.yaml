@@ -1,0 +1,21 @@
+# Argo CD for a local Simpl-Open install: single replicas, UI over plain port-forward/ingress.
+global:
+  domain: argocd.local
+configs:
+  params:
+    server.insecure: true          # TLS is terminated by ingress-nginx
+  cm:
+    # Simpl apps leave short-lived jobs behind; don't let them flip health to Missing
+    resource.exclusions: |
+      - apiGroups: ["cilium.io"]
+        kinds: ["CiliumIdentity"]
+        clusters: ["*"]
+    timeout.reconciliation: 60s
+dex:
+  enabled: false
+notifications:
+  enabled: false
+applicationSet:
+  replicas: 1
+redis:
+  resources: { requests: { memory: 64Mi } }

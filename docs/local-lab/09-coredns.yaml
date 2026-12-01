@@ -1,0 +1,50 @@
+# In-cluster DNS for the private domain *.simpl.test
+# On the Mac, the simpl-dns container answers *.simpl.test with 127.0.0.1, where the
+# simpl-ingress-443 container forwards to the ingress. Inside the cluster CoreDNS
+# answers the same names with the ingress LoadBalancer IP. Tier-2 gateway names
+# (tls.*) get their own LoadBalancer IPs through the simpl-hosts file (added later).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns
+  namespace: kube-system
+data:
+  Corefile: |
+    .:53 {
+        errors
+        health {
+           lameduck 5s
+        }
+        ready
+        hosts /etc/coredns/simpl-hosts {
+           fallthrough
+        }
+        # CoreDNS runs "template" before "hosts" (fixed plugin order), so tier-2 names
+        # (tls.*) must be excluded here and fall through to the hosts entries above.
+        template IN A simpl.test {
+           match "^([^t]|t[^l]|tl[^s]|tls[^.]).*[.]simpl[.]test[.]$"
+           answer "{{ .Name }} 60 IN A 192.168.97.200"
+           fallthrough
+        }
+        template IN AAAA simpl.test {
+           rcode NOERROR
+        }
+        kubernetes cluster.local in-addr.arpa ip6.arpa {
+           pods insecure
+           fallthrough in-addr.arpa ip6.arpa
+           ttl 30
+        }
+        prometheus :9153
+        forward . /etc/resolv.conf {
+           max_concurrent 1000
+        }
+        cache 30 {
+           disable success cluster.local
+           disable denial cluster.local
+        }
+        loop
+        reload
+        loadbalance
+    }
+  simpl-hosts: |
+    # tier-2 gateway names -> their own LoadBalancer IPs (filled in after GA/agents deploy)

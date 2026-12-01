@@ -1,0 +1,67 @@
+# LAB: start Simpl's Keycloak pods from the pre-built optimized image
+# (keycloak-optimized/: providers baked in, `kc.sh build` already done).
+# For pods running exactly docker.io/keycloak/keycloak:26.4 this
+#   - swaps in simpl-local/keycloak:26.4-optimized (loaded into kind, IfNotPresent)
+#   - adds --optimized (no ~45 s re-build at every start)
+#   - sets the command explicitly: for images without one, the bank-vaults webhook looks the
+#     entrypoint up in the registry, fails for a local image and silently skips injection
+#   - drops the init-spi container that re-downloads the provider JARs on every start,
+#     and the spi-volume mount that would hide the baked-in providers
+#   - turns --log-level=DEBUG (authority) into INFO
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-keycloak-optimized
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  matchConditions:
+    - name: has-stock-keycloak
+      expression: object.spec.containers.exists(c, c.image == 'docker.io/keycloak/keycloak:26.4')
+  failurePolicy: Ignore
+  reinvocationPolicy: Never
+  variables:
+    - name: kc
+      expression: object.spec.containers.map(c, c.image).indexOf('docker.io/keycloak/keycloak:26.4')
+    - name: c
+      expression: object.spec.containers[variables.kc]
+    - name: args
+      expression: "has(variables.c.args) ? variables.c.args : []"
+    - name: mnt
+      expression: "has(variables.c.volumeMounts) ? variables.c.volumeMounts.map(m, m.name).indexOf('spi-volume') : -1"
+    - name: ini
+      expression: "has(object.spec.initContainers) ? object.spec.initContainers.map(i, i.name).indexOf('init-spi') : -1"
+    - name: dbg
+      expression: variables.args.indexOf('--log-level=DEBUG')
+    - name: p
+      expression: "'/spec/containers/' + string(variables.kc)"
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          [
+            JSONPatch{op: "replace", path: variables.p + "/image", value: "docker.io/simpl-local/keycloak:26.4-optimized"},
+            JSONPatch{op: "add", path: variables.p + "/imagePullPolicy", value: "IfNotPresent"},
+            JSONPatch{op: "add", path: variables.p + "/command", value: ["/opt/keycloak/bin/kc.sh"]},
+            JSONPatch{op: "add", path: variables.p + "/args/-", value: "--optimized"}
+          ]
+          + (variables.dbg >= 0 ? [JSONPatch{op: "replace", path: variables.p + "/args/" + string(variables.dbg), value: "--log-level=INFO"}] : [])
+          + (variables.mnt >= 0 ? [JSONPatch{op: "remove", path: variables.p + "/volumeMounts/" + string(variables.mnt)}] : [])
+          + (variables.ini >= 0 ? [JSONPatch{op: "remove", path: "/spec/initContainers/" + string(variables.ini)}] : [])
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-keycloak-optimized
+spec:
+  policyName: simpl-keycloak-optimized
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [authority, provider, consumer]

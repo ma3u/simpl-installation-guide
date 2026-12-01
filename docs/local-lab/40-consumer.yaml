@@ -1,0 +1,51 @@
+# Simpl-Open Consumer 4.1.4 – local (kind) values
+# Apply with: kubectl apply -f 40-consumer.yaml, then sync consumer-deployer.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: consumer-deployer
+  namespace: argocd                    # missing in the official example (finding L7)
+spec:
+  project: default
+  source:
+    repoURL: https://code.europa.eu/api/v4/projects/2271/packages/helm/stable
+    chart: consumer
+    targetRevision: 4.1.4
+    helm:
+      values: |
+        values:
+          branch: v4.1.4
+        project: default
+        namespaceTag:
+          consumer: consumer
+          authority: authority
+          common: common
+        domainSuffix: simpl.test
+        authorityDomainSuffix: simpl.test
+        resourcePreset: low
+        argocd:
+          appname: consumer
+          namespace: argocd
+        cluster:
+          address: https://kubernetes.default.svc
+          namespace: consumer
+          commonToolsNamespace: common
+          issuer: simpl-ca
+        secrets:
+          role: simpl-role                 # MUST be <secretEngine>-role
+          secretEngine: simpl
+        consumer_monitoring:
+          enabled: false                   # needs the ELK stack, disabled in Common
+        consumer_iaa:                      # 4.1 patch newer than the 4.1.4 deployer pin (../VERSIONS.md)
+          targetRevision: 1.9.28
+          valuesBranch: v1.9.28
+          extraValues:
+            apprise:
+              extraQueryParameters: "&mode=insecure"   # 1.9.27+ dropped it; Mailpit has no TLS on 587
+            eidas:
+              enabled: false               # external eIDAS demo node not needed locally
+            development:
+              enableAutoKeycloakSecretSync: true   # as in the official consumer example
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: consumer
