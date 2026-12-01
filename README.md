@@ -1,3 +1,15 @@
+> **Unofficial mirror with proposed changes** by Matthias Buchhorn-Roth, prepared for the Simpl-Open hackathon (9 Dec 2026).
+> Upstream: [code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide](https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide) (EUPL-1.2, unchanged copy on branch [`upstream`](https://github.com/ma3u/simpl-installation-guide/tree/upstream)).
+>
+> | Start here | |
+> |---|---|
+> | [Single-path installation guide](./docs/single-path-guide.md) | 12 tested steps from an empty cluster to onboarded Provider and Consumer (Simpl-Open 4.1) |
+> | [Local lab profile](./docs/local-lab/) | kind, private domain `simpl.test`, trusted local CA, scripted onboarding |
+> | [Multi-cloud: STACKIT](./docs/multi-cloud-stackit.md) | every prerequisite mapped to STACKIT (German sovereign cloud) |
+> | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 37 findings, test levels, measurements, tested versions |
+> | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
+> | Proposed changes as diffs | [guide and fixes](https://github.com/ma3u/simpl-installation-guide/compare/upstream...docs/single-path-guide-and-install-fixes) · [security scanning](https://github.com/ma3u/simpl-installation-guide/compare/upstream...ci/image-vulnerability-scanning) |
+
 # Installation Guide
 
 | ![European Commission](https://european-union.europa.eu/sites/default/files/styles/oe_theme_medium_no_crop/public/2021-02/european-commission_0.jpg) | EUROPEAN COMMISSION <br> DIRECTORATE-GENERAL FOR COMMUNICATIONS NETWORKS, CONTENT AND TECHNOLOGY <br>Future Networks <br> Cloud and Software |
