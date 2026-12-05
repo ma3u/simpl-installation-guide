@@ -8,7 +8,7 @@
 > | [Multi-cloud: Simpl-Open on STACKIT](./docs/stackit/README.md) | all four agents on STACKIT SKE (German sovereign cloud) in 53 minutes, scripted, with timings and screenshots |
 > | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 46 findings, test levels, measurements, tested versions |
 > | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
-> | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) |
+> | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) · [#3 STACKIT multi-cloud](https://github.com/ma3u/simpl-installation-guide/pull/3) |
 
 # Installation Guide
 
