@@ -8,8 +8,8 @@
 #   tests/reports/<UTC date>/official-stackit/            only with OFFICIAL=1: the Simpl test team's own IAA suite
 #                                                         (read-only smoke selection, STACKIT only; tests/official/README.md)
 #
-#   tests/run-all.sh                    # both targets
-#   TARGETS=stackit tests/run-all.sh    # one target
+#   tests/run-all.sh                    # local lab only (STACKIT was torn down on 5 Dec 2026)
+#   TARGETS="local stackit" tests/run-all.sh   # both, once STACKIT is rebuilt (stackit/README.md)
 #   OFFICIAL=1 tests/run-all.sh         # plus the official simpl-iaa-test-automation smoke run (~1.5 min, Java 21 + Maven)
 #
 # Local lab: folders 06, 10 and 11 are skipped by default (their data services stay paused: the laptop VM
@@ -24,7 +24,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT=$PWD
 BRUNO=${BRUNO:-$HOME/Documents/bruno/SIMPL}
-TARGETS=${TARGETS:-"local stackit"}
+TARGETS=${TARGETS:-local}   # STACKIT torn down on 5 Dec 2026; TARGETS="local stackit" after a rebuild
 OFFICIAL=${OFFICIAL:-0}
 PHASES=${PHASES:-0}
 LOCAL_SKIP=${LOCAL_SKIP-"06 10 11"}   # local lab: folders needing the paused data services; LOCAL_SKIP= runs all

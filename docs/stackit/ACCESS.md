@@ -1,5 +1,7 @@
 # Simpl-Open on STACKIT: endpoints and logins
 
+> **Torn down on 5 Dec 2026.** The cluster, DNS zone and buckets are deleted, so these URLs no longer answer. The page stays as a record of what was deployed; [README.md](README.md) explains how to rebuild it.
+
 Cluster `simplhack` (SKE, project ZScaler, EU01), domain `simplhack.runs.onstackit.cloud`. All certificates are publicly trusted (Let's Encrypt), so every endpoint opens in any browser without warnings.
 
 **Passwords are not in this file.** They are in `STACKIT-CREDENTIALS.md` next to it (mode 600, not in git; regenerate with `KCTX=stackit-simplhack DOMAIN=simplhack.runs.onstackit.cloud PWFILE=… OUT=… ../local-lab/show-credentials.sh`). All demo users of the three Keycloaks share one generated test password.

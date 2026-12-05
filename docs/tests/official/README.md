@@ -2,6 +2,8 @@
 
 Can the Simpl test team's own automation ([simpl-open/testing](https://code.europa.eu/simpl/simpl-open/testing)) run against our install, and how does it compare with our Bruno collection (`~/Documents/bruno/SIMPL`, run by `../run-all.sh`)?
 
+> **STACKIT was torn down on 5 Dec 2026** after this run. Rebuild it (`../../stackit/README.md`) before running the suite again.
+
 **Short answer (5 Dec 2026):** yes, `simpl-iaa-test-automation` runs against STACKIT without code changes. Only our dataspace config is needed. The read-only part of its smoke suite passes **50/50 scenarios** (224 steps, about 25 s, 1:21 min with the Maven build). The other 7 smoke scenarios are tagged `@non_destructive` but still write to the dataspace, so they were not run (see [below](#what-was-not-run-and-why)). `simpl-test-automation` (data exchange) was assessed but not run: it has no destructive/non-destructive tags and mostly writes.
 
 ## How to run it

@@ -6,7 +6,7 @@ All four Simpl-Open agents (Common Components, Governance Authority, Data Provid
 |---|---|
 | **Result** | 111 pods ready, 32 public endpoints with Let's Encrypt certificates, Provider and Consumer onboarded, tier-2 mTLS between all three agents, Bruno collection 30/30 requests and 64/64 tests green |
 | **Time** | **53 min** from an empty project to onboarded participants (with three fixes found on the way; about 40 min when repeated), see [Timings](#timings) |
-| **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes); the cluster is still up for testing |
+| **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes). **Torn down on 5 Dec 2026 after the tests** ([§8](#8-tear-down-after-your-test)); rebuild with the scripts below in about 40 min |
 | **Endpoints and logins** | [ACCESS.md](ACCESS.md) (URLs and which user); passwords only in `STACKIT-CREDENTIALS.md` (mode 600, not in git) |
 | **Tests** | Bruno collection `SIMPL` (`~/Documents/bruno/SIMPL`), environment `simpl-stackit`. **Test report 5 Dec (local + STACKIT): [REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML](../tests/reports/2026-12-05/REPORT.html)) |
 
@@ -188,7 +188,7 @@ The workspace also lists the Simpl API specs as **SIMPL 4.1: …** (7 IAA specs 
 
 ## 8. Tear-down (after your test)
 
-Not done yet: the cluster stays up until you have tested it. Then, in this order:
+**Done on 5 Dec 2026, 20:30 UTC**, after the last test run (report linked above). Everything listed in §4 was deleted; the project's automatic `default` credentials group stays. Two catches: a bucket must be empty before it can be deleted (`aws --endpoint-url https://object.storage.eu01.onstackit.cloud s3 rm s3://<bucket> --recursive`), and a credentials group only goes once its access keys are deleted (`stackit object-storage credentials delete <key id> --credentials-group-id <id>`). The order:
 
 1. `stackit ske cluster delete simplhack` (removes nodes, load balancers, public IPs, node disks and the volumes the cluster created)
 2. `stackit object-storage bucket delete …` for the three buckets, `credentials-group delete` for `simplhack`
