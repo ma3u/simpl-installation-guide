@@ -21,6 +21,16 @@ Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory
 
 **What didn't help as much as expected:** most Simpl Spring services already had a 1 GiB limit, so the JVM default heap was only 256 MiB. Capping metaspace and code cache, C1-only JIT and 2 visible CPUs saved only ~10 % per service. A heap of 50 % of the limit made things **worse** (OOM kills with the OpenTelemetry agent) and was reverted. Pods created while it was active kept it until they were recreated: 21 Provider pods, one of them OOM-killed 10 times. **After changing an admission policy, recreate every pod that was created with the old version.**
 
+**Returning unused heap and switching off the OpenTelemetry agent saved nothing measurable (5 Dec 2026).** [03-trust.yaml](local-lab/03-trust.yaml) now adds `-XX:MinHeapFreeRatio=10 -XX:MaxHeapFreeRatio=20` and sets `OTEL_JAVAAGENT_ENABLED=false`, `OTEL_SDK_DISABLED=true`. Three measurements, all within noise:
+
+| Comparison | Before | After | Difference |
+|---|---|---|---|
+| Whole node, 22 core JVMs restarted with the new flags (20:38 → 20:53 UTC) | 16,915 MiB used | 16,780 MiB used | −135 MiB |
+| 13 core Spring/Keycloak pods, `kubectl top`, vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv) (30 Nov) | 5,594 MiB | 5,693 MiB | +99 MiB |
+| Memory taken by resuming the data services per group (Authority / Provider / Consumer), two-phase run before vs after (`local-phases.log`) | 1,729 / 4,659 / 2,180 MiB | 1,721 / 4,233 / 2,637 MiB | +23 MiB in total |
+
+Why: the core services run with a 256 MiB maximum heap and the Serial collector (`jcmd VM.flags`), which already shrinks the heap after a full GC; each process uses ~520 MiB, more than half of it outside the heap (metaspace, code cache, threads), which the heap-free ratio doesn't touch. None of the 22 core JVMs loads an OpenTelemetry agent; only six data-service images bundle one (`simpl-stubs`, contracts, signing, VC issuer, wallet with the Elastic agent; one with the upstream agent). The flags stay: they do no harm, and the agent's exports (no collector in the lab, every call 404) stop. The headroom that lets the two-phase run's data phase fit came from giving the OrbStack VM 28 GiB instead of 26 GiB.
+
 ## 2. Platform (cluster add-ons)
 
 | Change | File | Why |
@@ -40,7 +50,7 @@ Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory
 
 | Policy | File | What it does | Why |
 |---|---|---|---|
-| `simpl-inject-local-ca` | [03-trust.yaml](local-lab/03-trust.yaml) | Mounts the CA bundle (PEM + JKS) into every container and init container; sets `JAVA_TOOL_OPTIONS` (truststore, metaspace 256m / Neo4j 512m, code cache 96m, C1 JIT, 2 CPUs, 512k stacks), `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`, `REQUESTS_CA_BUNDLE`, `VAULT_CACERT` | No chart has a custom-CA option **↑ upstream (L9)**; JVMs sized themselves from the node |
+| `simpl-inject-local-ca` | [03-trust.yaml](local-lab/03-trust.yaml) | Mounts the CA bundle (PEM + JKS) into every container and init container; sets `JAVA_TOOL_OPTIONS` (truststore, metaspace 256m / Neo4j 512m, code cache 96m, C1 JIT, 2 CPUs, 512k stacks, heap-free ratio 10/20) and `OTEL_JAVAAGENT_ENABLED=false` / `OTEL_SDK_DISABLED=true`, `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`, `REQUESTS_CA_BUNDLE`, `VAULT_CACERT` | No chart has a custom-CA option **↑ upstream (L9)**; JVMs sized themselves from the node |
 | `simpl-cap-memory-requests` | [12-cap-requests.yaml](local-lab/12-cap-requests.yaml) | Memory **requests** > 256 Mi → 256 Mi; CPU **requests** > 50m → 50m, for containers and init containers | Charts reserve 2 Gi per pod despite `resourcePreset: low` **↑ upstream (L21)**; with all four agents CPU requests reached 10/10 CPUs at ~2 CPUs real use, so the Consumer stayed Pending **↑ upstream (L32)** |
 | `simpl-relax-liveness` | [13-relax-probes.yaml](local-lab/13-relax-probes.yaml) | Liveness 10 s / 20 s / 30 failures; startup 10 s / 10 s / 60 failures (also for the vault webhook) | Emulated JVMs were killed before finishing start-up **↑ upstream (L23, L25)** |
 | `simpl-memory-tuning` | [15-memory-tuning.yaml](local-lab/15-memory-tuning.yaml) | Limits where missing (Keycloak 1 Gi, EJBCA 1.5 Gi, Strimzi operator 512 Mi, others 768 Mi), Kafka 4 Gi → 1280 Mi, Neo4j heap 384m / page cache 256m, Keycloak heap 60 % | No limits on several big JVMs; EJBCA heap 15.7 GiB |
