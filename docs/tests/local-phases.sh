@@ -81,7 +81,7 @@ restore() {
   log "restore done (CA $(curl -s -o /dev/null -w '%{http_code}' https://authority.be.authority.simpl.test/ca/OnBoardingCA))"
 }
 
-rm -f "$R"/local.{json,xml,html,log,meta} "$R"/local-[AB].*
+rm -f "$R"/local.{json,xml,html,log,meta,skipped} "$R"/local-[AB].*
 started=$(date -u +%FT%TZ); s=$(date +%s)
 
 # Phase A -----------------------------------------------------------------------------------------------
@@ -117,6 +117,7 @@ if [ "$B" = ok ]; then
   log "phase B done"
 else
   echo "phase B skipped: not enough memory or pods not ready" > "$R/local-B.skipped"
+  printf '%s\n' 06-Data-exchange 10-Catalogue-and-contract-negative 11-Consent-and-quality > "$R/local.skipped"
 fi
 restore
 

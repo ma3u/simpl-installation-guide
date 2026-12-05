@@ -6,14 +6,14 @@ All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T19:54:40Z | 609 s | 83/83 ✅ | 169/169 ✅ | **64/64** ✅ | – (not in this run) | 105/105 ✅ | 32/32 ✅ / 23/32 ⏸ | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T20:05:59Z | 22 s | 83/83 ✅ | 169/169 ✅ | **64/64** ✅ | – skipped locally | 105/105 ✅ (10, 11 skipped) | 32/32 ✅ / 23/32 ⏸ | [HTML](local.html) · [JUnit](local.xml) · [log](local.log) |
 | STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:18:49Z | 67 s | 138/138 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 31/31 ✅ / 31/31 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
 
 <img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400">
 
 **Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).
 
-**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B **skipped** (not enough memory or pods not ready, see `local-phases.log`). Results merged; the lab is restored afterwards. Log: [local-phases.log](local-phases.log).
+**Local lab:** folders 06, 10, 11 are **skipped** (`LOCAL_SKIP` in `run-all.sh`): their data services stay paused because the laptop VM can't run them next to the IAA core. They run on STACKIT. `LOCAL_SKIP= tests/run-all.sh` runs them anyway.
 
 **Reading it:** folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` once per install). In the local lab its data services are paused on purpose (see [Failures](#failures-and-causes)). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.
 
@@ -27,12 +27,12 @@ All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ |
+| 06-Data-exchange | – skipped locally | – | 24/24 ✅ | 50/50 ✅ |
 | 07-Users-and-roles | 16/16 ✅ | 29/29 ✅ | 16/16 ✅ | 29/29 ✅ |
 | 08-Identity-attributes | 22/22 ✅ | 43/43 ✅ | 22/22 ✅ | 43/43 ✅ |
 | 09-Credentials | 15/15 ✅ | 33/33 ✅ | 15/15 ✅ | 33/33 ✅ |
-| 06-Data-exchange | – not run | – | 24/24 ✅ | 50/50 ✅ |
-| 10-Catalogue-and-contract-negative | – not run | – | 19/19 ✅ | 35/35 ✅ |
-| 11-Consent-and-quality | – not run | – | 12/12 ✅ | 25/25 ✅ |
+| 10-Catalogue-and-contract-negative | – skipped locally | – | 19/19 ✅ | 35/35 ✅ |
+| 11-Consent-and-quality | – skipped locally | – | 12/12 ✅ | 25/25 ✅ |
 
 ## Official Simpl IAA suite (STACKIT)
 

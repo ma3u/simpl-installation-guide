@@ -266,7 +266,8 @@ def main():
         sk = skipped(t)
         if [f for f in sk if f[:2] > "06"] and ext[2]:
             ext_cell += " (" + ", ".join(f[:2] for f in sk if f[:2] > "06") + " skipped)"
-        dx_cell = "– skipped locally" if "06-Data-exchange" in sk else f"{dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)}"
+        if "06-Data-exchange" in sk:
+            dx_cell = "– skipped locally"
         L.append(f"| {NAMES[t]} | {meta[1]} | {meta[2].strip()} s | "
                  f"{s['passedRequests']}/{s['totalRequests']} {mark(s['passedRequests'], s['totalRequests'], lo)} | "
                  f"{s['passedTests']}/{s['totalTests']} {mark(s['passedTests'], s['totalTests'], lo)} | "
@@ -306,7 +307,7 @@ def main():
     for t in targets:
         for k in counts(data[t][0]["results"]):
             allf[k] = 1
-    for f in allf:
+    for f in sorted(allf):
         row = [f]
         for t in targets:
             v = counts(data[t][0]["results"]).get(f, [0, 0, 0, 0])
