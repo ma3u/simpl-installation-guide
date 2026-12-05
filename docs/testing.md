@@ -27,7 +27,7 @@ The lab is one dataspace with **three participants**, each with its own agent (K
 | Data Provider | Publishes data offerings, EDC connector (data source), consent management | `provider` | `participant.be.provider.simpl.test` |
 | Consumer | Searches the catalogue, negotiates contracts, EDC connector (data sink) | `consumer` | `participant.be.consumer.simpl.test` |
 
-`common` (OpenBao, Kafka, Redpanda, Apprise) is shared infrastructure, not a participant. Bruno only calls the **public gateways**; the arrows between participants below are their own tier-2 mTLS calls, which need the Authority's CA (EJBCA) running.
+`common` (OpenBao, Kafka, Redpanda, Apprise) is shared infrastructure, not a participant. Bruno only calls the **public gateways**; the arrows between participants below are their own tier-2 mTLS calls, which need the Authority's CA (EJBCA) running. The overview below sums up each folder; **every request** (165, one arrow each, with the status it expects) is in [SEQUENCE.md](tests/SEQUENCE.md), generated from the collection by `python3 tests/sequence.py`.
 
 ```mermaid
 sequenceDiagram
@@ -37,24 +37,28 @@ sequenceDiagram
   participant C as Consumer
   participant S as S3 buckets
   Note over B,C: 00 Preflight
-  B->>A: realms, public gateway, CA
-  B->>P: public gateway up
-  B->>C: public gateway up
+  B->>A: Keycloak realms authority and onboarding, call without token: 401
+  B->>P: Keycloak realm participant
+  B->>C: Keycloak realm participant
   Note over B,C: 01 Tokens
   B->>A: e.j, m.t, applicant log in
   B->>P: a.w logs in (Provider realm)
   B->>C: a.w logs in (Consumer realm)
   Note over B,A: 02 Governance, 03 Applicant
-  B->>A: participant types, templates, onboarding APPROVED
+  B->>A: participant types, templates, PDF document type, identity attributes
+  B->>A: both onboarding requests APPROVED, participants with active credentials
+  B->>A: applicant: public participant types, own applicant data
   Note over B,C: 04 Trust (tier-2 mTLS)
   B->>P: echo, ping Consumer and Authority
   P->>C: mTLS ping
   P->>A: mTLS ping
   B->>C: echo, ping Provider
   C->>P: mTLS ping
+  B->>P: keypair
   Note over B,P: 05 Refusals
-  B->>A: forged token, applicant approves: refused
-  B->>P: other agent's token, unknown gateway: refused
+  B->>A: forged token, participant token, applicant approves: refused
+  B->>A: second onboarding request: 409
+  B->>P: onboarder reads identity attributes: 403, ping unknown participant: error
   Note over B,S: 06 Data exchange
   B->>A: DataOffering schema in schema manager
   B->>P: role mapping, policies, finalize, publish
