@@ -36,6 +36,14 @@ variables:
     value: "t.w"
   - name: sd_consumer_user
     value: "m.b"
+  - name: attribute_manager_user
+    value: "m.m"
+  - name: federation_user
+    value: "f.a"
+  - name: consent_user
+    value: "d.c"
+  - name: quality_scoring
+    value: "https://quality-scoring-service.authority.{{domain}}/v1"
   - name: s3_endpoint
     value: "https://object.storage.eu01.onstackit.cloud"
   - name: provider_bucket

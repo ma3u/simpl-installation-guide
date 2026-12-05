@@ -1,0 +1,207 @@
+info:
+  name: 02-A data offering gets a quality score
+  type: http
+  seq: 2
+  tags:
+    - positive
+    - quality-scoring
+
+http:
+  method: POST
+  url: "{{quality_scoring}}/qualityscoring/validate"
+  auth:
+    type: none
+  body:
+    type: json
+    data: |-
+      {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://w3id.org/security/suites/jws-2020/v1"
+        ],
+        "credentialSubject": {
+          "@context": {
+            "gax-validation": "http://w3id.org/gaia-x/validation#",
+            "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "sh": "http://www.w3.org/ns/shacl#",
+            "simpl": "http://w3id.org/gaia-x/simpl#",
+            "skos": "http://www.w3.org/2004/02/skos/core#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "dct": "http://purl.org/dc/terms/",
+            "dcterms": "http://purl.org/dc/terms/",
+            "schema": "https://schema.org/"
+          },
+          "@id": "did:web:registry.gaia-x.eu:DataOffering:90d7e51G-45E1-5b6b-2cd8-9ff41153a048",
+          "dct:conformsTo": {
+            "@id": "https://simpl.example.org/schema/DataSchemaContractClauses",
+            "@type": "dct:Standard",
+            "dct:description": "Schema that defines the Data Resource",
+            "dct:hasVersion": "1",
+            "dct:schemaName": "${schemaName}",
+            "dct:title": "DataSchemaContractClauses"
+          },
+          "rdf:type": {
+            "@id": "simpl:DataOffering"
+          },
+
+          "simpl:assetProperties": {
+            "rdf:type": {
+              "@id": "simpl:AssetProperties"
+            }
+          },
+
+          "simpl:contractTemplate": {
+            "rdf:type": {
+              "@id": "simpl:ContractTemplate"
+            },
+            "simpl:contractTemplateDocument": "Contract Template 1",
+            "simpl:contractTemplateHashAlg": "SHA256",
+            "simpl:contractTemplateHashValue": "22275fe551e7a16f5f2c1cc10d39a534f547323d877109d98b8e8730047bc5j",
+            "simpl:contractTemplateURL": "https://files.dataprovider01.sandbox-cat-dat.simpl-europe.eu/static/contract/ContractTemplate1.json"
+          },
+
+          "simpl:dataProperties": {
+            "rdf:type": {
+              "@id": "simpl:DataProperties"
+            },
+            "simpl:format": "xml"
+          },
+
+          "simpl:contractClauses": {
+            "rdf:type": {
+              "@id": "simpl:ContractClauses"
+            },
+            "simpl:billingSchema": {
+              "rdf:type": {
+                "@id": "simpl:BillingSchema"
+              },
+              "dct:title": "Standard Billing Schema",
+              "simpl:billingModel": "subscription",
+              "simpl:billingModelDetails": "Fixed monthly subscription fee covering unlimited access to the dataset",
+              "simpl:billingSchedule": "Monthly - First day of the month",
+              "simpl:billingTrigger": "Recurring monthly invoice on subscription start date"
+            },
+            "simpl:licenseAgreement": {
+              "rdf:type": {
+                "@id": "simpl:LicenseAgreement"
+              },
+              "dct:title": "Standard License Agreement",
+              "dct:source": "https://files.dataprovider01.sandbox-cat-dat.simpl-europe.eu/static/license/StandardLicense.pdf"
+            },
+            "simpl:slaAgreements": {
+              "rdf:type": {
+                "@id": "simpl:SlaAgreements"
+              },
+              "dct:title": "Standard SLA",
+              "simpl:slaAgreementsEntry": {
+                "rdf:type": {
+                  "@id": "simpl:SlaAgreementsEntry"
+                },
+                "dct:type": "availability",
+                "simpl:operator": "gte",
+                "simpl:target": "99.9"
+              }
+            }
+          },
+
+          "simpl:edcConnector": {
+            "simpl:providerEndpointURL": "https://tls.participant.dataprovider01.sandbox-cat-dat.simpl-europe.eu/edc"
+          },
+
+          "simpl:edcRegistration": {
+            "simpl:accessPolicyId": "edab05dc-3f5a-463a-9690-1899953cb95a",
+            "simpl:assetId": "5cf9d23d-819c-4d0a-b7ff-652bff3f3538",
+            "simpl:contractDefinitionId": "9c454d42-9fb7-493b-bbe1-54c4247f8319",
+            "simpl:servicePolicyId": "016a859b-fe57-4dd5-9812-395a5b932969"
+          },
+
+          "simpl:generalServiceProperties": {
+            "rdf:type": {
+              "@id": "simpl:GeneralServiceProperties"
+            },
+            "simpl:description": "WaltonCollins20260313122633021",
+            "simpl:inLanguage": "pl",
+            "simpl:name": "WaltonCollins20260313122633021",
+            "simpl:offeringType": "data",
+            "simpl:serviceAccessPoint": {
+              "@type": "xsd:anyURI",
+              "@value": "https://WaltonCollins20260313122633021.com"
+            },
+            "simpl:sharingMethodId": "IONOS_S3",
+            "dcterms:identifier": "did:web:registry.gaia-x.eu:DataOffering:90d7e51G-45E1-5b6b-2cd8-9ff41153a048",
+            "schema:version": "1"
+          },
+
+          "simpl:offeringPrice": {
+            "rdf:type": {
+              "@id": "simpl:OfferingPrice"
+            },
+            "simpl:currency": "EUR",
+            "simpl:license": {
+              "@type": "xsd:anyURI",
+              "@value": "https://WaltonCollins20260313122633021.com"
+            },
+            "simpl:price": {
+              "@type": "xsd:decimal",
+              "@value": 13
+            },
+            "simpl:priceType": "free"
+          },
+
+          "simpl:providerInformation": {
+            "rdf:type": {
+              "@id": "simpl:ProviderInformation"
+            },
+            "simpl:contact": "WaltonCollins20260313122633021@example.com",
+            "simpl:providedBy": "019cad83-119c-7d51-a6c7-c560b17d7cbf",
+            "simpl:signature": "WaltonCollins20260313122633021"
+          },
+
+          "simpl:servicePolicy": {
+            "rdf:type": {
+              "@id": "simpl:ServicePolicy"
+            },
+            "simpl:access-policy": "{\"profile\":\"http://www.w3.org/ns/odrl/2/odrl.jsonld\",\"target\":\"5cf9d23d-819c-4d0a-b7ff-652bff3f3538\",\"assigner\":{\"uid\":\"dataprovider01\",\"role\":\"http://www.w3.org/ns/odrl/2/assigner\"},\"uid\":\"2e968110-6096-4f7c-9850-47fb6f4b6e00\",\"@context\":\"http://www.w3.org/ns/odrl.jsonld\",\"@type\":\"Set\",\"permission\":[{\"target\":\"5cf9d23d-819c-4d0a-b7ff-652bff3f3538\",\"assignee\":{\"uid\":\"DATA_SEARCHER\",\"role\":\"http://www.w3.org/ns/odrl/2/assignee\"},\"action\":[\"http://simpl.eu/odrl/actions/consume\"],\"constraint\":[]}]}",
+            "simpl:usage-policy": "{\"profile\":\"http://www.w3.org/ns/odrl/2/odrl.jsonld\",\"target\":\"5cf9d23d-819c-4d0a-b7ff-652bff3f3538\",\"assigner\":{\"uid\":\"dataprovider01\",\"role\":\"http://www.w3.org/ns/odrl/2/assigner\"},\"uid\":\"825796af-ff1e-4332-abe5-ea4f116f71a4\",\"@context\":\"http://www.w3.org/ns/odrl.jsonld\",\"@type\":\"Set\",\"permission\":[{\"target\":\"5cf9d23d-819c-4d0a-b7ff-652bff3f3538\",\"assignee\":{\"uid\":\"CONSUMER\",\"role\":\"http://www.w3.org/ns/odrl/2/assignee\"},\"action\":[\"http://www.w3.org/ns/odrl/2/use\"],\"constraint\":[{\"leftOperand\":\"http://www.w3.org/ns/odrl/2/deletion\",\"operator\":\"http://www.w3.org/ns/odrl/2/eq\",\"rightOperand\":\"after_use\"}]}]}"
+          }
+        },
+        "issuanceDate": "2026-03-13T11:26:34.710470797Z",
+        "issuer": "did:web:did.dev.simpl-europa.eu",
+        "proof": {
+          "created": "2026-03-13T11:26:34.790401262Z",
+          "jws": "eyJhbGciOiJVbmRlZmluZWQiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..1j2MJBRTIKesBZjYHs6HcOc3UCxOiPG6Fqisfbs5ExZEnr3TYRfaVLdWVhbeoM5qfEukvnOkm25xvkqDqYe_DQ",
+          "proofPurpose": "assertionMethod",
+          "type": "JsonWebSignature2020",
+          "verificationMethod": "did:web:did.dev.simpl-europa.eu#gaia-x-key1"
+        },
+        "type": "VerifiableCredential"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const g = res.getBody()["@graph"] || [];
+        function of(t) { return g.filter(function (x) { return x["@type"] === t; }); }
+        test("rule evaluations and dimension scores", function () {
+          expect(of("mqr:RuleEvaluation").length).to.be.at.least(1);
+          expect(of("mqr:DimensionScore").length).to.be.at.least(1);
+        });
+        test("a profile score with classification and threshold", function () {
+          const p = JSON.stringify(of("mqr:ProfileScore"));
+          ["classification", "thresholdStatus", "thresholdValue"].forEach(function (k) { expect(p).to.contain(k); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** `POST /qualityscoring/validate` with the official suite's sample offering: one evaluation per
+  rule, a score per dimension and a profile score with classification and threshold.
+
+  **Finding:** the official suite sends an IATTR_M token; on STACKIT the service answers **without any token**
+  (public ingress, no gateway in front). Worth hardening before real data goes in.

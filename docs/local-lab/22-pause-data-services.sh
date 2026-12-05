@@ -35,7 +35,7 @@ targets() {
 
 # Workloads the data-exchange flow (publish, search, contract, transfer) needs; Superset, Dagster, Gitea,
 # vocabulary/quality services, UIs and the Consumer's SD tooling stay paused.
-DX='^(authority (adapter-deployment|simpl-schema-manager-.*|xsfc-service|xsfc-neo4j)|provider (sd-creation-wizard-api|sd-validation|simpl-signing-service|simpl-vc-issuer-service|simpl-wallet-service|edc-connector-adapter|simpl-edc-deployment|schema-sync-adapter|contract-dataprovider|simpl-stubs)|consumer (xfsc-advsearch-be|contract-consumption-be|contract-consumer|edc-connector-adapter|simpl-edc-deployment|simpl-stubs))$'
+DX='^(authority (adapter-deployment|simpl-schema-manager-.*|xsfc-service|xsfc-neo4j)|provider (sd-creation-wizard-api|sd-validation|simpl-signing-service|simpl-vc-issuer-service|simpl-wallet-service|edc-connector-adapter|simpl-edc-deployment|schema-sync-adapter|contract-dataprovider|simpl-stubs)|consumer (xfsc-advsearch-be|contract-consumption-be|contract-consumer|edc-connector-adapter|simpl-edc-deployment|simpl-stubs|sd-validation))$'
 MAXMI=${MAXMI:-24000}   # stop resuming above this node memory (working set, MiB); the VM has 26 GiB
 
 case "$ACTION" in
@@ -49,7 +49,11 @@ case "$ACTION" in
         echo "resumed $ns/$obj ($saved)"
       done
       sleep 120
-      used=$(k top node --no-headers | awk '{sub("Mi","",$4); print $4}')
+      used=""   # the API server can time out while the JVMs start: retry instead of aborting
+      for _ in 1 2 3 4 5 6; do
+        used=$(k top node --no-headers 2>/dev/null | awk '{sub("Mi","",$4); print $4}' || true)
+        [ -n "$used" ] && break; sleep 20
+      done
       echo "node memory after $ns: ${used} Mi (limit $MAXMI)"
       if [ "${used:-0}" -gt "$MAXMI" ]; then echo "too much memory, pausing again" >&2; "$0" pause; exit 1; fi
     done ;;

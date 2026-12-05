@@ -1,0 +1,32 @@
+info:
+  name: 13-The Provider's echo shows the test attribute
+  type: http
+  seq: 13
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/echo"
+  auth:
+    type: bearer
+    token: "{{ia_onboarder_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("CONNECTED", function () { expect(res.getBody().connectionStatus).to.equal("CONNECTED"); });
+        test("BRUNO_TEST_ATTR is listed", function () { expect((res.getBody().identityAttributes || []).map(function (a) { return a.code; })).to.include("BRUNO_TEST_ATTR"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the echo asks the Authority over tier 2 who the Provider is; the answer carries the newly assigned attribute.

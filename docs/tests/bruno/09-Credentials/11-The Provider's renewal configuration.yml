@@ -1,0 +1,33 @@
+info:
+  name: 11-The Provider's renewal configuration
+  type: http
+  seq: 11
+  tags:
+    - credentials
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/automaticRenewal"
+  auth:
+    type: bearer
+    token: "{{cr_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("says whether automatic renewal is set", function () { expect(res.getBody().set).to.be.a("boolean"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the participant's automatic credential renewal configuration
+  (Participant-Tier-2-admin-retrieves-participant-renewal-config.feature). Read only: setting it (`PATCH`)
+  would change how the credential is renewed.

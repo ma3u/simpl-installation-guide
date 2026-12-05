@@ -1,0 +1,34 @@
+info:
+  name: 05-Quick search without hits
+  type: http
+  seq: 5
+  tags:
+    - dataexchange
+    - negative
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions?q=zzNoSuchOfferingzz"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("an empty page, not an error", function () {
+          expect(res.getBody().totalCount).to.equal(0);
+          expect(res.getBody().items).to.deep.equal([]);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** no match is a 200 with an empty list.

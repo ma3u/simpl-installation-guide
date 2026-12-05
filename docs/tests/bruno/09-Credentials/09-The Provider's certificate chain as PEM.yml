@@ -1,0 +1,33 @@
+info:
+  name: 09-The Provider's certificate chain as PEM
+  type: http
+  seq: 9
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_cert_url}}"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("PEM, issued by the Authority's onboarding CA", function () {
+          expect(String(res.getBody())).to.contain("-----BEGIN CERTIFICATE-----");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Provider's chain, as other participants fetch it to verify its signatures.

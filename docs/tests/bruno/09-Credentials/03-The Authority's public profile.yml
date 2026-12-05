@@ -1,0 +1,40 @@
+info:
+  name: 03-The Authority's public profile
+  type: http
+  seq: 3
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{ga}}/authApi/tier1/v2/identity/participant"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) { bru.setVar("authority_cert_url", res.getBody().activeCredentialUrl); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("a governance authority", function () { expect(b.isGovernanceAuthority).to.equal(true); });
+        test("its tier-2 and public gateway URLs", function () {
+          expect(b.tierTwoGatewayUrl).to.equal(bru.interpolate("https://{{authority_tier2}}"));
+          expect(b.publicGatewayUrl).to.equal(bru.interpolate("{{ga}}"));
+        });
+        test("a link to the active credential", function () { expect(b.activeCredentialUrl).to.match(/\/cert\.pem$/); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** anyone → Authority. **What:** participant id, gateway URLs and active credential (Agent-publish-its-information-via-public-endpoint.feature).

@@ -1,0 +1,36 @@
+info:
+  name: 06-Search the role SD_PUBLISHER
+  type: http
+  seq: 6
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles?code=SD_PUBLISHER"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        const r = items(res.getBody()).filter(function (x) { return x.code === "SD_PUBLISHER"; })[0];
+        if (r) { bru.setVar("ur_publisher_role_id", r.id); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("found, built in", function () { expect(bru.getVar("ur_publisher_role_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** search roles by code.

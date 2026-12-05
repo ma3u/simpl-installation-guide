@@ -1,0 +1,34 @@
+info:
+  name: 09-The test role gets an identity attribute
+  type: http
+  seq: 9
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: PUT
+  url: "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+  body:
+    type: json
+    data: |-
+      [{"code": "CATALOGUE_SEARCHER"}]
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** maps the identity attribute CATALOGUE_SEARCHER to the test role; the PUT replaces the role's whole mapping.

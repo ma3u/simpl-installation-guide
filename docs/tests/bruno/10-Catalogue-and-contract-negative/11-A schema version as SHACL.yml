@@ -1,0 +1,34 @@
+info:
+  name: 11-A schema version as SHACL
+  type: http
+  seq: 11
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas/DataOffering/{{cn_schema_version}}"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("Turtle with the DataOffering node shape", function () {
+          const t = String(res.getBody());
+          expect(t).to.contain("sh:NodeShape"); expect(t).to.contain("DataOffering");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** `GET /v2/schemas/{id}/{version}`: the shape of exactly that version.

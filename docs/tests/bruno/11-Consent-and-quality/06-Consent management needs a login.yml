@@ -1,0 +1,28 @@
+info:
+  name: 06-Consent management needs a login
+  type: http
+  seq: 6
+  tags:
+    - negative
+    - consent-management
+
+http:
+  method: GET
+  url: "{{provider_be}}/consentManagementApi/tier1/v1/consentAssertions"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** behind the tier-1 gateway's token check.

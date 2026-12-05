@@ -1,0 +1,33 @@
+info:
+  name: 18-The Provider synchronises again
+  type: http
+  seq: 18
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: POST
+  url: "{{provider_be}}/authApi/tier1/v2/identityAttributes/synchronize"
+  auth:
+    type: bearer
+    token: "{{ia_provider_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `t.w` (T1UAR_M) → the Provider's authentication provider → Authority.
+
+  **What:** refreshes the Provider's local copy of the dataspace's identity attributes
+  (Participant-agent-synchronizes-identity-attributes.feature); roles can only be mapped to attributes in that copy.

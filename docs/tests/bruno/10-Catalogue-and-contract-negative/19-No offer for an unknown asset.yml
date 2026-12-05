@@ -1,0 +1,40 @@
+info:
+  name: 19-No offer for an unknown asset
+  type: http
+  seq: 19
+  tags:
+    - dataexchange
+    - negative
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/connectorCatalog/assets"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "providerEndpoint": "{{provider_edc}}",
+        "contractDefinitionId": "00000000-0000-0000-0000-000000000000",
+        "assetId": "00000000-0000-0000-0000-000000000000"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("an empty offer list", function () { expect(res.getBody().offers).to.deep.equal([]); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Provider EDC's catalog has nothing for an unknown asset (connectorCatalogAssetsNegative.feature).

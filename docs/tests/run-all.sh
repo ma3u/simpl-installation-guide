@@ -5,8 +5,12 @@
 #   tests/reports/<UTC date>/<target>-endpoints.tsv       every public endpoint: DNS, certificate, HTTP status
 #   tests/reports/<UTC date>/<target>-cluster.txt         nodes and pod readiness at test time
 #
+#   tests/reports/<UTC date>/official-stackit/            only with OFFICIAL=1: the Simpl test team's own IAA suite
+#                                                         (read-only smoke selection, STACKIT only; tests/official/README.md)
+#
 #   tests/run-all.sh                    # both targets
 #   TARGETS=stackit tests/run-all.sh    # one target
+#   OFFICIAL=1 tests/run-all.sh         # plus the official simpl-iaa-test-automation smoke run (~1.5 min, Java 21 + Maven)
 #
 # Needs: bru (Bruno CLI), the SIMPL Bruno collection (BRUNO=…), kubectl contexts kind-simpl and the
 # STACKIT kubeconfig (stackit/env.sh), and the demo passwords (Bruno's tools/sync-secrets.sh).
@@ -15,6 +19,7 @@ cd "$(dirname "$0")/.."
 ROOT=$PWD
 BRUNO=${BRUNO:-$HOME/Documents/bruno/SIMPL}
 TARGETS=${TARGETS:-"local stackit"}
+OFFICIAL=${OFFICIAL:-0}
 export STACKIT_PROJECT_ID=${STACKIT_PROJECT_ID:-$(stackit config list -o json 2>/dev/null | jq -r '.project_id // empty')}
 R=$ROOT/tests/reports/$(date -u +%Y-%m-%d); mkdir -p "$R"
 "$BRUNO/tools/sync-secrets.sh" >/dev/null
@@ -42,6 +47,17 @@ for t in $TARGETS; do
     bru run --env "simpl-$t" --reporter-json "$R/$t.json" --reporter-junit "$R/$t.xml" --reporter-html "$R/$t.html" > "$R/$t.log" 2>&1
     printf '%s\t%s\t%s\n' "$t" "$started" "$(( $(date +%s) - s ))" > "$R/$t.meta" ) &
 done
+# Official IAA suite: only refusal checks, nothing is written, so it can run next to Bruno. Configured for STACKIT only.
+if [ "$OFFICIAL" = 1 ]; then
+  if [[ " $TARGETS " == *" stackit "* ]]; then
+    ( O=$R/official-stackit; rm -rf "$O"; mkdir -p "$O"
+      s=$(date +%s); started=$(date -u +%FT%TZ)
+      OUT=$O ./tests/official/run-iaa-smoke.sh > "$O/run.log" 2>&1; rc=$?
+      printf '%s\t%s\t%s\t%s\n' official-stackit "$started" "$(( $(date +%s) - s ))" "$rc" > "$O/meta" ) &
+  else
+    echo "OFFICIAL=1: skipped, the official suite is configured for STACKIT only (TARGETS=$TARGETS)" >&2
+  fi
+fi
 wait
 
 for t in $TARGETS; do TARGET=$t ./stackit/check-endpoints.sh > "$R/$t-endpoints.tsv" 2>/dev/null; done

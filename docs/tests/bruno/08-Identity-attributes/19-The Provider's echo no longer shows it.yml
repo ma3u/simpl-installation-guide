@@ -1,0 +1,35 @@
+info:
+  name: 19-The Provider's echo no longer shows it
+  type: http
+  seq: 19
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/echo"
+  auth:
+    type: bearer
+    token: "{{ia_onboarder_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("CONNECTED", function () { expect(res.getBody().connectionStatus).to.equal("CONNECTED"); });
+        test("BRUNO_TEST_ATTR is gone, DATA_PROVIDER stays", function () {
+          expect((res.getBody().identityAttributes || []).map(function (a) { return a.code; })).to.not.include("BRUNO_TEST_ATTR");
+          expect((res.getBody().identityAttributes || []).map(function (a) { return a.code; })).to.include("DATA_PROVIDER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** back to the state before this folder.

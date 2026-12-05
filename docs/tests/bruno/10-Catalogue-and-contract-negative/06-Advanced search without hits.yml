@@ -1,0 +1,40 @@
+info:
+  name: 06-Advanced search without hits
+  type: http
+  seq: 6
+  tags:
+    - dataexchange
+    - negative
+    - catalogue-search
+
+http:
+  method: POST
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/advanced"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "simpl:GeneralServiceProperties": {
+          "@type": "simpl:GeneralServiceProperties",
+          "name": "zzNoSuchOfferingzz"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("an empty page", function () { expect(res.getBody().totalCount).to.equal(0); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the same for the advanced search (adapterAdvancedSearch.feature, negative flow).

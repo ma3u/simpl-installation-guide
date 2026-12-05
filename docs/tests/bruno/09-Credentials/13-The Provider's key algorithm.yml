@@ -1,0 +1,34 @@
+info:
+  name: 13-The Provider's key algorithm
+  type: http
+  seq: 13
+  tags:
+    - credentials
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/keypairs/algorithm"
+  auth:
+    type: bearer
+    token: "{{cr_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("ECDSA P-256 with SHA-256", function () {
+          expect(res.getBody().algorithm).to.equal("ECDSA");
+          expect(res.getBody().keyLength).to.equal(256);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the algorithm the agent uses for new keypairs (currentKeypairEncryptionAlgorithm.feature).
