@@ -188,9 +188,25 @@ The workspace also lists the Simpl API specs as **SIMPL 4.1: …** (7 IAA specs 
 
 ## 8. Tear-down (after your test)
 
-**Done on 5 Dec 2026, 20:30 UTC**, after the last test run (report linked above). Everything listed in §4 was deleted; the project's automatic `default` credentials group stays. Two catches: a bucket must be empty before it can be deleted (`aws --endpoint-url https://object.storage.eu01.onstackit.cloud s3 rm s3://<bucket> --recursive`), and a credentials group only goes once its access keys are deleted (`stackit object-storage credentials delete <key id> --credentials-group-id <id>`). The order:
+**Done on 5 Dec 2026, 20:19–20:36 UTC**, after the last test run (report linked above), with the STACKIT CLI 0.78.1. Cost stopped with it (about €1.55/h before).
 
-1. `stackit ske cluster delete simplhack` (removes nodes, load balancers, public IPs, node disks and the volumes the cluster created)
-2. `stackit object-storage bucket delete …` for the three buckets, `credentials-group delete` for `simplhack`
-3. `stackit dns zone delete <zone id>` for `simplhack.runs.onstackit.cloud`
-4. Check that the project is empty again (step 2) and Cost & Billing the next day.
+| Resource | Details | Command | Result |
+|---|---|---|---|
+| SKE cluster `simplhack` | 3 × g2i.8 nodes, 4 network load balancers (8 × t1.2 appliances), 4 public IPs, 19 volumes (294 GB), the network | `stackit ske cluster delete simplhack -y` | gone after 16 min (20:19:36–20:35:47); the nodes, load balancers, IPs, volumes and network went with it |
+| DNS zone `simplhack.runs.onstackit.cloud` | 50 records | `stackit dns zone delete <zone id> -y` | deleted at once |
+| Bucket `simplhack-provider-edc` | 1 object (`simpl-sample.csv`) | emptied with `aws s3 rm`, then `stackit object-storage bucket delete <name> -y` | deleted |
+| Bucket `simplhack-consumer-edc` | 9 objects (`received/SIMPL*.csv` from the test transfers) | same | deleted |
+| Bucket `dagster-workflow-bucket` | empty | `stackit object-storage bucket delete <name> -y` | deleted |
+| Credentials group `simplhack` | 1 access key | `stackit object-storage credentials delete <key id> --credentials-group-id <id> -y`, then `credentials-group delete <id> -y` | deleted |
+| Local files (never in git) | `STACKIT-CREDENTIALS.md`, `stackit/.demo-user-password`, kubeconfig `~/.kube/stackit-simplhack.yaml`, `SIMPL_STACKIT_PASSWORD` in Bruno's `.env` | `rm`, then Bruno's `tools/sync-secrets.sh` | deleted |
+
+The buckets, credentials group and DNS zone don't depend on the cluster, so they were deleted while the cluster was still going.
+
+**Check afterwards** (`stackit <service> list -p <project id>`): no SKE clusters, servers, volumes, networks, public IPs, load balancers, DNS zones or buckets. Left are only the project's own `default` credentials group and `default` security group, which STACKIT creates by itself; the 73 images `stackit image list` shows are STACKIT's public images. Look at Cost & Billing the next day.
+
+**Two catches:**
+
+1. A bucket must be empty before it can be deleted (`422 bucket.not_empty`): `aws --endpoint-url https://object.storage.eu01.onstackit.cloud s3 rm s3://<bucket> --recursive` with the group's access key first.
+2. A credentials group only goes once its access keys are deleted (`422 credentials_group.active_access_keys`).
+
+**Rebuild:** §2 from step 1; about 40 min to onboarded participants. A rebuild creates new passwords, keys and a new kubeconfig.
