@@ -35,7 +35,7 @@ targets() {
 
 # Workloads the data-exchange flow (publish, search, contract, transfer) needs; Superset, Dagster, Gitea,
 # vocabulary/quality services, UIs and the Consumer's SD tooling stay paused.
-DX='^(authority (adapter-deployment|simpl-schema-manager-.*|xsfc-service|xsfc-neo4j)|provider (sd-creation-wizard-api|sd-validation|simpl-signing-service|simpl-vc-issuer-service|simpl-wallet-service|edc-connector-adapter|simpl-edc-deployment|schema-sync-adapter|contract-dataprovider|simpl-stubs)|consumer (xfsc-advsearch-be|contract-consumption-be|contract-consumer|edc-connector-adapter|simpl-edc-deployment|simpl-stubs|sd-validation))$'
+DX='^(authority (adapter-deployment|simpl-schema-manager-.*|xsfc-service|xsfc-neo4j)|provider (sd-creation-wizard-api|sd-validation|simpl-signing-service|simpl-vc-issuer-service|simpl-wallet-service|edc-connector-adapter|simpl-edc-deployment|schema-sync-adapter|contract-dataprovider|simpl-stubs)|consumer (xfsc-advsearch-be|contract-consumption-be|contract-consumer|edc-connector-adapter|simpl-edc-deployment|simpl-stubs|sd-validation|schema-sync-adapter))$'
 MAXMI=${MAXMI:-24000}   # stop resuming above this node memory (working set, MiB); the VM has 26 GiB
 
 case "$ACTION" in

@@ -1,0 +1,41 @@
+[phases 20:53:13] phase A: data services paused, core up
+[phases 20:54:03] phase A done
+[phases 20:54:03] phase B: holding EJBCA, onboarding-be, Apprise
+[phases 20:54:03] held authority/deployment/ejbca-community-helm (1)
+[phases 20:54:03] held authority/deployment/onboarding-be (1)
+[phases 20:54:03] held common/deployment/apprise-notification-apprise (1)
+[phases 20:54:24] MemAvailable 12197 MiB
+[phases 20:54:24] resumed authority/deployment/adapter-deployment (1)
+[phases 20:54:24] resumed authority/deployment/simpl-schema-manager-deployment (1)
+[phases 20:54:24] resumed authority/deployment/xsfc-service (1)
+[phases 20:54:24] resumed authority/statefulset/simpl-schema-manager-statefulset (1)
+[phases 20:54:24] resumed authority/statefulset/xsfc-neo4j (1)
+[phases 20:57:29] MemAvailable 10476 MiB
+[phases 20:57:29] resumed provider/deployment/contract-dataprovider (1)
+[phases 20:57:29] resumed provider/deployment/edc-connector-adapter (1)
+[phases 20:57:29] resumed provider/deployment/schema-sync-adapter (1)
+[phases 20:57:29] resumed provider/deployment/sd-creation-wizard-api (1)
+[phases 20:57:30] resumed provider/deployment/sd-validation (1)
+[phases 20:57:30] resumed provider/deployment/simpl-edc-deployment (1)
+[phases 20:57:30] resumed provider/deployment/simpl-signing-service (1)
+[phases 20:57:30] resumed provider/deployment/simpl-stubs (1)
+[phases 20:57:30] resumed provider/deployment/simpl-vc-issuer-service (1)
+[phases 20:57:30] resumed provider/deployment/simpl-wallet-service (1)
+[phases 20:59:04] MemAvailable 6243 MiB
+[phases 20:59:04] resumed consumer/deployment/contract-consumer (1)
+[phases 20:59:04] resumed consumer/deployment/contract-consumption-be (1)
+[phases 20:59:04] resumed consumer/deployment/edc-connector-adapter (1)
+[phases 20:59:04] resumed consumer/deployment/sd-validation (1)
+[phases 20:59:04] resumed consumer/deployment/simpl-edc-deployment (1)
+[phases 20:59:04] resumed consumer/deployment/simpl-stubs (1)
+[phases 20:59:04] resumed consumer/deployment/xfsc-advsearch-be (1)
+[phases 21:00:27] MemAvailable 3606 MiB
+[phases 21:00:27] resumed authority/deployment/quality-scoring-service-deployment (1)
+[phases 21:00:38] data-exchange prerequisites
+[phases 21:03:22] phase B done
+[phases 21:03:22] restore: pausing data services, releasing held workloads
+[phases 21:03:27] released common/deployment/apprise-notification-apprise (1)
+[phases 21:03:27] released authority/deployment/ejbca-community-helm (1)
+[phases 21:03:27] released authority/deployment/onboarding-be (1)
+[phases 21:05:51] restore done (CA 200)
+merged 137 requests, 261/279 tests passed
