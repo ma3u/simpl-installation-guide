@@ -15,7 +15,9 @@ docs:
     **test attribute** `BRUNO_TEST_ATTR`, assigns it to the Data Provider next to its existing attributes, and the
     Provider's users-and-roles manager `t.w` synchronises the dataspace attributes. The Provider's echo then shows
     the new attribute; after that the original assignment is restored, the attribute deleted and the echo checked
-    again. A leftover from an aborted run is removed first. Finally `f.a` (FED_M) reads the federation side.
+    again. A leftover from an aborted run is removed first. Then the **Consumer**: its attributes at the
+    Authority, `t.w` synchronises, `a.w`'s echo shows CONSUMER (and is refused the sync). Finally `f.a` (FED_M)
+    reads the federation side.
 
     Reference: official feature files `securityattributesprovider/` (Identity-Attributes, Assign-/Delete-identity-
     attributes-to-onboarded-participant, Get-federation-mapping) and `authenticationprovider/`

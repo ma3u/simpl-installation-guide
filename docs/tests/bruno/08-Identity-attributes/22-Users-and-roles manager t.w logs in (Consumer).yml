@@ -1,7 +1,7 @@
 info:
-  name: 20-Federation manager f.a logs in (Authority)
+  name: 22-Users-and-roles manager t.w logs in (Consumer)
   type: http
-  seq: 20
+  seq: 22
   tags:
     - management
     - positive
@@ -9,7 +9,7 @@ info:
 
 http:
   method: POST
-  url: "{{ga}}/auth/realms/authority/protocol/openid-connect/token"
+  url: "{{consumer_be}}/auth/realms/participant/protocol/openid-connect/token"
   auth:
     type: none
   body:
@@ -20,7 +20,7 @@ http:
       - name: client_id
         value: "{{client_id}}"
       - name: username
-        value: "{{federation_user}}"
+        value: "{{t1uar_user}}"
       - name: password
         value: "{{demo_password}}"
 
@@ -33,7 +33,7 @@ runtime:
         }
     - type: after-response
       code: |-
-        if (res.getStatus() === 200) { bru.setVar("ia_fed_token", res.getBody().access_token); }
+        if (res.getStatus() === 200) { bru.setVar("ia_consumer_t1uar_token", res.getBody().access_token); }
     - type: tests
       code: |-
         const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -49,11 +49,11 @@ runtime:
         }
         function claims(jwt) { return JSON.parse(b64urlDecode(String(jwt).split(".")[1])); }
         test("status 200", function () { expect(res.getStatus()).to.equal(200); });
-        test("an access token from realm authority", function () {
-          expect(claims(res.getBody().access_token).iss).to.match(/\/realms\/authority$/);
+        test("an access token from realm participant", function () {
+          expect(claims(res.getBody().access_token).iss).to.match(/\/realms\/participant$/);
         });
-        test("role FED_M", function () {
-          expect(claims(res.getBody().access_token).realm_access.roles).to.include("FED_M");
+        test("role T1UAR_M", function () {
+          expect(claims(res.getBody().access_token).realm_access.roles).to.include("T1UAR_M");
         });
 
 settings:
@@ -63,4 +63,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **Who:** `f.a`, federation manager of the Governance Authority.
+  **Who:** `t.w` of the Consumer: may synchronise the dataspace attributes.

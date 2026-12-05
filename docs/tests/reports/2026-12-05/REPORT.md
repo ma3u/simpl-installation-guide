@@ -6,14 +6,16 @@ All tests of the Bruno collection **SIMPL** (139 requests incl. poll rounds, 279
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T21:31:47Z | 566 s | 139/139 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 32/32 ✅ / 23/32 🟡 | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T21:31:47Z | 566 s | 139/139 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 32/32 ✅ / 23/32 ⏸ | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 | STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:18:49Z | 67 s | 138/138 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 31/31 ✅ / 31/31 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
 
 <img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400">
 
 **Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).
 
-**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and EJBCA, onboarding-be and Apprise held at 0. Results merged; the lab is restored afterwards. Log: [local-phases.log](local-phases.log).
+**Local endpoints:** the endpoint check runs after the Bruno run, when the lab is back in its default state with the data services paused. Their web UIs (schema and vocabulary manager, catalogue UIs, SD wizard, files, Gitea, OAuth client, Superset) then answer 503: ⏸, not a failure. Their APIs are tested in folders 06, 10 and 11 while they are up.
+
+**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and onboarding-be and Apprise held at 0 (EJBCA stays up: tier-2 mTLS between the participants needs it). Results merged; the lab is restored afterwards. Log: [local-phases.log](local-phases.log).
 
 **Reading it:** folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` once per install). In the local lab its data services are paused on purpose (see [Failures](#failures-and-causes)). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.
 

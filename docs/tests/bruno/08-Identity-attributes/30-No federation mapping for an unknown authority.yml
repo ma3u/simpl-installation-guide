@@ -1,7 +1,7 @@
 info:
-  name: 22-No federation mapping for an unknown authority
+  name: 30-No federation mapping for an unknown authority
   type: http
-  seq: 22
+  seq: 30
   tags:
     - management
     - negative

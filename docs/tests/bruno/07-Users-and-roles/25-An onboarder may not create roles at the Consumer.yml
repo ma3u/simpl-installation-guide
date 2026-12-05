@@ -1,0 +1,34 @@
+info:
+  name: 25-An onboarder may not create roles at the Consumer
+  type: http
+  seq: 25
+  tags:
+    - management
+    - negative
+    - users-roles
+
+http:
+  method: POST
+  url: "{{consumer_be}}/userApi/tier1/v2/roles"
+  auth:
+    type: bearer
+    token: "{{ur_c_onboarder_token}}"
+  body:
+    type: json
+    data: |-
+      {"code": "BRUNO_NOT_ALLOWED", "name": "not allowed", "enabled": true}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 403", function () { expect(res.getStatus()).to.equal(403); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** creating roles needs T1UAR_M, at the Consumer too.

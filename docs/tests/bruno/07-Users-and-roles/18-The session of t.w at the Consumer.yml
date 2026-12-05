@@ -1,0 +1,34 @@
+info:
+  name: 18-The session of t.w at the Consumer
+  type: http
+  seq: 18
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{consumer_be}}/userApi/tier1/v2/user"
+  auth:
+    type: bearer
+    token: "{{ur_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("user t.w with role T1UAR_M", function () {
+          expect(res.getBody().username).to.equal(bru.interpolate("{{t1uar_user}}"));
+          expect(res.getBody().roles).to.include("T1UAR_M");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `t.w` → the Consumer's users-and-roles service.

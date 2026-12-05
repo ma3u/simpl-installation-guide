@@ -1,0 +1,36 @@
+info:
+  name: 24-The Consumer's local copy of the attributes
+  type: http
+  seq: 24
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_consumer_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the dataspace's attributes, without the deleted test attribute", function () {
+          const c = (items(res.getBody()) || []).map(function (a) { return a.code; });
+          ["CONSUMER", "DATA_PROVIDER", "CATALOGUE_SEARCHER"].forEach(function (x) { expect(c).to.include(x); });
+          expect(c).to.not.include("BRUNO_TEST_ATTR");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the dataspace attributes as the Consumer knows them after the sync.

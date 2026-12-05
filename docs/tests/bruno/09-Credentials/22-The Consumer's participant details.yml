@@ -1,0 +1,34 @@
+info:
+  name: 22-The Consumer's participant details
+  type: http
+  seq: 22
+  tags:
+    - credentials
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/participant"
+  auth:
+    type: bearer
+    token: "{{cr_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("Local Consumer, same id as the public profile", function () {
+          expect(res.getBody().organization).to.equal("Local Consumer");
+          expect(res.getBody().id).to.equal(bru.getVar("cr_consumer_id"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Consumer as the Authority knows it.
