@@ -5,8 +5,8 @@
 > |---|---|
 > | [Single-path installation guide](./docs/single-path-guide.md) | 12 tested steps from an empty cluster to onboarded Provider and Consumer (Simpl-Open 4.1) |
 > | [Local lab profile](./docs/local-lab/) | kind, private domain `simpl.test`, trusted local CA, scripted onboarding |
-> | [Multi-cloud: STACKIT](./docs/multi-cloud-stackit.md) | every prerequisite mapped to STACKIT (German sovereign cloud) |
-> | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 37 findings, test levels, measurements, tested versions |
+> | [Multi-cloud: Simpl-Open on STACKIT](./docs/stackit/README.md) | all four agents on STACKIT SKE (German sovereign cloud) in 53 minutes, scripted, with timings and screenshots |
+> | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 46 findings, test levels, measurements, tested versions |
 > | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
 > | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) |
 
