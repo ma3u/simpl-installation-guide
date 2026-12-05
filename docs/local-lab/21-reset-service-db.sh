@@ -11,7 +11,7 @@
 set -euo pipefail
 NS=${1:?namespace}; DEPLOY=${2:?deployment}; DB=${3:?database}
 cd "$(dirname "$0")"
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 pg() { k -n common exec -i pg-cluster-0 -c postgres -- "$@"; }
 
 mkdir -p backups; chmod 700 backups

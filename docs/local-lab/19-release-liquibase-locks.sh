@@ -4,7 +4,7 @@
 # "Could not acquire change log lock. Currently locked by <old pod>". This lists stale
 # locks in all agent databases and releases them with --apply. Restart the affected pods afterwards.
 set -uo pipefail
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 psql() { k -n common exec pg-cluster-0 -c postgres -- psql -U postgres "$@"; }
 for db in $(psql -tAc "select datname from pg_database where datname ~ '^(authority|provider|consumer)_'"); do
   n=$(psql -d "$db" -tAc "select count(*) from databasechangeloglock where locked" 2>/dev/null) || continue
