@@ -1,0 +1,36 @@
+info:
+  name: 17-The Consumer's DID document
+  type: http
+  seq: 17
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/identity/did"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("did:web of the Consumer, key linked to its active certificate", function () {
+          const d = res.getBody();
+          expect(d.id).to.equal("did:web:" + bru.interpolate("{{consumer_be}}").replace("https://", ""));
+          expect(d.verificationMethod[0].type).to.equal("JsonWebKey2020");
+          expect(d.verificationMethod[0].publicKeyJwk.x5u).to.equal(bru.getVar("consumer_cert_url"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Consumer's credential as a DID document.

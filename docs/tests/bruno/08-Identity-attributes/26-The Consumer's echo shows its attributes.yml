@@ -1,0 +1,36 @@
+info:
+  name: 26-The Consumer's echo shows its attributes
+  type: http
+  seq: 26
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/echo"
+  auth:
+    type: bearer
+    token: "{{ia_consumer_onboarder_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("CONNECTED over mTLS", function () { expect(b.connectionStatus).to.equal("CONNECTED"); expect(b.mtlsStatus).to.equal("SECURED"); });
+        test("CONSUMER, not DATA_PROVIDER", function () {
+          const c = (b.identityAttributes || []).map(function (a) { return a.code; });
+          expect(c).to.include("CONSUMER"); expect(c).to.not.include("DATA_PROVIDER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Authority's answer over tier 2 about who the Consumer is.

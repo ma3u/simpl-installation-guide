@@ -1,0 +1,30 @@
+info:
+  name: 23-The Consumer synchronises the attributes
+  type: http
+  seq: 23
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: POST
+  url: "{{consumer_be}}/authApi/tier1/v2/identityAttributes/synchronize"
+  auth:
+    type: bearer
+    token: "{{ia_consumer_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `t.w` (T1UAR_M) → the Consumer's authentication provider → Authority. **What:** as for the Provider.

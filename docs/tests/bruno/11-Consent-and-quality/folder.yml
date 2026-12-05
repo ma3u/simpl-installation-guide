@@ -18,6 +18,10 @@ docs:
       (`overallScore`). Its own public Ingress was removed on STACKIT (`stackit/05-lockdown-quality-scoring.sh`,
       finding S10): it answered without any token.
 
+    Both exist only once: consent management only in the **Data Provider** agent (the Consumer chart doesn't
+    deploy it, and its realm has no CONSENT_M user), quality scoring only at the **Authority**. So this folder has
+    no Consumer requests; the Consumer's management APIs are covered in 07–09.
+
     Reference: official feature files `metadataQuality/metadataQualityQualityScoringService.feature`; the sample
     self-description `tools/quality/selfDescriptionDataOffering.json` is the one that suite uses.
   type: text/markdown

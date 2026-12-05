@@ -1,0 +1,29 @@
+info:
+  name: 23-The Consumer's renewal configuration needs a login
+  type: http
+  seq: 23
+  tags:
+    - credentials
+    - negative
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/automaticRenewal"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** behind the token check, at the Consumer too.

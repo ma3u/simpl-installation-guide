@@ -14,7 +14,7 @@ docs:
     profile, its credentials as a **DID document** (`did:web`, JsonWebKey2020) and as a **PEM certificate chain**.
     Other authorities use these to set up federation and to verify signatures. The Authority also publishes its
     public identity attributes. Then, logged in as the Provider's onboarder: the renewal configuration, the
-    active credential, the key algorithm and the participant details.
+    active credential, the key algorithm and the participant details. The same for the **Consumer** at the end.
 
     Reference: official feature files `authenticationprovider/` (Agent-publish-its-information-via-public-endpoint,
     Agent-publishes-credentials-as-did-document, -as-pem, Governance-authority-shares-public-dataspace-informations,

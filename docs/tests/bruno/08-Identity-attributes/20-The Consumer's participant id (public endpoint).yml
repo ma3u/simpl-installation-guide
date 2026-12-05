@@ -1,0 +1,33 @@
+info:
+  name: 20-The Consumer's participant id (public endpoint)
+  type: http
+  seq: 20
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/identity/participant"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) { bru.setVar("ia_consumer_id", res.getBody().participantId); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("a participant id", function () { expect(bru.getVar("ia_consumer_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Consumer's participant id, published without login.

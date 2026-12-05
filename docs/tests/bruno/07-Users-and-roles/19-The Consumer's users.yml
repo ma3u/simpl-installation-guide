@@ -1,0 +1,36 @@
+info:
+  name: 19-The Consumer's users
+  type: http
+  seq: 19
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{consumer_be}}/userApi/tier1/v2/users?username={{onboarder_user}}"
+  auth:
+    type: bearer
+    token: "{{ur_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the Consumer's own a.w, with role ONBOARDER_M", function () {
+          const u = items(res.getBody());
+          expect(u.length).to.equal(1);
+          expect(u[0].roles).to.include("ONBOARDER_M");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** user search in the Consumer's realm `participant` (not the Provider's).

@@ -1,0 +1,34 @@
+info:
+  name: 21-SD_CONSUMER is mapped to DATA_SEARCHER and CATALOGUE_SEARCHER
+  type: http
+  seq: 21
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{consumer_be}}/userApi/tier1/v2/roles/{{ur_c_consumer_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ur_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("DATA_SEARCHER and CATALOGUE_SEARCHER", function () {
+          const c = (res.getBody() || []).map(function (a) { return a.code; });
+          expect(c).to.include("DATA_SEARCHER"); expect(c).to.include("CATALOGUE_SEARCHER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the mapping that lets `m.b` search the catalogue. Folder 06 sets it (finding L44); read only here.

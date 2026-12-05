@@ -719,11 +719,13 @@ def codes_of(expr):
 def users_and_roles():
     F = "07-Users-and-roles"
     folder(F, 8, f"""
-        # 07 · Users and roles: the Provider's users-and-roles service
+        # 07 · Users and roles: the users-and-roles service of the Provider and the Consumer
 
         What the users-and-roles manager `t.w` (T1UAR_M) of the Data Provider sees and may change: the users, the
         roles, which identity attributes a role is mapped to. Then a full round with a **test role** `{TEST_ROLE}`:
         create, map an identity attribute, check, refuse a duplicate and an incomplete one, delete, gone.
+        Then the same service on the **Consumer** (its own Keycloak and users): `t.w` of the Consumer reads its users
+        and the SD_CONSUMER mapping, creates and deletes a test role there, and the Consumer's `a.w` is refused.
         Everything created here is deleted in the same run; a leftover from an aborted run is removed before the
         role is created again.
 
@@ -816,6 +818,67 @@ test("the validation errors name code and name", function () {
             bearer="{{ur_token}}", tests=STATUS.format(204), docs="**What:** clean-up: `DELETE /roles/{id}` (Delete-Role.feature).")
     request(F, next(s), "The test role is gone", "GET", "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}",
             bearer="{{ur_token}}", tests=STATUS.format(404), docs="**What:** the deleted role is not found any more.")
+    # -- the same service on the Consumer: its own Keycloak, users and roles --
+    token_request(F, next(s), "Users-and-roles manager t.w logs in (Consumer)", "consumer_be", "participant",
+                  "{{t1uar_user}}", "ur_c_token", "T1UAR_M",
+                  "**Who:** `t.w`, users-and-roles manager of the **Consumer** (same user name, the Consumer's own realm).")
+    request(F, next(s), "The session of t.w at the Consumer", "GET", "{{consumer_be}}/userApi/tier1/v2/user",
+            bearer="{{ur_c_token}}", tests=STATUS.format(200) + '''
+test("user t.w with role T1UAR_M", function () {
+  expect(res.getBody().username).to.equal(bru.interpolate("{{t1uar_user}}"));
+  expect(res.getBody().roles).to.include("T1UAR_M");
+});''', docs="**Who:** `t.w` → the Consumer's users-and-roles service.")
+    request(F, next(s), "The Consumer's users", "GET", "{{consumer_be}}/userApi/tier1/v2/users?username={{onboarder_user}}",
+            bearer="{{ur_c_token}}", tests=ITEMS + "\n" + STATUS.format(200) + '''
+test("the Consumer's own a.w, with role ONBOARDER_M", function () {
+  const u = items(res.getBody());
+  expect(u.length).to.equal(1);
+  expect(u[0].roles).to.include("ONBOARDER_M");
+});''', docs="**What:** user search in the Consumer's realm `participant` (not the Provider's).")
+    request(F, next(s), "The Consumer's roles", "GET", "{{consumer_be}}/userApi/tier1/v2/roles?code=SD_CONSUMER",
+            bearer="{{ur_c_token}}", after=ITEMS + '''
+const r = items(res.getBody()).filter(function (x) { return x.code === "SD_CONSUMER"; })[0];
+if (r) { bru.setVar("ur_c_consumer_role_id", r.id); }''', tests=STATUS.format(200) + '''
+test("role SD_CONSUMER found", function () { expect(bru.getVar("ur_c_consumer_role_id")).to.be.a("string"); });''',
+            docs="**What:** the Consumer's role for catalogue users.")
+    request(F, next(s), "SD_CONSUMER is mapped to DATA_SEARCHER and CATALOGUE_SEARCHER", "GET",
+            "{{consumer_be}}/userApi/tier1/v2/roles/{{ur_c_consumer_role_id}}/identityAttributes", bearer="{{ur_c_token}}",
+            tests=STATUS.format(200) + f'''
+test("DATA_SEARCHER and CATALOGUE_SEARCHER", function () {{
+  const c = {codes_of("res.getBody()")};
+  expect(c).to.include("DATA_SEARCHER"); expect(c).to.include("CATALOGUE_SEARCHER");
+}});''', docs="**What:** the mapping that lets `m.b` search the catalogue. Folder 06 sets it (finding L44); read only here.")
+    request(F, next(s), "A test role is created at the Consumer", "POST", "{{consumer_be}}/userApi/tier1/v2/roles",
+            bearer="{{ur_c_token}}",
+            body=f'{{"code": "{TEST_ROLE}", "name": "Bruno test role", "description": "created and deleted by the Bruno collection SIMPL", "enabled": true}}',
+            before=SEND + f'''
+const auth = {{ Authorization: "Bearer " + bru.getVar("ur_c_token") }};
+const base = bru.interpolate("{{{{consumer_be}}}}/userApi/tier1/v2/roles");
+const old = await send({{ method: "GET", url: base + "?code={TEST_ROLE}", headers: auth }});
+for (const r of ((old.data || {{}}).items || [])) {{
+  if (r.code === "{TEST_ROLE}") {{ await send({{ method: "DELETE", url: base + "/" + r.id, headers: auth }}); }}
+}}''', after='if (res.getStatus() === 201) { bru.setVar("ur_c_test_role_id", res.getBody().id); }',
+            tests=STATUS.format(201) + f'''
+test("role {TEST_ROLE} with an id", function () {{ expect(res.getBody().code).to.equal("{TEST_ROLE}"); }});''',
+            docs="**What:** the same create round as on the Provider, in the Consumer's own service. Deleted below.")
+    request(F, next(s), "A second role with the same code is refused at the Consumer", "POST",
+            "{{consumer_be}}/userApi/tier1/v2/roles", bearer="{{ur_c_token}}", negative=True,
+            body=f'{{"code": "{TEST_ROLE}", "name": "Bruno test role", "description": "duplicate", "enabled": true}}',
+            tests=STATUS.format(409), docs="**What:** role codes are unique per participant.")
+    token_request(F, next(s), "Onboarder a.w logs in (Consumer)", "consumer_be", "participant", "{{onboarder_user}}",
+                  "ur_c_onboarder_token", "ONBOARDER_M", "**Who:** `a.w` of the Consumer, ONBOARDER_M only.")
+    request(F, next(s), "An onboarder may not create roles at the Consumer", "POST", "{{consumer_be}}/userApi/tier1/v2/roles",
+            bearer="{{ur_c_onboarder_token}}", negative=True,
+            body='{"code": "BRUNO_NOT_ALLOWED", "name": "not allowed", "enabled": true}', tests=STATUS.format(403),
+            docs="**What:** creating roles needs T1UAR_M, at the Consumer too.")
+    request(F, next(s), "The Consumer's users need a login", "GET", "{{consumer_be}}/userApi/tier1/v2/users",
+            negative=True, tests=STATUS.format(401), docs="**What:** no token, no user list.")
+    request(F, next(s), "The Consumer's test role is deleted", "DELETE",
+            "{{consumer_be}}/userApi/tier1/v2/roles/{{ur_c_test_role_id}}", bearer="{{ur_c_token}}", tests=STATUS.format(204),
+            docs="**What:** clean-up.")
+    request(F, next(s), "The Consumer's test role is gone", "GET",
+            "{{consumer_be}}/userApi/tier1/v2/roles/{{ur_c_test_role_id}}", bearer="{{ur_c_token}}", tests=STATUS.format(404),
+            docs="**What:** the deleted role is not found any more.")
 
 
 def identity_attributes():
@@ -828,7 +891,9 @@ def identity_attributes():
         **test attribute** `{TEST_ATTR}`, assigns it to the Data Provider next to its existing attributes, and the
         Provider's users-and-roles manager `t.w` synchronises the dataspace attributes. The Provider's echo then shows
         the new attribute; after that the original assignment is restored, the attribute deleted and the echo checked
-        again. A leftover from an aborted run is removed first. Finally `f.a` (FED_M) reads the federation side.
+        again. A leftover from an aborted run is removed first. Then the **Consumer**: its attributes at the
+        Authority, `t.w` synchronises, `a.w`'s echo shows CONSUMER (and is refused the sync). Finally `f.a` (FED_M)
+        reads the federation side.
 
         Reference: official feature files `securityattributesprovider/` (Identity-Attributes, Assign-/Delete-identity-
         attributes-to-onboarded-participant, Get-federation-mapping) and `authenticationprovider/`
@@ -939,6 +1004,46 @@ test("{TEST_ATTR} is in the local copy", function () {{ expect({codes_of("items(
     request(F, next(s), "The Provider's echo no longer shows it", "GET", "{{provider_be}}/authApi/tier1/v2/echo",
             bearer="{{ia_onboarder_token}}", tests=echo(False),
             docs="**What:** back to the state before this folder.")
+    # -- the Consumer: its attributes at the Authority, its sync, its echo --
+    request(F, next(s), "The Consumer's participant id (public endpoint)", "GET", "{{consumer_be}}/authApi/tier1/v2/identity/participant",
+            after='if (res.getStatus() === 200) { bru.setVar("ia_consumer_id", res.getBody().participantId); }',
+            tests=STATUS.format(200) + '''
+test("a participant id", function () { expect(bru.getVar("ia_consumer_id")).to.be.a("string"); });''',
+            docs="**What:** the Consumer's participant id, published without login.")
+    request(F, next(s), "The Consumer's attributes at the Authority", "GET",
+            "{{ga}}/sapApi/tier1/v2/participants/{{ia_consumer_id}}/identityAttributes", bearer="{{ia_token}}",
+            tests=STATUS.format(200) + f'''
+test("CONSUMER, DATA_SEARCHER, CATALOGUE_SEARCHER; not the test attribute, not DATA_PROVIDER", function () {{
+  const c = {codes_of("res.getBody()")};
+  ["CONSUMER", "DATA_SEARCHER", "CATALOGUE_SEARCHER"].forEach(function (x) {{ expect(c).to.include(x); }});
+  expect(c).to.not.include("{TEST_ATTR}"); expect(c).to.not.include("DATA_PROVIDER");
+}});''', docs="**Who:** `m.m` → SAP. **What:** the attributes the Authority assigned to the Consumer (from its onboarding template).")
+    token_request(F, next(s), "Users-and-roles manager t.w logs in (Consumer)", "consumer_be", "participant", "{{t1uar_user}}",
+                  "ia_consumer_t1uar_token", "T1UAR_M", "**Who:** `t.w` of the Consumer: may synchronise the dataspace attributes.")
+    request(F, next(s), "The Consumer synchronises the attributes", "POST",
+            "{{consumer_be}}/authApi/tier1/v2/identityAttributes/synchronize", bearer="{{ia_consumer_t1uar_token}}",
+            tests=STATUS.format(204), docs="**Who:** `t.w` (T1UAR_M) → the Consumer's authentication provider → Authority. **What:** as for the Provider.")
+    request(F, next(s), "The Consumer's local copy of the attributes", "GET",
+            "{{consumer_be}}/authApi/tier1/v2/identityAttributes", bearer="{{ia_consumer_t1uar_token}}",
+            tests=ITEMS + "\n" + STATUS.format(200) + f'''
+test("the dataspace's attributes, without the deleted test attribute", function () {{
+  const c = {codes_of("items(res.getBody())")};
+  ["CONSUMER", "DATA_PROVIDER", "CATALOGUE_SEARCHER"].forEach(function (x) {{ expect(c).to.include(x); }});
+  expect(c).to.not.include("{TEST_ATTR}");
+}});''', docs="**What:** the dataspace attributes as the Consumer knows them after the sync.")
+    token_request(F, next(s), "Onboarder a.w logs in (Consumer)", "consumer_be", "participant", "{{onboarder_user}}",
+                  "ia_consumer_onboarder_token", "ONBOARDER_M", "**Who:** `a.w` of the Consumer: reads the echo.")
+    request(F, next(s), "The Consumer's echo shows its attributes", "GET", "{{consumer_be}}/authApi/tier1/v2/echo",
+            bearer="{{ia_consumer_onboarder_token}}", tests=STATUS.format(200) + f'''
+const b = res.getBody();
+test("CONNECTED over mTLS", function () {{ expect(b.connectionStatus).to.equal("CONNECTED"); expect(b.mtlsStatus).to.equal("SECURED"); }});
+test("CONSUMER, not DATA_PROVIDER", function () {{
+  const c = {codes_of("b.identityAttributes")};
+  expect(c).to.include("CONSUMER"); expect(c).to.not.include("DATA_PROVIDER");
+}});''', docs="**What:** the Authority's answer over tier 2 about who the Consumer is.")
+    request(F, next(s), "An onboarder may not synchronise at the Consumer", "POST",
+            "{{consumer_be}}/authApi/tier1/v2/identityAttributes/synchronize", bearer="{{ia_consumer_onboarder_token}}",
+            negative=True, tests=STATUS.format(403), docs="**What:** synchronising needs T1UAR_M, at the Consumer too.")
     token_request(F, next(s), "Federation manager f.a logs in (Authority)", "ga", "authority", "{{federation_user}}",
                   "ia_fed_token", "FED_M", "**Who:** `f.a`, federation manager of the Governance Authority.")
     request(F, next(s), "The Authority's trusted authorities", "GET",
@@ -962,7 +1067,7 @@ def credentials():
         profile, its credentials as a **DID document** (`did:web`, JsonWebKey2020) and as a **PEM certificate chain**.
         Other authorities use these to set up federation and to verify signatures. The Authority also publishes its
         public identity attributes. Then, logged in as the Provider's onboarder: the renewal configuration, the
-        active credential, the key algorithm and the participant details.
+        active credential, the key algorithm and the participant details. The same for the **Consumer** at the end.
 
         Reference: official feature files `authenticationprovider/` (Agent-publish-its-information-via-public-endpoint,
         Agent-publishes-credentials-as-did-document, -as-pem, Governance-authority-shares-public-dataspace-informations,
@@ -1065,6 +1170,52 @@ test("Local Data Provider, same id as the public profile", function () {
 });''', docs="**What:** the current agent's participant as the Authority knows it (Retrieve-partecipant-details.feature).")
     request(F, next(s), "The renewal configuration needs a login", "GET", "{{provider_be}}/authApi/tier1/v2/automaticRenewal",
             negative=True, tests=STATUS.format(401), docs="**What:** unlike the public identity endpoints, the renewal configuration is behind the tier-1 gateway's token check.")
+    # -- the Consumer: public profile, DID, PEM, and its own credential --
+    request(F, next(s), "The Consumer's public profile", "GET", "{{consumer_be}}/authApi/tier1/v2/identity/participant", smoke=True,
+            after='if (res.getStatus() === 200) { bru.setVar("cr_consumer_id", res.getBody().participantId); bru.setVar("consumer_cert_url", res.getBody().activeCredentialUrl); }',
+            tests=STATUS.format(200) + '''
+const b = res.getBody();
+test("a participant, not an authority", function () { expect(b.isGovernanceAuthority).to.equal(false); });
+test("its tier-2 gateway", function () { expect(b.tierTwoGatewayUrl).to.equal(bru.interpolate("https://{{consumer_tier2}}")); });
+test("not the Provider", function () { expect(b.participantId).to.not.equal(bru.getVar("cr_provider_id")); });''',
+            docs="**Who:** anyone → Consumer. **What:** the Consumer's public profile.")
+    request(F, next(s), "The Consumer's DID document", "GET", "{{consumer_be}}/authApi/tier1/v2/identity/did", smoke=True,
+            tests=STATUS.format(200) + '''
+test("did:web of the Consumer, key linked to its active certificate", function () {
+  const d = res.getBody();
+  expect(d.id).to.equal("did:web:" + bru.interpolate("{{consumer_be}}").replace("https://", ""));
+  expect(d.verificationMethod[0].type).to.equal("JsonWebKey2020");
+  expect(d.verificationMethod[0].publicKeyJwk.x5u).to.equal(bru.getVar("consumer_cert_url"));
+});''', docs="**What:** the Consumer's credential as a DID document.")
+    request(F, next(s), "The Consumer's certificate chain as PEM", "GET", "{{consumer_cert_url}}", smoke=True,
+            tests=STATUS.format(200) + '''
+test("a PEM chain of at least two certificates", function () {
+  expect((String(res.getBody()).match(/-----BEGIN CERTIFICATE-----/g) || []).length).to.be.at.least(2);
+});''', docs="**What:** the Consumer's chain, as the Provider fetches it to verify the Consumer's signatures.")
+    token_request(F, next(s), "Onboarder a.w logs in (Consumer)", "consumer_be", "participant", "{{onboarder_user}}",
+                  "cr_c_token", "ONBOARDER_M", "**Who:** `a.w`, tier-2 setup administrator of the Consumer.")
+    request(F, next(s), "The Consumer's active credential", "GET", "{{consumer_be}}/authApi/tier1/v2/credentials/active",
+            bearer="{{cr_c_token}}", headers=[("Accept", "application/json")], tests=STATUS.format(200) + '''
+const c = res.getBody();
+test("VALID, with a certificate, not expired", function () {
+  expect(c.status).to.equal("VALID");
+  expect(c.content).to.contain("-----BEGIN CERTIFICATE-----");
+  expect(new Date(c.expiryDate).getTime()).to.be.above(Date.now());
+});''', docs="**What:** the credential the Authority issued to the Consumer at onboarding.")
+    request(F, next(s), "The Consumer's key algorithm", "GET", "{{consumer_be}}/authApi/tier1/v2/keypairs/algorithm",
+            bearer="{{cr_c_token}}", tests=STATUS.format(200) + '''
+test("ECDSA P-256 with SHA-256", function () {
+  expect(res.getBody().algorithm).to.equal("ECDSA");
+  expect(res.getBody().keyLength).to.equal(256);
+});''', docs="**What:** the algorithm the Consumer's agent uses for new keypairs.")
+    request(F, next(s), "The Consumer's participant details", "GET", "{{consumer_be}}/authApi/tier1/v2/participant",
+            bearer="{{cr_c_token}}", tests=STATUS.format(200) + '''
+test("Local Consumer, same id as the public profile", function () {
+  expect(res.getBody().organization).to.equal("Local Consumer");
+  expect(res.getBody().id).to.equal(bru.getVar("cr_consumer_id"));
+});''', docs="**What:** the Consumer as the Authority knows it.")
+    request(F, next(s), "The Consumer's renewal configuration needs a login", "GET", "{{consumer_be}}/authApi/tier1/v2/automaticRenewal",
+            negative=True, tests=STATUS.format(401), docs="**What:** behind the token check, at the Consumer too.")
 
 
 def catalogue_negative():
@@ -1189,6 +1340,10 @@ def consent_and_quality():
           scores a self-description against the schema's metadata quality profile; the catalogue shows these scores
           (`overallScore`). Its own public Ingress was removed on STACKIT (`stackit/05-lockdown-quality-scoring.sh`,
           finding S10): it answered without any token.
+
+        Both exist only once: consent management only in the **Data Provider** agent (the Consumer chart doesn't
+        deploy it, and its realm has no CONSENT_M user), quality scoring only at the **Authority**. So this folder has
+        no Consumer requests; the Consumer's management APIs are covered in 07–09.
 
         Reference: official feature files `metadataQuality/metadataQualityQualityScoringService.feature`; the sample
         self-description `tools/quality/selfDescriptionDataOffering.json` is the one that suite uses.""")

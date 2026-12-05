@@ -1,7 +1,7 @@
 info:
-  name: 21-The Authority's trusted authorities
+  name: 29-The Authority's trusted authorities
   type: http
-  seq: 21
+  seq: 29
   tags:
     - management
     - positive

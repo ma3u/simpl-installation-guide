@@ -35,6 +35,13 @@ PAUSED = ("The data services are **paused on purpose** in the local lab "
 # Folders that call the data services, which the local lab pauses (06 data exchange, 10 catalogue/contract
 # refusals, 11 quality scoring; consent management in 11 stays up).
 PAUSED_FOLDERS = ("06", "10", "11")
+# web UIs of the paused data services: the endpoint check runs with them paused, so they answer 503 locally
+PAUSED_HOSTS = ("schema-manager-fe.", "vocabulary-manager.", "catalogue-ui.", "files.", "gitea.",
+                "participant-oauth-client.", "sd-ui.", "superset.")
+
+
+def paused_host(t, url):
+    return t == "local" and url.split("//")[-1].startswith(PAUSED_HOSTS)
 
 
 def phased(t):
@@ -254,7 +261,9 @@ def main():
         dx = c.get("06-Data-exchange", [0, 0, 0, 0])
         ext = [sum(v[i] for k, v in c.items() if k[:2] > "06") for i in range(4)]
         cert = sum(e[4].strip() in ("cert-ok", "tls-ok") for e in eps)
-        up = sum(e[3] not in ("503", "000", "502", "504") for e in eps)
+        down = [e for e in eps if e[3].strip() in ("503", "000", "502", "504")]
+        up = len(eps) - len(down)
+        ep_paused = bool(down) and all(paused_host(t, e[1].strip()) for e in down)
         lo = t == "local" and not phased(t)
         if (R / f"{t}-A.json").exists():   # PHASES=1: one Bruno report per phase
             links = " · ".join(f"[{p} HTML]({t}-{p}.html) · [{p} JUnit]({t}-{p}.xml)" for p in "AB"
@@ -272,7 +281,7 @@ def main():
                  f"{s['passedRequests']}/{s['totalRequests']} {mark(s['passedRequests'], s['totalRequests'], lo)} | "
                  f"{s['passedTests']}/{s['totalTests']} {mark(s['passedTests'], s['totalTests'], lo)} | "
                  f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx_cell} | {ext_cell} | "
-                 f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo)} | "
+                 f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo or ep_paused)} | "
                  f"{links} |")
     shots = [(f"img/{t}-summary.jpg", f"Bruno run dashboard, {t}") for t in targets if (R / "img" / f"{t}-summary.jpg").exists()]
     if (R / "img" / "stackit-requests.jpg").exists():
@@ -281,12 +290,18 @@ def main():
         L += ["", " ".join(f'<img src="{p}" alt="{a}" width="400">' for p, a in shots)]
     L += ["", "**Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on "
           "purpose (local lab, memory)."]
+    if any(paused_host("local", e[1].strip()) and e[3].strip() == "503" for e in data.get("local", (0, 0, []))[2]):
+        L += ["", "**Local endpoints:** the endpoint check runs after the Bruno run, when the lab is back in its "
+              "default state with the data services paused. Their web UIs (schema and vocabulary manager, catalogue UIs, SD wizard, "
+              "files, Gitea, OAuth client, Superset) then answer 503: ⏸, not a failure. Their APIs are tested in "
+              "folders 06, 10 and 11 while they are up."]
     if skipped("local") and not (R / "local-A.json").exists():
         L += ["", f"**Local lab:** folders {', '.join(f[:2] for f in skipped('local'))} are **skipped** "
               "(`LOCAL_SKIP` in `run-all.sh`): their data services stay paused because the laptop VM can't run them "
               "next to the IAA core. They run on STACKIT. `LOCAL_SKIP= tests/run-all.sh` runs them anyway."]
     if (R / "local-A.json").exists():
-        b = ("phase B: folders 01, 06, 10, 11 with the data services up and EJBCA, onboarding-be and Apprise held at 0"
+        b = ("phase B: folders 01, 06, 10, 11 with the data services up and onboarding-be and Apprise held at 0 "
+             "(EJBCA stays up: tier-2 mTLS between the participants needs it)"
              if phased("local") else "phase B **skipped** (not enough memory or pods not ready, see `local-phases.log`)")
         L += ["", "**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the "
               f"laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with "
@@ -351,7 +366,7 @@ def main():
         for e in eps:
             x = [v.strip() for v in e[:5]]
             down = x[3] in ("502", "503", "504", "000")
-            x[3] += " " + (("⏸" if t == "local" else "❌") if down else "✅")
+            x[3] += " " + (("⏸" if paused_host(t, x[1]) else "❌") if down else "✅")
             x[4] += " " + ("✅" if x[4] in ("cert-ok", "tls-ok") else "❌")
             L.append("| " + " | ".join(x) + " |")
         L.append("")
