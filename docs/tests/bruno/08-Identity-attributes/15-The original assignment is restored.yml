@@ -1,0 +1,34 @@
+info:
+  name: 15-The original assignment is restored
+  type: http
+  seq: 15
+  tags:
+    - management
+    - positive
+    - security-attributes
+
+http:
+  method: PUT
+  url: "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_token}}"
+  body:
+    type: json
+    data: |-
+      {{ia_original}}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** clean-up: the Provider gets exactly the attributes it had before (Delete-identity-attributes-to-onboarded-participant.feature).

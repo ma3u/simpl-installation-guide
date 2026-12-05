@@ -1,0 +1,30 @@
+info:
+  name: 14-An unknown schema version
+  type: http
+  seq: 14
+  tags:
+    - dataexchange
+    - negative
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas/DataOffering/99"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** a version that was never published: 404 from the schema-sync adapter.

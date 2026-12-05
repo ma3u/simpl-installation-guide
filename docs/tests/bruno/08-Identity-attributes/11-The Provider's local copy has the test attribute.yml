@@ -1,0 +1,32 @@
+info:
+  name: 11-The Provider's local copy has the test attribute
+  type: http
+  seq: 11
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_provider_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("BRUNO_TEST_ATTR is in the local copy", function () { expect((items(res.getBody()) || []).map(function (a) { return a.code; })).to.include("BRUNO_TEST_ATTR"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the dataspace attributes as the Provider knows them after the sync.

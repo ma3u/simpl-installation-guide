@@ -1,0 +1,24 @@
+info:
+  name: 10-Catalogue-and-contract-negative
+  type: folder
+  seq: 11
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 10 · Catalogue and contract: search variants and what must fail
+
+    As the Consumer's `m.b`: quick search and advanced search over the federated catalogue, searches without hits,
+    the schema versions the catalogue offers, and contract and transfer calls with ids that don't exist. Reads only:
+    nothing is created (a transfer for an unknown agreement is refused before anything starts).
+
+    Needs the data-exchange services and at least one published offering (folder 06 publishes one per run).
+
+    Reference: official feature files `catalogue_connector/` (adapterQuickSearch, adapterAdvancedSearch),
+    `sdSearch/` (schema), `sdTool/schema`, `edc/contract` (contractNegotiationIdNegative, connectorCatalogAssetsNegative)
+    and `edc/transfer` (transfersNegative, transfersIdNegative). The contract manager's
+    `/contract/v1/agreements/{id}` (contract/getContractAgreement) is **not routed** through the 4.1 tier-1
+    gateways; the agreement lookup here is the contract-consumption negotiation lookup.
+  type: text/markdown

@@ -1,0 +1,31 @@
+info:
+  name: 07-Quick search needs a search term
+  type: http
+  seq: 7
+  tags:
+    - dataexchange
+    - negative
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 400", function () { expect(res.getStatus()).to.equal(400); });
+        test("names the missing parameter q", function () { expect(JSON.stringify(res.getBody().issues)).to.contain("q"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** `q` is required.

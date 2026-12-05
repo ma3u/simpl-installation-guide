@@ -1,0 +1,31 @@
+info:
+  name: 10-The test role is mapped to CATALOGUE_SEARCHER
+  type: http
+  seq: 10
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("exactly CATALOGUE_SEARCHER", function () { expect((res.getBody() || []).map(function (a) { return a.code; })).to.deep.equal(["CATALOGUE_SEARCHER"]); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** reads the mapping back (Find-Roles-IdentityAttributes.feature).

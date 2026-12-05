@@ -29,8 +29,16 @@ KNOWN = OrderedDict([
     ("06-Data-exchange/1", "Follows from the publication steps 10/11 (nothing to find, contract or transfer)."),
 ])
 PAUSED = ("The data services are **paused on purpose** in the local lab "
-          "(`local-lab/22-pause-data-services.sh`, memory): the federated catalogue, SD tooling, search, "
-          "contract and EDC services answer 5xx. Run this folder on STACKIT, or resume the services first.")
+          "(`local-lab/22-pause-data-services.sh`, memory): the federated catalogue, schema manager, SD tooling, "
+          "search, contract, EDC and quality-scoring services answer 5xx. Run these folders on STACKIT, or resume "
+          "the services first (`22-pause-data-services.sh dataexchange`).")
+# Folders that call the data services, which the local lab pauses (06 data exchange, 10 catalogue/contract
+# refusals, 11 quality scoring; consent management in 11 stays up).
+PAUSED_FOLDERS = ("06", "10", "11")
+
+
+def paused(t, f):
+    return t == "local" and f[:2] in PAUSED_FOLDERS
 
 
 def redact(paths):
@@ -77,7 +85,7 @@ def counts(results):
 def why(t, r):
     fn = r["test"]["filename"]
     status = r.get("response", {}).get("status")
-    if t == "local" and fn.startswith("06-") and (not isinstance(status, int) or status >= 500):
+    if paused(t, fn) and (not isinstance(status, int) or status >= 500):
         return PAUSED
     for k, v in KNOWN.items():
         if fn.startswith(k):
@@ -170,9 +178,54 @@ def to_html(lines, title):
             f"<style>{CSS}</style></head><body>\n" + "\n".join(out) + "\n</body></html>\n")
 
 
+def official():
+    """Section for the official simpl-iaa-test-automation run (run-all.sh with OFFICIAL=1), if there is one."""
+    o = R / "official-stackit"
+    if not o.is_dir():
+        return []
+    L = ["## Official Simpl IAA suite (STACKIT)", "",
+         "The Simpl test team's own [simpl-iaa-test-automation](https://code.europa.eu/simpl/simpl-open/testing/"
+         "simpl-iaa-test-automation), read-only part of its smoke suite: every protected IAA endpoint must refuse "
+         "anonymous and wrong-role callers. Nothing is written. How and why: "
+         "[`tests/official/README.md`](../../official/README.md).", ""]
+    meta = (o / "meta").read_text().split("\t") if (o / "meta").exists() else ["", "?", "?", "?"]
+    try:
+        features = json.loads((o / "cucumber.json").read_text())
+    except Exception:
+        return L + [f"❌ No Cucumber report: the run did not complete (exit {meta[3].strip()}). See [run.log](official-stackit/run.log).", ""]
+    rows = []
+    for f in features:
+        for sc in f.get("elements", []):
+            if sc.get("type") == "background":
+                continue
+            fail = ""
+            for st in sc.get("before", []) + sc.get("steps", []) + sc.get("after", []):
+                r = st.get("result", {})
+                if r.get("status") not in ("passed", "skipped"):
+                    msg = (r.get("error_message") or r.get("status") or "").strip().splitlines()
+                    fail = f"{st.get('keyword', '')}{st.get('name', '')}".strip() + " → " + (msg[0][:200] if msg else "")
+                    break
+            rows.append((f.get("uri", "").split("/")[-1].replace(".feature", ""), sc.get("name", ""), fail))
+    ok = sum(not r[2] for r in rows)
+    tags = next((l.split("Tags: ", 1)[1].strip() for l in (o / "run.log").read_text(errors="replace").splitlines()
+                 if l.startswith("Tags: ")), "?") if (o / "run.log").exists() else "?"
+    L += ["| Target | Started (UTC) | Duration | Scenarios passed | Tags | Details |", "|---|---|---|---|---|---|",
+          f"| {NAMES['stackit']} | {meta[1]} | {meta[2].strip()} s | **{ok}/{len(rows)}** {mark(ok, len(rows))} | "
+          f"`{tags}` | [scenarios](official-stackit/SUMMARY.html) · [Cucumber JSON](official-stackit/cucumber.json) · "
+          f"[Maven log](official-stackit/mvn-test.log) |", ""]
+    bad = [r for r in rows if r[2]]
+    if bad:
+        L += ["| Scenario | First failing step |", "|---|---|"]
+        L += [f"| ❌ {fe}: {n} | {fl.replace('|', '/')} |" for fe, n, fl in bad] + [""]
+    if (o / "SUMMARY.md").exists():
+        (o / "SUMMARY.html").write_text(to_html((o / "SUMMARY.md").read_text().splitlines(), "Official IAA suite"))
+    return L
+
+
 def main():
     targets = [t for t in ("local", "stackit") if (R / f"{t}.json").exists()]
-    redact([p for p in R.iterdir() if p.suffix in (".json", ".html", ".xml", ".log")])
+    redact([p for p in R.iterdir() if p.suffix in (".json", ".html", ".xml", ".log")]
+           + [p for p in (R / "official-stackit").glob("*") if p.suffix in (".json", ".log", ".md")])
     data = {t: load(t) for t in targets}
     L = [f"# Test report {R.name}", "",
          f"All tests of the Bruno collection **SIMPL** ({max(data[t][0]['summary']['totalRequests'] for t in targets)} requests incl. poll rounds, "
@@ -180,21 +233,23 @@ def main():
          "Ingress, run against the local lab and the STACKIT install with the same collection and "
          "[`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.", "",
          "## Summary", "",
-         "| Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Endpoints (valid cert / reachable) | Bruno report |",
-         "|---|---|---|---|---|---|---|---|---|"]
+         "| Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for t in targets:
         d, meta, eps = data[t]
         s = d["summary"]
         c = counts(d["results"])
-        core = [sum(v[i] for k, v in c.items() if not k.startswith("06")) for i in range(4)]
+        core = [sum(v[i] for k, v in c.items() if k[:2] < "06") for i in range(4)]
         dx = c.get("06-Data-exchange", [0, 0, 0, 0])
+        ext = [sum(v[i] for k, v in c.items() if k[:2] > "06") for i in range(4)]
         cert = sum(e[4].strip() in ("cert-ok", "tls-ok") for e in eps)
         up = sum(e[3] not in ("503", "000", "502", "504") for e in eps)
         lo = t == "local"
+        ext_cell = f"{ext[3]}/{ext[2]} {mark(ext[3], ext[2], lo)}" if ext[2] else "– (not in this run)"
         L.append(f"| {NAMES[t]} | {meta[1]} | {meta[2].strip()} s | "
                  f"{s['passedRequests']}/{s['totalRequests']} {mark(s['passedRequests'], s['totalRequests'], lo)} | "
                  f"{s['passedTests']}/{s['totalTests']} {mark(s['passedTests'], s['totalTests'], lo)} | "
-                 f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)} | "
+                 f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)} | {ext_cell} | "
                  f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo)} | "
                  f"[HTML]({t}.html) · [JUnit]({t}.xml) · [log]({t}.log) |")
     shots = [(f"img/{t}-summary.jpg", f"Bruno run dashboard, {t}") for t in targets if (R / "img" / f"{t}-summary.jpg").exists()]
@@ -208,7 +263,10 @@ def main():
           "green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract "
           "and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` "
           "once per install). In the local lab its data services are paused on purpose (see "
-          "[Failures](#failures-and-causes)).", "",
+          "[Failures](#failures-and-causes)). Folders 07–11 add the management APIs and negative cases of the "
+          "official suites: users and roles, identity attributes (each creates a test object and deletes it in the "
+          "same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), "
+          "consent management and quality scoring.", "",
           "## Results per folder", "",
           "| Folder | " + " | ".join(f"{t}: requests" + " | " + f"{t}: tests" for t in targets) + " |",
           "|---|" + "---|---|" * len(targets)]
@@ -220,11 +278,15 @@ def main():
         row = [f]
         for t in targets:
             v = counts(data[t][0]["results"]).get(f, [0, 0, 0, 0])
-            p = t == "local" and f.startswith("06")
+            p = paused(t, f)
+            if not v[0]:
+                row += ["– not run", "–"]
+                continue
             row += [f"{v[1]}/{v[0]} {mark(v[1], v[0], p)}", f"{v[3]}/{v[2]} {mark(v[3], v[2], p)}"]
         L.append("| " + " | ".join(row) + " |")
 
-    L += ["", "## Failures and causes", ""]
+    L += [""] + official()
+    L += ["## Failures and causes", ""]
     for t in targets:
         fails = [r for r in data[t][0]["results"]
                  if r.get("status") != "pass" or any(x["status"] != "pass" for x in r.get("testResults", []))]
@@ -263,7 +325,8 @@ def main():
         if p.exists():
             L += [f"### {NAMES[t]}", "", "```text", p.read_text().rstrip(), "```", ""]
     L += ["## Run it again", "", "```bash", "tests/run-all.sh                    # both targets, writes tests/reports/<date>/",
-          "TARGETS=stackit tests/run-all.sh    # one target", "```", "",
+          "TARGETS=stackit tests/run-all.sh    # one target",
+          "OFFICIAL=1 tests/run-all.sh         # plus the official Simpl IAA smoke suite on STACKIT", "```", "",
           "Or in Bruno: open the collection **SIMPL**, pick the environment **simpl-local** or **simpl-stackit**, "
           "Runner → Run. `--exclude-tags dataexchange` gives the green core run.", ""]
     (R / "REPORT.md").write_text("\n".join(L))

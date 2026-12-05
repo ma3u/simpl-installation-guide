@@ -1,0 +1,32 @@
+info:
+  name: 07-SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER
+  type: http
+  seq: 7
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles/{{ur_publisher_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("DATA_PROVIDER_PUBLISHER", function () { expect((res.getBody() || []).map(function (a) { return a.code; })).to.include("DATA_PROVIDER_PUBLISHER"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the role-to-attribute mapping that lets `provider.user` publish to the federated catalogue.
+  Folder 06 sets it (a fresh install has none, finding L44); this request only reads it.

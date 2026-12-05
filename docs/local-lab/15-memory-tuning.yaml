@@ -5,7 +5,7 @@
 #   container                      before (limit / used)   after (limit)
 #   kafka broker / controller      4Gi   / 1.6 GiB          1280Mi  (Strimzi heap = 50 %)
 #   keycloak (authority, provider) none  / 0.7 GiB          1Gi + heap 50 %
-#   ejbca                          none  / 1.0 GiB (Xmx 15.7 GiB!)  1536Mi
+#   ejbca                          none  / 1.0 GiB (Xmx 15.7 GiB!)  2Gi (1536Mi OOMs on a cold start)
 #   kafka entity operator          none  / 0.5 GiB          512Mi each
 #   keycloak-config-cli            none                     512Mi
 #   anything else without a limit  none                     768Mi
@@ -37,9 +37,9 @@ spec:
         expression: >
           variables.tuned.map(c, (has(c.resources) && has(c.resources.limits))
             ? JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/limits/memory",
-                        value: (c.image.contains('strimzi/kafka:') ? '1280Mi' : c.image.contains('ejbca') ? '1536Mi' : c.image.contains('keycloak-config-cli') ? '512Mi' : c.image.contains('keycloak') ? '1Gi' : c.image.contains('strimzi/operator') ? '512Mi' : '768Mi')}
+                        value: (c.image.contains('strimzi/kafka:') ? '1280Mi' : c.image.contains('ejbca') ? '2Gi' : c.image.contains('keycloak-config-cli') ? '512Mi' : c.image.contains('keycloak') ? '1Gi' : c.image.contains('strimzi/operator') ? '512Mi' : '768Mi')}
             : JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/limits",
-                        value: {"memory": (c.image.contains('strimzi/kafka:') ? '1280Mi' : c.image.contains('ejbca') ? '1536Mi' : c.image.contains('keycloak-config-cli') ? '512Mi' : c.image.contains('keycloak') ? '1Gi' : c.image.contains('strimzi/operator') ? '512Mi' : '768Mi')}})
+                        value: {"memory": (c.image.contains('strimzi/kafka:') ? '1280Mi' : c.image.contains('ejbca') ? '2Gi' : c.image.contains('keycloak-config-cli') ? '512Mi' : c.image.contains('keycloak') ? '1Gi' : c.image.contains('strimzi/operator') ? '512Mi' : '768Mi')}})
     # 2. Neo4j: fixed heap and page cache instead of sizing from the node
     - patchType: ApplyConfiguration
       applyConfiguration:

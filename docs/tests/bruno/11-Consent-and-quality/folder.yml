@@ -1,0 +1,21 @@
+info:
+  name: 11-Consent-and-quality
+  type: folder
+  seq: 12
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 11 · Consent management and quality scoring
+
+    Two services the other folders don't touch:
+    - **Consent management** of the Data Provider (`/consentManagementApi/tier1/v1`, the API behind
+      `participant.fe…/consent-management`): consent assertions of data subjects. `d.c` has CONSENT_M.
+    - **Quality scoring** of the Authority (`quality-scoring-service.authority…/v1`): scores a self-description
+      against the schema's metadata quality profile; the catalogue shows these scores (`overallScore`).
+
+    Reference: official feature files `metadataQuality/metadataQualityQualityScoringService.feature`; the sample
+    self-description `tools/quality/selfDescriptionDataOffering.json` is the one that suite uses.
+  type: text/markdown

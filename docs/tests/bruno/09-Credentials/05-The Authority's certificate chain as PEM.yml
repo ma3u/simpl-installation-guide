@@ -1,0 +1,34 @@
+info:
+  name: 05-The Authority's certificate chain as PEM
+  type: http
+  seq: 5
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{authority_cert_url}}"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("a PEM chain of at least two certificates (agent, onboarding CA)", function () {
+          const n = (String(res.getBody()).match(/-----BEGIN CERTIFICATE-----/g) || []).length;
+          expect(n).to.be.at.least(2);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** `/.well-known/certificates/<id>/cert.pem`, the link from the profile and the DID document (Agent-publishes-credentials-as-pem.feature).

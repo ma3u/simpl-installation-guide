@@ -1,0 +1,35 @@
+info:
+  name: 06-The test attribute is assigned to the Provider
+  type: http
+  seq: 6
+  tags:
+    - management
+    - positive
+    - security-attributes
+
+http:
+  method: PUT
+  url: "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_token}}"
+  body:
+    type: json
+    data: |-
+      {{ia_with_test}}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the PUT **replaces** the participant's whole assignment, so the body is the original list plus
+  the test attribute (Assign-identity-attributes-to-onboarded-participant.feature).

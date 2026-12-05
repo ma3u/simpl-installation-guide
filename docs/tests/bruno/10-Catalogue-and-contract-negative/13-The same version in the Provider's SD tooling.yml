@@ -1,0 +1,31 @@
+info:
+  name: 13-The same version in the Provider's SD tooling
+  type: http
+  seq: 13
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: GET
+  url: "{{provider_be}}/sdtooling-api/v2/schemas/DataOffering/{{cn_schema_version}}"
+  auth:
+    type: bearer
+    token: "{{cn_publisher_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the Provider publishes against the same shape", function () { expect(String(res.getBody())).to.contain("sh:NodeShape"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the SD tooling (sdTool/schema) gets its schemas through the same schema-sync adapter; Provider and Consumer must agree on the version.

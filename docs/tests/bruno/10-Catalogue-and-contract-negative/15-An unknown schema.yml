@@ -1,0 +1,31 @@
+info:
+  name: 15-An unknown schema
+  type: http
+  seq: 15
+  tags:
+    - dataexchange
+    - negative
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas/NoSuchSchema/content"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+        test("resourcesNotFound", function () { expect(res.getBody().type).to.contain("resourcesNotFound"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** content of a schema that doesn't exist.

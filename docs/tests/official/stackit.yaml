@@ -1,0 +1,51 @@
+# Dataspace configuration for the official simpl-iaa-test-automation suite, STACKIT install.
+# No passwords here: run-iaa-smoke.sh adds them at launch through ENVIRONMENTS_PATCH
+# (from stackit/.demo-user-password). The file is copied to
+# repos/simpl-iaa-test-automation/src/test/resources/environments/stackit.yaml and selected with -Denv=stackit.
+# Users and roles: the Simpl demo users, identical on STACKIT (checked 5 Dec 2026).
+dataspaces:
+  - name: local            # the suite uses the first dataspace; name kept as in integrated.yaml
+    cleanup:
+      enabled: false       # no PostgREST on our install; also: never delete anything on STACKIT
+    agents:
+    - name: authority
+      type: AUTHORITY
+      common-name: tls.authority.authority.simplhack.runs.onstackit.cloud
+      organization: Authority
+      api-base-url: https://authority.be.authority.simplhack.runs.onstackit.cloud
+      keycloak-base-url: https://authority.be.authority.simplhack.runs.onstackit.cloud/auth
+      access-token-url: https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token
+      applicant-access-token-url: https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/onboarding/protocol/openid-connect/token
+      tier-two-base-url: https://tls.authority.authority.simplhack.runs.onstackit.cloud
+      tier-two-health-check-url: https://tls.authority.authority.simplhack.runs.onstackit.cloud/actuator/health
+      deployment:
+        type: LOCAL        # LOCAL = no Kubernetes client; the suite never touches the cluster
+      users:
+        - {email: e.j@email.com, roles: [T2IAA_M, SIMPL_USER]}
+        - {email: m.t@email.com, roles: [NOTARY, SIMPL_USER]}
+        - {email: m.f@email.com, roles: [T1UAR_M, SIMPL_USER]}
+        - {email: m.m@email.com, roles: [IATTR_M, SIMPL_USER]}
+        - {email: f.a@email.com, roles: [FED_M, SIMPL_USER]}
+        - {email: s.d@email.com, roles: [SIMPL_USER]}
+        - {email: s.m@email.com, roles: [GA_SCHEMA_ADMIN, GA_SCHEMA_VIEWER, SIMPL_USER]}
+        - {email: s.v@email.com, roles: [GA_SCHEMA_VIEWER, SIMPL_USER]}
+      service-accounts: []
+    - name: consumer
+      type: PARTICIPANT
+      common-name: tls.participant.consumer.simplhack.runs.onstackit.cloud
+      organization: Local Consumer
+      api-base-url: https://participant.be.consumer.simplhack.runs.onstackit.cloud
+      keycloak-base-url: https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth
+      access-token-url: https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token
+      tier-two-base-url: https://tls.participant.consumer.simplhack.runs.onstackit.cloud
+      tier-two-health-check-url: https://tls.participant.consumer.simplhack.runs.onstackit.cloud/actuator/health
+      deployment:
+        type: LOCAL
+      users:
+        - {email: a.w@email.com, roles: [ONBOARDER_M, SIMPL_USER]}
+        - {email: t.w@email.com, roles: [T1UAR_M, SIMPL_USER]}
+        - {email: m.b@email.com, roles: [CATALOG_R, SD_CONSUMER, SIMPL_USER]}
+        - {email: j.r@email.com, roles: [CATALOG_R, SD_PUBLISHER, SIMPL_USER]}
+        - {email: s.p@email.com, roles: [SERVICE_PROVIDER, SIMPL_USER]}
+        - {email: s.v@email.com, roles: [GA_SCHEMA_VIEWER, SIMPL_USER]}
+      service-accounts: []

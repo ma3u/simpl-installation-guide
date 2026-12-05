@@ -1,0 +1,40 @@
+info:
+  name: 02-Quick search finds the test offerings
+  type: http
+  seq: 2
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions?q=SIMPL"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        bru.setVar("cn_quick_total", (res.getBody() || {}).totalCount);
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("at least one hit, with name, description and quality score", function () {
+          expect(b.totalCount).to.be.at.least(1);
+          const n = b.items[0].n;
+          expect(n.name).to.be.a("string"); expect(n.description).to.be.a("string");
+          expect(n.overallScore).to.be.a("number");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** free-text search (`q`) as the catalogue UI's search box (adapterQuickSearch.feature).

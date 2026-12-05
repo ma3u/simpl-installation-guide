@@ -1,0 +1,44 @@
+info:
+  name: 03-Advanced search by name
+  type: http
+  seq: 3
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: POST
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/advanced"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "simpl:GeneralServiceProperties": {
+          "@type": "simpl:GeneralServiceProperties",
+          "name": "SIMPL"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("hits, every name contains SIMPL", function () {
+          expect(b.totalCount).to.be.at.least(1);
+          b.items.forEach(function (i) { expect(i.n.name).to.contain("SIMPL"); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** structured search on `simpl:GeneralServiceProperties` (adapterAdvancedSearch.feature, happy flow).

@@ -1,0 +1,35 @@
+info:
+  name: 05-The Provider's roles
+  type: http
+  seq: 5
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles?page=0&pageSize=10"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("built-in roles, more than one page", function () {
+          expect(res.getBody().total).to.be.at.least(10);
+          expect(items(res.getBody()).every(function (r) { return r.code && r.id; })).to.equal(true);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the roles of the Provider (built-in ones like SIMPL_USER, ONBOARDER_M, T1UAR_M, SD_PUBLISHER, SD_CONSUMER, …).

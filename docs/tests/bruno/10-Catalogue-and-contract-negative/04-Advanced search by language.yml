@@ -1,0 +1,43 @@
+info:
+  name: 04-Advanced search by language
+  type: http
+  seq: 4
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: POST
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/advanced"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "simpl:GeneralServiceProperties": {
+          "@type": "simpl:GeneralServiceProperties",
+          "inLanguage": "en"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("hits, all in English", function () {
+          expect(res.getBody().totalCount).to.be.at.least(1);
+          res.getBody().items.forEach(function (i) { expect(i.n.inLanguage).to.equal("en"); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** another property of the same node: the offering's language.

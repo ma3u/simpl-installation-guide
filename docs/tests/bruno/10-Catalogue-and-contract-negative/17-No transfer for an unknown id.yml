@@ -1,0 +1,31 @@
+info:
+  name: 17-No transfer for an unknown id
+  type: http
+  seq: 17
+  tags:
+    - dataexchange
+    - negative
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/transfers/00000000-0000-0000-0000-000000000000"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** transfer status with an unknown id (transfersIdNegative.feature).

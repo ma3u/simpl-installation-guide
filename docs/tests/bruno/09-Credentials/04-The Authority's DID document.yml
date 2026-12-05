@@ -1,0 +1,39 @@
+info:
+  name: 04-The Authority's DID document
+  type: http
+  seq: 4
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{ga}}/authApi/tier1/v2/identity/did"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const d = res.getBody();
+        test("did:web of the Authority's public host", function () { expect(d.id).to.equal("did:web:" + bru.interpolate("{{ga}}").replace("https://", "")); });
+        test("one JsonWebKey2020 method pointing at the active certificate", function () {
+          expect(d.verificationMethod.length).to.be.at.least(1);
+          const m = d.verificationMethod[0];
+          expect(m.type).to.equal("JsonWebKey2020");
+          expect(m.controller).to.equal(d.id);
+          expect(m.publicKeyJwk.x5u).to.equal(bru.getVar("authority_cert_url"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the active credential as a DID document (Agent-publishes-credentials-as-did-document.feature); `x5u` links the PEM chain.

@@ -1,0 +1,35 @@
+info:
+  name: 10-The catalogue's schemas
+  type: http
+  seq: 10
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = ((res.getBody() || {}).schemas || []).filter(function (x) { return x.id === "DataOffering"; })[0];
+        if (d) { bru.setVar("cn_schema_version", d.version); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("DataOffering with a version", function () { expect(bru.getVar("cn_schema_version")).to.match(/^\d+$/); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the schemas the search UI offers (sdSearch/schema), synchronised from the Authority's Schema Manager (06 uploads DataOffering).

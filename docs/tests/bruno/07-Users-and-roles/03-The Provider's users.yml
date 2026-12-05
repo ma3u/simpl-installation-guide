@@ -1,0 +1,35 @@
+info:
+  name: 03-The Provider's users
+  type: http
+  seq: 3
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/users?page=0&pageSize=10"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("a paged list with several users", function () {
+          expect(res.getBody().total).to.be.at.least(5);
+          expect(items(res.getBody()).length).to.be.at.least(1);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Keycloak users of the Provider's realm `participant`, through the users-and-roles API (page size is capped at 10).

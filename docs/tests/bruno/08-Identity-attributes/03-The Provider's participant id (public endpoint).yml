@@ -1,0 +1,33 @@
+info:
+  name: 03-The Provider's participant id (public endpoint)
+  type: http
+  seq: 3
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/identity/participant"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) { bru.setVar("ia_provider_id", res.getBody().participantId); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("a participant id", function () { expect(bru.getVar("ia_provider_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Provider publishes its participant id without login; this folder needs it for the SAP calls.

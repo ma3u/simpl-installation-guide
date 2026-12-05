@@ -1,0 +1,31 @@
+info:
+  name: 16-No contract for an unknown negotiation id
+  type: http
+  seq: 16
+  tags:
+    - dataexchange
+    - negative
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/contracts/00000000-0000-0000-0000-000000000000"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the contract (negotiation and agreement) lookup with an id the Consumer's EDC doesn't know (contractNegotiationIdNegative.feature).

@@ -1,0 +1,31 @@
+info:
+  name: 22-No federation mapping for an unknown authority
+  type: http
+  seq: 22
+  tags:
+    - management
+    - negative
+    - security-attributes
+
+http:
+  method: GET
+  url: "{{ga}}/sapApi/tier1/v2/trustedAuthorities/00000000-0000-0000-0000-000000000000/mapping"
+  auth:
+    type: bearer
+    token: "{{ia_fed_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+        test("federationMappingNotFound", function () { expect(res.getBody().type).to.contain("federationMappingNotFound"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** `GET /trustedAuthorities/{id}/mapping` (Get-federation-mapping.feature) for an id that doesn't exist.

@@ -1,0 +1,23 @@
+info:
+  name: 08-Identity-attributes
+  type: folder
+  seq: 9
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 08 · Identity attributes: the Authority's security attributes provider (SAP)
+
+    The **security attributes provider** (`/sapApi`, a Simpl-Open component, not the software company) defines the
+    dataspace's identity attributes and assigns them to participants. `m.m` (IATTR_M) of the Authority creates a
+    **test attribute** `BRUNO_TEST_ATTR`, assigns it to the Data Provider next to its existing attributes, and the
+    Provider's users-and-roles manager `t.w` synchronises the dataspace attributes. The Provider's echo then shows
+    the new attribute; after that the original assignment is restored, the attribute deleted and the echo checked
+    again. A leftover from an aborted run is removed first. Finally `f.a` (FED_M) reads the federation side.
+
+    Reference: official feature files `securityattributesprovider/` (Identity-Attributes, Assign-/Delete-identity-
+    attributes-to-onboarded-participant, Get-federation-mapping) and `authenticationprovider/`
+    (Participant-agent-synchronizes-identity-attributes).
+  type: text/markdown

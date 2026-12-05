@@ -1,0 +1,37 @@
+info:
+  name: 04-Search the user a.w
+  type: http
+  seq: 4
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/users?username={{onboarder_user}}"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("exactly a.w, with role ONBOARDER_M", function () {
+          const u = items(res.getBody());
+          expect(u.length).to.equal(1);
+          expect(u[0].username).to.equal(bru.interpolate("{{onboarder_user}}"));
+          expect(u[0].roles).to.include("ONBOARDER_M");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** search by user name; each user lists its roles.

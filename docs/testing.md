@@ -1,6 +1,8 @@
 # Testing the local Simpl-Open lab
 
-**Run everything:** `tests/run-all.sh` runs the Bruno collection **SIMPL** (about 54 requests incl. poll rounds, 113 tests) and the endpoint check against the local lab and STACKIT and writes `tests/reports/<date>/REPORT.md` and the same as `REPORT.html` for the browser (secrets redacted). Latest: **[5 Dec 2026](tests/reports/2026-12-05/REPORT.md)** ([HTML](tests/reports/2026-12-05/REPORT.html)): core folders 00–05 64/64 on both targets; data exchange (06) end to end on STACKIT (publish → find → contract → S3 transfer), paused in the local lab. The demo users of all agents need the demo password first: `local-lab/50-onboard.sh demousers`.
+**Run everything:** `tests/run-all.sh` runs the Bruno collection **SIMPL** (folders 00–11, about 134 requests incl. poll rounds, 271 tests) and the endpoint check against the local lab and STACKIT and writes `tests/reports/<date>/REPORT.md` and the same as `REPORT.html` for the browser (secrets redacted). Latest: **[5 Dec 2026](tests/reports/2026-12-05/REPORT.md)** ([HTML](tests/reports/2026-12-05/REPORT.html)): STACKIT all green, 134/134 requests and 271/271 tests (core 00–05 64/64, data exchange 06 end to end: publish → find → contract → S3 transfer, management and negative folders 07–11 157/157); the local-lab row in that report is an earlier run of folders 00–06 (data services paused there). The demo users of all agents need the demo password first: `local-lab/50-onboard.sh demousers`.
+
+**Optional, the Simpl test team's own suite:** `OFFICIAL=1 tests/run-all.sh` also runs the read-only smoke selection of [simpl-iaa-test-automation](https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation) against STACKIT. It covers 50 refusal checks on the IAA endpoints (5 Dec 2026: 50/50) and takes about 70 s, in parallel with Bruno. The results go into the same report. Setup, scope and how it compares with Bruno: [official/README.md](tests/official/README.md).
 
 How to check that the installation works, from "pods are up" to "data moved from Provider to Consumer". Levels 1–3 pass today (1 Dec 2026). Level 4 passes on STACKIT (5 Dec 2026); in the local lab it needs the paused data-exchange services back (`local-lab/22-pause-data-services.sh resume`).
 
@@ -41,6 +43,20 @@ Local values: `dp_base_url=https://participant.be.provider.simpl.test`, `consume
 Notes:
 - Step "Generate Mock Data" calls `https://postman-echo.com` (an outside service) for random names.
 - The flows need these paused services: Provider/Consumer `sd-*`, `xfsc-advsearch-be`, `contract-*`, `simpl-edc-deployment`, `edc-connector-adapter`, and the Authority's `xsfc-service`/`xsfc-neo4j` and schema manager.
+
+## Management APIs and negative cases (Bruno folders 07–11)
+
+Added on 5 Dec 2026 to cover the most important gaps compared with the official Cucumber suites ([simpl-iaa-test-automation](https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation) `usersroles`, `securityattributesprovider`, `authenticationprovider`; [simpl-test-automation](https://code.europa.eu/simpl/simpl-open/testing/simpl-test-automation) `catalogue_connector`, `sdSearch`, `sdTool`, `edc`, `metadataQuality`). Each request's Docs tab names the feature file it follows. Green on STACKIT (80 requests, 157 tests); not yet run in the local lab.
+
+| Folder | Requests (positive / negative) | What it checks |
+|---|---|---|
+| 07-Users-and-roles | 13 / 3 | Provider users and roles as `t.w`; test role `BRUNO_TEST_ROLE`: create, map CATALOGUE_SEARCHER, duplicate 409, incomplete 400, onboarder 403, delete, gone |
+| 08-Identity-attributes | 19 / 3 | Security attributes provider as `m.m`: test attribute `BRUNO_TEST_ATTR` assigned to the Data Provider, Provider sync, echo shows it, delete refused while assigned, original assignment restored, attribute deleted; federation reads as `f.a` |
+| 09-Credentials | 13 / 2 | Public (no login): dataspace information, public identity attributes, profile, DID document, PEM chain of Authority and Provider; as `a.w`: renewal configuration, active credential, key algorithm, participant details |
+| 10-Catalogue-and-contract-negative | 8 / 11 | Quick vs. advanced search, no hits, missing `q`, page 0, schema versions in catalogue and SD tooling, unknown schema/version, unknown negotiation/transfer 404, transfer for an unknown agreement 400 |
+| 11-Consent-and-quality | 5 / 3 | Quality scoring health and scoring of the official sample offering, empty document 400; consent assertions as `d.c` (CONSENT_M), 401/403 for others |
+
+07 and 08 write to the installation for a few seconds and undo it in the same run; leftovers of an aborted run are removed before the next one. Findings: the quality scoring service answers **without a token** on its public ingress; the contract manager (`/contract/v1/agreements`) is not routed through the 4.1 tier-1 gateways, so the agreement lookup uses contract consumption instead. Not covered on purpose (they would change the installation or need a second dataspace): users CRUD, role requests, credential renewal and CSR submission, eIDAS onboarding rules, federation set-up.
 
 ## Other official test repos (for reference)
 

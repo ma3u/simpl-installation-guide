@@ -11,15 +11,15 @@ td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#576
 tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
 tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <h1 id="test-report-2026-12-05">Test report 2026-12-05</h1>
-<p>All tests of the Bruno collection <strong>SIMPL</strong> (54 requests incl. poll rounds, 113 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
+<p>All tests of the Bruno collection <strong>SIMPL</strong> (135 requests incl. poll rounds, 271 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
 <h2 id="summary">Summary</h2>
-<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
-<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-05T16:43:13Z</td><td class="">44 s</td><td class="paused">39/53 ⏸</td><td class="paused">86/111 ⏸</td><td class="ok"><strong>64/64</strong> ✅</td><td class="paused">22/47 ⏸</td><td class="paused">32/32 ✅ / 23/32 ⏸</td><td class=""><a href="local.html">HTML</a> · <a href="local.xml">JUnit</a> · <a href="local.log">log</a></td></tr>
-<tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-05T16:43:13Z</td><td class="">54 s</td><td class="ok">54/54 ✅</td><td class="ok">113/113 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">49/49 ✅</td><td class="ok">32/32 ✅ / 32/32 ✅</td><td class=""><a href="stackit.html">HTML</a> · <a href="stackit.xml">JUnit</a> · <a href="stackit.log">log</a></td></tr>
+<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Management &amp; negative 07–11</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
+<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-05T19:13:25Z</td><td class="">89 s</td><td class="paused">100/133 ⏸</td><td class="paused">209/271 ⏸</td><td class="ok"><strong>64/64</strong> ✅</td><td class="paused">22/50 ⏸</td><td class="paused">123/157 ⏸</td><td class="paused">32/32 ✅ / 23/32 ⏸</td><td class=""><a href="local.html">HTML</a> · <a href="local.xml">JUnit</a> · <a href="local.log">log</a></td></tr>
+<tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-05T19:13:44Z</td><td class="">67 s</td><td class="ok">135/135 ✅</td><td class="ok">271/271 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">50/50 ✅</td><td class="ok">157/157 ✅</td><td class="ok">32/32 ✅ / 32/32 ✅</td><td class=""><a href="stackit.html">HTML</a> · <a href="stackit.xml">JUnit</a> · <a href="stackit.log">log</a></td></tr>
 </tbody></table>
 <p><img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400"></p>
 <p><strong>Legend:</strong> ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).</p>
-<p><strong>Reading it:</strong> folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run <code>local-lab/33-data-exchange-prereqs.sh</code> once per install). In the local lab its data services are paused on purpose (see <a href="#failures-and-causes">Failures</a>).</p>
+<p><strong>Reading it:</strong> folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run <code>local-lab/33-data-exchange-prereqs.sh</code> once per install). In the local lab its data services are paused on purpose (see <a href="#failures-and-causes">Failures</a>). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.</p>
 <h2 id="results-per-folder">Results per folder</h2>
 <table><thead><tr><th>Folder</th><th>local: requests</th><th>local: tests</th><th>stackit: requests</th><th>stackit: tests</th></tr></thead><tbody>
 <tr class=""><td class="">00-Preflight</td><td class="ok">5/5 ✅</td><td class="ok">9/9 ✅</td><td class="ok">5/5 ✅</td><td class="ok">9/9 ✅</td></tr>
@@ -28,7 +28,17 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class=""><td class="">03-Applicant</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td></tr>
 <tr class=""><td class="">04-Trust</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td></tr>
 <tr class=""><td class="">05-Refusals</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td></tr>
-<tr class=""><td class="">06-Data-exchange</td><td class="paused">9/23 ⏸</td><td class="paused">22/47 ⏸</td><td class="ok">24/24 ✅</td><td class="ok">49/49 ✅</td></tr>
+<tr class=""><td class="">06-Data-exchange</td><td class="paused">9/23 ⏸</td><td class="paused">22/50 ⏸</td><td class="ok">25/25 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">07-Users-and-roles</td><td class="ok">16/16 ✅</td><td class="ok">29/29 ✅</td><td class="ok">16/16 ✅</td><td class="ok">29/29 ✅</td></tr>
+<tr class=""><td class="">08-Identity-attributes</td><td class="ok">22/22 ✅</td><td class="ok">43/43 ✅</td><td class="ok">22/22 ✅</td><td class="ok">43/43 ✅</td></tr>
+<tr class=""><td class="">09-Credentials</td><td class="ok">15/15 ✅</td><td class="ok">33/33 ✅</td><td class="ok">15/15 ✅</td><td class="ok">33/33 ✅</td></tr>
+<tr class=""><td class="">10-Catalogue-and-contract-negative</td><td class="paused">3/19 ⏸</td><td class="paused">8/35 ⏸</td><td class="ok">19/19 ✅</td><td class="ok">35/35 ✅</td></tr>
+<tr class=""><td class="">11-Consent-and-quality</td><td class="paused">5/8 ⏸</td><td class="paused">10/17 ⏸</td><td class="ok">8/8 ✅</td><td class="ok">17/17 ✅</td></tr>
+</tbody></table>
+<h2 id="official-simpl-iaa-suite-stackit">Official Simpl IAA suite (STACKIT)</h2>
+<p>The Simpl test team's own <a href="https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation">simpl-iaa-test-automation</a>, read-only part of its smoke suite: every protected IAA endpoint must refuse anonymous and wrong-role callers. Nothing is written. How and why: <a href="../../official/README.md"><code>tests/official/README.md</code></a>.</p>
+<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Scenarios passed</th><th>Tags</th><th>Details</th></tr></thead><tbody>
+<tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-05T19:13:44Z</td><td class="">42 s</td><td class="ok"><strong>50/50</strong> ✅</td><td class=""><code>@trustComponents and @lvl_smoke and @non_destructive and @rbac and not @destructive</code></td><td class=""><a href="official-stackit/SUMMARY.html">scenarios</a> · <a href="official-stackit/cucumber.json">Cucumber JSON</a> · <a href="official-stackit/mvn-test.log">Maven log</a></td></tr>
 </tbody></table>
 <h2 id="failures-and-causes">Failures and causes</h2>
 <h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
@@ -38,7 +48,7 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/08-The access policy is generated</td><td class="">500</td><td class="">200/201; an ODRL access policy with a uid</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/09-The usage policy is generated</td><td class="">500</td><td class="">200/201; an ODRL usage policy with a uid</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/10-The data offering is registered and signed</td><td class="">500</td><td class="">status 200; a verifiable credential signed by the Provider; the EDC asset and contract definition are registered</td><td class="">(1)</td></tr>
-<tr class="paused"><td class="paused">⏸ 06-Data-exchange/11-The data offering is published</td><td class="">error</td><td class="">The previous step (finalized) did not return a signed self-description.</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/11-The data offering is published</td><td class="">500</td><td class="">the previous step (finalized) returned a signed self-description; status 200; active in the federated catalogue, version 1</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/16-The Consumer finds the offering</td><td class="">500</td><td class="">status 200; the published offering is in the results</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/17-The offering names its EDC asset and contract definition</td><td class="">500</td><td class="">status 200; simpl:assetId and simpl:contractDefinitionId</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/18-The Provider EDC offers the asset</td><td class="">500</td><td class="">status 200; at least one offer</td><td class="">(1)</td></tr>
@@ -47,8 +57,27 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/21-A destination template for MinIO S3</td><td class="">500</td><td class="">status 200</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/22-The transfer starts</td><td class="">500</td><td class="">200/201; a transfer process id</td><td class="">(1)</td></tr>
 <tr class="paused"><td class="paused">⏸ 06-Data-exchange/23-The transfer is completed</td><td class="">500</td><td class="">status 200; COMPLETED (polls up to 20 times)</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/02-Quick search finds the test offerings</td><td class="">500</td><td class="">status 200; at least one hit, with name, description and quality score</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/03-Advanced search by name</td><td class="">500</td><td class="">status 200; hits, every name contains SIMPL</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/04-Advanced search by language</td><td class="">500</td><td class="">status 200; hits, all in English</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/05-Quick search without hits</td><td class="">500</td><td class="">status 200; an empty page, not an error</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/06-Advanced search without hits</td><td class="">500</td><td class="">status 200; an empty page</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/07-Quick search needs a search term</td><td class="">500</td><td class="">status 400; names the missing parameter q</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/08-Advanced search refuses page 0</td><td class="">500</td><td class="">status 400</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/10-The catalogue's schemas</td><td class="">500</td><td class="">status 200; DataOffering with a version</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/11-A schema version as SHACL</td><td class="">500</td><td class="">status 200; Turtle with the DataOffering node shape</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling</td><td class="">500</td><td class="">status 200; the Provider publishes against the same shape</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/14-An unknown schema version</td><td class="">500</td><td class="">status 404</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/15-An unknown schema</td><td class="">500</td><td class="">status 404; resourcesNotFound</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/16-No contract for an unknown negotiation id</td><td class="">500</td><td class="">status 404</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/17-No transfer for an unknown id</td><td class="">500</td><td class="">status 404</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/18-A transfer for an unknown agreement is refused</td><td class="">500</td><td class="">status 400</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 10-Catalogue-and-contract-negative/19-No offer for an unknown asset</td><td class="">500</td><td class="">status 200; an empty offer list</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 11-Consent-and-quality/01-Quality scoring is up</td><td class="">503</td><td class="">status 200; UP</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 11-Consent-and-quality/02-A data offering gets a quality score</td><td class="">503</td><td class="">status 200; rule evaluations and dimension scores; a profile score with classification and threshold</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 11-Consent-and-quality/03-An empty document is not scored</td><td class="">503</td><td class="">status 400; explains that the input can't be identified</td><td class="">(1)</td></tr>
 </tbody></table>
-<p>(1) The data services are <strong>paused on purpose</strong> in the local lab (<code>local-lab/22-pause-data-services.sh</code>, memory): the federated catalogue, SD tooling, search, contract and EDC services answer 5xx. Run this folder on STACKIT, or resume the services first.<br></p>
+<p>(1) The data services are <strong>paused on purpose</strong> in the local lab (<code>local-lab/22-pause-data-services.sh</code>, memory): the federated catalogue, schema manager, SD tooling, search, contract, EDC and quality-scoring services answer 5xx. Run these folders on STACKIT, or resume the services first (<code>22-pause-data-services.sh dataexchange</code>).<br></p>
 <h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
 <p>✅ None.</p>
 <h2 id="endpoints">Endpoints</h2>
@@ -127,7 +156,7 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
 <pre><code># nodes
 NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
-simpl-control-plane   Ready    control-plane   5d3h   v1.37.0   192.168.97.2   &lt;none&gt;        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+simpl-control-plane   Ready    control-plane   5d6h   v1.37.0   192.168.97.2   &lt;none&gt;        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5
@@ -197,10 +226,10 @@ authority  statefulset/simpl-vocabulary-manager-statefulset       0  1
 authority  statefulset/xsfc-neo4j                                 0  1</code></pre>
 <h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
 <pre><code># nodes
-NAME                                                STATUS   ROLES    AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                      KERNEL-VERSION     CONTAINER-RUNTIME
-shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-58whz   Ready    worker   107m   v1.35.9   10.250.2.76    &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
-shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-dp898   Ready    worker   107m   v1.35.9   10.250.0.166   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
-shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-n25n5   Ready    worker   107m   v1.35.9   10.250.1.160   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+NAME                                                STATUS   ROLES    AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                      KERNEL-VERSION     CONTAINER-RUNTIME
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-58whz   Ready    worker   4h17m   v1.35.9   10.250.2.76    &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-dp898   Ready    worker   4h17m   v1.35.9   10.250.0.166   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-n25n5   Ready    worker   4h17m   v1.35.9   10.250.1.160   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5
@@ -218,6 +247,7 @@ provider                39 /  39 /  45
 # pods not ready</code></pre>
 <h2 id="run-it-again">Run it again</h2>
 <pre><code>tests/run-all.sh                    # both targets, writes tests/reports/&lt;date&gt;/
-TARGETS=stackit tests/run-all.sh    # one target</code></pre>
+TARGETS=stackit tests/run-all.sh    # one target
+OFFICIAL=1 tests/run-all.sh         # plus the official Simpl IAA smoke suite on STACKIT</code></pre>
 <p>Or in Bruno: open the collection <strong>SIMPL</strong>, pick the environment <strong>simpl-local</strong> or <strong>simpl-stackit</strong>, Runner → Run. <code>--exclude-tags dataexchange</code> gives the green core run.</p>
 </body></html>

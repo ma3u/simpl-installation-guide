@@ -22,11 +22,14 @@ runtime:
   scripts:
     - type: before-request
       code: |-
+        // no throw: a missing self-description is reported as a failed test, not a run error
         const fin = bru.getVar("sd_finalized");
-        if (!fin) { throw new Error("The previous step (finalized) did not return a signed self-description."); }
-        req.setBody(fin);
+        if (fin) { req.setBody(fin); }
     - type: tests
       code: |-
+        test("the previous step (finalized) returned a signed self-description", function () {
+          expect(bru.getVar("sd_finalized"), "step 10 failed, nothing to publish").to.be.ok;
+        });
         test("status 200", function () { expect(res.getStatus()).to.equal(200); });
         test("active in the federated catalogue, version 1", function () {
           expect(res.getBody().status).to.equal("active");

@@ -54,18 +54,23 @@ def block(text, indent):
 
 FOLDER_TAGS = {"00-Preflight": ["smoke"], "01-Tokens": ["login"], "02-Governance-Authority": ["authority"],
                "03-Applicant": ["applicant"], "04-Trust": ["tier2"], "05-Refusals": [],
-               "06-Data-exchange": ["dataexchange"]}
+               "06-Data-exchange": ["dataexchange"], "07-Users-and-roles": ["management"],
+               "08-Identity-attributes": ["management"], "09-Credentials": ["credentials"],
+               "10-Catalogue-and-contract-negative": ["dataexchange"], "11-Consent-and-quality": []}
 COMPONENTS = [("/auth/realms", ["keycloak"]), ("/onboardingManagementApi", ["onboarding"]),
               ("/onboardingApplicantApi", ["onboarding"]), ("/sapApi", ["security-attributes"]),
               ("/identityManagementApi", ["identity-provider"]), ("/identityApplicantApi", ["identity-provider"]),
               ("/authApi", ["authentication-provider"]), ("/userApi", ["users-roles"]),
               ("/fc/", ["federated-catalogue"]), ("/sdtooling-api", ["sd-tooling"]), ("/xfsc-advsearch-be", ["catalogue-search"]),
-              ("/contract-consumption", ["contract", "edc"])]
+              ("/contract-consumption", ["contract", "edc"]), ("/consentManagementApi", ["consent-management"]),
+              ("{{quality_scoring}}", ["quality-scoring"]), ("cert_url}}", ["authentication-provider"])]
 
 
-def tags_for(folder, url):
+def tags_for(folder, url, negative=False, smoke=False):
     tags = list(FOLDER_TAGS.get(folder, []))
-    tags.append("negative" if folder == "05-Refusals" else "positive")
+    if smoke:
+        tags.append("smoke")
+    tags.append("negative" if folder == "05-Refusals" or negative else "positive")
     for part, comps in COMPONENTS:
         if part in url:
             tags += comps
@@ -73,9 +78,9 @@ def tags_for(folder, url):
 
 
 def request(folder, seq, name, method, url, *, bearer=None, headers=(), body=None, text=None, form=None, before=None,
-            after=None, tests=None, docs="", multipart=None):
+            after=None, tests=None, docs="", multipart=None, negative=False, smoke=False):
     lines = ["info:", f"  name: {seq:02d}-{name}", "  type: http", f"  seq: {seq}", "  tags:"]
-    lines += [f"    - {tag}" for tag in tags_for(folder, url)]
+    lines += [f"    - {tag}" for tag in tags_for(folder, url, negative, smoke)]
     lines += ["", "http:", f"  method: {method}", f'  url: "{url}"']
     if headers:
         lines.append("  headers:")
@@ -179,7 +184,8 @@ def build():
              ("authority_tier2", "tls.authority.authority.{{domain}}"),
              ("provider_edc", "https://tls.participant.provider.{{domain}}/edc"),
              ("schema_admin_user", "ga.manager"), ("publisher_user", "provider.user"), ("t1uar_user", "t.w"),
-             ("sd_consumer_user", "m.b"),
+             ("sd_consumer_user", "m.b"), ("attribute_manager_user", "m.m"), ("federation_user", "f.a"),
+             ("consent_user", "d.c"), ("quality_scoring", "https://quality-scoring-service.authority.{{domain}}/v1"),
              ("s3_endpoint", s3), ("provider_bucket", pbucket), ("consumer_bucket", cbucket),
              ("sample_object", "simpl-sample.csv"),
              ("demo_password", "{{process.env." + pw + "}}")]
@@ -393,6 +399,11 @@ test("refused (401/403)", function () { expect([401, 403]).to.include(res.getSta
 test("an error, not 200", function () { expect(res.getStatus()).to.not.equal(200); });''',
             docs="**What:** tier-2 only reaches gateways that resolve and present an Authority-issued certificate.")
     data_exchange()
+    users_and_roles()
+    identity_attributes()
+    credentials()
+    catalogue_negative()
+    consent_and_quality()
     sweep()
 
 
@@ -588,10 +599,13 @@ test("the EDC asset and contract definition are registered", function () {
             real signing identity for `actor_1` (placeholders give HTTP 500 "Last unit does not have enough valid bits").""")
     request(F, nxt(), "The data offering is published", "POST", "{{provider_be}}/sdtooling-api/v1/selfDescriptions/publications",
             bearer="{{publisher_token}}", body="{}",
-            before=('const fin = bru.getVar("sd_finalized");\n'
-                    'if (!fin) { throw new Error("The previous step (finalized) did not return a signed self-description."); }\n'
-                    'req.setBody(fin);'),
-            tests=STATUS.format(200) + '''
+            before=('// no throw: a missing self-description is reported as a failed test, not a run error\n'
+                    'const fin = bru.getVar("sd_finalized");\n'
+                    'if (fin) { req.setBody(fin); }'),
+            tests='''test("the previous step (finalized) returned a signed self-description", function () {
+  expect(bru.getVar("sd_finalized"), "step 10 failed, nothing to publish").to.be.ok;
+});
+''' + STATUS.format(200) + '''
 test("active in the federated catalogue, version 1", function () {
   expect(res.getBody().status).to.equal("active");
   expect(res.getBody().currentVersion).to.equal(1);
@@ -684,6 +698,540 @@ test("active in the federated catalogue, version 1", function () {
             docs="""
             **What:** polls the transfer until COMPLETED: the CSV is in the Consumer's bucket. Check it with
             `aws --endpoint-url {{s3_endpoint}} s3 ls s3://{{consumer_bucket}}/received/`.""")
+
+
+# ---- 07-11: management APIs and negative cases (gaps against the official Cucumber suites) --------------------
+# Reference: code.europa.eu simpl/simpl-open/testing/simpl-iaa-test-automation (features/usersroles,
+# securityattributesprovider, authenticationprovider, identityprovider) and simpl-test-automation
+# (features/functionalTests/catalogue_connector, contract, sdSearch, sdTool, edc, metadataQuality).
+TEST_ROLE = "BRUNO_TEST_ROLE"
+TEST_ATTR = "BRUNO_TEST_ATTR"
+ZERO = "00000000-0000-0000-0000-000000000000"
+SEND = '''async function send(o) {  // bru.sendRequest that also returns 4xx answers instead of throwing
+  try { return await bru.sendRequest(o); } catch (e) { return e.response || { status: 0, data: null }; }
+}'''
+
+
+def codes_of(expr):
+    return f"({expr} || []).map(function (a) {{ return a.code; }})"
+
+
+def users_and_roles():
+    F = "07-Users-and-roles"
+    folder(F, 8, f"""
+        # 07 · Users and roles: the Provider's users-and-roles service
+
+        What the users-and-roles manager `t.w` (T1UAR_M) of the Data Provider sees and may change: the users, the
+        roles, which identity attributes a role is mapped to. Then a full round with a **test role** `{TEST_ROLE}`:
+        create, map an identity attribute, check, refuse a duplicate and an incomplete one, delete, gone.
+        Everything created here is deleted in the same run; a leftover from an aborted run is removed before the
+        role is created again.
+
+        Reference: official feature files `usersroles/` (Create-New-Role, Delete-Role, Find-Roles-IdentityAttributes,
+        Update-Roles-Identity-Attributes, Search-Users, Search-Roles, User-retrieves-basic-user-info).""")
+    s = iter(range(1, 100))
+    token_request(F, next(s), "Users-and-roles manager t.w logs in (Provider)", "provider_be", "participant",
+                  "{{t1uar_user}}", "ur_token", "T1UAR_M", "**Who:** `t.w`, users-and-roles manager of the Data Provider.")
+    request(F, next(s), "The session of t.w", "GET", "{{provider_be}}/userApi/tier1/v2/user", bearer="{{ur_token}}",
+            tests=STATUS.format(200) + '''
+test("user t.w with role T1UAR_M", function () {
+  expect(res.getBody().username).to.equal(bru.interpolate("{{t1uar_user}}"));
+  expect(res.getBody().roles).to.include("T1UAR_M");
+});''', docs="**Who:** `t.w` → users-and-roles. **What:** the logged-in user's basic data, as the portal header shows it (`GET /user`).")
+    request(F, next(s), "The Provider's users", "GET", "{{provider_be}}/userApi/tier1/v2/users?page=0&pageSize=10",
+            bearer="{{ur_token}}", tests=ITEMS + "\n" + STATUS.format(200) + '''
+test("a paged list with several users", function () {
+  expect(res.getBody().total).to.be.at.least(5);
+  expect(items(res.getBody()).length).to.be.at.least(1);
+});''', docs="**What:** the Keycloak users of the Provider's realm `participant`, through the users-and-roles API (page size is capped at 10).")
+    request(F, next(s), "Search the user a.w", "GET", "{{provider_be}}/userApi/tier1/v2/users?username={{onboarder_user}}",
+            bearer="{{ur_token}}", tests=ITEMS + "\n" + STATUS.format(200) + '''
+test("exactly a.w, with role ONBOARDER_M", function () {
+  const u = items(res.getBody());
+  expect(u.length).to.equal(1);
+  expect(u[0].username).to.equal(bru.interpolate("{{onboarder_user}}"));
+  expect(u[0].roles).to.include("ONBOARDER_M");
+});''', docs="**What:** search by user name; each user lists its roles.")
+    request(F, next(s), "The Provider's roles", "GET", "{{provider_be}}/userApi/tier1/v2/roles?page=0&pageSize=10",
+            bearer="{{ur_token}}", tests=ITEMS + "\n" + STATUS.format(200) + '''
+test("built-in roles, more than one page", function () {
+  expect(res.getBody().total).to.be.at.least(10);
+  expect(items(res.getBody()).every(function (r) { return r.code && r.id; })).to.equal(true);
+});''', docs="**What:** the roles of the Provider (built-in ones like SIMPL_USER, ONBOARDER_M, T1UAR_M, SD_PUBLISHER, SD_CONSUMER, …).")
+    request(F, next(s), "Search the role SD_PUBLISHER", "GET", "{{provider_be}}/userApi/tier1/v2/roles?code=SD_PUBLISHER",
+            bearer="{{ur_token}}", after=ITEMS + '''
+const r = items(res.getBody()).filter(function (x) { return x.code === "SD_PUBLISHER"; })[0];
+if (r) { bru.setVar("ur_publisher_role_id", r.id); }''', tests=STATUS.format(200) + '''
+test("found, built in", function () { expect(bru.getVar("ur_publisher_role_id")).to.be.a("string"); });''',
+            docs="**What:** search roles by code.")
+    request(F, next(s), "SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER", "GET",
+            "{{provider_be}}/userApi/tier1/v2/roles/{{ur_publisher_role_id}}/identityAttributes", bearer="{{ur_token}}",
+            tests=STATUS.format(200) + f'''
+test("DATA_PROVIDER_PUBLISHER", function () {{ expect({codes_of("res.getBody()")}).to.include("DATA_PROVIDER_PUBLISHER"); }});''',
+            docs="""
+            **What:** the role-to-attribute mapping that lets `provider.user` publish to the federated catalogue.
+            Folder 06 sets it (a fresh install has none, finding L44); this request only reads it.""")
+    request(F, next(s), "A test role is created", "POST", "{{provider_be}}/userApi/tier1/v2/roles", bearer="{{ur_token}}",
+            body=f'{{"code": "{TEST_ROLE}", "name": "Bruno test role", "description": "created and deleted by the Bruno collection SIMPL", "enabled": true}}',
+            before=SEND + f'''
+// remove a leftover of an aborted run, so the create below can't fail with 409
+const auth = {{ Authorization: "Bearer " + bru.getVar("ur_token") }};
+const base = bru.interpolate("{{{{provider_be}}}}/userApi/tier1/v2/roles");
+const old = await send({{ method: "GET", url: base + "?code={TEST_ROLE}", headers: auth }});
+for (const r of ((old.data || {{}}).items || [])) {{
+  if (r.code === "{TEST_ROLE}") {{ await send({{ method: "DELETE", url: base + "/" + r.id, headers: auth }}); }}
+}}''', after='if (res.getStatus() === 201) { bru.setVar("ur_test_role_id", res.getBody().id); }',
+            tests=STATUS.format(201) + f'''
+test("role {TEST_ROLE} with an id, enabled", function () {{
+  expect(res.getBody().code).to.equal("{TEST_ROLE}");
+  expect(res.getBody().id).to.be.a("string");
+  expect(res.getBody().enabled).to.equal(true);
+}});''', docs="**What:** `POST /roles` (Create-New-Role.feature). Deleted again a few requests later.")
+    request(F, next(s), "The test role gets an identity attribute", "PUT",
+            "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}/identityAttributes", bearer="{{ur_token}}",
+            body='[{"code": "CATALOGUE_SEARCHER"}]', tests=STATUS.format(204),
+            docs="**What:** maps the identity attribute CATALOGUE_SEARCHER to the test role; the PUT replaces the role's whole mapping.")
+    request(F, next(s), "The test role is mapped to CATALOGUE_SEARCHER", "GET",
+            "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}/identityAttributes", bearer="{{ur_token}}",
+            tests=STATUS.format(200) + f'''
+test("exactly CATALOGUE_SEARCHER", function () {{ expect({codes_of("res.getBody()")}).to.deep.equal(["CATALOGUE_SEARCHER"]); }});''',
+            docs="**What:** reads the mapping back (Find-Roles-IdentityAttributes.feature).")
+    request(F, next(s), "A second role with the same code is refused", "POST", "{{provider_be}}/userApi/tier1/v2/roles",
+            bearer="{{ur_token}}", negative=True,
+            body=f'{{"code": "{TEST_ROLE}", "name": "Bruno test role", "description": "duplicate", "enabled": true}}',
+            tests=STATUS.format(409), docs="**What:** role codes are unique (Create-New-Role.feature, *Create an existing role*).")
+    request(F, next(s), "A role without code and name is refused", "POST", "{{provider_be}}/userApi/tier1/v2/roles",
+            bearer="{{ur_token}}", negative=True, body='{"description": "no code, no name"}', tests=STATUS.format(400) + '''
+test("the validation errors name code and name", function () {
+  const keys = (res.getBody().errors || []).map(function (e) { return e.key; });
+  expect(keys).to.include("code"); expect(keys).to.include("name");
+});''', docs="**What:** `code`, `name` and `enabled` are required (Create-New-Role.feature, *Create role without name*).")
+    token_request(F, next(s), "Onboarder a.w logs in (Provider)", "provider_be", "participant", "{{onboarder_user}}",
+                  "ur_onboarder_token", "ONBOARDER_M", "**Who:** `a.w`, ONBOARDER_M only: no right to manage roles.")
+    request(F, next(s), "An onboarder may not create roles", "POST", "{{provider_be}}/userApi/tier1/v2/roles",
+            bearer="{{ur_onboarder_token}}", negative=True,
+            body='{"code": "BRUNO_NOT_ALLOWED", "name": "not allowed", "enabled": true}', tests=STATUS.format(403),
+            docs="**What:** creating roles needs T1UAR_M (Create-New-Role.feature, *A user without T1UAR_M role*).")
+    request(F, next(s), "The test role is deleted", "DELETE", "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}",
+            bearer="{{ur_token}}", tests=STATUS.format(204), docs="**What:** clean-up: `DELETE /roles/{id}` (Delete-Role.feature).")
+    request(F, next(s), "The test role is gone", "GET", "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}",
+            bearer="{{ur_token}}", tests=STATUS.format(404), docs="**What:** the deleted role is not found any more.")
+
+
+def identity_attributes():
+    F = "08-Identity-attributes"
+    folder(F, 9, f"""
+        # 08 · Identity attributes: the Authority's security attributes provider (SAP)
+
+        The **security attributes provider** (`/sapApi`, a Simpl-Open component, not the software company) defines the
+        dataspace's identity attributes and assigns them to participants. `m.m` (IATTR_M) of the Authority creates a
+        **test attribute** `{TEST_ATTR}`, assigns it to the Data Provider next to its existing attributes, and the
+        Provider's users-and-roles manager `t.w` synchronises the dataspace attributes. The Provider's echo then shows
+        the new attribute; after that the original assignment is restored, the attribute deleted and the echo checked
+        again. A leftover from an aborted run is removed first. Finally `f.a` (FED_M) reads the federation side.
+
+        Reference: official feature files `securityattributesprovider/` (Identity-Attributes, Assign-/Delete-identity-
+        attributes-to-onboarded-participant, Get-federation-mapping) and `authenticationprovider/`
+        (Participant-agent-synchronizes-identity-attributes).""")
+    s = iter(range(1, 100))
+    token_request(F, next(s), "Attribute manager m.m logs in (Authority)", "ga", "authority", "{{attribute_manager_user}}",
+                  "ia_token", "IATTR_M", "**Who:** `m.m`, identity attribute manager of the Governance Authority.")
+    request(F, next(s), "The dataspace's identity attributes", "GET", "{{ga}}/sapApi/tier1/v2/identityAttributes?page=0&pageSize=100",
+            bearer="{{ia_token}}", tests=ITEMS + "\n" + STATUS.format(200) + '''
+const a = items(res.getBody());
+test("the built-in attributes, each with public and federable flags", function () {
+  const c = a.map(function (x) { return x.code; });
+  ["CONSUMER", "DATA_PROVIDER", "DATA_PROVIDER_PUBLISHER", "DATA_SEARCHER", "CATALOGUE_SEARCHER"].forEach(function (x) { expect(c).to.include(x); });
+  a.forEach(function (x) { expect(x.public).to.be.a("boolean"); expect(x.federable).to.be.a("boolean"); });
+});''', docs="**Who:** `m.m` → SAP. **What:** all identity attributes (Identity-Attributes.feature).")
+    request(F, next(s), "The Provider's participant id (public endpoint)", "GET", "{{provider_be}}/authApi/tier1/v2/identity/participant",
+            after='if (res.getStatus() === 200) { bru.setVar("ia_provider_id", res.getBody().participantId); }',
+            tests=STATUS.format(200) + '''
+test("a participant id", function () { expect(bru.getVar("ia_provider_id")).to.be.a("string"); });''',
+            docs="**What:** the Provider publishes its participant id without login; this folder needs it for the SAP calls.")
+    request(F, next(s), "The Provider's attributes before the test", "GET",
+            "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes", bearer="{{ia_token}}",
+            after=f'''if (res.getStatus() === 200) {{
+  // keep the original assignment (without a leftover test attribute) to restore it at the end
+  const keep = res.getBody().filter(function (a) {{ return a.code !== "{TEST_ATTR}"; }}).map(function (a) {{ return {{ code: a.code }}; }});
+  bru.setVar("ia_original", JSON.stringify(keep));
+  bru.setVar("ia_with_test", JSON.stringify(keep.concat([{{ code: "{TEST_ATTR}" }}])));
+}}''', tests=STATUS.format(200) + f'''
+test("DATA_PROVIDER is assigned", function () {{ expect({codes_of("res.getBody()")}).to.include("DATA_PROVIDER"); }});''',
+            docs="**What:** the attributes the Authority assigned to the Data Provider (from its onboarding template, plus what 06 relies on).")
+    request(F, next(s), "A test attribute is created", "POST", "{{ga}}/sapApi/tier1/v2/identityAttributes", bearer="{{ia_token}}",
+            body=(f'{{"code": "{TEST_ATTR}", "name": "Bruno test attribute", "description": "created and deleted by the Bruno '
+                  'collection SIMPL", "assignableToRoles": true, "enabled": true, "public": false, "federable": false}'),
+            before=SEND + f'''
+// remove a leftover of an aborted run: unassign it from the Provider, then delete it
+const auth = {{ Authorization: "Bearer " + bru.getVar("ia_token"), "Content-Type": "application/json" }};
+const sap = bru.interpolate("{{{{ga}}}}/sapApi/tier1/v2");
+const all = await send({{ method: "GET", url: sap + "/identityAttributes?page=0&pageSize=100", headers: auth }});
+const old = (((all.data || {{}}).items) || []).filter(function (a) {{ return a.code === "{TEST_ATTR}"; }})[0];
+if (old) {{
+  await send({{ method: "PUT", url: sap + "/participants/" + bru.getVar("ia_provider_id") + "/identityAttributes",
+    headers: auth, data: JSON.parse(bru.getVar("ia_original")) }});
+  await send({{ method: "DELETE", url: sap + "/identityAttributes/" + old.id, headers: auth }});
+}}''', after='if (res.getStatus() === 201) { bru.setVar("ia_test_id", res.getBody().id); }',
+            tests=STATUS.format(201) + f'''
+test("{TEST_ATTR}: not built in, not used yet", function () {{
+  expect(res.getBody().code).to.equal("{TEST_ATTR}");
+  expect(res.getBody().builtIn).to.equal(false);
+  expect(res.getBody().used).to.equal(false);
+}});''', docs="""
+            **What:** `POST /identityAttributes` (Identity-Attributes.feature). `public` and `federable` are required
+            (400 without them). Not public, not federable: it never leaves this dataspace.""")
+    request(F, next(s), "The test attribute is assigned to the Provider", "PUT",
+            "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes", bearer="{{ia_token}}",
+            body="{{ia_with_test}}", tests=STATUS.format(204), docs="""
+            **What:** the PUT **replaces** the participant's whole assignment, so the body is the original list plus
+            the test attribute (Assign-identity-attributes-to-onboarded-participant.feature).""")
+    request(F, next(s), "The Provider now has the test attribute", "GET",
+            "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes", bearer="{{ia_token}}",
+            tests=STATUS.format(200) + f'''
+test("{TEST_ATTR} next to DATA_PROVIDER", function () {{
+  const c = {codes_of("res.getBody()")};
+  expect(c).to.include("{TEST_ATTR}"); expect(c).to.include("DATA_PROVIDER");
+}});''', docs="**What:** reads the assignment back.")
+    request(F, next(s), "An assigned attribute can't be deleted", "DELETE", "{{ga}}/sapApi/tier1/v2/identityAttributes/{{ia_test_id}}",
+            bearer="{{ia_token}}", negative=True, tests=STATUS.format(403) + '''
+test("identityAttributeInUse", function () { expect(res.getBody().type).to.contain("identityAttributeInUse"); });''',
+            docs="**What:** the SAP refuses to delete an attribute that is assigned to a participant.")
+    token_request(F, next(s), "Users-and-roles manager t.w logs in (Provider)", "provider_be", "participant", "{{t1uar_user}}",
+                  "ia_provider_t1uar_token", "T1UAR_M", "**Who:** `t.w` of the Data Provider: may synchronise the dataspace attributes.")
+    sync_docs = """
+            **Who:** `t.w` (T1UAR_M) → the Provider's authentication provider → Authority.
+
+            **What:** refreshes the Provider's local copy of the dataspace's identity attributes
+            (Participant-agent-synchronizes-identity-attributes.feature); roles can only be mapped to attributes in that copy."""
+    request(F, next(s), "The Provider synchronises the attributes", "POST",
+            "{{provider_be}}/authApi/tier1/v2/identityAttributes/synchronize", bearer="{{ia_provider_t1uar_token}}",
+            tests=STATUS.format(204), docs=sync_docs)
+    request(F, next(s), "The Provider's local copy has the test attribute", "GET",
+            "{{provider_be}}/authApi/tier1/v2/identityAttributes", bearer="{{ia_provider_t1uar_token}}",
+            tests=ITEMS + "\n" + STATUS.format(200) + f'''
+test("{TEST_ATTR} is in the local copy", function () {{ expect({codes_of("items(res.getBody())")}).to.include("{TEST_ATTR}"); }});''',
+            docs="**What:** the dataspace attributes as the Provider knows them after the sync.")
+    token_request(F, next(s), "Onboarder a.w logs in (Provider)", "provider_be", "participant", "{{onboarder_user}}",
+                  "ia_onboarder_token", "ONBOARDER_M", "**Who:** `a.w` of the Data Provider: reads the echo.")
+    def echo(present):
+        c = codes_of("res.getBody().identityAttributes")
+        t = STATUS.format(200) + '\ntest("CONNECTED", function () { expect(res.getBody().connectionStatus).to.equal("CONNECTED"); });\n'
+        if present:
+            return t + f'test("{TEST_ATTR} is listed", function () {{ expect({c}).to.include("{TEST_ATTR}"); }});'
+        return t + (f'test("{TEST_ATTR} is gone, DATA_PROVIDER stays", function () {{\n'
+                    f'  expect({c}).to.not.include("{TEST_ATTR}");\n  expect({c}).to.include("DATA_PROVIDER");\n}});')
+    request(F, next(s), "The Provider's echo shows the test attribute", "GET", "{{provider_be}}/authApi/tier1/v2/echo",
+            bearer="{{ia_onboarder_token}}", tests=echo(True),
+            docs="**What:** the echo asks the Authority over tier 2 who the Provider is; the answer carries the newly assigned attribute.")
+    request(F, next(s), "An onboarder may not synchronise", "POST", "{{provider_be}}/authApi/tier1/v2/identityAttributes/synchronize",
+            bearer="{{ia_onboarder_token}}", negative=True, tests=STATUS.format(403),
+            docs="**What:** synchronising needs T1UAR_M (Participant-agent-synchronizes-identity-attributes.feature, *unauthorized*).")
+    request(F, next(s), "The original assignment is restored", "PUT",
+            "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes", bearer="{{ia_token}}",
+            body="{{ia_original}}", tests=STATUS.format(204), docs="**What:** clean-up: the Provider gets exactly the attributes it had before (Delete-identity-attributes-to-onboarded-participant.feature).")
+    request(F, next(s), "The test attribute is deleted", "DELETE", "{{ga}}/sapApi/tier1/v2/identityAttributes/{{ia_test_id}}",
+            bearer="{{ia_token}}", tests=STATUS.format(204), docs="**What:** clean-up: unassigned, so the delete now works.")
+    request(F, next(s), "The test attribute is gone", "GET", "{{ga}}/sapApi/tier1/v2/identityAttributes/{{ia_test_id}}",
+            bearer="{{ia_token}}", tests=STATUS.format(404), docs="**What:** the deleted attribute is not found any more.")
+    request(F, next(s), "The Provider synchronises again", "POST", "{{provider_be}}/authApi/tier1/v2/identityAttributes/synchronize",
+            bearer="{{ia_provider_t1uar_token}}", tests=STATUS.format(204), docs=sync_docs)
+    request(F, next(s), "The Provider's echo no longer shows it", "GET", "{{provider_be}}/authApi/tier1/v2/echo",
+            bearer="{{ia_onboarder_token}}", tests=echo(False),
+            docs="**What:** back to the state before this folder.")
+    token_request(F, next(s), "Federation manager f.a logs in (Authority)", "ga", "authority", "{{federation_user}}",
+                  "ia_fed_token", "FED_M", "**Who:** `f.a`, federation manager of the Governance Authority.")
+    request(F, next(s), "The Authority's trusted authorities", "GET",
+            "{{ga}}/identityManagementApi/tier1/v2/trustedAuthorities?page=0&pageSize=10", bearer="{{ia_fed_token}}",
+            tests=ITEMS + "\n" + STATUS.format(200) + '''
+test("a list (empty while the dataspace is not federated)", function () { expect(items(res.getBody())).to.be.an("array"); });''',
+            docs="**What:** other Governance Authorities this one trusts (federation); their attributes are mapped to ours per authority.")
+    request(F, next(s), "No federation mapping for an unknown authority", "GET",
+            f"{{{{ga}}}}/sapApi/tier1/v2/trustedAuthorities/{ZERO}/mapping", bearer="{{ia_fed_token}}", negative=True,
+            tests=STATUS.format(404) + '''
+test("federationMappingNotFound", function () { expect(res.getBody().type).to.contain("federationMappingNotFound"); });''',
+            docs="**What:** `GET /trustedAuthorities/{id}/mapping` (Get-federation-mapping.feature) for an id that doesn't exist.")
+
+
+def credentials():
+    F = "09-Credentials"
+    folder(F, 10, """
+        # 09 · Credentials: public identity endpoints and the participant's own credential
+
+        Each agent publishes, **without login**, who it is: its dataspace information (Authority), its participant
+        profile, its credentials as a **DID document** (`did:web`, JsonWebKey2020) and as a **PEM certificate chain**.
+        Other authorities use these to set up federation and to verify signatures. The Authority also publishes its
+        public identity attributes. Then, logged in as the Provider's onboarder: the renewal configuration, the
+        active credential, the key algorithm and the participant details.
+
+        Reference: official feature files `authenticationprovider/` (Agent-publish-its-information-via-public-endpoint,
+        Agent-publishes-credentials-as-did-document, -as-pem, Governance-authority-shares-public-dataspace-informations,
+        Participant-Tier-2-admin-retrieves-participant-renewal-config, Participant-user-retrieve-active-credential,
+        currentKeypairEncryptionAlgorithm, Retrieve-partecipant-details) and `securityattributesprovider/`
+        (Authority-publishes-identity-attribute-via-public-endpoint).""")
+    s = iter(range(1, 100))
+    request(F, next(s), "The Authority's dataspace information is public", "GET", "{{ga}}/authApi/tier1/v2/identity/dataspace",
+            smoke=True, tests=STATUS.format(200) + '''
+test("a name and a contact email", function () {
+  expect(res.getBody().name).to.be.a("string").and.not.empty;
+  expect(res.getBody().contactEmail).to.match(/@/);
+});''', docs="**Who:** anyone, no token → Authority. **What:** the dataspace's name and contact (set by FED_M with `PUT /identity/dataspace`).")
+    request(F, next(s), "The Authority's public identity attributes", "GET", "{{ga}}/sapApi/tier1/v2/publicIdentityAttributes",
+            smoke=True, tests=STATUS.format(200) + '''
+const a = res.getBody();
+test("only public attributes, CONSUMER among them", function () {
+  expect(a.length).to.be.at.least(1);
+  a.forEach(function (x) { expect(x.public).to.equal(true); });
+  expect(a.map(function (x) { return x.code; })).to.include("CONSUMER");
+});''', docs="**Who:** anyone → SAP. **What:** the attributes other dataspaces may map in a federation (Authority-publishes-identity-attribute-via-public-endpoint.feature).")
+    request(F, next(s), "The Authority's public profile", "GET", "{{ga}}/authApi/tier1/v2/identity/participant", smoke=True,
+            after='if (res.getStatus() === 200) { bru.setVar("authority_cert_url", res.getBody().activeCredentialUrl); }',
+            tests=STATUS.format(200) + '''
+const b = res.getBody();
+test("a governance authority", function () { expect(b.isGovernanceAuthority).to.equal(true); });
+test("its tier-2 and public gateway URLs", function () {
+  expect(b.tierTwoGatewayUrl).to.equal(bru.interpolate("https://{{authority_tier2}}"));
+  expect(b.publicGatewayUrl).to.equal(bru.interpolate("{{ga}}"));
+});
+test("a link to the active credential", function () { expect(b.activeCredentialUrl).to.match(/\\/cert\\.pem$/); });''',
+            docs="**Who:** anyone → Authority. **What:** participant id, gateway URLs and active credential (Agent-publish-its-information-via-public-endpoint.feature).")
+    request(F, next(s), "The Authority's DID document", "GET", "{{ga}}/authApi/tier1/v2/identity/did", smoke=True,
+            tests=STATUS.format(200) + '''
+const d = res.getBody();
+test("did:web of the Authority's public host", function () { expect(d.id).to.equal("did:web:" + bru.interpolate("{{ga}}").replace("https://", "")); });
+test("one JsonWebKey2020 method pointing at the active certificate", function () {
+  expect(d.verificationMethod.length).to.be.at.least(1);
+  const m = d.verificationMethod[0];
+  expect(m.type).to.equal("JsonWebKey2020");
+  expect(m.controller).to.equal(d.id);
+  expect(m.publicKeyJwk.x5u).to.equal(bru.getVar("authority_cert_url"));
+});''', docs="**What:** the active credential as a DID document (Agent-publishes-credentials-as-did-document.feature); `x5u` links the PEM chain.")
+    request(F, next(s), "The Authority's certificate chain as PEM", "GET", "{{authority_cert_url}}", smoke=True,
+            tests=STATUS.format(200) + '''
+test("a PEM chain of at least two certificates (agent, onboarding CA)", function () {
+  const n = (String(res.getBody()).match(/-----BEGIN CERTIFICATE-----/g) || []).length;
+  expect(n).to.be.at.least(2);
+});''', docs="**What:** `/.well-known/certificates/<id>/cert.pem`, the link from the profile and the DID document (Agent-publishes-credentials-as-pem.feature).")
+    request(F, next(s), "No certificate for an unknown credential", "GET", f"{{{{ga}}}}/authApi/tier1/v2/identity/certificates/{ZERO}",
+            smoke=True, negative=True, tests=STATUS.format(404),
+            docs="**What:** `GET /identity/certificates/{id}` with an id that doesn't exist (Agent-publishes-credentials-as-pem.feature, *Active credential not found*).")
+    request(F, next(s), "The Provider's public profile", "GET", "{{provider_be}}/authApi/tier1/v2/identity/participant", smoke=True,
+            after='if (res.getStatus() === 200) { bru.setVar("cr_provider_id", res.getBody().participantId); bru.setVar("provider_cert_url", res.getBody().activeCredentialUrl); }',
+            tests=STATUS.format(200) + '''
+const b = res.getBody();
+test("a participant, not an authority", function () { expect(b.isGovernanceAuthority).to.equal(false); });
+test("its tier-2 gateway", function () { expect(b.tierTwoGatewayUrl).to.equal(bru.interpolate("https://{{provider_tier2}}")); });''',
+            docs="**Who:** anyone → Data Provider. **What:** the same public profile on a participant agent.")
+    request(F, next(s), "The Provider's DID document", "GET", "{{provider_be}}/authApi/tier1/v2/identity/did", smoke=True,
+            tests=STATUS.format(200) + '''
+test("did:web of the Provider, key linked to its active certificate", function () {
+  const d = res.getBody();
+  expect(d.id).to.equal("did:web:" + bru.interpolate("{{provider_be}}").replace("https://", ""));
+  expect(d.verificationMethod[0].publicKeyJwk.x5u).to.equal(bru.getVar("provider_cert_url"));
+});''', docs="**What:** the Provider's credential as a DID document.")
+    request(F, next(s), "The Provider's certificate chain as PEM", "GET", "{{provider_cert_url}}", smoke=True,
+            tests=STATUS.format(200) + '''
+test("PEM, issued by the Authority's onboarding CA", function () {
+  expect(String(res.getBody())).to.contain("-----BEGIN CERTIFICATE-----");
+});''', docs="**What:** the Provider's chain, as other participants fetch it to verify its signatures.")
+    token_request(F, next(s), "Onboarder a.w logs in (Provider)", "provider_be", "participant", "{{onboarder_user}}",
+                  "cr_token", "ONBOARDER_M", "**Who:** `a.w`, tier-2 setup administrator of the Data Provider.")
+    request(F, next(s), "The Provider's renewal configuration", "GET", "{{provider_be}}/authApi/tier1/v2/automaticRenewal",
+            bearer="{{cr_token}}", tests=STATUS.format(200) + '''
+test("says whether automatic renewal is set", function () { expect(res.getBody().set).to.be.a("boolean"); });''',
+            docs="""
+            **What:** the participant's automatic credential renewal configuration
+            (Participant-Tier-2-admin-retrieves-participant-renewal-config.feature). Read only: setting it (`PATCH`)
+            would change how the credential is renewed.""")
+    request(F, next(s), "The Provider's active credential", "GET", "{{provider_be}}/authApi/tier1/v2/credentials/active",
+            bearer="{{cr_token}}", headers=[("Accept", "application/json")], tests=STATUS.format(200) + '''
+const c = res.getBody();
+test("VALID, with a certificate and a validity period", function () {
+  expect(c.status).to.equal("VALID");
+  expect(c.content).to.contain("-----BEGIN CERTIFICATE-----");
+  expect(new Date(c.expiryDate).getTime()).to.be.above(Date.now());
+});''', docs="**What:** the credential the Authority issued at onboarding (Participant-user-retrieve-active-credential.feature). Needs `Accept: application/json` (406 otherwise).")
+    request(F, next(s), "The Provider's key algorithm", "GET", "{{provider_be}}/authApi/tier1/v2/keypairs/algorithm",
+            bearer="{{cr_token}}", tests=STATUS.format(200) + '''
+test("ECDSA P-256 with SHA-256", function () {
+  expect(res.getBody().algorithm).to.equal("ECDSA");
+  expect(res.getBody().keyLength).to.equal(256);
+});''', docs="**What:** the algorithm the agent uses for new keypairs (currentKeypairEncryptionAlgorithm.feature).")
+    request(F, next(s), "The Provider's participant details", "GET", "{{provider_be}}/authApi/tier1/v2/participant",
+            bearer="{{cr_token}}", tests=STATUS.format(200) + '''
+test("Local Data Provider, same id as the public profile", function () {
+  expect(res.getBody().organization).to.equal("Local Data Provider");
+  expect(res.getBody().id).to.equal(bru.getVar("cr_provider_id"));
+});''', docs="**What:** the current agent's participant as the Authority knows it (Retrieve-partecipant-details.feature).")
+    request(F, next(s), "The renewal configuration needs a login", "GET", "{{provider_be}}/authApi/tier1/v2/automaticRenewal",
+            negative=True, tests=STATUS.format(401), docs="**What:** unlike the public identity endpoints, the renewal configuration is behind the tier-1 gateway's token check.")
+
+
+def catalogue_negative():
+    F = "10-Catalogue-and-contract-negative"
+    folder(F, 11, """
+        # 10 · Catalogue and contract: search variants and what must fail
+
+        As the Consumer's `m.b`: quick search and advanced search over the federated catalogue, searches without hits,
+        the schema versions the catalogue offers, and contract and transfer calls with ids that don't exist. Reads only:
+        nothing is created (a transfer for an unknown agreement is refused before anything starts).
+
+        Needs the data-exchange services and at least one published offering (folder 06 publishes one per run).
+
+        Reference: official feature files `catalogue_connector/` (adapterQuickSearch, adapterAdvancedSearch),
+        `sdSearch/` (schema), `sdTool/schema`, `edc/contract` (contractNegotiationIdNegative, connectorCatalogAssetsNegative)
+        and `edc/transfer` (transfersNegative, transfersIdNegative). The contract manager's
+        `/contract/v1/agreements/{id}` (contract/getContractAgreement) is **not routed** through the 4.1 tier-1
+        gateways; the agreement lookup here is the contract-consumption negotiation lookup.""")
+    s = iter(range(1, 100))
+    token_request(F, next(s), "Consumer m.b logs in", "consumer_be", "participant", "{{sd_consumer_user}}", "cn_token",
+                  "SD_CONSUMER", "**Who:** `m.b`, catalogue reader and data consumer of the Consumer.")
+    search = "{{consumer_be}}/xfsc-advsearch-be"
+    request(F, next(s), "Quick search finds the test offerings", "GET", search + "/v1/selfDescriptions?q=SIMPL",
+            bearer="{{cn_token}}", after='bru.setVar("cn_quick_total", (res.getBody() || {}).totalCount);',
+            tests=STATUS.format(200) + '''
+const b = res.getBody();
+test("at least one hit, with name, description and quality score", function () {
+  expect(b.totalCount).to.be.at.least(1);
+  const n = b.items[0].n;
+  expect(n.name).to.be.a("string"); expect(n.description).to.be.a("string");
+  expect(n.overallScore).to.be.a("number");
+});''', docs="**What:** free-text search (`q`) as the catalogue UI's search box (adapterQuickSearch.feature).")
+    adv = '{\n  "simpl:GeneralServiceProperties": {\n    "@type": "simpl:GeneralServiceProperties",\n    "name": "%s"\n  }\n}'
+    request(F, next(s), "Advanced search by name", "POST", search + "/v1/selfDescriptions/advanced", bearer="{{cn_token}}",
+            body=adv % "SIMPL", tests=STATUS.format(200) + '''
+const b = res.getBody();
+test("hits, every name contains SIMPL", function () {
+  expect(b.totalCount).to.be.at.least(1);
+  b.items.forEach(function (i) { expect(i.n.name).to.contain("SIMPL"); });
+});''', docs="**What:** structured search on `simpl:GeneralServiceProperties` (adapterAdvancedSearch.feature, happy flow).")
+    request(F, next(s), "Advanced search by language", "POST", search + "/v1/selfDescriptions/advanced", bearer="{{cn_token}}",
+            body='{\n  "simpl:GeneralServiceProperties": {\n    "@type": "simpl:GeneralServiceProperties",\n    "inLanguage": "en"\n  }\n}',
+            tests=STATUS.format(200) + '''
+test("hits, all in English", function () {
+  expect(res.getBody().totalCount).to.be.at.least(1);
+  res.getBody().items.forEach(function (i) { expect(i.n.inLanguage).to.equal("en"); });
+});''', docs="**What:** another property of the same node: the offering's language.")
+    nohit = "zzNoSuchOfferingzz"
+    request(F, next(s), "Quick search without hits", "GET", search + "/v1/selfDescriptions?q=" + nohit, bearer="{{cn_token}}",
+            negative=True, tests=STATUS.format(200) + '''
+test("an empty page, not an error", function () {
+  expect(res.getBody().totalCount).to.equal(0);
+  expect(res.getBody().items).to.deep.equal([]);
+});''', docs="**What:** no match is a 200 with an empty list.")
+    request(F, next(s), "Advanced search without hits", "POST", search + "/v1/selfDescriptions/advanced", bearer="{{cn_token}}",
+            negative=True, body=adv % nohit, tests=STATUS.format(200) + '''
+test("an empty page", function () { expect(res.getBody().totalCount).to.equal(0); });''',
+            docs="**What:** the same for the advanced search (adapterAdvancedSearch.feature, negative flow).")
+    request(F, next(s), "Quick search needs a search term", "GET", search + "/v1/selfDescriptions", bearer="{{cn_token}}",
+            negative=True, tests=STATUS.format(400) + '''
+test("names the missing parameter q", function () { expect(JSON.stringify(res.getBody().issues)).to.contain("q"); });''',
+            docs="**What:** `q` is required.")
+    request(F, next(s), "Advanced search refuses page 0", "POST", search + "/v1/selfDescriptions/advanced?page=0",
+            bearer="{{cn_token}}", negative=True, body=adv % "SIMPL", tests=STATUS.format(400),
+            docs="**What:** pages start at 1; the Authority's catalogue adapter answers 400, the Consumer passes it on.")
+    request(F, next(s), "Search needs a login", "GET", search + "/v1/selfDescriptions?q=SIMPL", negative=True,
+            tests=STATUS.format(401), docs="**What:** catalogue search is behind the Consumer's tier-1 gateway.")
+    request(F, next(s), "The catalogue's schemas", "GET", search + "/v2/schemas", bearer="{{cn_token}}",
+            after='const d = ((res.getBody() || {}).schemas || []).filter(function (x) { return x.id === "DataOffering"; })[0];\n'
+                  'if (d) { bru.setVar("cn_schema_version", d.version); }',
+            tests=STATUS.format(200) + '''
+test("DataOffering with a version", function () { expect(bru.getVar("cn_schema_version")).to.match(/^\\d+$/); });''',
+            docs="**What:** the schemas the search UI offers (sdSearch/schema), synchronised from the Authority's Schema Manager (06 uploads DataOffering).")
+    request(F, next(s), "A schema version as SHACL", "GET", search + "/v2/schemas/DataOffering/{{cn_schema_version}}",
+            bearer="{{cn_token}}", tests=STATUS.format(200) + '''
+test("Turtle with the DataOffering node shape", function () {
+  const t = String(res.getBody());
+  expect(t).to.contain("sh:NodeShape"); expect(t).to.contain("DataOffering");
+});''', docs="**What:** `GET /v2/schemas/{id}/{version}`: the shape of exactly that version.")
+    token_request(F, next(s), "Publisher provider.user logs in (Provider)", "provider_be", "participant", "{{publisher_user}}",
+                  "cn_publisher_token", "SD_PUBLISHER", "**Who:** `provider.user`, publisher of the Data Provider.")
+    request(F, next(s), "The same version in the Provider's SD tooling", "GET",
+            "{{provider_be}}/sdtooling-api/v2/schemas/DataOffering/{{cn_schema_version}}", bearer="{{cn_publisher_token}}",
+            tests=STATUS.format(200) + '''
+test("the Provider publishes against the same shape", function () { expect(String(res.getBody())).to.contain("sh:NodeShape"); });''',
+            docs="**What:** the SD tooling (sdTool/schema) gets its schemas through the same schema-sync adapter; Provider and Consumer must agree on the version.")
+    request(F, next(s), "An unknown schema version", "GET", search + "/v2/schemas/DataOffering/99", bearer="{{cn_token}}",
+            negative=True, tests=STATUS.format(404), docs="**What:** a version that was never published: 404 from the schema-sync adapter.")
+    request(F, next(s), "An unknown schema", "GET", search + "/v2/schemas/NoSuchSchema/content", bearer="{{cn_token}}",
+            negative=True, tests=STATUS.format(404) + '''
+test("resourcesNotFound", function () { expect(res.getBody().type).to.contain("resourcesNotFound"); });''',
+            docs="**What:** content of a schema that doesn't exist.")
+    cc = "{{consumer_be}}/contract-consumption/v1"
+    request(F, next(s), "No contract for an unknown negotiation id", "GET", cc + "/contracts/" + ZERO, bearer="{{cn_token}}",
+            negative=True, tests=STATUS.format(404),
+            docs="**What:** the contract (negotiation and agreement) lookup with an id the Consumer's EDC doesn't know (contractNegotiationIdNegative.feature).")
+    request(F, next(s), "No transfer for an unknown id", "GET", cc + "/transfers/" + ZERO, bearer="{{cn_token}}",
+            negative=True, tests=STATUS.format(404), docs="**What:** transfer status with an unknown id (transfersIdNegative.feature).")
+    request(F, next(s), "A transfer for an unknown agreement is refused", "POST", cc + "/transfers", bearer="{{cn_token}}",
+            negative=True, body=('{\n  "contractId": "' + ZERO + '",\n  "providerEndpoint": "https://{{provider_tier2}}/edc/protocol",\n'
+                                 '  "templateId": "5",\n  "dataDestination": {\n    "type": "MinioS3",\n    "endpoint": "{{s3_endpoint}}",\n'
+                                 '    "bucketName": "{{consumer_bucket}}",\n    "objectName": "received/never.csv"\n  }\n}'),
+            tests=STATUS.format(400) + '''
+test("no transfer process was started", function () { expect(res.getBody().transferProcessId).to.be.undefined; });''',
+            docs="**What:** the Consumer's EDC refuses to start a transfer without a valid contract agreement (transfersNegative.feature).")
+    request(F, next(s), "No offer for an unknown asset", "POST", cc + "/connectorCatalog/assets", bearer="{{cn_token}}",
+            negative=True, body='{\n  "providerEndpoint": "{{provider_edc}}",\n  "contractDefinitionId": "' + ZERO + '",\n  "assetId": "' + ZERO + '"\n}',
+            tests=STATUS.format(200) + '''
+test("an empty offer list", function () { expect(res.getBody().offers).to.deep.equal([]); });''',
+            docs="**What:** the Provider EDC's catalog has nothing for an unknown asset (connectorCatalogAssetsNegative.feature).")
+
+
+def consent_and_quality():
+    F = "11-Consent-and-quality"
+    folder(F, 12, """
+        # 11 · Consent management and quality scoring
+
+        Two services the other folders don't touch:
+        - **Consent management** of the Data Provider (`/consentManagementApi/tier1/v1`, the API behind
+          `participant.fe…/consent-management`): consent assertions of data subjects. `d.c` has CONSENT_M.
+        - **Quality scoring** of the Authority (`quality-scoring-service.authority…/v1`): scores a self-description
+          against the schema's metadata quality profile; the catalogue shows these scores (`overallScore`).
+
+        Reference: official feature files `metadataQuality/metadataQualityQualityScoringService.feature`; the sample
+        self-description `tools/quality/selfDescriptionDataOffering.json` is the one that suite uses.""")
+    s = iter(range(1, 100))
+    request(F, next(s), "Quality scoring is up", "GET", "{{quality_scoring}}/health", smoke=True,
+            tests=STATUS.format(200) + '\ntest("UP", function () { expect(res.getBody().status).to.equal("UP"); });',
+            docs="**Who:** anyone → Authority's quality scoring service (own ingress, not behind the tier-1 gateway).")
+    request(F, next(s), "A data offering gets a quality score", "POST", "{{quality_scoring}}/qualityscoring/validate",
+            body=open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "quality", "selfDescriptionDataOffering.json")).read(),
+            tests=STATUS.format(200) + '''
+const g = res.getBody()["@graph"] || [];
+function of(t) { return g.filter(function (x) { return x["@type"] === t; }); }
+test("rule evaluations and dimension scores", function () {
+  expect(of("mqr:RuleEvaluation").length).to.be.at.least(1);
+  expect(of("mqr:DimensionScore").length).to.be.at.least(1);
+});
+test("a profile score with classification and threshold", function () {
+  const p = JSON.stringify(of("mqr:ProfileScore"));
+  ["classification", "thresholdStatus", "thresholdValue"].forEach(function (k) { expect(p).to.contain(k); });
+});''', docs="""
+            **What:** `POST /qualityscoring/validate` with the official suite's sample offering: one evaluation per
+            rule, a score per dimension and a profile score with classification and threshold.
+
+            **Finding:** the official suite sends an IATTR_M token; on STACKIT the service answers **without any token**
+            (public ingress, no gateway in front). Worth hardening before real data goes in.""")
+    request(F, next(s), "An empty document is not scored", "POST", "{{quality_scoring}}/qualityscoring/validate", body="{}",
+            negative=True, tests=STATUS.format(400) + '''
+test("explains that the input can't be identified", function () { expect(res.getBody().detail).to.contain("could not be identified"); });''',
+            docs="**What:** an empty JSON object has no resource to score (feature: *Validate empty JSON-LD negative flow*; 4.1 words the message differently).")
+    token_request(F, next(s), "Consent manager d.c logs in (Provider)", "provider_be", "participant", "{{consent_user}}",
+                  "cm_token", "CONSENT_M", "**Who:** `d.c`, consent manager of the Data Provider.")
+    request(F, next(s), "The Provider's consent assertions", "GET",
+            "{{provider_be}}/consentManagementApi/tier1/v1/consentAssertions?page=0&pageSize=10", bearer="{{cm_token}}",
+            tests=ITEMS + "\n" + STATUS.format(200) + '''
+test("a paged list", function () {
+  expect(items(res.getBody())).to.be.an("array");
+  expect(res.getBody().total).to.be.a("number");
+});''', docs="**Who:** `d.c` → consent management. **What:** the consent assertions the Provider holds (empty on a fresh install).")
+    request(F, next(s), "Consent management needs a login", "GET", "{{provider_be}}/consentManagementApi/tier1/v1/consentAssertions",
+            negative=True, tests=STATUS.format(401), docs="**What:** behind the tier-1 gateway's token check.")
+    token_request(F, next(s), "Onboarder a.w logs in (Provider)", "provider_be", "participant", "{{onboarder_user}}",
+                  "cm_onboarder_token", "ONBOARDER_M", "**Who:** `a.w`: no consent role.")
+    request(F, next(s), "An onboarder may not read consents", "GET", "{{provider_be}}/consentManagementApi/tier1/v1/consentAssertions",
+            bearer="{{cm_onboarder_token}}", negative=True, tests=STATUS.format(403),
+            docs="**What:** reading consent assertions needs CONSENT_M.")
 
 
 if __name__ == "__main__":
