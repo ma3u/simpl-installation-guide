@@ -43,282 +43,266 @@ toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
-01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 605 ms
+01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 566 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role T2IAA_M
-01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 405 ms
+01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 301 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role NOTARY
-01-Tokens/03-Provider applicant logs in (200 OK) - 85 ms
+01-Tokens/03-Provider applicant logs in (200 OK) - 98 ms
 Tests
    ✓ status 200
    ✓ an access token from realm onboarding
    ✓ role APPLICANT
-01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 3884 ms
+01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 885 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 1562 ms
+01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 884 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-06-Data-exchange/01-Schema admin ga.manager logs in (Authority) (200 OK) - 578 ms
+06-Data-exchange/01-Schema admin ga.manager logs in (Authority) (200 OK) - 385 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role GA_SCHEMA_ADMIN
-06-Data-exchange/02-The data offering schema is in the Schema Manager (409 Conflict) - 4224 ms
+06-Data-exchange/02-The data offering schema is in the Schema Manager (409 Conflict) - 3131 ms
 Tests
    ✓ 201 created or 409 already there
-06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider) (200 OK) - 776 ms
+06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider) (200 OK) - 339 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role T1UAR_M
-06-Data-exchange/04-The Provider role SD_PUBLISHER (200 OK) - 65 ms
+06-Data-exchange/04-The Provider role SD_PUBLISHER (200 OK) - 29 ms
 Tests
    ✓ status 200
    ✓ role SD_PUBLISHER found
-06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue (204 No Content) - 125 ms
+06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue (204 No Content) - 70 ms
 Tests
    ✓ 2xx
-06-Data-exchange/06-Publisher provider.user logs in (Provider) (200 OK) - 297 ms
+06-Data-exchange/06-Publisher provider.user logs in (Provider) (200 OK) - 271 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_PUBLISHER
-06-Data-exchange/07-The Provider SD tooling lists the schema (200 OK) - 191 ms
+06-Data-exchange/07-The Provider SD tooling lists the schema (200 OK) - 242 ms
 Tests
    ✓ status 200
    ✓ schema DataOffering is available
-06-Data-exchange/08-The access policy is generated (200 OK) - 501 ms
+06-Data-exchange/08-The access policy is generated (200 OK) - 424 ms
 Tests
    ✓ 200/201
    ✓ an ODRL access policy with a uid
-06-Data-exchange/09-The usage policy is generated (200 OK) - 111 ms
+06-Data-exchange/09-The usage policy is generated (200 OK) - 90 ms
 Tests
    ✓ 200/201
    ✓ an ODRL usage policy with a uid
-06-Data-exchange/10-The data offering is registered and signed (200 OK) - 18287 ms
+06-Data-exchange/10-The data offering is registered and signed (200 OK) - 19450 ms
 Tests
    ✓ status 200
    ✓ a verifiable credential signed by the Provider
    ✓ the EDC asset and contract definition are registered
-06-Data-exchange/11-The data offering is published (200 OK) - 15357 ms
+06-Data-exchange/11-The data offering is published (200 OK) - 15551 ms
 Tests
    ✓ the previous step (finalized) returned a signed self-description
    ✓ status 200
    ✓ active in the federated catalogue, version 1
-06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer) (200 OK) - 730 ms
+06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer) (200 OK) - 847 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role T1UAR_M
-06-Data-exchange/13-The Consumer role SD_CONSUMER (200 OK) - 222 ms
+06-Data-exchange/13-The Consumer role SD_CONSUMER (200 OK) - 53 ms
 Tests
    ✓ status 200
    ✓ role SD_CONSUMER found
-06-Data-exchange/14-SD_CONSUMER may search the catalogue (204 No Content) - 796 ms
+06-Data-exchange/14-SD_CONSUMER may search the catalogue (204 No Content) - 85 ms
 Tests
    ✓ 2xx
-06-Data-exchange/15-Consumer m.b logs in (200 OK) - 383 ms
+06-Data-exchange/15-Consumer m.b logs in (200 OK) - 300 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_CONSUMER
-06-Data-exchange/16-The Consumer finds the offering (200 OK) - 5603 ms
+06-Data-exchange/16-The Consumer finds the offering (200 OK) - 6157 ms
 Tests
    ✓ status 200
    ✓ the published offering is in the results
-06-Data-exchange/17-The offering names its EDC asset and contract definition (200 OK) - 919 ms
+06-Data-exchange/17-The offering names its EDC asset and contract definition (200 OK) - 1048 ms
 Tests
    ✓ status 200
    ✓ simpl:assetId and simpl:contractDefinitionId
-06-Data-exchange/18-The Provider EDC offers the asset (502 Bad Gateway) - 23425 ms
+06-Data-exchange/18-The Provider EDC offers the asset (200 OK) - 4591 ms
 Tests
-   ✕ status 200
-      expected 502 to equal 200
-   ✕ at least one offer
-      expected +0 to be at least 1
-06-Data-exchange/19-The contract negotiation starts (502 Bad Gateway) - 17880 ms
+   ✓ status 200
+   ✓ at least one offer
+06-Data-exchange/19-The contract negotiation starts (200 OK) - 431 ms
 Tests
-   ✕ 200/201
-      expected [ 200, 201 ] to include 502
-   ✕ a negotiation id
-      expected undefined to be a string
-06-Data-exchange/20-The contract is agreed (404 Not Found) - 150 ms
+   ✓ 200/201
+   ✓ a negotiation id
+06-Data-exchange/20-The contract is agreed (200 OK) - 186 ms
+06-Data-exchange/20-The contract is agreed (200 OK) - 44 ms
 Tests
-   ✕ status 200
-      expected 404 to equal 200
-   ✕ FINALIZED (polls up to 20 times)
-      expected undefined to equal 'FINALIZED'
-06-Data-exchange/21-A destination template for MinIO S3 (200 OK) - 43 ms
+   ✓ status 200
+   ✓ FINALIZED (polls up to 20 times)
+06-Data-exchange/21-A destination template for MinIO S3 (200 OK) - 37 ms
 Tests
    ✓ status 200
    ✓ at least one template
-06-Data-exchange/22-The transfer starts (400 Bad Request) - 675 ms
+06-Data-exchange/22-The transfer starts (200 OK) - 512 ms
 Tests
-   ✕ 200/201
-      expected [ 200, 201 ] to include 400
-   ✕ a transfer process id
-      expected undefined to be a string
-06-Data-exchange/23-The transfer is completed (404 Not Found) - 84 ms
+   ✓ 200/201
+   ✓ a transfer process id
+06-Data-exchange/23-The transfer is completed (200 OK) - 161 ms
+06-Data-exchange/23-The transfer is completed (200 OK) - 164 ms
 Tests
-   ✕ status 200
-      expected 404 to equal 200
-   ✕ COMPLETED (polls up to 20 times)
-      expected [ 'COMPLETED', 'FINALIZED' ] to include undefined
-10-Catalogue-and-contract-negative/01-Consumer m.b logs in (200 OK) - 682 ms
+   ✓ status 200
+   ✓ COMPLETED (polls up to 20 times)
+10-Catalogue-and-contract-negative/01-Consumer m.b logs in (200 OK) - 726 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_CONSUMER
-10-Catalogue-and-contract-negative/02-Quick search finds the test offerings (200 OK) - 1445 ms
+10-Catalogue-and-contract-negative/02-Quick search finds the test offerings (200 OK) - 1471 ms
 Tests
    ✓ status 200
    ✓ at least one hit, with name, description and quality score
-10-Catalogue-and-contract-negative/03-Advanced search by name (200 OK) - 1472 ms
+10-Catalogue-and-contract-negative/03-Advanced search by name (200 OK) - 960 ms
 Tests
    ✓ status 200
    ✓ hits, every name contains SIMPL
-10-Catalogue-and-contract-negative/04-Advanced search by language (200 OK) - 869 ms
+10-Catalogue-and-contract-negative/04-Advanced search by language (200 OK) - 1149 ms
 Tests
    ✓ status 200
    ✓ hits, all in English
-10-Catalogue-and-contract-negative/05-Quick search without hits (200 OK) - 692 ms
+10-Catalogue-and-contract-negative/05-Quick search without hits (200 OK) - 731 ms
 Tests
    ✓ status 200
    ✓ an empty page, not an error
-10-Catalogue-and-contract-negative/06-Advanced search without hits (200 OK) - 743 ms
+10-Catalogue-and-contract-negative/06-Advanced search without hits (200 OK) - 775 ms
 Tests
    ✓ status 200
    ✓ an empty page
-10-Catalogue-and-contract-negative/07-Quick search needs a search term (400 Bad Request) - 215 ms
+10-Catalogue-and-contract-negative/07-Quick search needs a search term (400 Bad Request) - 103 ms
 Tests
    ✓ status 400
    ✓ names the missing parameter q
-10-Catalogue-and-contract-negative/08-Advanced search refuses page 0 (400 Bad Request) - 1119 ms
+10-Catalogue-and-contract-negative/08-Advanced search refuses page 0 (400 Bad Request) - 3105 ms
 Tests
    ✓ status 400
-10-Catalogue-and-contract-negative/09-Search needs a login (401 Unauthorized) - 89 ms
+10-Catalogue-and-contract-negative/09-Search needs a login (401 Unauthorized) - 12 ms
 Tests
    ✓ status 401
-10-Catalogue-and-contract-negative/10-The catalogue's schemas (200 OK) - 50 ms
+10-Catalogue-and-contract-negative/10-The catalogue's schemas (200 OK) - 64 ms
 Tests
-   ✕ DataOffering with a version
-      expected undefined to match /^\d+$/
    ✓ status 200
-10-Catalogue-and-contract-negative/11-A schema version as SHACL (503 Service Unavailable) - 51 ms
+   ✓ DataOffering with a version
+10-Catalogue-and-contract-negative/11-A schema version as SHACL (200 OK) - 33 ms
 Tests
-   ✕ status 200
-      expected 503 to equal 200
-   ✕ Turtle with the DataOffering node shape
-      expected '[object Object]' to include 'sh:NodeShape'
-10-Catalogue-and-contract-negative/12-Publisher provider.user logs in (Provider) (200 OK) - 774 ms
+   ✓ status 200
+   ✓ Turtle with the DataOffering node shape
+10-Catalogue-and-contract-negative/12-Publisher provider.user logs in (Provider) (200 OK) - 994 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_PUBLISHER
-10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling (404 Not Found) - 2996 ms
+10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling (200 OK) - 123 ms
 Tests
-   ✕ status 200
-      expected 404 to equal 200
-   ✕ the Provider publishes against the same shape
-      expected '[object Object]' to include 'sh:NodeShape'
-10-Catalogue-and-contract-negative/14-An unknown schema version (503 Service Unavailable) - 65 ms
+   ✓ status 200
+   ✓ the Provider publishes against the same shape
+10-Catalogue-and-contract-negative/14-An unknown schema version (404 Not Found) - 2699 ms
 Tests
-   ✕ status 404
-      expected 503 to equal 404
-10-Catalogue-and-contract-negative/15-An unknown schema (404 Not Found) - 28 ms
+   ✓ status 404
+10-Catalogue-and-contract-negative/15-An unknown schema (404 Not Found) - 38 ms
 Tests
    ✓ status 404
    ✓ resourcesNotFound
-10-Catalogue-and-contract-negative/16-No contract for an unknown negotiation id (404 Not Found) - 84 ms
+10-Catalogue-and-contract-negative/16-No contract for an unknown negotiation id (404 Not Found) - 494 ms
 Tests
    ✓ status 404
-10-Catalogue-and-contract-negative/17-No transfer for an unknown id (404 Not Found) - 68 ms
+10-Catalogue-and-contract-negative/17-No transfer for an unknown id (404 Not Found) - 49 ms
 Tests
    ✓ status 404
-10-Catalogue-and-contract-negative/18-A transfer for an unknown agreement is refused (400 Bad Request) - 96 ms
+10-Catalogue-and-contract-negative/18-A transfer for an unknown agreement is refused (400 Bad Request) - 100 ms
 Tests
    ✓ status 400
    ✓ no transfer process was started
-10-Catalogue-and-contract-negative/19-No offer for an unknown asset (502 Bad Gateway) - 17796 ms
+10-Catalogue-and-contract-negative/19-No offer for an unknown asset (200 OK) - 522 ms
 Tests
-   ✕ status 200
-      expected 502 to equal 200
-   ✕ an empty offer list
-      expected undefined to deeply equal []
-11-Consent-and-quality/01-Quality scoring is up (200 OK) - 555 ms
+   ✓ status 200
+   ✓ an empty offer list
+11-Consent-and-quality/01-Quality scoring is up (200 OK) - 909 ms
 Tests
    ✓ status 200
    ✓ UP
-11-Consent-and-quality/02-Attribute manager m.m logs in (Authority) (200 OK) - 380 ms
+11-Consent-and-quality/02-Attribute manager m.m logs in (Authority) (200 OK) - 888 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role IATTR_M
-11-Consent-and-quality/03-A data offering gets a quality score (200 OK) - 1891 ms
+11-Consent-and-quality/03-A data offering gets a quality score (200 OK) - 2181 ms
 Tests
    ✓ status 200
    ✓ rule evaluations and dimension scores
    ✓ a profile score with classification and threshold
-11-Consent-and-quality/04-An empty document is not scored (400 Bad Request) - 80 ms
+11-Consent-and-quality/04-An empty document is not scored (400 Bad Request) - 257 ms
 Tests
    ✓ status 400
    ✓ explains that the input can't be identified
-11-Consent-and-quality/05-Quality scoring needs a login (401 Unauthorized) - 12 ms
+11-Consent-and-quality/05-Quality scoring needs a login (401 Unauthorized) - 14 ms
 Tests
    ✓ status 401
-11-Consent-and-quality/06-Onboarder a.w logs in (Provider) (200 OK) - 516 ms
+11-Consent-and-quality/06-Onboarder a.w logs in (Provider) (200 OK) - 514 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-11-Consent-and-quality/07-A Provider token is refused (401 Unauthorized) - 105 ms
+11-Consent-and-quality/07-A Provider token is refused (401 Unauthorized) - 78 ms
 Tests
    ✓ status 401
-11-Consent-and-quality/08-Consent manager d.c logs in (Provider) (200 OK) - 374 ms
+11-Consent-and-quality/08-Consent manager d.c logs in (Provider) (200 OK) - 280 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role CONSENT_M
-11-Consent-and-quality/09-The Provider's consent assertions (200 OK) - 3668 ms
+11-Consent-and-quality/09-The Provider's consent assertions (200 OK) - 83 ms
 Tests
    ✓ status 200
    ✓ a paged list
-11-Consent-and-quality/10-Consent management needs a login (401 Unauthorized) - 16 ms
+11-Consent-and-quality/10-Consent management needs a login (401 Unauthorized) - 19 ms
 Tests
    ✓ status 401
-11-Consent-and-quality/11-Onboarder a.w logs in (Provider) (200 OK) - 358 ms
+11-Consent-and-quality/11-Onboarder a.w logs in (Provider) (200 OK) - 470 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-11-Consent-and-quality/12-An onboarder may not read consents (403 Forbidden) - 13 ms
+11-Consent-and-quality/12-An onboarder may not read consents (403 Forbidden) - 21 ms
 Tests
    ✓ status 403
 
 📊 Execution Summary
-┌───────────────┬───────────────────────────┐
-│ Metric        │          Result           │
-├───────────────┼───────────────────────────┤
-│ Status        │          ✗ FAIL           │
-├───────────────┼───────────────────────────┤
-│ Requests      │ 59 (49 Passed, 10 Failed) │
-├───────────────┼───────────────────────────┤
-│ Tests         │          107/125          │
-├───────────────┼───────────────────────────┤
-│ Assertions    │            0/0            │
-├───────────────┼───────────────────────────┤
-│ Duration (ms) │          149732           │
-└───────────────┴───────────────────────────┘
+┌───────────────┬────────────────┐
+│ Metric        │     Result     │
+├───────────────┼────────────────┤
+│ Status        │     ✓ PASS     │
+├───────────────┼────────────────┤
+│ Requests      │ 61 (61 Passed) │
+├───────────────┼────────────────┤
+│ Tests         │    125/125     │
+├───────────────┼────────────────┤
+│ Assertions    │      0/0       │
+├───────────────┼────────────────┤
+│ Duration (ms) │     97927      │
+└───────────────┴────────────────┘
 Wrote html results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-B.html
 Wrote json results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-B.json
 Wrote junit results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-B.xml
