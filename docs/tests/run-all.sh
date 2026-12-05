@@ -12,6 +12,12 @@
 #   TARGETS=stackit tests/run-all.sh    # one target
 #   OFFICIAL=1 tests/run-all.sh         # plus the official simpl-iaa-test-automation smoke run (~1.5 min, Java 21 + Maven)
 #
+# Local lab: folders 06, 10 and 11 are skipped by default (their data services stay paused: the laptop VM
+# can't run them next to the IAA core; on 5 Dec 2026 even phase B below ran out of memory).
+#   LOCAL_SKIP= tests/run-all.sh        # run them anyway (they fail with the services paused)
+#   PHASES=1 tests/run-all.sh           # try two phases (tests/local-phases.sh, ~10 min): A = core with data services
+#                                       # paused, B = data services up with IAA extras held; B skips itself if memory is short
+#
 # Needs: bru (Bruno CLI), the SIMPL Bruno collection (BRUNO=…), kubectl contexts kind-simpl and the
 # STACKIT kubeconfig (stackit/env.sh), and the demo passwords (Bruno's tools/sync-secrets.sh).
 set -uo pipefail
@@ -20,6 +26,8 @@ ROOT=$PWD
 BRUNO=${BRUNO:-$HOME/Documents/bruno/SIMPL}
 TARGETS=${TARGETS:-"local stackit"}
 OFFICIAL=${OFFICIAL:-0}
+PHASES=${PHASES:-0}
+LOCAL_SKIP=${LOCAL_SKIP-"06 10 11"}   # local lab: folders needing the paused data services; LOCAL_SKIP= runs all
 export STACKIT_PROJECT_ID=${STACKIT_PROJECT_ID:-$(stackit config list -o json 2>/dev/null | jq -r '.project_id // empty')}
 R=$ROOT/tests/reports/$(date -u +%Y-%m-%d); mkdir -p "$R"
 "$BRUNO/tools/sync-secrets.sh" >/dev/null
@@ -42,9 +50,22 @@ for t in $TARGETS; do
 done
 
 for t in $TARGETS; do
+  if [ "$t" = local ] && [ "$PHASES" = 1 ]; then   # two phases: core, then data (tests/local-phases.sh)
+    ./tests/local-phases.sh "$R" "$BRUNO" > "$R/local-phases.log" 2>&1 &
+    continue
+  fi
+  rm -f "$R/$t"-[AB].* "$R/$t-B.skipped" "$R/$t-B-prereqs.log" "$R/$t-phases.log" "$R/$t.skipped"   # earlier runs
+  # Local lab: skip the folders whose data services stay paused (memory), listed in <R>/local.skipped for the report.
+  paths=()
+  if [ "$t" = local ] && [ -n "$LOCAL_SKIP" ]; then
+    skip_re="^($(echo $LOCAL_SKIP | tr ' ' '|'))-"
+    while IFS= read -r f; do
+      if [[ $f =~ $skip_re ]]; then echo "$f" >> "$R/$t.skipped"; else paths+=("$f"); fi
+    done < <(cd "$BRUNO" && ls -d [0-9][0-9]-*/ | tr -d /)
+  fi
   ( cd "$BRUNO" || exit 1
     s=$(date +%s); started=$(date -u +%FT%TZ)
-    bru run --env "simpl-$t" --reporter-json "$R/$t.json" --reporter-junit "$R/$t.xml" --reporter-html "$R/$t.html" > "$R/$t.log" 2>&1
+    bru run ${paths[@]+"${paths[@]}"} --env "simpl-$t" --reporter-json "$R/$t.json" --reporter-junit "$R/$t.xml" --reporter-html "$R/$t.html" > "$R/$t.log" 2>&1
     printf '%s\t%s\t%s\n' "$t" "$started" "$(( $(date +%s) - s ))" > "$R/$t.meta" ) &
 done
 # Official IAA suite: only refusal checks, nothing is written, so it can run next to Bruno. Configured for STACKIT only.
