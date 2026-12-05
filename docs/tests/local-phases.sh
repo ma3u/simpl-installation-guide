@@ -1,10 +1,13 @@
 #!/usr/bin/env bash
 # Two-phase Bruno run against the local lab (kind-simpl), for PHASES=1 tests/run-all.sh.
-# The laptop VM (26 GiB) cannot run the IAA core and the data services at the same time (OOM kills of
+# The laptop VM (26 GiB, 28 GiB since 5 Dec 2026) cannot run the IAA core and the data services at the same time (OOM kills of
 # authentication-provider-be, EJBCA, Postgres backends), so the collection is split:
 #
 #   Phase A (core):  data services paused, everything else up       → folders 00–05, 07–09
-#   Phase B (data):  EJBCA, onboarding-be and Apprise held at 0 (06/10/11 don't use them, ~2 GiB),
+#   Phase B (data):  onboarding-be and Apprise held at 0 (06/10/11 don't use them, ~1.3 GiB). EJBCA stays up:
+#                    the tier-1/tier-2 gateways and proxies refresh their trust every 3 min and check certificates
+#                    against /ca/OnBoardingCA, so without it every Provider <-> Consumer call (EDC catalogue,
+#                    contract, transfer) fails with 502 "PKIX path building failed".
 #                    data-exchange set + quality scoring resumed per namespace, each group only if
 #                    MemAvailable in the node is ≥ MINKB (else Argo CD and the Redpanda console are held too);
 #                    33-data-exchange-prereqs.sh                       → folders 01 (tokens), 06, 10, 11
@@ -94,8 +97,7 @@ log "phase A done"
 
 # Phase B -----------------------------------------------------------------------------------------------
 trap restore EXIT INT TERM
-log "phase B: holding EJBCA, onboarding-be, Apprise"
-hold authority deployment/ejbca-community-helm
+log "phase B: holding onboarding-be, Apprise (EJBCA stays up for tier-2 trust)"
 hold authority deployment/onboarding-be
 hold common deployment/apprise-notification-apprise
 sleep 20

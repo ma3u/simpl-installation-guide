@@ -1,0 +1,4 @@
+provider: actor_1 already has a did:key
+consumer: actor_1 already has a did:key
+catalogue ontology: no property with several domains (already fixed)
+sample object: s3://simpl-provider-edc/simpl-sample.csv

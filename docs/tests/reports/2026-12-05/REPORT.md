@@ -6,14 +6,14 @@ All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T20:05:59Z | 22 s | 83/83 ✅ | 169/169 ✅ | **64/64** ✅ | – skipped locally | 105/105 ✅ (10, 11 skipped) | 32/32 ✅ / 23/32 ⏸ | [HTML](local.html) · [JUnit](local.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T20:53:13Z | 758 s | 137/137 ✅ | 261/279 🟡 | **64/64** ✅ | 40/50 🟡 | 157/165 🟡 | 32/32 ✅ / 23/32 🟡 | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 | STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:18:49Z | 67 s | 138/138 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 31/31 ✅ / 31/31 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
 
 <img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400">
 
 **Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).
 
-**Local lab:** folders 06, 10, 11 are **skipped** (`LOCAL_SKIP` in `run-all.sh`): their data services stay paused because the laptop VM can't run them next to the IAA core. They run on STACKIT. `LOCAL_SKIP= tests/run-all.sh` runs them anyway.
+**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and EJBCA, onboarding-be and Apprise held at 0. Results merged; the lab is restored afterwards. Log: [local-phases.log](local-phases.log).
 
 **Reading it:** folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` once per install). In the local lab its data services are paused on purpose (see [Failures](#failures-and-causes)). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.
 
@@ -27,12 +27,12 @@ All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ |
-| 06-Data-exchange | – skipped locally | – | 24/24 ✅ | 50/50 ✅ |
+| 06-Data-exchange | 18/23 🟡 | 40/50 🟡 | 24/24 ✅ | 50/50 ✅ |
 | 07-Users-and-roles | 16/16 ✅ | 29/29 ✅ | 16/16 ✅ | 29/29 ✅ |
 | 08-Identity-attributes | 22/22 ✅ | 43/43 ✅ | 22/22 ✅ | 43/43 ✅ |
 | 09-Credentials | 15/15 ✅ | 33/33 ✅ | 15/15 ✅ | 33/33 ✅ |
-| 10-Catalogue-and-contract-negative | – skipped locally | – | 19/19 ✅ | 35/35 ✅ |
-| 11-Consent-and-quality | – skipped locally | – | 12/12 ✅ | 25/25 ✅ |
+| 10-Catalogue-and-contract-negative | 14/19 🟡 | 27/35 🟡 | 19/19 ✅ | 35/35 ✅ |
+| 11-Consent-and-quality | 12/12 ✅ | 25/25 ✅ | 12/12 ✅ | 25/25 ✅ |
 
 ## Official Simpl IAA suite (STACKIT)
 
@@ -46,7 +46,21 @@ The Simpl test team's own [simpl-iaa-test-automation](https://code.europa.eu/sim
 
 ### Local lab (kind on OrbStack, `simpl.test`)
 
-✅ None.
+| Request | HTTP | Failed checks | Cause |
+|---|---|---|---|
+| ❌ 06-Data-exchange/18-The Provider EDC offers the asset | 502 | status 200; at least one offer | (1) |
+| ❌ 06-Data-exchange/19-The contract negotiation starts | 502 | 200/201; a negotiation id | (1) |
+| ❌ 06-Data-exchange/20-The contract is agreed | 404 | status 200; FINALIZED (polls up to 20 times) | (2) |
+| ❌ 06-Data-exchange/22-The transfer starts | 400 | 200/201; a transfer process id | (2) |
+| ❌ 06-Data-exchange/23-The transfer is completed | 404 | status 200; COMPLETED (polls up to 20 times) | (2) |
+| ❌ 10-Catalogue-and-contract-negative/10-The catalogue's schemas | 200 | DataOffering with a version | unknown |
+| ❌ 10-Catalogue-and-contract-negative/11-A schema version as SHACL | 503 | status 200; Turtle with the DataOffering node shape | unknown |
+| ❌ 10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling | 404 | status 200; the Provider publishes against the same shape | unknown |
+| ❌ 10-Catalogue-and-contract-negative/14-An unknown schema version | 503 | status 404 | unknown |
+| ❌ 10-Catalogue-and-contract-negative/19-No offer for an unknown asset | 502 | status 200; an empty offer list | unknown |
+
+(1) Follows from the publication steps 10/11 (nothing to find, contract or transfer).  
+(2) Contract or transfer failed; if earlier steps failed, this follows from them. A transfer that never completes: check the sample object in the Provider bucket (33-data-exchange-prereqs.sh).  
 
 ### STACKIT (SKE, `simplhack.runs.onstackit.cloud`)
 
@@ -136,7 +150,7 @@ Every host of every Ingress, called from this Mac: DNS answer, certificate verif
 ```text
 # nodes
 NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
-simpl-control-plane   Ready    control-plane   5d6h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+simpl-control-plane   Ready    control-plane   5d7h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5

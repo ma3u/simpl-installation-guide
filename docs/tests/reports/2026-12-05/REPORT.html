@@ -14,12 +14,12 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <p>All tests of the Bruno collection <strong>SIMPL</strong> (138 requests incl. poll rounds, 279 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
 <h2 id="summary">Summary</h2>
 <table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Management &amp; negative 07–11</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
-<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-05T20:05:59Z</td><td class="">22 s</td><td class="ok">83/83 ✅</td><td class="ok">169/169 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="">– skipped locally</td><td class="ok">105/105 ✅ (10, 11 skipped)</td><td class="paused">32/32 ✅ / 23/32 ⏸</td><td class=""><a href="local.html">HTML</a> · <a href="local.xml">JUnit</a> · <a href="local.log">log</a></td></tr>
+<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-05T20:53:13Z</td><td class="">758 s</td><td class="ok">137/137 ✅</td><td class="warn">261/279 🟡</td><td class="ok"><strong>64/64</strong> ✅</td><td class="warn">40/50 🟡</td><td class="warn">157/165 🟡</td><td class="warn">32/32 ✅ / 23/32 🟡</td><td class=""><a href="local-A.html">A HTML</a> · <a href="local-A.xml">A JUnit</a> · <a href="local-B.html">B HTML</a> · <a href="local-B.xml">B JUnit</a> · <a href="local.log">log</a></td></tr>
 <tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-05T19:18:49Z</td><td class="">67 s</td><td class="ok">138/138 ✅</td><td class="ok">279/279 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">50/50 ✅</td><td class="ok">165/165 ✅</td><td class="ok">31/31 ✅ / 31/31 ✅</td><td class=""><a href="stackit.html">HTML</a> · <a href="stackit.xml">JUnit</a> · <a href="stackit.log">log</a></td></tr>
 </tbody></table>
 <p><img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400"></p>
 <p><strong>Legend:</strong> ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).</p>
-<p><strong>Local lab:</strong> folders 06, 10, 11 are <strong>skipped</strong> (<code>LOCAL_SKIP</code> in <code>run-all.sh</code>): their data services stay paused because the laptop VM can't run them next to the IAA core. They run on STACKIT. <code>LOCAL_SKIP= tests/run-all.sh</code> runs them anyway.</p>
+<p><strong>Local lab in two phases</strong> (<code>PHASES=1</code>, <a href="../../local-phases.sh"><code>tests/local-phases.sh</code></a>), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and EJBCA, onboarding-be and Apprise held at 0. Results merged; the lab is restored afterwards. Log: <a href="local-phases.log">local-phases.log</a>.</p>
 <p><strong>Reading it:</strong> folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run <code>local-lab/33-data-exchange-prereqs.sh</code> once per install). In the local lab its data services are paused on purpose (see <a href="#failures-and-causes">Failures</a>). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.</p>
 <h2 id="results-per-folder">Results per folder</h2>
 <table><thead><tr><th>Folder</th><th>local: requests</th><th>local: tests</th><th>stackit: requests</th><th>stackit: tests</th></tr></thead><tbody>
@@ -29,12 +29,12 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class=""><td class="">03-Applicant</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td></tr>
 <tr class=""><td class="">04-Trust</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td></tr>
 <tr class=""><td class="">05-Refusals</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td></tr>
-<tr class=""><td class="">06-Data-exchange</td><td class="">– skipped locally</td><td class="">–</td><td class="ok">24/24 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">06-Data-exchange</td><td class="warn">18/23 🟡</td><td class="warn">40/50 🟡</td><td class="ok">24/24 ✅</td><td class="ok">50/50 ✅</td></tr>
 <tr class=""><td class="">07-Users-and-roles</td><td class="ok">16/16 ✅</td><td class="ok">29/29 ✅</td><td class="ok">16/16 ✅</td><td class="ok">29/29 ✅</td></tr>
 <tr class=""><td class="">08-Identity-attributes</td><td class="ok">22/22 ✅</td><td class="ok">43/43 ✅</td><td class="ok">22/22 ✅</td><td class="ok">43/43 ✅</td></tr>
 <tr class=""><td class="">09-Credentials</td><td class="ok">15/15 ✅</td><td class="ok">33/33 ✅</td><td class="ok">15/15 ✅</td><td class="ok">33/33 ✅</td></tr>
-<tr class=""><td class="">10-Catalogue-and-contract-negative</td><td class="">– skipped locally</td><td class="">–</td><td class="ok">19/19 ✅</td><td class="ok">35/35 ✅</td></tr>
-<tr class=""><td class="">11-Consent-and-quality</td><td class="">– skipped locally</td><td class="">–</td><td class="ok">12/12 ✅</td><td class="ok">25/25 ✅</td></tr>
+<tr class=""><td class="">10-Catalogue-and-contract-negative</td><td class="warn">14/19 🟡</td><td class="warn">27/35 🟡</td><td class="ok">19/19 ✅</td><td class="ok">35/35 ✅</td></tr>
+<tr class=""><td class="">11-Consent-and-quality</td><td class="ok">12/12 ✅</td><td class="ok">25/25 ✅</td><td class="ok">12/12 ✅</td><td class="ok">25/25 ✅</td></tr>
 </tbody></table>
 <h2 id="official-simpl-iaa-suite-stackit">Official Simpl IAA suite (STACKIT)</h2>
 <p>The Simpl test team's own <a href="https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation">simpl-iaa-test-automation</a>, read-only part of its smoke suite: every protected IAA endpoint must refuse anonymous and wrong-role callers. Nothing is written. How and why: <a href="../../official/README.md"><code>tests/official/README.md</code></a>.</p>
@@ -43,7 +43,20 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 </tbody></table>
 <h2 id="failures-and-causes">Failures and causes</h2>
 <h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
-<p>✅ None.</p>
+<table><thead><tr><th>Request</th><th>HTTP</th><th>Failed checks</th><th>Cause</th></tr></thead><tbody>
+<tr class="bad"><td class="bad">❌ 06-Data-exchange/18-The Provider EDC offers the asset</td><td class="">502</td><td class="">status 200; at least one offer</td><td class="">(1)</td></tr>
+<tr class="bad"><td class="bad">❌ 06-Data-exchange/19-The contract negotiation starts</td><td class="">502</td><td class="">200/201; a negotiation id</td><td class="">(1)</td></tr>
+<tr class="bad"><td class="bad">❌ 06-Data-exchange/20-The contract is agreed</td><td class="">404</td><td class="">status 200; FINALIZED (polls up to 20 times)</td><td class="">(2)</td></tr>
+<tr class="bad"><td class="bad">❌ 06-Data-exchange/22-The transfer starts</td><td class="">400</td><td class="">200/201; a transfer process id</td><td class="">(2)</td></tr>
+<tr class="bad"><td class="bad">❌ 06-Data-exchange/23-The transfer is completed</td><td class="">404</td><td class="">status 200; COMPLETED (polls up to 20 times)</td><td class="">(2)</td></tr>
+<tr class="bad"><td class="bad">❌ 10-Catalogue-and-contract-negative/10-The catalogue's schemas</td><td class="">200</td><td class="">DataOffering with a version</td><td class="">unknown</td></tr>
+<tr class="bad"><td class="bad">❌ 10-Catalogue-and-contract-negative/11-A schema version as SHACL</td><td class="">503</td><td class="">status 200; Turtle with the DataOffering node shape</td><td class="">unknown</td></tr>
+<tr class="bad"><td class="bad">❌ 10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling</td><td class="">404</td><td class="">status 200; the Provider publishes against the same shape</td><td class="">unknown</td></tr>
+<tr class="bad"><td class="bad">❌ 10-Catalogue-and-contract-negative/14-An unknown schema version</td><td class="">503</td><td class="">status 404</td><td class="">unknown</td></tr>
+<tr class="bad"><td class="bad">❌ 10-Catalogue-and-contract-negative/19-No offer for an unknown asset</td><td class="">502</td><td class="">status 200; an empty offer list</td><td class="">unknown</td></tr>
+</tbody></table>
+<p>(1) Follows from the publication steps 10/11 (nothing to find, contract or transfer).<br>
+(2) Contract or transfer failed; if earlier steps failed, this follows from them. A transfer that never completes: check the sample object in the Provider bucket (33-data-exchange-prereqs.sh).<br></p>
 <h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
 <p>✅ None.</p>
 <h2 id="endpoints">Endpoints</h2>
@@ -121,7 +134,7 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
 <pre><code># nodes
 NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
-simpl-control-plane   Ready    control-plane   5d6h   v1.37.0   192.168.97.2   &lt;none&gt;        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+simpl-control-plane   Ready    control-plane   5d7h   v1.37.0   192.168.97.2   &lt;none&gt;        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5
