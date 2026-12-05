@@ -1,0 +1,53 @@
+info:
+  name: 02-The data offering schema is in the Schema Manager
+  type: http
+  seq: 2
+  tags:
+    - dataexchange
+    - positive
+
+http:
+  method: POST
+  url: "{{ga}}/schema-manager/schemas"
+  auth:
+    type: bearer
+    token: "{{schema_admin_token}}"
+  body:
+    type: multipart-form
+    data:
+      - name: name
+        type: text
+        value: "DataOffering"
+      - name: title
+        type: text
+        value: "Data Offering"
+      - name: description
+        type: text
+        value: "Simpl 4.1 data offering shape (sdtooling-sd-schemas)"
+      - name: resourceType
+        type: text
+        value: "Data"
+      - name: schemaFile
+        type: file
+        value:
+          - "tools/schema/data-offeringShape.ttl"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("201 created or 409 already there", function () { expect([201, 409]).to.include(res.getStatus()); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `ga.manager` → Schema Manager of the Authority (`/schema-manager`, the API behind `schema-manager-fe`).
+
+  **What:** uploads the official `DataOfferingShape` (code.europa.eu `simpl/simpl-open/development/data1/sdtooling-sd-schemas`,
+  `shape/service-offering/data-offeringShape.ttl`) as schema **DataOffering** (names must be PascalCase). A new
+  schema is published at once; the schema-sync adapter hands it to every participant's SD tooling.
+  A fresh install has **no** schema, so the SD tooling lists none and nothing can be published (finding L45). 409 = already there.

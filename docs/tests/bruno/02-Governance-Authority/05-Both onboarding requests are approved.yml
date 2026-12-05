@@ -1,0 +1,44 @@
+info:
+  name: 05-Both onboarding requests are approved
+  type: http
+  seq: 5
+  tags:
+    - authority
+    - positive
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingRequests?page=0&size=50"
+  auth:
+    type: bearer
+    token: "{{notary_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const r = items(res.getBody());
+        function org(o) { return r.filter(function (x) { return x.organization === o; })[0]; }
+        test("Local Data Provider: APPROVED", function () { expect(org("Local Data Provider").status.value).to.equal("APPROVED"); });
+        test("Local Consumer: APPROVED", function () { expect(org("Local Consumer").status.value).to.equal("APPROVED"); });
+        test("each has a participant id", function () {
+          expect(org("Local Data Provider").participantId).to.be.a("string");
+          expect(org("Local Consumer").participantId).to.be.a("string");
+          bru.setVar("provider_participant_id", org("Local Data Provider").participantId);
+          bru.setVar("consumer_participant_id", org("Local Consumer").participantId);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `m.t` (NOTARY) → onboarding service.
+
+  **What:** the requests the applicants submitted and the notary approved. Approval creates the participant
+  in the identity provider; its id is kept for 04.

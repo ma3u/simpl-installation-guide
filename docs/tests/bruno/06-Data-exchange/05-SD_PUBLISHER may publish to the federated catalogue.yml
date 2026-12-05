@@ -1,0 +1,36 @@
+info:
+  name: 05-SD_PUBLISHER may publish to the federated catalogue
+  type: http
+  seq: 5
+  tags:
+    - dataexchange
+    - positive
+    - users-roles
+
+http:
+  method: PUT
+  url: "{{provider_be}}/userApi/tier1/v2/roles/{{sd_publisher_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{provider_t1uar_token}}"
+  body:
+    type: json
+    data: |-
+      [{"code": "DATA_PROVIDER_PUBLISHER"}, {"code": "CATALOGUE_SEARCHER"}]
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("2xx", function () { expect(res.getStatus()).to.be.within(200, 299); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Authority's federated catalogue only accepts self-descriptions from a user whose role carries
+  DATA_PROVIDER_PUBLISHER (or APP_/INFRA_PROVIDER_PUBLISHER); otherwise publication fails with 403 (finding L44).
+  The PSO environments have this mapping preconfigured; a fresh install doesn't.

@@ -1,0 +1,46 @@
+info:
+  name: 17-The offering names its EDC asset and contract definition
+  type: http
+  seq: 17
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/{{sd_resource_id}}"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        function find(o, key) {
+          if (!o || typeof o !== "object") return undefined;
+          if (Object.prototype.hasOwnProperty.call(o, key)) return o[key];
+          for (const k of Object.keys(o)) { const v = find(o[k], key); if (v !== undefined) return v; }
+          return undefined;
+        }
+        const reg = find(res.getBody(), "simpl:edcRegistration") || {};
+        bru.setVar("asset_id", reg["simpl:assetId"]);
+        bru.setVar("contract_definition_id", reg["simpl:contractDefinitionId"]);
+        bru.setVar("offer_edc", find(res.getBody(), "simpl:providerEndpointURL"));
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("simpl:assetId and simpl:contractDefinitionId", function () {
+          expect(bru.getVar("asset_id")).to.be.a("string").and.not.empty;
+          expect(bru.getVar("contract_definition_id")).to.be.a("string").and.not.empty;
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the self-description's `simpl:edcRegistration` says where in the Provider's EDC the data sits; `simpl:edcConnector` names the EDC.

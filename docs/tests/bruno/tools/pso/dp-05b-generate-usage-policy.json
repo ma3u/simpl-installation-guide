@@ -1,0 +1,23 @@
+{
+  "permissions": [
+    {
+      "assignee": "Consumer",
+      "action": "USE",
+      "constraints": [
+        {
+          "type": "Deletion",
+          "afterUse": true
+        },
+        {
+          "type": "RestrictedDuration",
+          "fromDatetime": "2024-08-01T00:00:00Z",
+          "toDatetime": "2024-08-31T23:59:59Z"
+        },
+        {
+          "type": "RestrictedNumber",
+          "maxCount": 10
+        }
+      ]
+    }
+  ]
+}

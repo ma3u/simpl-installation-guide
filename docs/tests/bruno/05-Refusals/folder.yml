@@ -1,0 +1,14 @@
+info:
+  name: 05-Refusals
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 05 · Refusals: what must not work
+
+    Tokens from the wrong realm, roles that don't allow an action, a forged token and a second onboarding request.
+  type: text/markdown

@@ -1,0 +1,47 @@
+info:
+  name: 11-The data offering is published
+  type: http
+  seq: 11
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: POST
+  url: "{{provider_be}}/sdtooling-api/v1/selfDescriptions/publications"
+  auth:
+    type: bearer
+    token: "{{publisher_token}}"
+  body:
+    type: json
+    data: |-
+      {}
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const fin = bru.getVar("sd_finalized");
+        if (!fin) { throw new Error("The previous step (finalized) did not return a signed self-description."); }
+        req.setBody(fin);
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("active in the federated catalogue, version 1", function () {
+          expect(res.getBody().status).to.equal("active");
+          expect(res.getBody().currentVersion).to.equal(1);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `provider.user` → SD tooling → Authority's federated catalogue (tier 2).
+
+  **What:** stores the signed offering; the catalogue validates it against the shape and the ontology and runs its
+  quality rules. On a fresh 4.1 install this fails with 422 until the ontology fix L52 is applied
+  (`simpl:hash` and six other properties are declared with several domains; the catalogue keeps only the last).

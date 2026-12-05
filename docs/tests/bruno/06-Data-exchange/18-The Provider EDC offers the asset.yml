@@ -1,0 +1,40 @@
+info:
+  name: 18-The Provider EDC offers the asset
+  type: http
+  seq: 18
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/connectorCatalog/assets"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "providerEndpoint": "{{offer_edc}}",
+        "contractDefinitionId": "{{contract_definition_id}}",
+        "assetId": "{{asset_id}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one offer", function () { expect((res.getBody().offers || []).length).to.be.at.least(1); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `m.b` → contract consumption → Consumer EDC → Provider EDC catalog (DSP over tier 2).

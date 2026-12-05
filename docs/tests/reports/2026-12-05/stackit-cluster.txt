@@ -1,0 +1,20 @@
+# nodes
+NAME                                                STATUS   ROLES    AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                      KERNEL-VERSION     CONTAINER-RUNTIME
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-58whz   Ready    worker   107m   v1.35.9   10.250.2.76    <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-dp898   Ready    worker   107m   v1.35.9   10.250.0.166   <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-n25n5   Ready    worker   107m   v1.35.9   10.250.1.160   <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+
+# pods per namespace (ready / running / all)
+argocd                   5 /   5 /   5
+authority               26 /  26 /  26
+cert-manager             3 /   3 /   3
+common                  13 /  13 /  15
+common-vswh              2 /   2 /   2
+consumer                23 /  23 /  25
+ingress-nginx            1 /   1 /   1
+kube-state-metrics       1 /   1 /   1
+kube-system             30 /  30 /  30
+nfs-server               1 /   1 /   1
+provider                39 /  39 /  45
+
+# pods not ready

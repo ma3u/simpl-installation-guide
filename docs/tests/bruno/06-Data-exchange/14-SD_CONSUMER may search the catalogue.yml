@@ -1,0 +1,34 @@
+info:
+  name: 14-SD_CONSUMER may search the catalogue
+  type: http
+  seq: 14
+  tags:
+    - dataexchange
+    - positive
+    - users-roles
+
+http:
+  method: PUT
+  url: "{{consumer_be}}/userApi/tier1/v2/roles/{{sd_consumer_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{consumer_t1uar_token}}"
+  body:
+    type: json
+    data: |-
+      [{"code": "DATA_SEARCHER"}, {"code": "CATALOGUE_SEARCHER"}]
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("2xx", function () { expect(res.getStatus()).to.be.within(200, 299); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** maps the identity attributes DATA_SEARCHER and CATALOGUE_SEARCHER (from the Consumer's credential) to the role, so its users may search.

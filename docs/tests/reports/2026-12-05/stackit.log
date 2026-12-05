@@ -1,0 +1,255 @@
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+toBrunoAuth failed: Unsupported auth type
+00-Preflight/01-Governance Authority Keycloak realm authority answers (200 OK) - 126 ms
+Tests
+   ✓ status 200
+   ✓ issuer is this agent's realm authority
+00-Preflight/02-Governance Authority Keycloak realm onboarding answers (200 OK) - 121 ms
+Tests
+   ✓ status 200
+   ✓ issuer is this agent's realm onboarding
+00-Preflight/03-Data Provider Keycloak answers (200 OK) - 121 ms
+Tests
+   ✓ status 200
+   ✓ issuer is this agent's realm participant
+00-Preflight/04-Consumer Keycloak answers (200 OK) - 201 ms
+Tests
+   ✓ status 200
+   ✓ issuer is this agent's realm participant
+00-Preflight/05-The gateway refuses a call without a token (401 Unauthorized) - 145 ms
+Tests
+   ✓ status 401
+01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 318 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm authority
+   ✓ role T2IAA_M
+01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 369 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm authority
+   ✓ role NOTARY
+01-Tokens/03-Provider applicant logs in (200 OK) - 174 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm onboarding
+   ✓ role APPLICANT
+01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 448 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm participant
+   ✓ role ONBOARDER_M
+01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 431 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm participant
+   ✓ role ONBOARDER_M
+02-Governance-Authority/01-Four participant types (200 OK) - 150 ms
+Tests
+   ✓ status 200
+   ✓ CONSUMER, DATA_PROVIDER, APPLICATION_PROVIDER, INFRASTRUCTURE_PROVIDER
+02-Governance-Authority/02-One onboarding template per participant type (200 OK) - 222 ms
+Tests
+   ✓ status 200
+   ✓ a template for DATA_PROVIDER and for CONSUMER
+   ✓ the Data Provider template grants DATA_PROVIDER
+   ✓ the Consumer template grants CONSUMER
+02-Governance-Authority/03-PDF is an accepted document type (200 OK) - 123 ms
+Tests
+   ✓ status 200
+   ✓ application/pdf
+02-Governance-Authority/04-Identity attributes of the dataspace (200 OK) - 111 ms
+Tests
+   ✓ status 200
+   ✓ the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER
+02-Governance-Authority/05-Both onboarding requests are approved (200 OK) - 219 ms
+Tests
+   ✓ status 200
+   ✓ Local Data Provider: APPROVED
+   ✓ Local Consumer: APPROVED
+   ✓ each has a participant id
+02-Governance-Authority/06-The participants and their active credentials (200 OK) - 218 ms
+Tests
+   ✓ status 200
+   ✓ Authority, Local Data Provider and Local Consumer
+03-Applicant/01-Participant types are public (registration form) (200 OK) - 142 ms
+Tests
+   ✓ status 200
+   ✓ four types
+03-Applicant/02-The applicant's own data (200 OK) - 138 ms
+Tests
+   ✓ status 200
+   ✓ it is the provider's applicant
+04-Trust/01-Provider echo says connected as DATA_PROVIDER (200 OK) - 831 ms
+Tests
+   ✓ status 200
+   ✓ CONNECTED
+   ✓ identity attribute DATA_PROVIDER
+04-Trust/02-Consumer echo says connected as CONSUMER (200 OK) - 558 ms
+Tests
+   ✓ status 200
+   ✓ CONNECTED
+   ✓ identity attribute CONSUMER
+04-Trust/03-Provider pings the Consumer (200 OK) - 863 ms
+Tests
+   ✓ status 200
+   ✓ the other side has identity attribute CONSUMER
+04-Trust/04-Consumer pings the Provider (200 OK) - 1170 ms
+Tests
+   ✓ status 200
+   ✓ the other side has identity attribute DATA_PROVIDER
+04-Trust/05-Provider pings the Authority (200 OK) - 451 ms
+Tests
+   ✓ status 200
+   ✓ the Authority answers
+04-Trust/06-Provider has a keypair (200 OK) - 1119 ms
+Tests
+   ✓ status 200
+   ✓ at least one keypair
+05-Refusals/01-A forged token is refused (401 Unauthorized) - 100 ms
+Tests
+   ✓ status 401
+05-Refusals/02-A participant token is refused at the Authority (401 Unauthorized) - 133 ms
+Tests
+   ✓ status 401
+05-Refusals/03-An applicant may not approve (401 Unauthorized) - 129 ms
+Tests
+   ✓ refused (401/403)
+05-Refusals/04-An onboarder may not read identity attributes (403 Forbidden) - 126 ms
+Tests
+   ✓ status 403
+05-Refusals/05-A second onboarding request is refused (409 Conflict) - 125 ms
+Tests
+   ✓ status 409
+05-Refusals/06-Ping to an unknown participant fails (400 Bad Request) - 140 ms
+Tests
+   ✓ an error, not 200
+06-Data-exchange/01-Schema admin ga.manager logs in (Authority) (200 OK) - 320 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm authority
+   ✓ role GA_SCHEMA_ADMIN
+06-Data-exchange/02-The data offering schema is in the Schema Manager (409 Conflict) - 258 ms
+Tests
+   ✓ 201 created or 409 already there
+06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider) (200 OK) - 298 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm participant
+   ✓ role T1UAR_M
+06-Data-exchange/04-The Provider role SD_PUBLISHER (200 OK) - 166 ms
+Tests
+   ✓ status 200
+   ✓ role SD_PUBLISHER found
+06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue (204 No Content) - 239 ms
+Tests
+   ✓ 2xx
+06-Data-exchange/06-Publisher provider.user logs in (Provider) (200 OK) - 319 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm participant
+   ✓ role SD_PUBLISHER
+06-Data-exchange/07-The Provider SD tooling lists the schema (200 OK) - 146 ms
+Tests
+   ✓ status 200
+   ✓ schema DataOffering is available
+06-Data-exchange/08-The access policy is generated (200 OK) - 114 ms
+Tests
+   ✓ 200/201
+   ✓ an ODRL access policy with a uid
+06-Data-exchange/09-The usage policy is generated (200 OK) - 146 ms
+Tests
+   ✓ 200/201
+   ✓ an ODRL usage policy with a uid
+06-Data-exchange/10-The data offering is registered and signed (200 OK) - 14511 ms
+Tests
+   ✓ status 200
+   ✓ a verifiable credential signed by the Provider
+   ✓ the EDC asset and contract definition are registered
+06-Data-exchange/11-The data offering is published (200 OK) - 2209 ms
+Tests
+   ✓ status 200
+   ✓ active in the federated catalogue, version 1
+06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer) (200 OK) - 368 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm participant
+   ✓ role T1UAR_M
+06-Data-exchange/13-The Consumer role SD_CONSUMER (200 OK) - 173 ms
+Tests
+   ✓ status 200
+   ✓ role SD_CONSUMER found
+06-Data-exchange/14-SD_CONSUMER may search the catalogue (204 No Content) - 177 ms
+Tests
+   ✓ 2xx
+06-Data-exchange/15-Consumer m.b logs in (200 OK) - 355 ms
+Tests
+   ✓ status 200
+   ✓ an access token from realm participant
+   ✓ role SD_CONSUMER
+06-Data-exchange/16-The Consumer finds the offering (200 OK) - 874 ms
+Tests
+   ✓ status 200
+   ✓ the published offering is in the results
+06-Data-exchange/17-The offering names its EDC asset and contract definition (200 OK) - 588 ms
+Tests
+   ✓ status 200
+   ✓ simpl:assetId and simpl:contractDefinitionId
+06-Data-exchange/18-The Provider EDC offers the asset (200 OK) - 742 ms
+Tests
+   ✓ status 200
+   ✓ at least one offer
+06-Data-exchange/19-The contract negotiation starts (200 OK) - 300 ms
+Tests
+   ✓ 200/201
+   ✓ a negotiation id
+06-Data-exchange/20-The contract is agreed (200 OK) - 173 ms
+Tests
+   ✓ status 200
+   ✓ FINALIZED (polls up to 20 times)
+06-Data-exchange/21-A destination template for MinIO S3 (200 OK) - 182 ms
+Tests
+   ✓ status 200
+   ✓ at least one template
+06-Data-exchange/22-The transfer starts (200 OK) - 140 ms
+Tests
+   ✓ 200/201
+   ✓ a transfer process id
+06-Data-exchange/23-The transfer is completed (200 OK) - 146 ms
+06-Data-exchange/23-The transfer is completed (200 OK) - 222 ms
+Tests
+   ✓ status 200
+   ✓ COMPLETED (polls up to 20 times)
+
+📊 Execution Summary
+┌───────────────┬────────────────┐
+│ Metric        │     Result     │
+├───────────────┼────────────────┤
+│ Status        │     ✓ PASS     │
+├───────────────┼────────────────┤
+│ Requests      │ 54 (54 Passed) │
+├───────────────┼────────────────┤
+│ Tests         │    113/113     │
+├───────────────┼────────────────┤
+│ Assertions    │      0/0       │
+├───────────────┼────────────────┤
+│ Duration (ms) │     50584      │
+└───────────────┴────────────────┘
+Wrote html results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/stackit.html
+Wrote json results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/stackit.json
+Wrote junit results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/stackit.xml

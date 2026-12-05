@@ -1,14 +1,14 @@
 # Simpl-Open 4.1 on STACKIT (German sovereign cloud)
 
-All four Simpl-Open agents (Common Components, Governance Authority, Data Provider, Consumer) installed and onboarded on **STACKIT Kubernetes Engine (SKE)**, region EU01, on 5 Dec 2026. The same agent manifests as the [local lab](../local-lab/) (Hamburg 4.1 + newest 4.1 patches); only the domain, the certificate issuer and five platform details change. That makes Simpl-Open **multi-cloud**: laptop (kind), OVH (official), STACKIT (this document).
+All four Simpl-Open agents (Common Components, Governance Authority, Data Provider, Consumer) installed and onboarded on **STACKIT Kubernetes Engine (SKE)**, project *ZScaler*, region EU01, on 5 Dec 2026. The same agent manifests as the [local lab](../local-lab/) (Hamburg 4.1 + newest 4.1 patches); only the domain, the certificate issuer and five platform details change. That makes Simpl-Open **multi-cloud**: laptop (kind), OVH (official), STACKIT (this document).
 
 | | |
 |---|---|
 | **Result** | 111 pods ready, 32 public endpoints with Let's Encrypt certificates, Provider and Consumer onboarded, tier-2 mTLS between all three agents, Bruno collection 30/30 requests and 64/64 tests green |
 | **Time** | **53 min** from an empty project to onboarded participants (with three fixes found on the way; about 40 min when repeated), see [Timings](#timings) |
 | **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes); the cluster is still up for testing |
-| **Logins** | generated with `../local-lab/show-credentials.sh` into `STACKIT-CREDENTIALS.md` (mode 600, git-ignored) |
-| **Tests** | Bruno collection `SIMPL` (OpenCollection YAML), environment `simpl-stackit` |
+| **Endpoints and logins** | [ACCESS.md](ACCESS.md) (URLs and which user); passwords only in `STACKIT-CREDENTIALS.md` (mode 600, not in git) |
+| **Tests** | Bruno collection `SIMPL` (`~/Documents/bruno/SIMPL`), environment `simpl-stackit`. **Test report 5 Dec (local + STACKIT): [REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML](../tests/reports/2026-12-05/REPORT.html)) |
 
 ## Contents
 
@@ -53,10 +53,11 @@ Everything is scripted; each step is one command. `env.sh` holds the settings (p
 | 9 | Common Components | `./03-deploy-common.sh` | `common`, `common-openbao` Healthy (10 min) |
 | 10 | Governance Authority (automatic initialisation) | `./04-deploy-authority.sh` | `initialization-authority` job Complete |
 | 11 | Data Provider and Consumer, S3 from Object Storage | `KCTX=stackit-simplhack MANIFESTS=../stackit/manifests SKIP_TIER2_DNS=1 S3_ENDPOINT=… S3_ACCESS_KEY=… S3_SECRET_KEY=… ../local-lab/30-deploy-provider.sh` (and `40-deploy-consumer.sh`) | all pods ready except tier-2/EDC (they wait for onboarding) |
+| 11a | Login redirect of the SD wizard and catalogue UIs (finding L47; the deploy scripts call it, run again after a Sync of `*-gaia-x-edc`) | `KCTX=… ../local-lab/34-ui-allowed-domains.sh provider consumer` | `redirect_uri=https://sd-ui.provider.<domain>/` instead of `https://localhost/` |
 | 12 | Gitea token for Dagster (Provider README post-deploy step, automated) | `KCTX=… DOMAIN=… ../local-lab/31-provider-post-deploy.sh` | Dagster code location running |
 | 13 | Onboard Provider and Consumer | `KCTX=… DOMAIN=simplhack.runs.onstackit.cloud PWFILE=.demo-user-password ../local-lab/50-onboard.sh all` | `credential consumer: installed` (58 s) |
 | 14 | Check all public endpoints | `./check-endpoints.sh` | 30 × `cert-ok`, 2 × `tls-ok` |
-| 15 | Bruno tests | `bru run --env simpl-stackit --exclude-tags dataexchange` | 30/30 requests, 64/64 tests |
+| 15 | Bruno tests and endpoint check, both targets, with report | `tests/run-all.sh` (or `bru run --env simpl-stackit --exclude-tags dataexchange`) | core 30/30 requests, 64/64 tests; [report](../tests/reports/2026-12-05/REPORT.md) |
 | 16 | Tag the remaining resources | `stackit server update … --labels simpl-hackathon=true,purpose=simpl-hackathon` (nodes, network) | labels set |
 
 The demo-user password for this install is generated randomly (it must satisfy the `onboarding` realm's password policy: upper and lower case, digit, special character) and stored in `.demo-user-password` (mode 600).
@@ -78,7 +79,7 @@ For comparison: the same install on the laptop (amd64 images emulated on Apple S
 
 ## 4. What was deployed
 
-**STACKIT resources** (region EU01):
+**STACKIT resources** (all in project ZScaler, EU01):
 
 | Resource | Count | Name / tag |
 |---|---|---|
@@ -119,24 +120,47 @@ Everything that differed from the laptop, and how it was solved (all fixes are i
 | S6 | The Keycloak realm `onboarding` enforces a password policy (upper, lower, digit, special character); an alphanumeric password makes setting applicant passwords fail. | The generated password follows the policy. |
 | S7 | Start order: the federated catalogue (`xsfc-service`) crash-loops until the schema manager is up (7 restarts, then fine). | None needed; worth a readiness dependency upstream. |
 | S8 | EJBCA's SuperAdmin password is still in the first pod log on a fresh install (on the laptop it was lost after a restart, L27). | Collected into `STACKIT-CREDENTIALS.md` right after install. |
-| S9 | The official data-exchange test flow (PSO collection) doesn't fit 4.1 out of the box: SD_PUBLISHER needs DATA_PROVIDER_PUBLISHER (403 otherwise), the SD body puts `simpl:billingSchema`/`simpl:slaAgreements` outside `simpl:contractClauses` (422), the SD tooling lists no schemas on a fresh install, and the Consumer has no HTTP-push destination template (PSO hard-codes template 3). | Role mapping added to the Bruno flow; publication needs a 4.1 data-offering schema in the Schema Manager first (open). |
+| S9 | The official data-exchange test flow (PSO collection) doesn't fit 4.1 out of the box: SD_PUBLISHER needs DATA_PROVIDER_PUBLISHER (403), the Schema Manager is empty (no schema in the SD tooling), 4.1 wants billing/SLA/licence inside `simpl:contractClauses` and an integer `schema:version`, the VC issuer only has placeholder credentials (500 when signing, L51), the catalogue ontology refuses every hashed licence (422, L52), and the Consumer has no HTTP-push template. | **Solved.** `local-lab/33-data-exchange-prereqs.sh` (once per install: VC issuer test identity, ontology fix, sample object in the Provider bucket); the Bruno folder 06-Data-exchange was rewritten for the 4.1 flow (schema upload, policies, finalize, publish, search, contract, MinIO S3 transfer). |
 
 ## 6. Tests
 
-Bruno collection **SIMPL** (OpenCollection YAML, generated by `tools/generate.py`), environment `simpl-stackit`:
+Bruno collection **SIMPL** (`~/Documents/bruno/SIMPL`, OpenCollection YAML, generated by `tools/generate.py`), environment `simpl-stackit`:
 
 | Folder | Result on STACKIT | Result on the laptop |
 |---|---|---|
-| 00-Preflight · 01-Tokens · 02-Governance-Authority · 03-Applicant · 04-Trust · 05-Refusals | **30/30 requests, 64/64 tests** (18 s) | 30/30, 64/64 (31 s) |
-| 06-Data-exchange (21 requests, in progress) | steps 01–08 pass; publication blocked, see S9 | data services paused |
+| 00-Preflight · 01-Tokens · 02-Governance-Authority · 03-Applicant · 04-Trust · 05-Refusals | **30/30 requests, 64/64 tests** | 30/30, 64/64 |
+| 06-Data-exchange (23 steps; publish → find → contract → S3 transfer) | **24/24 requests, 49/49 tests** (incl. one poll round): offering published, found by the Consumer, contract FINALIZED, `simpl-sample.csv` transferred into `simplhack-consumer-edc` (COMPLETED). Needs `33-data-exchange-prereqs.sh` once, see below | 9/23, 22/47: logins and role mappings pass, data services paused |
+| Endpoint check (`check-endpoints.sh`) | 32/32 valid certificate, 32/32 answering | 32/32 valid certificate, 23/32 answering (paused services: 503) |
+
+**Full report with every failure and its cause, the Bruno HTML dashboards (secrets redacted), JUnit files and the cluster state at test time: [tests/reports/2026-12-05/REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML version for the browser](../tests/reports/2026-12-05/REPORT.html)). Run it again with `tests/run-all.sh` from the workspace root (about 60 s for both targets; the STACKIT run alone 54/54 requests, 113/113 tests).
+
+Once per install, before folder 06 (idempotent, prints no secrets; S3 keys of the STACKIT Object Storage credentials group, see `STACKIT-CREDENTIALS.md`):
+
+```bash
+cd local-lab && KUBECONFIG=$HOME/.kube/stackit-simplhack.yaml KCTX=stackit-simplhack DOMAIN=simplhack.runs.onstackit.cloud PWFILE=../stackit/.demo-user-password S3_ENDPOINT=https://object.storage.eu01.onstackit.cloud S3_ACCESS_KEY=… S3_SECRET_KEY=… PROVIDER_BUCKET=simplhack-provider-edc CONSUMER_BUCKET=simplhack-consumer-edc ./33-data-exchange-prereqs.sh
+```
 
 The workspace also lists the Simpl API specs as **SIMPL 4.1: …** (7 IAA specs from the gateways, 7 data-exchange specs from the running services).
 
 ## 7. Screenshots
 
+**Every endpoint in the browser, with expected results, problems found (SD wizard/catalogue login redirect to localhost) and a log scan: [BROWSER-CHECK.md](BROWSER-CHECK.md)** (27 screenshots in `img/browser/`).
+
 **Bruno: the SIMPL collection with environment simpl-stackit**
 
 ![Bruno SIMPL collection](img/13-bruno-simpl-collection.jpg)
+
+**STACKIT portal: the SKE cluster** (Active, 1.35.9, DNS extension enabled)
+
+![SKE cluster in the STACKIT portal](img/10-portal-ske-cluster.jpg)
+
+**STACKIT portal: DNS zone** filled by the DNS extension (50 records)
+
+![DNS zone](img/12-portal-dns-zone.jpg)
+
+**STACKIT portal: Object Storage buckets**
+
+![Buckets](img/11-portal-object-storage-buckets.jpg)
 
 **Argo CD** at `https://argocd.simplhack.runs.onstackit.cloud` (Let's Encrypt)
 

@@ -1,0 +1,34 @@
+info:
+  name: 03-PDF is an accepted document type
+  type: http
+  seq: 3
+  tags:
+    - authority
+    - positive
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/mimeTypes"
+  auth:
+    type: bearer
+    token: "{{t2iaa_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("application/pdf", function () {
+          expect(items(res.getBody()).map(function (m) { return m.value; })).to.include("application/pdf");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `e.j` → onboarding service. **What:** the MIME types applicants may upload.

@@ -1,0 +1,50 @@
+info:
+  name: 23-The transfer is completed
+  type: http
+  seq: 23
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/transfers/{{transfer_process_id}}"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        await bru.sleep(3000);
+    - type: after-response
+      code: |-
+        const MAX = 20;
+        const n = (bru.getVar("transfer_polls") || 0) + 1;
+        const state = (res.getBody() || {}).state || "";
+        bru.setVar("transfer_polls", n);
+        const last = ["COMPLETED", "FINALIZED", "TERMINATED"].includes(state) || n >= MAX || res.getStatus() >= 400;
+        bru.setVar("transfer_polls_pending", !last);  // tests only count on the last round
+        if (last) { bru.setVar("transfer_polls", 0); }
+        else { try { bru.runner.setNextRequest("23-The transfer is completed"); } catch (e) { bru.setNextRequest("23-The transfer is completed"); } }
+    - type: tests
+      code: |-
+        if (!bru.getVar("transfer_polls_pending")) {
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("COMPLETED (polls up to 20 times)", function () {
+          expect(["COMPLETED", "FINALIZED"]).to.include(res.getBody().state);
+        });
+        }
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** polls the transfer until COMPLETED: the CSV is in the Consumer's bucket. Check it with
+  `aws --endpoint-url {{s3_endpoint}} s3 ls s3://{{consumer_bucket}}/received/`.

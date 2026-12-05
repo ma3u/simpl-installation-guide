@@ -1,0 +1,33 @@
+info:
+  name: 03-Provider pings the Consumer
+  type: http
+  seq: 3
+  tags:
+    - tier2
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/ping?fqdn={{consumer_tier2}}"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the other side has identity attribute CONSUMER", function () {
+          expect(res.getBody().identityAttributes.map(function (a) { return a.code; })).to.include("CONSUMER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** Provider `a.w` → own tier-2 gateway → `{{consumer_tier2}}` (mutual TLS with the Authority-issued credentials).

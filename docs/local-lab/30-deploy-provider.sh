@@ -22,3 +22,6 @@ b kv patch simpl/provider-simpl-edc fr_gxfs_s3_endpoint="${S3_ENDPOINT:-http://s
 b kv get simpl/provider-orchestration-platform >/dev/null 2>&1 && b kv patch simpl/provider-orchestration-platform \
   S3_ACCESS_KEY="${S3_ACCESS_KEY:-simpladmin}" S3_SECRET_KEY="${S3_SECRET_KEY:-simpl-local-s3-secret}" >/dev/null
 echo "S3 settings written to simpl/provider-simpl-edc and simpl/provider-orchestration-platform"
+
+# Login redirect of sd-ui / catalogue-ui on domains other than simpl-europe.eu (finding L47)
+./34-ui-allowed-domains.sh provider

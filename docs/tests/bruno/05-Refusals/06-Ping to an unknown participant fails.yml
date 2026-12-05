@@ -1,0 +1,29 @@
+info:
+  name: 06-Ping to an unknown participant fails
+  type: http
+  seq: 6
+  tags:
+    - negative
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/ping?fqdn=tls.unknown.{{domain}}"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("an error, not 200", function () { expect(res.getStatus()).to.not.equal(200); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** tier-2 only reaches gateways that resolve and present an Authority-issued certificate.

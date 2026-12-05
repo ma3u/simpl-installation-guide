@@ -1,0 +1,36 @@
+info:
+  name: 07-The Provider SD tooling lists the schema
+  type: http
+  seq: 7
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: GET
+  url: "{{provider_be}}/sdtooling-api/v2/schemas"
+  auth:
+    type: bearer
+    token: "{{publisher_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        await bru.sleep(2000);
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("schema DataOffering is available", function () {
+          expect((res.getBody().schemas || []).map(function (s) { return s.id; })).to.include("DataOffering");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the schemas the SD wizard (`sd-ui`) offers; filled from the Authority's Schema Manager.

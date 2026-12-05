@@ -1,0 +1,48 @@
+info:
+  name: 20-The contract is agreed
+  type: http
+  seq: 20
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/contracts/{{contract_negotiation_id}}"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        await bru.sleep(3000);
+    - type: after-response
+      code: |-
+        const MAX = 20;
+        const n = (bru.getVar("contract_polls") || 0) + 1;
+        const state = (res.getBody() || {}).state || "";
+        bru.setVar("contract_polls", n);
+        const last = ["FINALIZED", "TERMINATED"].includes(state) || n >= MAX || res.getStatus() >= 400;
+        bru.setVar("contract_polls_pending", !last);  // tests only count on the last round
+        if (last) { bru.setVar("contract_polls", 0); }
+        else { try { bru.runner.setNextRequest("20-The contract is agreed"); } catch (e) { bru.setNextRequest("20-The contract is agreed"); } }
+        if (state === "FINALIZED") { const b = res.getBody(); bru.setVar("contract_id", b.contractAgreementId); bru.setVar("provider_dsp", b.counterPartyAddress); }
+    - type: tests
+      code: |-
+        if (!bru.getVar("contract_polls_pending")) {
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("FINALIZED (polls up to 20 times)", function () { expect(res.getBody().state).to.equal("FINALIZED"); });
+        }
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** polls the negotiation until FINALIZED; then the contract agreement id and the Provider's DSP address are kept for the transfer.

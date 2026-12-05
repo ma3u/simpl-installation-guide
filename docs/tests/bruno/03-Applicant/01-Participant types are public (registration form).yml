@@ -1,0 +1,30 @@
+info:
+  name: 01-Participant types are public (registration form)
+  type: http
+  seq: 1
+  tags:
+    - applicant
+    - positive
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingApplicantApi/v1/participantTypes"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("four types", function () { expect(res.getBody().length).to.equal(4); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** anyone, no token. **What:** the registration form needs the participant types before login.

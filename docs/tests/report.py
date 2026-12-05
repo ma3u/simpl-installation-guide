@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Redacts secrets in a test-run folder and writes REPORT.md and REPORT.html (same content, for the browser)
+from the Bruno JSON and endpoint TSV files.
+
+    python3 tests/report.py tests/reports/<date> <path to Bruno .env>
+
+Redacted in every file: the demo passwords (plain, URL- and JSON-encoded) and every JWT.
+The script stops with an error if a password is still found afterwards.
+"""
+import html, json, re, sys, urllib.parse
+from collections import OrderedDict
+from pathlib import Path
+
+R = Path(sys.argv[1])
+ENV = Path(sys.argv[2])
+NAMES = {"local": "Local lab (kind on OrbStack, `simpl.test`)",
+         "stackit": "STACKIT (SKE, `simplhack.runs.onstackit.cloud`)"}
+
+# Known causes of failing steps, keyed by request path prefix. Kept short; details in FINDINGS.md.
+KNOWN = OrderedDict([
+    ("06-Data-exchange/02", "The Authority's Schema Manager is not reachable, so no data-offering schema (finding L45)."),
+    ("06-Data-exchange/07", "The SD tooling lists no schema: step 02 failed or the schema-sync adapter did not run (L45)."),
+    ("06-Data-exchange/10", "Registration/signature failed. HTTP 500 'Last unit does not have enough valid bits' = the VC "
+                            "issuer still has placeholder credentials: run `local-lab/33-data-exchange-prereqs.sh` (L51)."),
+    ("06-Data-exchange/11", "Publication refused. 422 'Expected domain: ...#SlaAgreements' = catalogue ontology not fixed: "
+                            "run `local-lab/33-data-exchange-prereqs.sh` (L52)."),
+    ("06-Data-exchange/2", "Contract or transfer failed; if earlier steps failed, this follows from them. A transfer that "
+                           "never completes: check the sample object in the Provider bucket (33-data-exchange-prereqs.sh)."),
+    ("06-Data-exchange/1", "Follows from the publication steps 10/11 (nothing to find, contract or transfer)."),
+])
+PAUSED = ("The data services are **paused on purpose** in the local lab "
+          "(`local-lab/22-pause-data-services.sh`, memory): the federated catalogue, SD tooling, search, "
+          "contract and EDC services answer 5xx. Run this folder on STACKIT, or resume the services first.")
+
+
+def redact(paths):
+    env = dict(l.strip().split("=", 1) for l in ENV.read_text().splitlines() if "=" in l)
+    secrets = set()
+    for v in env.values():
+        if v:
+            secrets |= {v, urllib.parse.quote(v, safe=""), urllib.parse.quote_plus(v), json.dumps(v)[1:-1]}
+    jwt = re.compile(r"eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}")
+    for p in paths:
+        s = p.read_text(errors="replace")
+        for x in sorted(secrets, key=len, reverse=True):
+            s = s.replace(x, "REDACTED")
+        s = jwt.sub("REDACTED-JWT", s)
+        p.write_text(s)
+        if any(x in s for x in secrets) or "PRIVATE KEY" in s:
+            sys.exit(f"secret still present in {p}")
+
+
+def load(t):
+    d = json.loads((R / f"{t}.json").read_text())[0]
+    meta = (R / f"{t}.meta").read_text().split("\t") if (R / f"{t}.meta").exists() else [t, "?", "?"]
+    eps = [l.split("\t") for l in (R / f"{t}-endpoints.tsv").read_text().splitlines() if l.strip()] \
+        if (R / f"{t}-endpoints.tsv").exists() else []
+    return d, meta, eps
+
+
+def folder(r):
+    return r["test"]["filename"].split("/")[0]
+
+
+def counts(results):
+    out = OrderedDict()
+    for r in results:
+        f = out.setdefault(folder(r), [0, 0, 0, 0])
+        t = r.get("testResults", [])
+        f[0] += 1
+        f[1] += int(r.get("status") == "pass" and all(x["status"] == "pass" for x in t))
+        f[2] += len(t)
+        f[3] += sum(x["status"] == "pass" for x in t)
+    return out
+
+
+def why(t, r):
+    fn = r["test"]["filename"]
+    status = r.get("response", {}).get("status")
+    if t == "local" and fn.startswith("06-") and (not isinstance(status, int) or status >= 500):
+        return PAUSED
+    for k, v in KNOWN.items():
+        if fn.startswith(k):
+            return v
+    return ""
+
+def mark(passed, total, paused=False):
+    if passed == total:
+        return "✅"
+    return "⏸" if paused else ("🟡" if passed else "❌")
+
+
+def cls(text):
+    for sym, c in (("❌", "bad"), ("⏸", "paused"), ("🟡", "warn"), ("✅", "ok")):
+        if sym in text:
+            return c
+    return ""
+
+
+CSS = """body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1180px;margin:32px auto;
+padding:0 24px;color:#1f2328}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:2em}
+table{border-collapse:collapse;margin:1em 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid #d1d9e0;padding:6px 10px;vertical-align:top}th{background:#f6f8fa}
+code{background:#eff1f3;padding:.15em .35em;border-radius:5px;font-size:85%}
+pre{background:#f6f8fa;padding:14px;border-radius:6px;overflow:auto;font-size:12.5px}pre code{background:none;padding:0}
+img{border:1px solid #d1d9e0;border-radius:6px;margin:4px}a{color:#0969da}
+td.ok{background:#dafbe1;color:#116329}td.bad{background:#ffebe9;color:#a40e26;font-weight:600}
+td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#57606a}
+tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
+tr.ok>td:first-child{border-left:4px solid #1a7f37}"""
+
+
+def inline(t):
+    """The Markdown this script writes: `code`, **bold**, [text](link), raw <img> tags, trailing two-space breaks."""
+    link = re.search(r"\[([^\]]+)\]\(([^)\s]+)\)", t)
+    if link:  # link text may hold `code`
+        href = html.escape(link[2].replace("REPORT.md", "REPORT.html"))
+        return inline(t[:link.start()]) + f'<a href="{href}">{inline(link[1])}</a>' + inline(t[link.end():])
+    parts = re.split(r"(`[^`]*`|<img [^>]*>)", t)
+    out = []
+    for x in parts:
+        if x.startswith("`") and x.endswith("`") and len(x) > 1:
+            out.append(f"<code>{html.escape(x[1:-1])}</code>")
+        elif x.startswith("<img "):
+            out.append(x)
+        else:
+            x = html.escape(x, quote=False)
+            x = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", x)
+            out.append(x)
+    s = "".join(out)
+    return s[:-2] + "<br>" if t.endswith("  ") else s
+
+
+def to_html(lines, title):
+    out, i = [], 0
+    while i < len(lines):
+        l = lines[i]
+        if l.startswith("```"):
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append("<pre><code>" + html.escape("\n".join(lines[i + 1:j])) + "</code></pre>")
+            i = j + 1
+            continue
+        m = re.match(r"(#{1,3}) (.*)", l)
+        if m:
+            n, t = len(m[1]), m[2]
+            anchor = re.sub(r"[^a-z0-9 -]", "", t.lower()).strip().replace(" ", "-")
+            out.append(f'<h{n} id="{anchor}">{inline(t)}</h{n}>')
+        elif l.startswith("|"):
+            rows = []
+            while i < len(lines) and lines[i].startswith("|"):
+                rows.append([c.strip() for c in lines[i].strip().strip("|").split(" | ")])
+                i += 1
+            out.append("<table><thead><tr>" + "".join(f"<th>{inline(c)}</th>" for c in rows[0]) + "</tr></thead><tbody>")
+            for r in rows[2:]:
+                rc = cls(r[0]) or ("bad" if any("❌" in c for c in r) else "")
+                out.append(f'<tr class="{rc}">' + "".join(f'<td class="{cls(c)}">{inline(c)}</td>' for c in r) + "</tr>")
+            out.append("</tbody></table>")
+            continue
+        elif l.strip():
+            para = []
+            while i < len(lines) and lines[i].strip() and not re.match(r"(#|\||```)", lines[i]):
+                para.append(inline(lines[i]))
+                i += 1
+            out.append("<p>" + "\n".join(para) + "</p>")
+            continue
+        i += 1
+    return (f'<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>'
+            f"<style>{CSS}</style></head><body>\n" + "\n".join(out) + "\n</body></html>\n")
+
+
+def main():
+    targets = [t for t in ("local", "stackit") if (R / f"{t}.json").exists()]
+    redact([p for p in R.iterdir() if p.suffix in (".json", ".html", ".xml", ".log")])
+    data = {t: load(t) for t in targets}
+    L = [f"# Test report {R.name}", "",
+         f"All tests of the Bruno collection **SIMPL** ({max(data[t][0]['summary']['totalRequests'] for t in targets)} requests incl. poll rounds, "
+         f"{max(data[t][0]['summary']['totalTests'] for t in targets)} tests) and an endpoint check of every public "
+         "Ingress, run against the local lab and the STACKIT install with the same collection and "
+         "[`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.", "",
+         "## Summary", "",
+         "| Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Endpoints (valid cert / reachable) | Bruno report |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    for t in targets:
+        d, meta, eps = data[t]
+        s = d["summary"]
+        c = counts(d["results"])
+        core = [sum(v[i] for k, v in c.items() if not k.startswith("06")) for i in range(4)]
+        dx = c.get("06-Data-exchange", [0, 0, 0, 0])
+        cert = sum(e[4].strip() in ("cert-ok", "tls-ok") for e in eps)
+        up = sum(e[3] not in ("503", "000", "502", "504") for e in eps)
+        lo = t == "local"
+        L.append(f"| {NAMES[t]} | {meta[1]} | {meta[2].strip()} s | "
+                 f"{s['passedRequests']}/{s['totalRequests']} {mark(s['passedRequests'], s['totalRequests'], lo)} | "
+                 f"{s['passedTests']}/{s['totalTests']} {mark(s['passedTests'], s['totalTests'], lo)} | "
+                 f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)} | "
+                 f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo)} | "
+                 f"[HTML]({t}.html) · [JUnit]({t}.xml) · [log]({t}.log) |")
+    shots = [(f"img/{t}-summary.jpg", f"Bruno run dashboard, {t}") for t in targets if (R / "img" / f"{t}-summary.jpg").exists()]
+    if (R / "img" / "stackit-requests.jpg").exists():
+        shots.append(("img/stackit-requests.jpg", "Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange"))
+    if shots:
+        L += ["", " ".join(f'<img src="{p}" alt="{a}" width="400">' for p, a in shots)]
+    L += ["", "**Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on "
+          "purpose (local lab, memory)."]
+    L += ["", "**Reading it:** folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be "
+          "green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract "
+          "and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` "
+          "once per install). In the local lab its data services are paused on purpose (see "
+          "[Failures](#failures-and-causes)).", "",
+          "## Results per folder", "",
+          "| Folder | " + " | ".join(f"{t}: requests" + " | " + f"{t}: tests" for t in targets) + " |",
+          "|---|" + "---|---|" * len(targets)]
+    allf = OrderedDict()
+    for t in targets:
+        for k in counts(data[t][0]["results"]):
+            allf[k] = 1
+    for f in allf:
+        row = [f]
+        for t in targets:
+            v = counts(data[t][0]["results"]).get(f, [0, 0, 0, 0])
+            p = t == "local" and f.startswith("06")
+            row += [f"{v[1]}/{v[0]} {mark(v[1], v[0], p)}", f"{v[3]}/{v[2]} {mark(v[3], v[2], p)}"]
+        L.append("| " + " | ".join(row) + " |")
+
+    L += ["", "## Failures and causes", ""]
+    for t in targets:
+        fails = [r for r in data[t][0]["results"]
+                 if r.get("status") != "pass" or any(x["status"] != "pass" for x in r.get("testResults", []))]
+        L += [f"### {NAMES[t]}", ""]
+        if not fails:
+            L += ["✅ None.", ""]
+            continue
+        L += ["| Request | HTTP | Failed checks | Cause |", "|---|---|---|---|"]
+        causes = OrderedDict()
+        for r in fails:
+            bad = [x["description"] for x in r.get("testResults", []) if x["status"] != "pass"] or [r.get("error") or "script error"]
+            c = why(t, r)
+            n = causes.setdefault(c, len(causes) + 1) if c else None
+            L.append(f"| {'⏸' if c == PAUSED else '❌'} {r['test']['filename'].replace('.yml', '')} | {r.get('response', {}).get('status', '–')} | "
+                     f"{'; '.join(bad)} | {f'({n})' if n else 'unknown'} |")
+        L.append("")
+        L += [f"({n}) {c}  " for c, n in causes.items()] + [""]
+
+    L += ["## Endpoints", "",
+          "Every host of every Ingress, called from this Mac: DNS answer, certificate verified by curl against the "
+          "system trust store (Let's Encrypt on STACKIT, the lab CA in the keychain locally), HTTP status of the "
+          "Ingress path. 401/302/307 are logins or redirects (the service is up); 503 means no ready backend.", ""]
+    for t in targets:
+        eps = data[t][2]
+        L += [f"### {NAMES[t]}", "", "| Namespace | URL | IP | HTTP | Certificate |", "|---|---|---|---|---|"]
+        for e in eps:
+            x = [v.strip() for v in e[:5]]
+            down = x[3] in ("502", "503", "504", "000")
+            x[3] += " " + (("⏸" if t == "local" else "❌") if down else "✅")
+            x[4] += " " + ("✅" if x[4] in ("cert-ok", "tls-ok") else "❌")
+            L.append("| " + " | ".join(x) + " |")
+        L.append("")
+    L += ["## Cluster state at test time", ""]
+    for t in targets:
+        p = R / f"{t}-cluster.txt"
+        if p.exists():
+            L += [f"### {NAMES[t]}", "", "```text", p.read_text().rstrip(), "```", ""]
+    L += ["## Run it again", "", "```bash", "tests/run-all.sh                    # both targets, writes tests/reports/<date>/",
+          "TARGETS=stackit tests/run-all.sh    # one target", "```", "",
+          "Or in Bruno: open the collection **SIMPL**, pick the environment **simpl-local** or **simpl-stackit**, "
+          "Runner → Run. `--exclude-tags dataexchange` gives the green core run.", ""]
+    (R / "REPORT.md").write_text("\n".join(L))
+    (R / "REPORT.html").write_text(to_html(L, f"Simpl-Open test report {R.name}"))
+    print(f"wrote {R / 'REPORT.md'} and REPORT.html")
+
+
+main()

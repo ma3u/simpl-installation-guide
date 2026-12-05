@@ -1,6 +1,6 @@
 # Which Simpl-Open version runs in the lab? (checked 1 Dec 2026)
 
-**Update 1 Dec 2026, 07:00:** the 4.1 patch tags are now **installed** (IAA 1.9.27 / 1.9.28, Authority Gaia-X/EDC 1.2.8) via `targetRevision` + `valuesBranch` overrides in `docs/local-lab/20-authority.yaml`, `30-provider.yaml`, `40-consumer.yaml`. Verified afterwards: all pods ready, onboarding intact, tier-2 echo CONNECTED, Provider→Consumer ping 200, all endpoints OK. See section 4 for what the upgrade ran into.
+**Update 1 Dec 2026, 07:00:** the 4.1 patch tags are now **installed** (IAA 1.9.27 / 1.9.28, Authority Gaia-X/EDC 1.2.8) via `targetRevision` + `valuesBranch` overrides in `local-lab/20-authority.yaml`, `30-provider.yaml`, `40-consumer.yaml`. Verified afterwards: all pods ready, onboarding intact, tier-2 echo CONNECTED, Provider→Consumer ping 200, all endpoints OK. See section 4 for what the upgrade ran into.
 
 **Short answer (before the patch upgrade):** the lab ran the newest *published* release, **Hamburg 4.1**. Every agent deployer chart is at its newest tag, and `main` and `develop` of all four deployer repos pin exactly the sub-chart versions we run. Two kinds of newer code exist, and neither is in a deployer release yet:
 
@@ -28,7 +28,7 @@ No deployer branch (49 in total) references a sub-chart newer than what we run, 
 | authority-cc (Gaia-X/EDC) | 1.2.7 | **1.2.8** (18 Nov) | federated catalogue `xsfc_catalogue` 1.1.1 → 1.1.2 (SIMPL-34680) |
 | others (Common, connectors, contract-billing, resource-handling) | — | installed = newest in their line | — |
 
-Taking them means setting e.g. `authority_iaa.targetRevision: v1.9.27` in the deployer values (`docs/local-lab/20-authority.yaml` etc.) and syncing. Check first whether SIMPL-34141 makes our `simpl-keycloak-optimized` policy redundant or conflicting.
+Taking them means setting e.g. `authority_iaa.targetRevision: v1.9.27` in the deployer values (`local-lab/20-authority.yaml` etc.) and syncing. Check first whether SIMPL-34141 makes our `simpl-keycloak-optimized` policy redundant or conflicting.
 
 ## 3. Next release line (likely Innsbruck 5.0; not released)
 
@@ -47,7 +47,7 @@ These match Innsbruck items on the [roadmap](https://simpl-programme.ec.europa.e
 |---|---|
 | SIMPL-34141 | **Not** a fix for slow Keycloak starts (finding L26): the init container still downloads the SPI JARs on every start, it now only checks their SHA-256. Our pre-built image (`18-keycloak-optimized.yaml`) keeps working; its baked JARs match the pinned hashes exactly (authenticator `6f3f3a30…`, eIDAS `d316b99f…`). |
 | SIMPL-33273 | The mail URL now takes `SMTP_USERNAME/PASSWORD` from OpenBao `simpl/common-apprise-notifications` (present) but dropped `mode=insecure`. Mailpit has no TLS on 587, so the manifests set `apprise.extraQueryParameters: "&mode=insecure"`. |
-| Consumer stuck on 1.9.26 | Pre-existing chart bug: the post-sync hook `initialization-secrets-openbao` had looped for 7 h on "pods is forbidden" because the ClusterRole is created as `consumer-kubectl-job-role""` but bound as `kubectl-job-role` (FINDINGS L36). Fixed with `docs/local-lab/24-fix-kubectl-job-role.yaml`; the hook then finished and the upgrade went through. |
+| Consumer stuck on 1.9.26 | Pre-existing chart bug: the post-sync hook `initialization-secrets-openbao` had looped for 7 h on "pods is forbidden" because the ClusterRole is created as `consumer-kubectl-job-role""` but bound as `kubectl-job-role` (FINDINGS L36). Fixed with `local-lab/24-fix-kubectl-job-role.yaml`; the hook then finished and the upgrade went through. |
 | Authority hook `import-ttl-job` | Waits for the federated catalogue (`xsfc-service` → schema manager, Neo4j), which was paused. Started them temporarily until the hook passed (the import answered "Schema redefines existing terms" = already imported), then paused them again. |
 | Provider deployer sync | Created the **orchestration platform** (Dagster, Superset, Gitea), part of 4.1.4 but never rolled out before. Paused with the other data services (`22-pause-data-services.sh` now covers it); its Gitea runner-registration job is suspended. |
 

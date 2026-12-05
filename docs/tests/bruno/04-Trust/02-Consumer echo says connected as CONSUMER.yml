@@ -1,0 +1,34 @@
+info:
+  name: 02-Consumer echo says connected as CONSUMER
+  type: http
+  seq: 2
+  tags:
+    - tier2
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/echo"
+  auth:
+    type: bearer
+    token: "{{consumer_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("CONNECTED", function () { expect(res.getBody().connectionStatus).to.equal("CONNECTED"); });
+        test("identity attribute CONSUMER", function () {
+          expect(res.getBody().identityAttributes.map(function (a) { return a.code; })).to.include("CONSUMER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** Consumer `a.w` → own authentication provider → Authority (tier-2).

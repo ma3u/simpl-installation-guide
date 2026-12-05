@@ -1,0 +1,29 @@
+info:
+  name: 01-A forged token is refused
+  type: http
+  seq: 1
+  tags:
+    - negative
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingProcedureTemplates"
+  auth:
+    type: bearer
+    token: "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJtYWxsb3J5In0.Zm9yZ2Vk"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the gateway validates the signature against the realm's keys.

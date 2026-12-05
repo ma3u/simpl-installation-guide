@@ -1,0 +1,16 @@
+info:
+  name: 01-Tokens
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 01 · Tokens: log in as each role
+
+    The demo users of the IAA charts have **no documented password**: the onboarding script sets one
+    (`local-install/50-onboard.sh`), and `tools/sync-secrets.sh` copies it into `.env` for this collection.
+    Each request keeps its token in a runtime variable for the later folders.
+  type: text/markdown

@@ -1,0 +1,29 @@
+info:
+  name: 03-An applicant may not approve
+  type: http
+  seq: 3
+  tags:
+    - negative
+    - onboarding
+
+http:
+  method: POST
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingRequests/00000000-0000-0000-0000-000000000000/approve"
+  auth:
+    type: bearer
+    token: "{{applicant_provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("refused (401/403)", function () { expect([401, 403]).to.include(res.getStatus()); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** the Provider's applicant → management API. **What:** approval needs the NOTARY role and a staff-realm token.

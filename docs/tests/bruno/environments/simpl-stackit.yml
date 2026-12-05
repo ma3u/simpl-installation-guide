@@ -1,0 +1,48 @@
+# STACKIT SKE cluster simplhack
+variables:
+  - name: domain
+    value: "simplhack.runs.onstackit.cloud"
+  - name: ga
+    value: "https://authority.be.authority.{{domain}}"
+  - name: provider_be
+    value: "https://participant.be.provider.{{domain}}"
+  - name: consumer_be
+    value: "https://participant.be.consumer.{{domain}}"
+  - name: client_id
+    value: "frontend-cli"
+  - name: t2iaa_user
+    value: "e.j"
+  - name: notary_user
+    value: "m.t"
+  - name: onboarder_user
+    value: "a.w"
+  - name: applicant_provider
+    value: "applicant.provider@{{domain}}"
+  - name: applicant_consumer
+    value: "applicant.consumer@{{domain}}"
+  - name: provider_tier2
+    value: "tls.participant.provider.{{domain}}"
+  - name: consumer_tier2
+    value: "tls.participant.consumer.{{domain}}"
+  - name: authority_tier2
+    value: "tls.authority.authority.{{domain}}"
+  - name: provider_edc
+    value: "https://tls.participant.provider.{{domain}}/edc"
+  - name: schema_admin_user
+    value: "ga.manager"
+  - name: publisher_user
+    value: "provider.user"
+  - name: t1uar_user
+    value: "t.w"
+  - name: sd_consumer_user
+    value: "m.b"
+  - name: s3_endpoint
+    value: "https://object.storage.eu01.onstackit.cloud"
+  - name: provider_bucket
+    value: "simplhack-provider-edc"
+  - name: consumer_bucket
+    value: "simplhack-consumer-edc"
+  - name: sample_object
+    value: "simpl-sample.csv"
+  - name: demo_password
+    value: "{{process.env.SIMPL_STACKIT_PASSWORD}}"

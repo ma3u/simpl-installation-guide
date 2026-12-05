@@ -1,0 +1,36 @@
+info:
+  name: 13-The Consumer role SD_CONSUMER
+  type: http
+  seq: 13
+  tags:
+    - dataexchange
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{consumer_be}}/userApi/tier1/v2/roles?code=SD_CONSUMER"
+  auth:
+    type: bearer
+    token: "{{consumer_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        const r = items(res.getBody()).filter(function (x) { return x.code === "SD_CONSUMER" || x.name === "SD_CONSUMER"; })[0];
+        if (r) { bru.setVar("sd_consumer_role_id", r.id); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("role SD_CONSUMER found", function () { expect(bru.getVar("sd_consumer_role_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `t.w` → users-and-roles of the Consumer.

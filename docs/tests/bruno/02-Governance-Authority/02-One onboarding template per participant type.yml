@@ -1,0 +1,43 @@
+info:
+  name: 02-One onboarding template per participant type
+  type: http
+  seq: 2
+  tags:
+    - authority
+    - positive
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingProcedureTemplates"
+  auth:
+    type: bearer
+    token: "{{t2iaa_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const t = {}; res.getBody().forEach(function (x) { t[x.participantType.value] = x; });
+        test("a template for DATA_PROVIDER and for CONSUMER", function () {
+          expect(t).to.have.property("DATA_PROVIDER"); expect(t).to.have.property("CONSUMER");
+        });
+        test("the Data Provider template grants DATA_PROVIDER", function () {
+          expect(t.DATA_PROVIDER.identityAttributes.map(function (a) { return a.code; })).to.include("DATA_PROVIDER");
+        });
+        test("the Consumer template grants CONSUMER", function () {
+          expect(t.CONSUMER.identityAttributes.map(function (a) { return a.code; })).to.include("CONSUMER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `e.j` → onboarding service.
+
+  **What:** a fresh Authority has **no templates**, so nobody can apply until a T2IAA_M user creates one per
+  participant type (finding L35). The onboarding script creates them with identity attributes and a PDF document.

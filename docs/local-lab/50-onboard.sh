@@ -7,6 +7,8 @@
 #   ./50-onboard.sh approve  provider    # 2. m.t (NOTARY) approves it
 #   ./50-onboard.sh credential provider  # 3. participant: keypair + CSR -> Authority -> credential installed
 #   ./50-onboard.sh all                  # everything for provider and consumer
+#   ./50-onboard.sh demousers            # demo password for every user of the Authority realm and the
+#                                        # participant realms (needed by the Bruno data-exchange flow)
 #
 # Passwords: the Authority demo users use .demo-user-password; applicants get the same one
 # (local lab only). Nothing is printed.
@@ -172,11 +174,23 @@ credential() { # participant
   echo "credential $p: installed; participant $(api "$ot" GET /authApi/tier1/v2/participant "" "$PB" | jq -c '{id, organization, participantType}')"
 }
 
+demousers() { # every human demo user of the agents gets the demo password (service accounts are skipped)
+  local ns realm n=0
+  for ns in authority provider consumer; do
+    realm=participant; [ "$ns" = authority ] && realm=authority
+    for u in $(kcadm "$ns" get users -r "$realm" --fields username -q max=500 | jq -r '.[].username | select(startswith("service-account-") | not)'); do
+      kcadm "$ns" set-password -r "$realm" --username "$u" --new-password "$PW" >/dev/null && n=$((n+1))
+    done
+  done
+  echo "demo password set for $n users"
+}
+
 case "${1:-}" in
   templates) templates ;;
+  demousers) demousers ;;
   credential) credential "${2:?provider|consumer}" ;;
   request) request "${2:?provider|consumer}" ;;
   approve) approve "${2:?provider|consumer}" ;;
   all) templates; for p in provider consumer; do request $p; approve $p; credential $p; done ;;
-  *) sed -n '2,13p' "$0"; exit 1 ;;
+  *) sed -n '2,15p' "$0"; exit 1 ;;
 esac

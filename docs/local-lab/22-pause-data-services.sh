@@ -9,6 +9,8 @@
 #   ./22-pause-data-services.sh pause    # scale to 0, remember the replica count
 #   ./22-pause-data-services.sh resume   # scale back to the remembered replica count
 #   ./22-pause-data-services.sh status
+#   ./22-pause-data-services.sh dataexchange   # resume only what the Bruno folder 06-Data-exchange needs
+#                                              # (~6.7 GiB instead of ~12.8 GiB); 'pause' pauses them again
 #
 # Argo CD's automated sync has no selfHeal here, so it doesn't undo the scaling; a manual
 # sync of those apps also brings them back.
@@ -31,7 +33,26 @@ targets() {
   done
 }
 
+# Workloads the data-exchange flow (publish, search, contract, transfer) needs; Superset, Dagster, Gitea,
+# vocabulary/quality services, UIs and the Consumer's SD tooling stay paused.
+DX='^(authority (adapter-deployment|simpl-schema-manager-.*|xsfc-service|xsfc-neo4j)|provider (sd-creation-wizard-api|sd-validation|simpl-signing-service|simpl-vc-issuer-service|simpl-wallet-service|edc-connector-adapter|simpl-edc-deployment|schema-sync-adapter|contract-dataprovider|simpl-stubs)|consumer (xfsc-advsearch-be|contract-consumption-be|contract-consumer|edc-connector-adapter|simpl-edc-deployment|simpl-stubs))$'
+MAXMI=${MAXMI:-24000}   # stop resuming above this node memory (working set, MiB); the VM has 26 GiB
+
 case "$ACTION" in
+  dataexchange)
+    for ns in authority provider consumer; do
+      targets | awk -v ns="$ns" '$1==ns' | while read -r ns obj replicas saved; do
+        [ -z "$saved" ] && continue
+        echo "$ns ${obj#*/}" | grep -Eq "$DX" || continue
+        k -n "$ns" scale "$obj" --replicas="$saved" >/dev/null
+        k -n "$ns" annotate "$obj" "$ANN-" >/dev/null
+        echo "resumed $ns/$obj ($saved)"
+      done
+      sleep 120
+      used=$(k top node --no-headers | awk '{sub("Mi","",$4); print $4}')
+      echo "node memory after $ns: ${used} Mi (limit $MAXMI)"
+      if [ "${used:-0}" -gt "$MAXMI" ]; then echo "too much memory, pausing again" >&2; "$0" pause; exit 1; fi
+    done ;;
   pause)
     targets | while read -r ns obj replicas saved; do
       [ "$replicas" = 0 ] && continue
@@ -47,5 +68,5 @@ case "$ACTION" in
       echo "resumed $ns/$obj ($saved)"
     done ;;
   status) targets | column -t ;;
-  *) echo "usage: $0 pause|resume|status" >&2; exit 1 ;;
+  *) echo "usage: $0 pause|resume|dataexchange|status" >&2; exit 1 ;;
 esac
