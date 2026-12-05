@@ -1,7 +1,7 @@
 info:
-  name: 02-A data offering gets a quality score
+  name: 03-A data offering gets a quality score
   type: http
-  seq: 2
+  seq: 3
   tags:
     - positive
     - quality-scoring
@@ -10,7 +10,8 @@ http:
   method: POST
   url: "{{quality_scoring}}/qualityscoring/validate"
   auth:
-    type: none
+    type: bearer
+    token: "{{qs_token}}"
   body:
     type: json
     data: |-
@@ -203,5 +204,5 @@ docs: |-
   **What:** `POST /qualityscoring/validate` with the official suite's sample offering: one evaluation per
   rule, a score per dimension and a profile score with classification and threshold.
 
-  **Finding:** the official suite sends an IATTR_M token; on STACKIT the service answers **without any token**
-  (public ingress, no gateway in front). Worth hardening before real data goes in.
+  Through the gateway: the chart's own public Ingress answered without any token and was removed on STACKIT
+  (finding S10).

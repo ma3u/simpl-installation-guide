@@ -185,7 +185,7 @@ def build():
              ("provider_edc", "https://tls.participant.provider.{{domain}}/edc"),
              ("schema_admin_user", "ga.manager"), ("publisher_user", "provider.user"), ("t1uar_user", "t.w"),
              ("sd_consumer_user", "m.b"), ("attribute_manager_user", "m.m"), ("federation_user", "f.a"),
-             ("consent_user", "d.c"), ("quality_scoring", "https://quality-scoring-service.authority.{{domain}}/v1"),
+             ("consent_user", "d.c"), ("quality_scoring", "{{ga}}/qss"),
              ("s3_endpoint", s3), ("provider_bucket", pbucket), ("consumer_bucket", cbucket),
              ("sample_object", "simpl-sample.csv"),
              ("demo_password", "{{process.env." + pw + "}}")]
@@ -1185,16 +1185,21 @@ def consent_and_quality():
         Two services the other folders don't touch:
         - **Consent management** of the Data Provider (`/consentManagementApi/tier1/v1`, the API behind
           `participant.fe…/consent-management`): consent assertions of data subjects. `d.c` has CONSENT_M.
-        - **Quality scoring** of the Authority (`quality-scoring-service.authority…/v1`): scores a self-description
-          against the schema's metadata quality profile; the catalogue shows these scores (`overallScore`).
+        - **Quality scoring** of the Authority, through its tier-1 gateway (`{{ga}}/qss/…`, token of realm `authority`):
+          scores a self-description against the schema's metadata quality profile; the catalogue shows these scores
+          (`overallScore`). Its own public Ingress was removed on STACKIT (`stackit/05-lockdown-quality-scoring.sh`,
+          finding S10): it answered without any token.
 
         Reference: official feature files `metadataQuality/metadataQualityQualityScoringService.feature`; the sample
         self-description `tools/quality/selfDescriptionDataOffering.json` is the one that suite uses.""")
     s = iter(range(1, 100))
     request(F, next(s), "Quality scoring is up", "GET", "{{quality_scoring}}/health", smoke=True,
             tests=STATUS.format(200) + '\ntest("UP", function () { expect(res.getBody().status).to.equal("UP"); });',
-            docs="**Who:** anyone → Authority's quality scoring service (own ingress, not behind the tier-1 gateway).")
+            docs="**Who:** anyone → Authority's tier-1 gateway → quality scoring service. **What:** only the health check is open without a token.")
+    token_request(F, next(s), "Attribute manager m.m logs in (Authority)", "ga", "authority", "{{attribute_manager_user}}",
+                  "qs_token", "IATTR_M", "**Who:** `m.m` (IATTR_M), the role the official suite uses for quality scoring.")
     request(F, next(s), "A data offering gets a quality score", "POST", "{{quality_scoring}}/qualityscoring/validate",
+            bearer="{{qs_token}}",
             body=open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "quality", "selfDescriptionDataOffering.json")).read(),
             tests=STATUS.format(200) + '''
 const g = res.getBody()["@graph"] || [];
@@ -1210,12 +1215,20 @@ test("a profile score with classification and threshold", function () {
             **What:** `POST /qualityscoring/validate` with the official suite's sample offering: one evaluation per
             rule, a score per dimension and a profile score with classification and threshold.
 
-            **Finding:** the official suite sends an IATTR_M token; on STACKIT the service answers **without any token**
-            (public ingress, no gateway in front). Worth hardening before real data goes in.""")
+            Through the gateway: the chart's own public Ingress answered without any token and was removed on STACKIT
+            (finding S10).""")
     request(F, next(s), "An empty document is not scored", "POST", "{{quality_scoring}}/qualityscoring/validate", body="{}",
-            negative=True, tests=STATUS.format(400) + '''
+            bearer="{{qs_token}}", negative=True, tests=STATUS.format(400) + '''
 test("explains that the input can't be identified", function () { expect(res.getBody().detail).to.contain("could not be identified"); });''',
             docs="**What:** an empty JSON object has no resource to score (feature: *Validate empty JSON-LD negative flow*; 4.1 words the message differently).")
+    request(F, next(s), "Quality scoring needs a login", "POST", "{{quality_scoring}}/qualityscoring/validate", body="{}",
+            negative=True, tests=STATUS.format(401),
+            docs="**What:** the lock-down itself: without a token the gateway refuses before the service sees the request.")
+    token_request(F, next(s), "Onboarder a.w logs in (Provider)", "provider_be", "participant", "{{onboarder_user}}",
+                  "qs_provider_token", "ONBOARDER_M", "**Who:** `a.w` of the Data Provider: a valid token, but from another agent.")
+    request(F, next(s), "A Provider token is refused", "POST", "{{quality_scoring}}/qualityscoring/validate", body="{}",
+            bearer="{{qs_provider_token}}", negative=True, tests=STATUS.format(401),
+            docs="**What:** the Authority's gateway only accepts tokens of its own Keycloak (realm `authority`).")
     token_request(F, next(s), "Consent manager d.c logs in (Provider)", "provider_be", "participant", "{{consent_user}}",
                   "cm_token", "CONSENT_M", "**Who:** `d.c`, consent manager of the Data Provider.")
     request(F, next(s), "The Provider's consent assertions", "GET",

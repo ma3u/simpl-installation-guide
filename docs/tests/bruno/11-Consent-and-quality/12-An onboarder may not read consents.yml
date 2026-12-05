@@ -1,7 +1,7 @@
 info:
-  name: 06-Consent management needs a login
+  name: 12-An onboarder may not read consents
   type: http
-  seq: 6
+  seq: 12
   tags:
     - negative
     - consent-management
@@ -10,13 +10,14 @@ http:
   method: GET
   url: "{{provider_be}}/consentManagementApi/tier1/v1/consentAssertions"
   auth:
-    type: none
+    type: bearer
+    token: "{{cm_onboarder_token}}"
 
 runtime:
   scripts:
     - type: tests
       code: |-
-        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+        test("status 403", function () { expect(res.getStatus()).to.equal(403); });
 
 settings:
   encodeUrl: false
@@ -25,4 +26,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **What:** behind the tier-1 gateway's token check.
+  **What:** reading consent assertions needs CONSENT_M.

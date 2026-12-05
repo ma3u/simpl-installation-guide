@@ -1,7 +1,7 @@
 info:
-  name: 03-An empty document is not scored
+  name: 04-An empty document is not scored
   type: http
-  seq: 3
+  seq: 4
   tags:
     - negative
     - quality-scoring
@@ -10,7 +10,8 @@ http:
   method: POST
   url: "{{quality_scoring}}/qualityscoring/validate"
   auth:
-    type: none
+    type: bearer
+    token: "{{qs_token}}"
   body:
     type: json
     data: |-

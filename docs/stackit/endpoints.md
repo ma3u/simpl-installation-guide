@@ -8,7 +8,7 @@
 | authority | https://authority.fe.authority.simplhack.runs.onstackit.cloud/participant-utility | Authority demo users (`e.j`, `m.t`, `m.m`, `m.f`, …), realm `authority`; onboarding portal: applicants, realm `onboarding` | 200, cert-ok |
 | authority | https://authority.fe.authority.simplhack.runs.onstackit.cloud/sap | Authority demo users (`e.j`, `m.t`, `m.m`, `m.f`, …), realm `authority`; onboarding portal: applicants, realm `onboarding` | 200, cert-ok |
 | authority | https://authority.fe.authority.simplhack.runs.onstackit.cloud/users-roles | Authority demo users (`e.j`, `m.t`, `m.m`, `m.f`, …), realm `authority`; onboarding portal: applicants, realm `onboarding` | 200, cert-ok |
-| authority | https://quality-scoring-service.authority.simplhack.runs.onstackit.cloud/v1 | API (token) | 404, cert-ok |
+| authority | https://authority.be.authority.simplhack.runs.onstackit.cloud/qss/ | API via the tier-1 gateway (token of realm `authority`); the public Ingress `quality-scoring-service.authority…` was removed (finding S10, `05-lockdown-quality-scoring.sh`) | 401 without token |
 | authority | https://schema-manager-fe.authority.simplhack.runs.onstackit.cloud/ | `ga.manager`, `s.m` (admin), `s.v` (viewer) | 200, cert-ok |
 | authority | https://vocabulary-manager.authority.simplhack.runs.onstackit.cloud/v1 | API (token) | 500, cert-ok |
 | common | `kafka-bootstrap.common.simplhack.runs.onstackit.cloud:443` | Kafka TLS passthrough (client certificates) | TLS passthrough ok |

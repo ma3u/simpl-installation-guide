@@ -1,7 +1,7 @@
 info:
-  name: 04-Consent manager d.c logs in (Provider)
+  name: 11-Onboarder a.w logs in (Provider)
   type: http
-  seq: 4
+  seq: 11
   tags:
     - positive
     - keycloak
@@ -19,7 +19,7 @@ http:
       - name: client_id
         value: "{{client_id}}"
       - name: username
-        value: "{{consent_user}}"
+        value: "{{onboarder_user}}"
       - name: password
         value: "{{demo_password}}"
 
@@ -32,7 +32,7 @@ runtime:
         }
     - type: after-response
       code: |-
-        if (res.getStatus() === 200) { bru.setVar("cm_token", res.getBody().access_token); }
+        if (res.getStatus() === 200) { bru.setVar("cm_onboarder_token", res.getBody().access_token); }
     - type: tests
       code: |-
         const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -51,8 +51,8 @@ runtime:
         test("an access token from realm participant", function () {
           expect(claims(res.getBody().access_token).iss).to.match(/\/realms\/participant$/);
         });
-        test("role CONSENT_M", function () {
-          expect(claims(res.getBody().access_token).realm_access.roles).to.include("CONSENT_M");
+        test("role ONBOARDER_M", function () {
+          expect(claims(res.getBody().access_token).realm_access.roles).to.include("ONBOARDER_M");
         });
 
 settings:
@@ -62,4 +62,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **Who:** `d.c`, consent manager of the Data Provider.
+  **Who:** `a.w`: no consent role.

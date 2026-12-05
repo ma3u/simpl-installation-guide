@@ -1,7 +1,7 @@
 info:
-  name: 07-Onboarder a.w logs in (Provider)
+  name: 06-Onboarder a.w logs in (Provider)
   type: http
-  seq: 7
+  seq: 6
   tags:
     - positive
     - keycloak
@@ -32,7 +32,7 @@ runtime:
         }
     - type: after-response
       code: |-
-        if (res.getStatus() === 200) { bru.setVar("cm_onboarder_token", res.getBody().access_token); }
+        if (res.getStatus() === 200) { bru.setVar("qs_provider_token", res.getBody().access_token); }
     - type: tests
       code: |-
         const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
@@ -62,4 +62,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **Who:** `a.w`: no consent role.
+  **Who:** `a.w` of the Data Provider: a valid token, but from another agent.

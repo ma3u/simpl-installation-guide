@@ -27,4 +27,4 @@ settings:
   maxRedirects: 5
 
 docs: |-
-  **Who:** anyone → Authority's quality scoring service (own ingress, not behind the tier-1 gateway).
+  **Who:** anyone → Authority's tier-1 gateway → quality scoring service. **What:** only the health check is open without a token.

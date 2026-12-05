@@ -6,7 +6,6 @@ authority	https://authority.fe.authority.simplhack.runs.onstackit.cloud/onboardi
 authority	https://authority.fe.authority.simplhack.runs.onstackit.cloud/participant-utility	188.34.68.120	200	cert-ok
 authority	https://authority.fe.authority.simplhack.runs.onstackit.cloud/sap	188.34.68.120	200	cert-ok
 authority	https://authority.fe.authority.simplhack.runs.onstackit.cloud/users-roles	188.34.68.120	200	cert-ok
-authority	https://quality-scoring-service.authority.simplhack.runs.onstackit.cloud/v1	188.34.68.120	404	cert-ok
 authority	https://schema-manager-fe.authority.simplhack.runs.onstackit.cloud/	188.34.68.120	200	cert-ok
 authority	https://vocabulary-manager.authority.simplhack.runs.onstackit.cloud/v1	188.34.68.120	500	cert-ok
 common	kafka-bootstrap.common.simplhack.runs.onstackit.cloud	188.34.68.120	passthrough	tls-ok
