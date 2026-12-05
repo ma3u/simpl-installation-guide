@@ -20,6 +20,15 @@ KCTX=${KCTX:-kind-simpl}; DOMAIN=${DOMAIN:-simpl.test}
 k() { kubectl --context "$KCTX" "$@"; }
 STATE=".state-$DOMAIN"; mkdir -p "$STATE"
 W=$(mktemp -d); PIDS=(); trap 'kill "${PIDS[@]}" 2>/dev/null; rm -rf "$W"' EXIT
+# A free local port per port-forward: a fixed port can already be held by another port-forward (e.g. to the
+# other cluster), and the script would then silently read or change the wrong catalogue / bucket.
+freeport() { python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])'; }
+pf() { # namespace service remote-port -> sets PORT; fails if the port-forward dies
+  PORT=$(freeport); k -n "$1" port-forward "svc/$2" "$PORT:$3" >/dev/null 2>&1 & PIDS+=($!); disown
+  for _ in $(seq 30); do kill -0 "${PIDS[${#PIDS[@]}-1]}" 2>/dev/null || { echo "port-forward to $KCTX $1/$2 failed" >&2; exit 1; }
+    nc -z 127.0.0.1 "$PORT" 2>/dev/null && return 0; sleep 1; done
+  echo "port-forward to $KCTX $1/$2 not ready" >&2; exit 1
+}
 
 # 1 ---------------------------------------------------------------------------------------------------------
 KCTX=$KCTX ./32-vc-issuer-test-identity.sh provider consumer
@@ -28,9 +37,9 @@ KCTX=$KCTX ./32-vc-issuer-test-identity.sh provider consumer
 PW=$(cat "${PWFILE:-.demo-user-password}")
 TOKEN=$(curl -sS --fail "https://authority.be.authority.$DOMAIN/auth/realms/authority/protocol/openid-connect/token" \
   -d grant_type=password -d client_id=frontend-cli -d username=ga.manager --data-urlencode "password=$PW" | jq -r .access_token)
-k -n authority port-forward svc/xsfc-service 18081:8081 >/dev/null 2>&1 & PIDS+=($!); disown
-until curl -s -o /dev/null http://127.0.0.1:18081/schemas -H "Authorization: Bearer $TOKEN"; do sleep 1; done
-ONTO="http://127.0.0.1:18081/schemas/$(python3 -c 'import urllib.parse;print(urllib.parse.quote("http://w3id.org/gaia-x/simpl#",safe=""))')"
+pf authority xsfc-service 8081; FC=http://127.0.0.1:$PORT
+until curl -s -o /dev/null "$FC/schemas" -H "Authorization: Bearer $TOKEN"; do sleep 1; done
+ONTO="$FC/schemas/$(python3 -c 'import urllib.parse;print(urllib.parse.quote("http://w3id.org/gaia-x/simpl#",safe=""))')"
 curl -sS --fail "$ONTO" -H "Authorization: Bearer $TOKEN" -o "$W/ontology.ttl"
 python3 -m venv "$W/venv" && "$W/venv/bin/pip" install -q rdflib >/dev/null 2>&1
 FIXED=$("$W/venv/bin/python" - "$W/ontology.ttl" "$W/fixed.ttl" <<'EOF'
@@ -55,8 +64,8 @@ fi
 # 3 ---------------------------------------------------------------------------------------------------------
 PB=${PROVIDER_BUCKET:-simpl-provider-edc}; CB=${CONSUMER_BUCKET:-simpl-consumer-edc}
 if [ -z "${S3_ENDPOINT:-}" ]; then        # local lab: SeaweedFS inside the cluster
-  k -n s3 port-forward svc/s3 18333:8333 >/dev/null 2>&1 & PIDS+=($!); disown; sleep 3
-  S3_ENDPOINT=http://127.0.0.1:18333; S3_ACCESS_KEY=${S3_ACCESS_KEY:-simpladmin}; S3_SECRET_KEY=${S3_SECRET_KEY:-simpl-local-s3-secret}
+  pf s3 s3 8333
+  S3_ENDPOINT=http://127.0.0.1:$PORT; S3_ACCESS_KEY=${S3_ACCESS_KEY:-simpladmin}; S3_SECRET_KEY=${S3_SECRET_KEY:-simpl-local-s3-secret}
 fi
 s3() { AWS_ACCESS_KEY_ID=$S3_ACCESS_KEY AWS_SECRET_ACCESS_KEY=$S3_SECRET_KEY AWS_DEFAULT_REGION=${S3_REGION:-eu01} \
        aws --endpoint-url "$S3_ENDPOINT" "$@"; }

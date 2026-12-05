@@ -37,8 +37,19 @@ PAUSED = ("The data services are **paused on purpose** in the local lab "
 PAUSED_FOLDERS = ("06", "10", "11")
 
 
+def phased(t):
+    """PHASES=1 run (tests/local-phases.sh): the data folders ran in phase B with their services up."""
+    return (R / f"{t}-B.json").exists()
+
+
+def skipped(t):
+    """Folders run-all.sh left out for this target (LOCAL_SKIP, or a PHASES=1 run whose phase B was skipped)."""
+    p = R / f"{t}.skipped"
+    return p.read_text().split() if p.exists() else []
+
+
 def paused(t, f):
-    return t == "local" and f[:2] in PAUSED_FOLDERS
+    return t == "local" and f[:2] in PAUSED_FOLDERS and not phased(t)
 
 
 def redact(paths):
@@ -244,14 +255,24 @@ def main():
         ext = [sum(v[i] for k, v in c.items() if k[:2] > "06") for i in range(4)]
         cert = sum(e[4].strip() in ("cert-ok", "tls-ok") for e in eps)
         up = sum(e[3] not in ("503", "000", "502", "504") for e in eps)
-        lo = t == "local"
+        lo = t == "local" and not phased(t)
+        if (R / f"{t}-A.json").exists():   # PHASES=1: one Bruno report per phase
+            links = " · ".join(f"[{p} HTML]({t}-{p}.html) · [{p} JUnit]({t}-{p}.xml)" for p in "AB"
+                               if (R / f"{t}-{p}.html").exists()) + f" · [log]({t}.log)"
+        else:
+            links = f"[HTML]({t}.html) · [JUnit]({t}.xml) · [log]({t}.log)"
+        dx_cell = f"{dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)}" if dx[2] else "– (not in this run)"
         ext_cell = f"{ext[3]}/{ext[2]} {mark(ext[3], ext[2], lo)}" if ext[2] else "– (not in this run)"
+        sk = skipped(t)
+        if [f for f in sk if f[:2] > "06"] and ext[2]:
+            ext_cell += " (" + ", ".join(f[:2] for f in sk if f[:2] > "06") + " skipped)"
+        dx_cell = "– skipped locally" if "06-Data-exchange" in sk else f"{dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)}"
         L.append(f"| {NAMES[t]} | {meta[1]} | {meta[2].strip()} s | "
                  f"{s['passedRequests']}/{s['totalRequests']} {mark(s['passedRequests'], s['totalRequests'], lo)} | "
                  f"{s['passedTests']}/{s['totalTests']} {mark(s['passedTests'], s['totalTests'], lo)} | "
-                 f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx[3]}/{dx[2]} {mark(dx[3], dx[2], lo)} | {ext_cell} | "
+                 f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx_cell} | {ext_cell} | "
                  f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo)} | "
-                 f"[HTML]({t}.html) · [JUnit]({t}.xml) · [log]({t}.log) |")
+                 f"{links} |")
     shots = [(f"img/{t}-summary.jpg", f"Bruno run dashboard, {t}") for t in targets if (R / "img" / f"{t}-summary.jpg").exists()]
     if (R / "img" / "stackit-requests.jpg").exists():
         shots.append(("img/stackit-requests.jpg", "Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange"))
@@ -259,6 +280,17 @@ def main():
         L += ["", " ".join(f'<img src="{p}" alt="{a}" width="400">' for p, a in shots)]
     L += ["", "**Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on "
           "purpose (local lab, memory)."]
+    if skipped("local") and not (R / "local-A.json").exists():
+        L += ["", f"**Local lab:** folders {', '.join(f[:2] for f in skipped('local'))} are **skipped** "
+              "(`LOCAL_SKIP` in `run-all.sh`): their data services stay paused because the laptop VM can't run them "
+              "next to the IAA core. They run on STACKIT. `LOCAL_SKIP= tests/run-all.sh` runs them anyway."]
+    if (R / "local-A.json").exists():
+        b = ("phase B: folders 01, 06, 10, 11 with the data services up and EJBCA, onboarding-be and Apprise held at 0"
+             if phased("local") else "phase B **skipped** (not enough memory or pods not ready, see `local-phases.log`)")
+        L += ["", "**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the "
+              f"laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with "
+              f"the data services paused; {b}. Results merged; the lab is restored afterwards. Log: "
+              "[local-phases.log](local-phases.log)."]
     L += ["", "**Reading it:** folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be "
           "green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract "
           "and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` "
@@ -279,6 +311,9 @@ def main():
         for t in targets:
             v = counts(data[t][0]["results"]).get(f, [0, 0, 0, 0])
             p = paused(t, f)
+            if f in skipped(t):
+                row += ["– skipped locally", "–"]
+                continue
             if not v[0]:
                 row += ["– not run", "–"]
                 continue
