@@ -1,3 +1,5 @@
+> **Torn down on 5 Dec 2026**: these endpoints no longer answer, and `STACKIT-CREDENTIALS.md` was deleted with the teardown on 5 Dec 2026. See [ACCESS.md](ACCESS.md).
+
 | Namespace | Endpoint | Login | Check (5 Dec 2026) |
 |---|---|---|---|
 | argocd | https://argocd.simplhack.runs.onstackit.cloud/ | `admin`, password in STACKIT-CREDENTIALS.md | 200, cert-ok |

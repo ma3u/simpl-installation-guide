@@ -1,10 +1,12 @@
 # Simpl-Open on STACKIT: endpoints and logins
 
 > **Torn down on 5 Dec 2026.** The cluster, DNS zone and buckets are deleted, so these URLs no longer answer. The page stays as a record of what was deployed; [README.md](README.md) explains how to rebuild it.
+>
+> The local credential files this page refers to were deleted with it: `STACKIT-CREDENTIALS.md`, `stackit/.demo-user-password` and the kubeconfig `~/.kube/stackit-simplhack.yaml`. After a rebuild you generate a new demo password file before onboarding (README step 13 and the note below it), `stackit ske kubeconfig create` (below) writes a new kubeconfig, and the last command in the table below writes a new `STACKIT-CREDENTIALS.md`.
 
 Cluster `simplhack` (SKE, project ZScaler, EU01), domain `simplhack.runs.onstackit.cloud`. All certificates are publicly trusted (Let's Encrypt), so every endpoint opens in any browser without warnings.
 
-**Passwords are not in this file.** They are in `STACKIT-CREDENTIALS.md` next to it (mode 600, not in git; regenerate with `KCTX=stackit-simplhack DOMAIN=simplhack.runs.onstackit.cloud PWFILE=… OUT=… ../local-lab/show-credentials.sh`). All demo users of the three Keycloaks share one generated test password.
+**Passwords are not in this file.** They were in `STACKIT-CREDENTIALS.md` next to it (mode 600, never in git; deleted with the teardown on 5 Dec 2026; regenerate after a rebuild with `KCTX=stackit-simplhack DOMAIN=simplhack.runs.onstackit.cloud PWFILE=… OUT=… ../local-lab/show-credentials.sh`). All demo users of the three Keycloaks share one generated test password.
 
 kubectl: `export KUBECONFIG=$HOME/.kube/config:$HOME/.kube/stackit-simplhack.yaml` and `--context stackit-simplhack` (the kubeconfig expires after 12 h: `stackit ske kubeconfig create simplhack --expiration 12h --filepath ~/.kube/stackit-simplhack.yaml`).
 

@@ -16,7 +16,7 @@ git clone https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automat
 
 - Java 21 (Temurin is installed) and Maven 3.9. There is no Maven wrapper in the repo; a Maven binary is in `~/.local/share/apache-maven-3.9.11` (the script finds it if `mvn` isn't on the `PATH`). The first build downloads about 350 MB into `~/.m2`. The Simpl artifacts (`simpl-api-iaa`, `simpl-http-client`) come from the public code.europa.eu package registry, so no login is needed.
 - Branch `main` (b4b19d02, simpl-common 2.16.0, project 2.13.0), which matches the 4.1 line. `develop` already uses simpl-common 3.4.0, the next release.
-- The demo password in `../../stackit/.demo-user-password` (mode 600).
+- The demo password in `../../stackit/.demo-user-password` (mode 600). Written by a STACKIT install; deleted with the teardown on 5 Dec 2026, so a run needs a rebuild first (the script stops with "Missing …").
 
 Run:
 
