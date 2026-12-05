@@ -7,7 +7,7 @@ All four Simpl-Open agents (Common Components, Governance Authority, Data Provid
 | **Result** | 111 pods ready, 32 public endpoints with Let's Encrypt certificates, Provider and Consumer onboarded, tier-2 mTLS between all three agents, Bruno collection 30/30 requests and 64/64 tests green |
 | **Time** | **53 min** from an empty project to onboarded participants (with three fixes found on the way; about 40 min when repeated), see [Timings](#timings) |
 | **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes). **Torn down on 5 Dec 2026 after the tests** ([§8](#8-tear-down-after-your-test)); rebuild with the scripts below in about 40 min |
-| **Endpoints and logins** | [ACCESS.md](ACCESS.md) (URLs and which user); passwords only in `STACKIT-CREDENTIALS.md` (mode 600, not in git) |
+| **Endpoints and logins** | [ACCESS.md](ACCESS.md) (URLs and which user); passwords were kept only in `STACKIT-CREDENTIALS.md` (mode 600, never in git), deleted with the teardown on 5 Dec 2026; a rebuild writes a new one (ACCESS.md) |
 | **Tests** | Bruno collection `SIMPL` (`~/Documents/bruno/SIMPL`), environment `simpl-stackit`. **Test report 5 Dec (local + STACKIT): [REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML](../tests/reports/2026-12-05/REPORT.html)) |
 
 ## Contents
@@ -136,7 +136,7 @@ Bruno collection **SIMPL** (`~/Documents/bruno/SIMPL`, OpenCollection YAML, gene
 
 **Full report with every failure and its cause, the Bruno HTML dashboards (secrets redacted), JUnit files and the cluster state at test time: [tests/reports/2026-12-05/REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML version for the browser](../tests/reports/2026-12-05/REPORT.html)). Run it again with `tests/run-all.sh` from the workspace root (about 60 s for both targets; the STACKIT run alone 54/54 requests, 113/113 tests).
 
-Once per install, before folder 06 (idempotent, prints no secrets; S3 keys of the STACKIT Object Storage credentials group, see `STACKIT-CREDENTIALS.md`):
+Once per install, before folder 06 (idempotent, prints no secrets; S3 keys of the STACKIT Object Storage credentials group, see `STACKIT-CREDENTIALS.md`; after a rebuild the password file, kubeconfig and S3 keys are new):
 
 ```bash
 cd local-lab && KUBECONFIG=$HOME/.kube/stackit-simplhack.yaml KCTX=stackit-simplhack DOMAIN=simplhack.runs.onstackit.cloud PWFILE=../stackit/.demo-user-password S3_ENDPOINT=https://object.storage.eu01.onstackit.cloud S3_ACCESS_KEY=… S3_SECRET_KEY=… PROVIDER_BUCKET=simplhack-provider-edc CONSUMER_BUCKET=simplhack-consumer-edc ./33-data-exchange-prereqs.sh
