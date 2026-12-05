@@ -1,0 +1,71 @@
+# LAB SIZING for a laptop: memory limits for containers that have none, smaller limits for
+# the outliers, and explicit memory settings for Neo4j and Keycloak. Works together with
+# the JVM flags in 03-trust.yaml (JVM default heap = 25 % of the limit). Applies to new pods only.
+#
+#   container                      before (limit / used)   after (limit)
+#   kafka broker / controller      4Gi   / 1.6 GiB          1280Mi  (Strimzi heap = 50 %)
+#   keycloak (authority, provider) none  / 0.7 GiB          1Gi + heap 50 %
+#   ejbca                          none  / 1.0 GiB (Xmx 15.7 GiB!)  1536Mi
+#   kafka entity operator          none  / 0.5 GiB          512Mi each
+#   keycloak-config-cli            none                     512Mi
+#   anything else without a limit  none                     768Mi
+#   neo4j                          2Gi   / 0.8 GiB          heap 384Mi, page cache 256Mi
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-memory-tuning
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  variables:
+    - name: tuned
+      # containers that get a limit: no memory limit yet, or a Kafka broker/controller (4Gi)
+      expression: >
+        object.spec.containers.filter(c,
+          !(has(c.resources) && has(c.resources.limits) && 'memory' in c.resources.limits) ||
+          (c.image.contains('strimzi/kafka:') && c.name == 'kafka'))
+  mutations:
+    # 1. memory limit per container
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          variables.tuned.map(c, (has(c.resources) && has(c.resources.limits))
+            ? JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/limits/memory",
+                        value: (c.image.contains('strimzi/kafka:') ? '1280Mi' : c.image.contains('ejbca') ? '1536Mi' : c.image.contains('keycloak-config-cli') ? '512Mi' : c.image.contains('keycloak') ? '1Gi' : c.image.contains('strimzi/operator') ? '512Mi' : '768Mi')}
+            : JSONPatch{op: "add", path: "/spec/containers/" + string(object.spec.containers.indexOf(c)) + "/resources/limits",
+                        value: {"memory": (c.image.contains('strimzi/kafka:') ? '1280Mi' : c.image.contains('ejbca') ? '1536Mi' : c.image.contains('keycloak-config-cli') ? '512Mi' : c.image.contains('keycloak') ? '1Gi' : c.image.contains('strimzi/operator') ? '512Mi' : '768Mi')}})
+    # 2. Neo4j: fixed heap and page cache instead of sizing from the node
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{spec: Object.spec{containers: object.spec.containers.filter(c, c.image.contains('neo4j')).map(c,
+            Object.spec.containers{name: c.name, env: [
+              Object.spec.containers.env{name: "NEO4J_server_memory_heap_initial__size", value: "384m"},
+              Object.spec.containers.env{name: "NEO4J_server_memory_heap_max__size", value: "384m"},
+              Object.spec.containers.env{name: "NEO4J_server_memory_pagecache_size", value: "256m"}]})}}
+    # 3. Keycloak (Quarkus): heap as a share of the new limit
+    - patchType: ApplyConfiguration
+      applyConfiguration:
+        expression: >
+          Object{spec: Object.spec{containers: object.spec.containers.filter(c, c.image.contains('keycloak/keycloak')).map(c,
+            Object.spec.containers{name: c.name, env: [
+              Object.spec.containers.env{name: "JAVA_OPTS_KC_HEAP", value: "-XX:MaxRAMPercentage=60 -XX:InitialRAMPercentage=10"}]})}}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-memory-tuning
+spec:
+  policyName: simpl-memory-tuning
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [common, authority, provider, consumer]

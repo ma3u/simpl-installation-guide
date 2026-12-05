@@ -104,15 +104,26 @@ In the following sections, the installation steps for the Simpl-Open product are
 
 Simpl-Open uses open source technologies to develop the data spaces.
 
-The present installation guide is to be used to deploy the Simpl middleware on a Kubernetes platform. Nevertheless the Simpl middleware could be deployed on other platform such as bare bone system, virtual machine or docker.
+The present installation guide is to be used to deploy the Simpl middleware on a Kubernetes platform. Nevertheless the Simpl middleware could be deployed on other platform such as bare metal, virtual machines or Docker.
 
 In case of :
 
-- virtual machines and bare bone system it will be necessary to start from the source code.
+- virtual machines and bare metal it will be necessary to start from the source code.
 - docker platform it will be possible to start from the provided OCI containers images
 
-All the credits for each of the Simpl-Open component are defined following this link.
-[Prerequisites : Hardware, software and tooling](./Prerequisites.md)
+[Prerequisites: hardware, software and tooling](./Prerequisites.md)
+
+> **New to Simpl-Open?** Follow the [single-path installation guide](./docs/single-path-guide.md). It takes you from an empty cluster to onboarded participants in 12 steps, with a check after every step, and can be tried on a laptop with the [local evaluation profile](./docs/local-lab/).
+>
+> | Document | Content |
+> |---|---|
+> | [docs/single-path-guide.md](./docs/single-path-guide.md) | All four agents + onboarding, step by step, tested end to end on Simpl-Open 4.1 |
+> | [docs/local-lab/](./docs/local-lab/) | Local profile: kind, private domain `simpl.test`, browser-trusted local CA, admission policies instead of chart changes, scripted onboarding |
+> | [docs/multi-cloud-stackit.md](./docs/multi-cloud-stackit.md) | Multi-cloud: every prerequisite mapped to STACKIT (German sovereign cloud) managed services |
+> | [docs/installation-findings.md](./docs/installation-findings.md) | 37 hands-on findings with evidence |
+> | [docs/performance-tuning.md](./docs/performance-tuning.md) | Sizing and tuning with measurements |
+> | [docs/testing.md](./docs/testing.md) | How to verify an installation: levels 1–4, official data-exchange test flows |
+> | [docs/versions.md](./docs/versions.md) | Which chart versions and 4.1 patches were tested |
 
 ### Simpl-Open Individual Component Installation
 
@@ -178,7 +189,7 @@ In case you want more detailed information on the releases of the Provider Parti
 
 ##### Components Changelogs
 
-Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/blob/v4.1.1/CHANGELOG.md?ref_type=tags >
+Data Provider Change logs <https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/blob/v4.1.1/CHANGELOG.md?ref_type=tags>
 
 #### Set-up a Data Consumer
 
@@ -188,9 +199,9 @@ A consumer aims at using data, applications and infrastructure shared by provide
 
 In case you want more detailed information on the releases of the Data Consumer <https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/consumer-agent-chart/-/releases>
 
-#### Components Changelogs
+##### Components Changelogs
 
-Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/blob/v4.1.3/CHANGELOG.md?ref_type=tag>
+Data Consumer Change logs <https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/consumer-agent-chart/-/blob/v4.1.3/CHANGELOG.md?ref_type=tags>
 
 ## FAQ
 

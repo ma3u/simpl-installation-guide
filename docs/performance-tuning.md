@@ -1,0 +1,84 @@
+# Local Simpl-Open lab: optimisations and workarounds
+
+Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon, ~25 GiB for Docker), why it was needed, and what it measurably did. All changes are **outside** the Simpl charts: admission policies, platform add-ons and helper scripts, so the official charts stay untouched. The ones Simpl should fix upstream are marked **↑ upstream** and listed in [FINDINGS.md](installation-findings.md).
+
+## 1. Results
+
+| What | Before | After |
+|---|---|---|
+| Keycloak start (Quarkus) | 45.8 s (minutes under load) | **4.6 s** |
+| Keycloak pod created → ready | 89 s | **35 s** |
+| Kafka (broker, controller, entity operator) | 2.48 GiB | **0.88 GiB** |
+| Apprise notification | 1.51 GiB (2 replicas) | **0.76 GiB** |
+| Keycloak ×2 | 1.36 GiB | **0.77 GiB** |
+| 13 Spring back ends (running in both measurements) | 6.48 GiB | **5.83 GiB (−10 %)** |
+| **Comparable components in total** | | **≈ −3 GiB** |
+| Node memory (whole kind node, 30 Nov 23:2x) | 20.2 GiB | 19.9 GiB, *but now with all Provider services up, several of which were crash-looping at baseline* |
+| EJBCA heap | **15.7 GiB maximum** (sized from the node) | capped by a 1.5 GiB limit |
+| Scheduler reservations | 94 % of node memory requested (pods refused) | 54 % |
+
+Measurements: `kubectl top` per pod before and after the changes (raw tables kept in the lab notes).
+
+**What didn't help as much as expected:** most Simpl Spring services already had a 1 GiB limit, so the JVM default heap was only 256 MiB. Capping metaspace and code cache, C1-only JIT and 2 visible CPUs saved only ~10 % per service. A heap of 50 % of the limit made things **worse** (OOM kills with the OpenTelemetry agent) and was reverted. Pods created while it was active kept it until they were recreated: 21 Provider pods, one of them OOM-killed 10 times. **After changing an admission policy, recreate every pod that was created with the old version.**
+
+## 2. Platform (cluster add-ons)
+
+| Change | File | Why |
+|---|---|---|
+| Single-node kind, 250 pods, **leader election off** | [kind-simpl.yaml](local-lab/kind-simpl.yaml) | Controller-manager and scheduler lost leader election under load and restarted in a loop |
+| MetalLB (L2 only, FRR off) | [01-prerequisites.sh](local-lab/01-prerequisites.sh) | LoadBalancer IPs for ingress and the tier-2 gateways; the FRR/BGP part crash-looped and isn't needed |
+| ingress-nginx with `--enable-ssl-passthrough` | 01-prerequisites.sh | Kafka external listeners are passthrough ingresses **↑ upstream (L29)** |
+| metrics-server | 01-prerequisites.sh | IAA charts create 12 HPAs **↑ upstream (L24)** |
+| nfs-server-provisioner as StorageClass `nfs` | [05-storage.sh](local-lab/05-storage.sh) | ReadWriteMany volumes |
+| SeaweedFS as S3, 3 buckets | [06-s3.yaml](local-lab/06-s3.yaml) | MinIO no longer publishes images **↑ upstream (L13)** |
+| Private domain `simpl.test`: `simpl-dns` on the Mac + CoreDNS template/hosts in the cluster | [dns/Corefile](local-lab/dns/Corefile), [09-coredns.yaml](local-lab/09-coredns.yaml), [14-tier2-dns.sh](local-lab/14-tier2-dns.sh) | No public domain needed and no router DNS-rebind issues; tier-2 names resolve to their own gateway IPs |
+| `simpl-ingress-443` (socat on 127.0.0.1:443) | 01-prerequisites.sh | The Mac can't reach the kind network directly |
+| Local CA, **name-constrained to `*.simpl.test`**, trusted in the macOS keychain | [02-local-ca.yaml](local-lab/02-local-ca.yaml) | Trusted HTTPS without Let's Encrypt; safe to trust |
+| Corporate proxy CA (if `corporate-ca.pem` exists) in node + trust bundle | 01-prerequisites.sh, [03-trust.yaml](local-lab/03-trust.yaml) | TLS inspection (SASE/Zscaler) broke chart downloads **↑ upstream (L11)** |
+
+## 3. Admission policies (native Kubernetes MutatingAdmissionPolicy, no Kyverno)
+
+| Policy | File | What it does | Why |
+|---|---|---|---|
+| `simpl-inject-local-ca` | [03-trust.yaml](local-lab/03-trust.yaml) | Mounts the CA bundle (PEM + JKS) into every container and init container; sets `JAVA_TOOL_OPTIONS` (truststore, metaspace 256m / Neo4j 512m, code cache 96m, C1 JIT, 2 CPUs, 512k stacks), `SSL_CERT_FILE`, `NODE_EXTRA_CA_CERTS`, `REQUESTS_CA_BUNDLE`, `VAULT_CACERT` | No chart has a custom-CA option **↑ upstream (L9)**; JVMs sized themselves from the node |
+| `simpl-cap-memory-requests` | [12-cap-requests.yaml](local-lab/12-cap-requests.yaml) | Memory **requests** > 256 Mi → 256 Mi; CPU **requests** > 50m → 50m, for containers and init containers | Charts reserve 2 Gi per pod despite `resourcePreset: low` **↑ upstream (L21)**; with all four agents CPU requests reached 10/10 CPUs at ~2 CPUs real use, so the Consumer stayed Pending **↑ upstream (L32)** |
+| `simpl-relax-liveness` | [13-relax-probes.yaml](local-lab/13-relax-probes.yaml) | Liveness 10 s / 20 s / 30 failures; startup 10 s / 10 s / 60 failures (also for the vault webhook) | Emulated JVMs were killed before finishing start-up **↑ upstream (L23, L25)** |
+| `simpl-memory-tuning` | [15-memory-tuning.yaml](local-lab/15-memory-tuning.yaml) | Limits where missing (Keycloak 1 Gi, EJBCA 1.5 Gi, Strimzi operator 512 Mi, others 768 Mi), Kafka 4 Gi → 1280 Mi, Neo4j heap 384m / page cache 256m, Keycloak heap 60 % | No limits on several big JVMs; EJBCA heap 15.7 GiB |
+| `simpl-single-node-affinity` | [20-single-node-affinity.yaml](local-lab/20-single-node-affinity.yaml) | Removes the OpenBao agent injector's pod anti-affinity | Its 2 replicas can't share one node; scaling to 1 by hand was undone by Argo CD **↑ upstream (L20)** |
+| `simpl-postgres-failsafe` | [23-postgres-failsafe.yaml](local-lab/23-postgres-failsafe.yaml) | Sets Patroni `failsafe_mode: true`, `ttl: 60`, `retry_timeout: 25` on the `postgresql` resource | Patroni demoted the only Postgres 25 times when the API server was slow, and every demotion crashed all back ends **↑ upstream (L33)** |
+| `simpl-keycloak-optimized` | [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml) + [keycloak-optimized/](local-lab/keycloak-optimized/) | Pre-built image (providers baked in, `kc.sh build`), `start --optimized`, explicit command (needed by the vault webhook), no `init-spi` download, DEBUG → INFO | Keycloak rebuilt itself on every start **↑ upstream (L26)** |
+
+## 4. Runtime adjustments (manual, reverted by an Argo CD sync)
+
+| Change | Command | Why |
+|---|---|---|
+| Apprise 2 → 1 replica | `kubectl -n common scale deploy apprise-notification-apprise --replicas=1` | 760 MiB per replica |
+| Pause the data-exchange workloads (EDC, contract, catalogue, schema, vocabulary, orchestration platform) | [22-pause-data-services.sh](local-lab/22-pause-data-services.sh) `pause` / `resume` / `status` | All four agents need more than 26 GiB; onboarding only needs IAA. Pausing took the node from 90 % to 60 % memory **(L34)** |
+
+## 5. Operational helper scripts
+
+| Script | Use |
+|---|---|
+| [11-fix-openbao-init-pvc.sh](local-lab/11-fix-openbao-init-pvc.sh) | Recreate OpenBao's RWX init volume on `nfs` **↑ upstream (L10)** |
+| [16-sync-pg-passwords.sh](local-lab/16-sync-pg-passwords.sh) | Compare DB passwords in OpenBao with the ones the Postgres operator enforces |
+| [17-fix-missed-vault-injection.sh](local-lab/17-fix-missed-vault-injection.sh) | Recreate pods that started without their OpenBao secrets **↑ upstream (L25)** |
+| [19-release-liquibase-locks.sh](local-lab/19-release-liquibase-locks.sh) | Release stale Liquibase locks after forced restarts **↑ upstream (L30)** |
+| [21-reset-service-db.sh](local-lab/21-reset-service-db.sh) | Back up and reset one service database whose migration was left half-applied, then let the service migrate from scratch **↑ upstream (L31)** |
+| [50-onboard.sh](local-lab/50-onboard.sh) | Onboard Provider and Consumer through the real tier-1 APIs: templates, applicant + request + PDF + submit, NOTARY approval, keypair + CSR + credential + install **(L35)** |
+| [24-fix-kubectl-job-role.yaml](local-lab/24-fix-kubectl-job-role.yaml) | Creates the ClusterRole the Consumer's secret-sync hook is bound to (chart names it wrongly); unblocks Consumer syncs **↑ upstream (L36)** |
+| [check-endpoints.sh](local-lab/check-endpoints.sh) | Check all endpoints (DNS, TLS, HTTP, ready pods, tier-2) |
+| `scan-images.sh` (see the image-scanning merge request) | Trivy scan of all running images |
+| [show-credentials.sh](local-lab/show-credentials.sh) | Collects the lab logins into a local file (mode 600) |
+
+## 6. Values that differ from the official examples
+
+| Value | Official example | Lab | Why |
+|---|---|---|---|
+| `secrets.role` | `<role_name>` (free choice) | `simpl-role` | Must be `<secretEngine>-role` **↑ upstream (L17)** |
+| `resourcePreset` | `default` | `low` | Fit on one node |
+| `kafka.ha`, `pg_cluster.ha`, `openbao.ha` | `true` | `false` | One node |
+| `monitoring.enabled` / `*_monitoring.enabled` | `true` | `false` | ELK needs ~6 GiB |
+| `pg_admin.enabled` | `true` | `false` | Not needed |
+| `eidas.enabled` | `true` | `false` | External eIDAS demo node not needed **↑ upstream (L8)** |
+| `development.enableAutomaticInitialization` | not in the example | `true` | Replaces 6 manual HTTP calls |
+| `dataprovider_infrastructure.enabled` | `false` | `false` | OVH/Crossplane stack |

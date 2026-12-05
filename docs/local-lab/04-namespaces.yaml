@@ -1,0 +1,31 @@
+# Simpl namespaces, created up front so trust-manager and Kyverno act on them
+# before the first Simpl pod starts. Names must not contain "-" (Simpl agentList rule).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: common
+  labels: { simpl-trust: enabled }
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: common-vswh
+  labels: { simpl-trust: enabled }
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: authority
+  labels: { simpl-trust: enabled }
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: provider
+  labels: { simpl-trust: enabled }
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: consumer
+  labels: { simpl-trust: enabled }

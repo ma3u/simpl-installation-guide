@@ -1,0 +1,48 @@
+# LAB (single node under load): keep the Postgres primary up when the Kubernetes API is slow.
+# Patroni uses the Kubernetes API as its DCS. With the defaults (ttl 30 s, retry_timeout 10 s)
+# a slow API server makes Patroni "demote self because DCS is not accessible": Postgres
+# restarts, every open connection gets "terminating connection due to administrator
+# command", and the Simpl services crash in Liquibase or Hibernate. In the lab it happened
+# 25 times (timeline 25) and took the Authority, Provider and Consumer back ends down with it.
+#
+# failsafe_mode keeps a primary that can still reach all members (here: only itself)
+# running while the DCS is unreachable; the longer ttl/retry_timeout ride out API pauses
+# (loop_wait + 2 x retry_timeout <= ttl). The Common chart has no value for this, so it is
+# set at admission on the postgresql resource, which an Argo CD sync can't undo.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-postgres-failsafe
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [acid.zalan.do]
+        apiVersions: ["*"]
+        operations: [CREATE, UPDATE]
+        resources: [postgresqls]
+  failurePolicy: Ignore
+  reinvocationPolicy: Never
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          !has(object.spec.patroni) ?
+            [JSONPatch{op: "add", path: "/spec/patroni",
+                       value: {"failsafe_mode": dyn(true), "ttl": dyn(60), "loop_wait": dyn(10), "retry_timeout": dyn(25)}}] :
+            [JSONPatch{op: "add", path: "/spec/patroni/failsafe_mode", value: true},
+             JSONPatch{op: "add", path: "/spec/patroni/ttl", value: 60},
+             JSONPatch{op: "add", path: "/spec/patroni/loop_wait", value: 10},
+             JSONPatch{op: "add", path: "/spec/patroni/retry_timeout", value: 25}]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-postgres-failsafe
+spec:
+  policyName: simpl-postgres-failsafe
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [common]

@@ -192,6 +192,15 @@ Setting key *resourcePreset* in values of every agent:
   - define the `host` rules of all nginx-ingress ingresses resources.
     The domain must be publicly resolvable so that external clients can reach the deployed services.
 
+### Cluster constraints that are easy to miss
+
+- **Default StorageClass must support ReadWriteMany**, or the RWX claim `init-bao-<namespace>-pvc` created by `openbao-init` has to be recreated on an RWX class (it sets no `storageClassName`). Otherwise OpenBao never initialises.
+- **ingress-nginx must run with `--enable-ssl-passthrough`** (Helm: `controller.extraArgs.enable-ssl-passthrough=true`). The Kafka external listeners are published as passthrough ingresses.
+- **Container images are amd64 only.** ARM nodes (Graviton, Ampere, Apple Silicon) run them only through emulation.
+- **Agent namespaces must not contain `-`**, and all of them must be listed in Common Components' `agentList` before Common is deployed.
+- **`secrets.role` must be `<secrets.secretEngine>-role`.** `openbao-config` creates exactly that Kubernetes auth role; any other name ends in `invalid role name` and no component can read its secrets.
+- **Behind a TLS-inspecting proxy** (SASE, Zscaler, …) the proxy's root CA must be trusted by the nodes (image pulls) and by Argo CD's repo-server (chart downloads).
+
 ## Tools requirements
 
 ### Recommended installation order
@@ -226,14 +235,16 @@ Additional configuration details for some components are described later in this
 
 | Tool | Version | Type | Description | Official page |
 | --- | :---: | :---: | --- | --- |
+| kubectl | 1.33.x or newer | Mandatory | Command-line client for all checks and post-deployment steps in this guide | [Official kubectl documentation](https://kubernetes.io/docs/tasks/tools/) |
 | Git | 2.50.x or higher | Optional | Version control system for tracking and managing changes to agents | [Official Git documentation](https://git-scm.com) |
-| Helm | 3.14.x or higher | Optional | Package Manager for Kubernetes | [Official Helm documentation](https://helm.sh) |
+| Helm | 3.14.x or higher (Helm 4 works) | Mandatory | Package Manager for Kubernetes, used to install the prerequisites below | [Official Helm documentation](https://helm.sh) |
 | Kubernetes Cluster | 1.33.x or newer | Mandatory | Kubernetes cluster provided via OVH. Other versions may work; tested with 1.33.x. | [Official kubernetes documentation](https://kubernetes.io/docs/concepts/overview) |
 | Load Balancer | Provider dependent | Mandatory | K8S Component that distributes incoming requests. | [Official kubernetes documentation](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer) |
 | Argo CD | 3.6.x or newer | Mandatory | GitOps continuous delivery (App-of-Apps pattern). Image: `quay.io/argoproj/argocd:v3.6.1` | [Official ArgoCD documentation](https://argo-cd.readthedocs.io/en/stable) |
 | nginx-ingress | 1.15.x or newer | Mandatory | ingress-nginx is used to control how external traffic gets into cluster and reaches applications and it integrates with OVH load balancers. Recommend setting up custom error page. Image: `registry.k8s.io/ingress-nginx/controller:v1.15.1` | [Official nginx documentation](https://kubernetes.github.io/ingress-nginx/deploy/#quick-start) |
 | cert-manager | 1.21.x or newer | Mandatory | Tool that automates HTTPS certificates inside Kubernetes cluster. It keeps certificates renewed and it integrates directly with ingress-nginx. Image: `quay.io/jetstack/cert-manager-controller:v1.21.1` | [Official cert-manager documentation](https://cert-manager.io/docs) |
 | nfs-provisioner | 4.0.x or newer | Mandatory | Backend for *Read/Write many* volumes. Other version *might* work but tests were performed using 4.0.x version. Image used: `registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8` | [Official nfs-provisioner documentation](https://github.com/kubernetes-sigs/nfs-ganesha-server-and-external-provisioner/tree/HEAD/charts/nfs-server-provisioner#nfs-server-provisioner) |
+| metrics-server | 0.7.x or newer | Mandatory | The IAA charts create HorizontalPodAutoscalers; without metrics-server they can't read metrics and Argo CD reports the agents as *Degraded*. On kind/self-signed kubelets add `--kubelet-insecure-tls`. | [Official metrics-server documentation](https://github.com/kubernetes-sigs/metrics-server) |
 | external-dns | 0.22.0 or newer | Optional | Used for automated DNS entry/subdomain creation and deletion via OVH API. This domain will be used to address all services and ingresses of the agent. Example pattern: `*.{namespaceTag}.{domainSuffix}`. Image: `registry.k8s.io/external-dns/external-dns:0.22.0` | [Official external-dns documentation](https://kubernetes-sigs.github.io/external-dns/latest) |
 
 ## Tools administration
@@ -261,10 +272,8 @@ While we recommend strongly to use external-dns to manage your DNS entries using
 **Current version is 0.22.0.**
 
 1. Generate "consumer key", "application key" and "application secret" as described in [OVH Documentation](https://help.ovhcloud.com/csm/en-gb-api-getting-started-ovhcloud-api?id=kb_article_view&sysparm_article=KB0042784#advanced-usage-pair-ovhcloud-apis-with-an-application_2)
-   A new "OVH Application" has beel created with the name **"external-dns-new"**
-   The keys for this application are stored in the DevOps Vault but can be also retrieved by an API call as described on the previous link
 
-2. Create "external-dns" namespace in the K8s cluster
+2. Create the "external-dns" namespace in the K8s cluster: `kubectl create namespace external-dns`
 
 3. Create a secret in that namespace populated with the three OVH keys
 
@@ -289,7 +298,7 @@ Two types of synchronization are supported:
 1. **sync**: full sync
 2. **upsert-only**: create and update records as needed, never remove records without replacement **(default)**
 
-The tools are configured with the default (upsert-only) but can be easily modified via an Helm upgrade specifying (–set policy=sync) or directly editing the deployment.
+The tools are configured with the default (upsert-only) but can be easily modified via an Helm upgrade specifying (`--set policy=sync`) or directly editing the deployment.
 
 ### NFS Server for provisioning RWX PVs
 
@@ -358,10 +367,12 @@ And then mount this PVC as a volume in the workload manifest. More in [Configure
 ```yaml
 spec:
   containers:
-    volumeMounts:
-    - mountPath: /path
-      name: <volume_name>
-    volumes:
+    - name: <container_name>
+      image: <image>
+      volumeMounts:
+        - mountPath: /path
+          name: <volume_name>
+  volumes:
     - name: <volume_name>
       persistentVolumeClaim:
         claimName: <name_of_rwx_claim>
@@ -406,13 +417,13 @@ Benefits:
 
 #### Cert-Manager
 
-Cert-Manager is an open-source project that automates the management of TLS certificates for Kubernetes applications using Let's Encrypt as its Certificate Authority. It works seamlessly with Ingress resources, ensuring your applications are always protected by valid and up-to-date certificates.
+Cert-Manager is an open-source project that automates the management of TLS certificates for Kubernetes applications, here with Let's Encrypt as the Certificate Authority. It works seamlessly with Ingress resources, ensuring your applications are always protected by valid and up-to-date certificates.
 
 Benefits:
 
 1. Automated certificate issuance, renewal, and revocation.
 2. Integrates with Kubernetes Ingress resources for easy deployment.
-3. Supports various certificate validation modes (e.g., DNS-01, TLS-SNI-01).
+3. Supports the ACME validation modes HTTP-01 and DNS-01.
 4. Provides a custom ResourceDefinition (CRD) for CertificateRequest objects.
 5. Extensible via its CustomResourceDefinition and webhook interface.
 
@@ -421,8 +432,8 @@ Benefits:
 To take advantage of these tools together, follow these high-level steps:
 
 1. Install and configure Cert-Manager in your k8s cluster (either through Helm or manually).
-2. Create a CertificateRequest object in the k8s cluster to request a certificate for your Ingress resource.
-3. Configure your Ingress resources to use annotations provided by Cert-Manager to reference the appropriate CertificateRequest.
+2. Create a ClusterIssuer (see below).
+3. Annotate each Ingress with `cert-manager.io/cluster-issuer: <issuer name>`; cert-manager then creates the Certificate and its secret automatically.
 4. Ensure that your ingress controller (e.g., NGINX) is configured to handle TLS traffic and trust Let's Encrypt issued certificates.
 5. Observe as Cert-Manager automatically handles the issuance, renewal, and revocation of your TLS certificates based on the configured policies.
 
@@ -430,7 +441,7 @@ To take advantage of these tools together, follow these high-level steps:
 
 Deployment of mentioned tools as [NGINX](https://artifacthub.io/packages/helm/ingress-nginx/ingress-nginx) and [cert-manager](https://artifacthub.io/packages/helm/cert-manager/cert-manager) can be configured via helm chart.
 
-After deplyoment of ingress-nginx server check if external ip via load balancer is provided:
+After deployment of ingress-nginx server check if external ip via load balancer is provided:
 
 ```shell
 kubectl get svc ingress-nginx-controller -n ingress-nginx -o jsonpath='{.status.loadBalancer.ingress[0].ip}'
@@ -451,7 +462,7 @@ spec:
   acme:
     email: example@example.eu # Add your custom email address
     privateKeySecretRef:
-      name: acme-production-issuer-http01-account-key
+      name: letsencrypt-prod-http01-account-key   # ACME account key, one per issuer
     server: https://acme-v02.api.letsencrypt.org/directory
     solvers:
     - http01:
@@ -466,7 +477,7 @@ spec:
   acme:
     email: example@example.eu # Add your custom email address
     privateKeySecretRef:
-      name: acme-production-issuer-http01-account-key
+      name: letsencrypt-staging-http01-account-key  # must differ from the production issuer
     server: https://acme-staging-v02.api.letsencrypt.org/directory
     solvers:
     - http01:
@@ -474,7 +485,7 @@ spec:
           class: nginx
 ```
 
-The majority of Let’s Encrypt certificates are issued using HTTP validation, which allows for the easy installation of certificates on a single server. However, HTTP validation is not always suitable for issuing certificates for use on load-balanced websites, nor can it be used to issue wildcard certificates. In that casde dns solver has to be deployed.
+The majority of Let’s Encrypt certificates are issued using HTTP validation, which allows for the easy installation of certificates on a single server. However, HTTP validation is not always suitable for issuing certificates for use on load-balanced websites, nor can it be used to issue wildcard certificates. In that case a DNS solver has to be deployed.
 
 For dns solver we have to deploy additional cert-manager validation hook provided by OVH. In order to deploy it please see [this](https://artifacthub.io/packages/helm/cert-manager/cert-manager) documentation.
 
@@ -489,7 +500,7 @@ spec:
   acme:
     email: example@example.eu # Add your custom email address
     privateKeySecretRef:
-      name: example-prod-dns # Your secret with OVH keys
+      name: letsencrypt-prod-dns01-account-key  # ACME account key (NOT the OVH credentials)
     server: https://acme-v02.api.letsencrypt.org/directory
     solvers:
     - dns01:
@@ -517,7 +528,7 @@ spec:
   acme:
     email: example@example.eu # Add your custom email address
     privateKeySecretRef:
-      name: example-prod-dns # Your secret with OVH keys
+      name: letsencrypt-staging-dns01-account-key  # ACME account key (NOT the OVH credentials)
     server: https://acme-staging-v02.api.letsencrypt.org/directory 
     solvers:
     - dns01:
@@ -545,7 +556,7 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["secrets"]
-    resourceNames: ["example-ovh-credentials"] # Name of the secret
+    resourceNames: ["ovh-credentials"] # must match the secret referenced in the issuers above
     verbs: ["get", "watch"]
 ---
 apiVersion: rbac.authorization.k8s.io/v1

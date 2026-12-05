@@ -2,7 +2,7 @@
 
 The Mandatory Components Installation page provide the list of components required for a successful Simpl-Open deployment. For each component is provided an overview that describe it and the installation documentation to perform the deployment.
 
-Before starting the installation of the components, follow the instructions provided in the [Simpl-Open Prerequisites](https://code.europa.eu/simpl/simpl-open/administration/installation-guide/-/blob/master/docs/prerequisites.md) page and perform the [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/common-components-chart/-/blob/v4.1.0/README.md?ref_type=tags) that are required for the installation of the mandatory components.
+Before starting the installation of the components, follow the instructions provided in the [Simpl-Open Prerequisites](./Prerequisites.md) page and perform the [Install/Deploy Common Components](https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/common-components-chart/-/blob/v4.1.0/README.md?ref_type=tags) that are required for the installation of the mandatory components.
 
 
 | Component                                                                                       | Component overview                                                                                                                                                                                                   | Installation documentation                                                                                                                                                                                                                      |
