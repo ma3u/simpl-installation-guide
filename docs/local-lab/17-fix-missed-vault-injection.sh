@@ -4,7 +4,7 @@
 # start with literal "vault:..." strings as passwords).
 # Usage: ./17-fix-missed-vault-injection.sh [--apply]
 set -uo pipefail
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 for ns in common authority provider consumer; do
   k -n $ns get pods -o json | jq -c '.items[] | select(.status.phase!="Succeeded")' | while read -r pod; do
     name=$(echo "$pod" | jq -r .metadata.name)

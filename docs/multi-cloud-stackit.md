@@ -1,6 +1,8 @@
 # Multi-cloud: Simpl-Open on STACKIT (German sovereign cloud)
 
-> **Status: plan, not yet executed.** The same agent manifests already run unchanged on a local kind cluster ([single-path guide](single-path-guide.md)) and on OVH (official guide). This plan maps every prerequisite to a STACKIT managed service, to show that Simpl-Open is portable to a second, sovereign European cloud.
+> **Status: executed on 5 Dec 2026, see [stackit/README.md](stackit/README.md)** (53 minutes from an empty project to onboarded participants, all tests green). The plan below was written before.
+>
+> **Original plan.** The same agent manifests already run unchanged on a local kind cluster ([single-path guide](single-path-guide.md)) and on OVH (official guide). This plan maps every prerequisite to a STACKIT managed service, to show that Simpl-Open is portable to a second, sovereign European cloud.
 
 | | |
 |---|---|

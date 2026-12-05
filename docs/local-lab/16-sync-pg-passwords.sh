@@ -6,7 +6,7 @@
 # so every service fails with "password authentication failed" on its next restart.
 # Usage: ./16-sync-pg-passwords.sh [--apply]     (without --apply: report only)
 set -uo pipefail
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 ROOT=$(k -n common get secret secrets-root-token -o jsonpath='{.data.token}' | base64 -d)
 b() { k -n common exec -i openbao-common-0 -- env BAO_ADDR=http://127.0.0.1:8200 BAO_TOKEN="$ROOT" bao "$@"; }
 for agent in authority provider consumer; do

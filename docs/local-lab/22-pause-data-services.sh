@@ -14,7 +14,7 @@
 # sync of those apps also brings them back.
 set -euo pipefail
 ACTION=${1:-status}
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 ANN=simpl-lab/paused-replicas
 
 # Argo CD app names (instance label) whose workloads are paused.
