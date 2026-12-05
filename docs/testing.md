@@ -27,7 +27,7 @@ The lab is one dataspace with **three participants**, each with its own agent (K
 | Data Provider | Publishes data offerings, EDC connector (data source), consent management | `provider` | `participant.be.provider.simpl.test` |
 | Consumer | Searches the catalogue, negotiates contracts, EDC connector (data sink) | `consumer` | `participant.be.consumer.simpl.test` |
 
-`common` (OpenBao, Kafka, Redpanda, Apprise) is shared infrastructure, not a participant. Bruno only calls the **public gateways**; the arrows between participants below are their own tier-2 mTLS calls, which need the Authority's CA (EJBCA) running. The overview below sums up each folder; **every request** (165, one arrow each, with the status it expects) is in [SEQUENCE.md](tests/SEQUENCE.md), generated from the collection by `python3 tests/sequence.py`.
+`common` (OpenBao, Kafka, Redpanda, Apprise) is shared infrastructure, not a participant. Bruno only calls the **public gateways**; the arrows between participants below are their own tier-2 mTLS calls, which need the Authority's CA (EJBCA) running. The overview below sums up each folder; **every request** (165, one arrow each, with the status it expects) is in [SEQUENCE.md](tests/SEQUENCE.md), together with the onboarding and seeding before the run, generated from the collection by `python3 tests/sequence.py`.
 
 ```mermaid
 sequenceDiagram
