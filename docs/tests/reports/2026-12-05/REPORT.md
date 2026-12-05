@@ -1,13 +1,13 @@
 # Test report 2026-12-05
 
-All tests of the Bruno collection **SIMPL** (135 requests incl. poll rounds, 271 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
+All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
 
 ## Summary
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
 | Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T19:13:25Z | 89 s | 100/133 ⏸ | 209/271 ⏸ | **64/64** ✅ | 22/50 ⏸ | 123/157 ⏸ | 32/32 ✅ / 23/32 ⏸ | [HTML](local.html) · [JUnit](local.xml) · [log](local.log) |
-| STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:13:44Z | 67 s | 135/135 ✅ | 271/271 ✅ | **64/64** ✅ | 50/50 ✅ | 157/157 ✅ | 32/32 ✅ / 32/32 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
+| STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:18:49Z | 67 s | 138/138 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 31/31 ✅ / 31/31 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
 
 <img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400">
 
@@ -25,12 +25,12 @@ All tests of the Bruno collection **SIMPL** (135 requests incl. poll rounds, 271
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ |
-| 06-Data-exchange | 9/23 ⏸ | 22/50 ⏸ | 25/25 ✅ | 50/50 ✅ |
+| 06-Data-exchange | 9/23 ⏸ | 22/50 ⏸ | 24/24 ✅ | 50/50 ✅ |
 | 07-Users-and-roles | 16/16 ✅ | 29/29 ✅ | 16/16 ✅ | 29/29 ✅ |
 | 08-Identity-attributes | 22/22 ✅ | 43/43 ✅ | 22/22 ✅ | 43/43 ✅ |
 | 09-Credentials | 15/15 ✅ | 33/33 ✅ | 15/15 ✅ | 33/33 ✅ |
 | 10-Catalogue-and-contract-negative | 3/19 ⏸ | 8/35 ⏸ | 19/19 ✅ | 35/35 ✅ |
-| 11-Consent-and-quality | 5/8 ⏸ | 10/17 ⏸ | 8/8 ✅ | 17/17 ✅ |
+| 11-Consent-and-quality | 5/8 ⏸ | 10/17 ⏸ | 12/12 ✅ | 25/25 ✅ |
 
 ## Official Simpl IAA suite (STACKIT)
 
@@ -139,7 +139,6 @@ Every host of every Ingress, called from this Mac: DNS answer, certificate verif
 | authority | https://authority.fe.authority.simplhack.runs.onstackit.cloud/participant-utility | 188.34.68.120 | 200 ✅ | cert-ok ✅ |
 | authority | https://authority.fe.authority.simplhack.runs.onstackit.cloud/sap | 188.34.68.120 | 200 ✅ | cert-ok ✅ |
 | authority | https://authority.fe.authority.simplhack.runs.onstackit.cloud/users-roles | 188.34.68.120 | 200 ✅ | cert-ok ✅ |
-| authority | https://quality-scoring-service.authority.simplhack.runs.onstackit.cloud/v1 | 188.34.68.120 | 404 ✅ | cert-ok ✅ |
 | authority | https://schema-manager-fe.authority.simplhack.runs.onstackit.cloud/ | 188.34.68.120 | 200 ✅ | cert-ok ✅ |
 | authority | https://vocabulary-manager.authority.simplhack.runs.onstackit.cloud/v1 | 188.34.68.120 | 500 ✅ | cert-ok ✅ |
 | common | kafka-bootstrap.common.simplhack.runs.onstackit.cloud | 188.34.68.120 | passthrough ✅ | tls-ok ✅ |
@@ -246,9 +245,9 @@ authority  statefulset/xsfc-neo4j                                 0  1
 ```text
 # nodes
 NAME                                                STATUS   ROLES    AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                      KERNEL-VERSION     CONTAINER-RUNTIME
-shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-58whz   Ready    worker   4h17m   v1.35.9   10.250.2.76    <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
-shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-dp898   Ready    worker   4h17m   v1.35.9   10.250.0.166   <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
-shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-n25n5   Ready    worker   4h17m   v1.35.9   10.250.1.160   <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-58whz   Ready    worker   4h22m   v1.35.9   10.250.2.76    <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-dp898   Ready    worker   4h22m   v1.35.9   10.250.0.166   <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-n25n5   Ready    worker   4h22m   v1.35.9   10.250.1.160   <none>        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5

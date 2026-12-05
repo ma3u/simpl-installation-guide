@@ -43,7 +43,7 @@ variables:
   - name: consent_user
     value: "d.c"
   - name: quality_scoring
-    value: "https://quality-scoring-service.authority.{{domain}}/v1"
+    value: "{{ga}}/qss"
   - name: s3_endpoint
     value: "https://object.storage.eu01.onstackit.cloud"
   - name: provider_bucket

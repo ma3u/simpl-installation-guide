@@ -13,8 +13,10 @@ docs:
     Two services the other folders don't touch:
     - **Consent management** of the Data Provider (`/consentManagementApi/tier1/v1`, the API behind
       `participant.fe…/consent-management`): consent assertions of data subjects. `d.c` has CONSENT_M.
-    - **Quality scoring** of the Authority (`quality-scoring-service.authority…/v1`): scores a self-description
-      against the schema's metadata quality profile; the catalogue shows these scores (`overallScore`).
+    - **Quality scoring** of the Authority, through its tier-1 gateway (`{{ga}}/qss/…`, token of realm `authority`):
+      scores a self-description against the schema's metadata quality profile; the catalogue shows these scores
+      (`overallScore`). Its own public Ingress was removed on STACKIT (`stackit/05-lockdown-quality-scoring.sh`,
+      finding S10): it answered without any token.
 
     Reference: official feature files `metadataQuality/metadataQualityQualityScoringService.feature`; the sample
     self-description `tools/quality/selfDescriptionDataOffering.json` is the one that suite uses.

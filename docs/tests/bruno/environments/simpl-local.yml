@@ -43,7 +43,7 @@ variables:
   - name: consent_user
     value: "d.c"
   - name: quality_scoring
-    value: "https://quality-scoring-service.authority.{{domain}}/v1"
+    value: "{{ga}}/qss"
   - name: s3_endpoint
     value: "http://s3.s3.svc.cluster.local:8333"
   - name: provider_bucket
