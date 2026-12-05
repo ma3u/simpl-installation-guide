@@ -1,6 +1,6 @@
 # Simpl-Open 4.1: One path from zero to a working data space
 
-This guide installs **Common Components, Governance Authority, Data Provider and Consumer**, and onboards both participants, on **one local Kubernetes cluster** (kind). Every step says what to run and how to check that it worked. It was written while actually doing the install on 30 Nov 2026. The configuration files are in [`docs/local-lab/`](local-lab/).
+This guide installs **Common Components, Governance Authority, Data Provider and Consumer**, and onboards both participants, on **one local Kubernetes cluster** (kind). Every step says what to run and how to check that it worked. It was written while actually doing the install on 30 Nov 2026. The configuration files are in [`../local-lab/`](local-lab/).
 
 > Want a cloud cluster instead of a laptop? Steps 4 onwards are the same. Only steps 2–3 change; see [STACKIT-PLAN.md](multi-cloud-stackit.md) for STACKIT, or the official prerequisites for OVH.
 
@@ -75,12 +75,12 @@ Check them:
 kind version && kubectl version --client && helm version --short && docker info --format '{{.NCPU}} CPU, {{.MemTotal}} bytes'
 ```
 
-🔧 **Behind a TLS-inspecting company proxy** (Zscaler, SASE, …): export the proxy's root CA as `docs/local-lab/corporate-ca.pem`. Get it from your IT department or your keychain. Without it, Argo CD can't download some charts (`x509: certificate signed by unknown authority`).
+🔧 **Behind a TLS-inspecting company proxy** (Zscaler, SASE, …): export the proxy's root CA as `local-lab/corporate-ca.pem`. Get it from your IT department or your keychain. Without it, Argo CD can't download some charts (`x509: certificate signed by unknown authority`).
 
 ## 3. Create the cluster
 
 ```bash
-cd docs/local-lab
+cd local-lab
 kind create cluster --config kind-simpl.yaml
 ```
 
@@ -132,7 +132,7 @@ sudo mkdir -p /etc/resolver && printf 'nameserver 127.0.0.1\nport 15353\n' | sud
 ```
 
 ```bash
-security add-trusted-cert -r trustRoot -p ssl -k ~/Library/Keychains/login.keychain-db docs/local-lab/simpl-root-ca.crt
+security add-trusted-cert -r trustRoot -p ssl -k ~/Library/Keychains/login.keychain-db local-lab/simpl-root-ca.crt
 ```
 
 Quit and reopen the browser (Firefox: set `security.enterprise_roots.enabled` to `true`). Then open **https://argocd.simpl.test** and log in as `admin` with:
@@ -213,6 +213,7 @@ A fresh Authority has **no onboarding templates**, so no participant can apply u
 | `request <p>` | applicant (APPLICANT, realm `onboarding`) | registers, creates the request, uploads the PDF, submits |
 | `approve <p>` | `m.t` (NOTARY) | approves; the participant is created |
 | `credential <p>` | `a.w` (ONBOARDER_M) + applicant | keypair + CSR at the participant, CSR to the Authority, credential issued and installed |
+| `demousers` (optional) | Keycloak admin | gives all 40 demo users of the three agents (`t.w`, `provider.user`, `m.b`, `ga.manager`, …) the demo password, so the data-exchange tests can log in |
 
 ```bash
 ./50-onboard.sh all
@@ -226,7 +227,7 @@ A fresh Authority has **no onboarding templates**, so no participant can apply u
 ./check-endpoints.sh
 ```
 
-It checks DNS, trusted TLS, HTTP and ready pods for every endpoint, and the tier-2 gateways from inside the cluster. Then the end-to-end trust test: as `a.w` on `https://participant.fe.provider.simpl.test/participant-utility`, the **Echo** page must say *CONNECTED*. The API calls (echo, ping Provider ↔ Consumer) and the official data-exchange test flows are in [tests/README.md](testing.md).
+It checks DNS, trusted TLS, HTTP and ready pods for every endpoint, and the tier-2 gateways from inside the cluster. Then the end-to-end trust test: as `a.w` on `https://participant.fe.provider.simpl.test/participant-utility`, the **Echo** page must say *CONNECTED*. The API calls (echo, ping Provider ↔ Consumer) and the official data-exchange test flows are in [tests/README.md](testing.md). `tests/run-all.sh` runs the whole Bruno collection plus the endpoint check and writes a report; the latest is [tests/reports/2026-12-05/REPORT.md](tests/reports/2026-12-05/REPORT.md).
 
 ## 12. When something breaks
 

@@ -1,0 +1,36 @@
+info:
+  name: 04-The Provider role SD_PUBLISHER
+  type: http
+  seq: 4
+  tags:
+    - dataexchange
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles?code=SD_PUBLISHER"
+  auth:
+    type: bearer
+    token: "{{provider_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        const r = items(res.getBody()).filter(function (x) { return x.code === "SD_PUBLISHER" || x.name === "SD_PUBLISHER"; })[0];
+        if (r) { bru.setVar("sd_publisher_role_id", r.id); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("role SD_PUBLISHER found", function () { expect(bru.getVar("sd_publisher_role_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `t.w` → users-and-roles of the Data Provider.

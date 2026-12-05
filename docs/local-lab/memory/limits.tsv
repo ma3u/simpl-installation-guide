@@ -1,0 +1,77 @@
+common	apprise-notification-apprise-bdc8fc9d6-hnfsf	apprise	1Gi	512Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	apprise-notification-apprise-bdc8fc9d6-ldbrf	apprise	1Gi	512Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	apprise-notification-apprise-loader-v2-p7llk	apprise-loader	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	kafka-broker-0	kafka	4Gi	256Mi	STRIMZI_DYNAMIC_HEAP_PERCENTAGE=50 STRIMZI_DYNAMIC_HEAP_MAX=5368709120 JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	kafka-broker-0	vault-agent	128Mi	64Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	kafka-controller-1	kafka	4Gi	256Mi	STRIMZI_DYNAMIC_HEAP_PERCENTAGE=50 STRIMZI_DYNAMIC_HEAP_MAX=5368709120 JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	kafka-controller-1	vault-agent	128Mi	64Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	kafka-entity-operator-5b75cd94b7-sd52j	topic-operator	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	kafka-entity-operator-5b75cd94b7-sd52j	user-operator	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	mailpit-common-7b995fcb5c-2n8qd	mailpit	192Mi	128Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	openbao-common-0	openbao	NONE	-	
+common	openbao-common-agent-injector-569fd75658-hlc2j	sidecar-injector	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	openbao-common-agent-injector-f7d5d5bb7-hzxhj	sidecar-injector	NONE	-	
+common	pg-cluster-0	postgres	1Gi	100Mi	
+common	pg-operator-common-7588487dfd-fzm46	postgres-operator	500Mi	250Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	redpanda-6d74c9fd85-mtm6w	console	NONE	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	strimzi-cluster-operator-5f45f89c9c-jxl8t	strimzi-cluster-operator	384Mi	384Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	watch-openbao-replicas-29934492-79h9v	watcher	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+common	watch-openbao-replicas-29934496-xrfvn	watcher	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	adapter-deployment-55c4ccdfc8-sjfg2	poc-backend	2Gi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	authentication-provider-be-7f9fcc8c4b-z7wbx	authentication-provider-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	ejbca-community-helm-59f89dc994-7crrl	ejbca-community-helm	NONE	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	fe-authentication-provider-authentication-provider-8687db64nntz	fe-authentication-provider-authentication-provider	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	fe-identity-provider-identity-provider-5c7ff4c67-pr6tq	fe-identity-provider-identity-provider	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	fe-onboarding-onboarding-669cf97bbf-p5kmh	fe-onboarding-onboarding	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	fe-security-attribute-provider-security-attribute-providertktm9	fe-security-attribute-provider-security-attribute-provider	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	greetings-static-page-667998ffd7-bgdsp	python	100Mi	100Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	identity-provider-be-69f994db65-q7vtg	identity-provider-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	keycloak-0	keycloak	NONE	0	JAVA_OPTS_APPEND=-XX:-UseBASE64Intrinsics JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	onboarding-be-799cf644bc-8v86d	onboarding-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	quality-scoring-service-deployment-556d8787f-2jtg9	quality-scoring-service	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	redis-master-0	redis	NONE	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	schema-manager-ui-979c94b6c-hzfp4	schema-manager-ui	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	security-attributes-provider-be-846f74fb9c-f4wjf	security-attributes-provider-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	simpl-schema-manager-deployment-676df7d8cf-j67v2	simpl-schema-manager	2Gi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	simpl-schema-manager-statefulset-0	fuseki	2Gi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	simpl-vocabulary-manager-deployment-7ff5f774f8-2shnd	simpl-vocabulary-manager	2Gi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	simpl-vocabulary-manager-statefulset-0	fuseki	2Gi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	tier1-gateway-74b69b7d87-tkjcb	tier1-gateway	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	tier2-gateway-6d678644fd-mms2b	tier2-gateway	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	tier2-proxy-0	tier2-proxy	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	users-roles-be-5758fbd577-6vblm	users-roles-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	users-roles-fe-users-roles-64b975d6dc-z8fnh	users-roles-fe-users-roles	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	vocabulary-manager-ui-5c99ddbbbd-sfl9q	simpl-vocabulary-ui	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	xsfc-neo4j-0	neo4j	2Gi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+authority	xsfc-service-5ff5fdb6f5-vtwwp	fc-service	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	authentication-provider-be-58c8f947f-6dcxj	authentication-provider-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	catalogue-ui-58ccbc7cdf-ww959	catalogue-ui	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	consent-management-be-8479bcc8d8-hn892	consent-management-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	consent-management-fe-consent-management-788c86fd77-bvhqd	consent-management-fe-consent-management	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	contract-dataprovider-78dddf7d8b-mtbq9	contract-dataprovider	700Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	contract-dataprovider-78dddf7d8b-mtbq9	vault-agent	128Mi	64Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	edc-connector-adapter-59d7d6b86b-s8ght	edc-connector-adapter	2Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	fe-authentication-provider-authentication-provider-7646dd9fstb9	fe-authentication-provider-authentication-provider	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	greetings-static-page-667998ffd7-lnj5w	python	100Mi	100Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	keycloak-0	keycloak	NONE	0	JAVA_OPTS_APPEND=-XX:-UseBASE64Intrinsics JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	keycloak-config-cli-hxhfc	keycloak-config-cli	NONE	-	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	redis-master-0	redis	NONE	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	schema-sync-adapter-bb7b7ccc4-z6p7m	schema-sync-adapter	2Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	sd-creation-wizard-api-6cc86bf677-ccnth	sd-creation-wizard-api	2Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	sd-ui-5459f4db6d-mzxwd	sd-ui	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	sd-validation-565b89b57f-lfblj	sd-creation-wizard-api-validation	2Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-edc-deployment-546f8ff8c9-kxq4b	simpl-edc-container	500Mi	256Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-files-65d47b66d6-8b2cg	nginx	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-signing-service-5bbf8d85c8-d5kcn	simpl-signing-service	700Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-signing-service-5bbf8d85c8-d5kcn	vault-agent	128Mi	64Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-stubs-db6568579-bbnlg	simpl-stubs	700Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-vc-issuer-service-7f6579d868-kw7mw	simpl-vc-issuer-service	700Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-vc-issuer-service-7f6579d868-kw7mw	vault-agent	128Mi	64Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-wallet-service-8694b9f4cc-hkn6v	simpl-wallet-service	700Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	simpl-wallet-service-8694b9f4cc-hkn6v	vault-agent	128Mi	64Mi	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	tier1-gateway-686fb9595d-x5m52	tier1-gateway	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	tier2-gateway-57bb67c966-lwljs	tier2-gateway	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	tier2-proxy-0	tier2-proxy	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	users-roles-be-b48dcd7b6-rjdr2	users-roles-be	1Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	users-roles-fe-users-roles-6b7754cb95-xkb5l	users-roles-fe-users-roles	512Mi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus
+provider	xfsc-advsearch-be-855866977b-5mfqg	xfsc-advsearch-be	2Gi	0	JAVA_TOOL_OPTIONS=-Djavax.net.ssl.trustStore=/etc/simpl-trus

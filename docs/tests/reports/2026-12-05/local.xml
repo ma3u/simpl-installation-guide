@@ -1,0 +1,273 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="01-Governance Authority Keycloak realm authority answers" file="00-Preflight/01-Governance Authority Keycloak realm authority answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.271">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/.well-known/openid-configuration" time="0.135"/>
+    <testcase name="issuer is this agent's realm authority" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/.well-known/openid-configuration" time="0.135"/>
+  </testsuite>
+  <testsuite name="02-Governance Authority Keycloak realm onboarding answers" file="00-Preflight/02-Governance Authority Keycloak realm onboarding answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.046">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/onboarding/.well-known/openid-configuration" time="0.023"/>
+    <testcase name="issuer is this agent's realm onboarding" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/onboarding/.well-known/openid-configuration" time="0.023"/>
+  </testsuite>
+  <testsuite name="03-Data Provider Keycloak answers" file="00-Preflight/03-Data Provider Keycloak answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.166">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/.well-known/openid-configuration" time="0.083"/>
+    <testcase name="issuer is this agent's realm participant" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/.well-known/openid-configuration" time="0.083"/>
+  </testsuite>
+  <testsuite name="04-Consumer Keycloak answers" file="00-Preflight/04-Consumer Keycloak answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.200">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/.well-known/openid-configuration" time="0.100"/>
+    <testcase name="issuer is this agent's realm participant" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/.well-known/openid-configuration" time="0.100"/>
+  </testsuite>
+  <testsuite name="05-The gateway refuses a call without a token" file="00-Preflight/05-The gateway refuses a call without a token.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.089">
+    <testcase name="status 401" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.089"/>
+  </testsuite>
+  <testsuite name="01-Tier-2 manager e.j logs in (Authority)" file="01-Tokens/01-Tier-2 manager e.j logs in (Authority).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="1.518">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.506"/>
+    <testcase name="an access token from realm authority" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.506"/>
+    <testcase name="role T2IAA_M" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.506"/>
+  </testsuite>
+  <testsuite name="02-Notary m.t logs in (Authority)" file="01-Tokens/02-Notary m.t logs in (Authority).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.415">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.138"/>
+    <testcase name="an access token from realm authority" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.138"/>
+    <testcase name="role NOTARY" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.138"/>
+  </testsuite>
+  <testsuite name="03-Provider applicant logs in" file="01-Tokens/03-Provider applicant logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.170">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/onboarding/protocol/openid-connect/token" time="0.057"/>
+    <testcase name="an access token from realm onboarding" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/onboarding/protocol/openid-connect/token" time="0.057"/>
+    <testcase name="role APPLICANT" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/onboarding/protocol/openid-connect/token" time="0.057"/>
+  </testsuite>
+  <testsuite name="04-Provider onboarder a.w logs in" file="01-Tokens/04-Provider onboarder a.w logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="1.906">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.635"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.635"/>
+    <testcase name="role ONBOARDER_M" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.635"/>
+  </testsuite>
+  <testsuite name="05-Consumer onboarder a.w logs in" file="01-Tokens/05-Consumer onboarder a.w logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="2.553">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.851"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.851"/>
+    <testcase name="role ONBOARDER_M" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.851"/>
+  </testsuite>
+  <testsuite name="01-Four participant types" file="02-Governance-Authority/01-Four participant types.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.402">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/participantTypes" time="0.201"/>
+    <testcase name="CONSUMER, DATA_PROVIDER, APPLICATION_PROVIDER, INFRASTRUCTURE_PROVIDER" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/participantTypes" time="0.201"/>
+  </testsuite>
+  <testsuite name="02-One onboarding template per participant type" file="02-Governance-Authority/02-One onboarding template per participant type.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.247">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.062"/>
+    <testcase name="a template for DATA_PROVIDER and for CONSUMER" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.062"/>
+    <testcase name="the Data Provider template grants DATA_PROVIDER" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.062"/>
+    <testcase name="the Consumer template grants CONSUMER" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.062"/>
+  </testsuite>
+  <testsuite name="03-PDF is an accepted document type" file="02-Governance-Authority/03-PDF is an accepted document type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.083">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/mimeTypes" time="0.041"/>
+    <testcase name="application/pdf" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/mimeTypes" time="0.041"/>
+  </testsuite>
+  <testsuite name="04-Identity attributes of the dataspace" file="02-Governance-Authority/04-Identity attributes of the dataspace.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.290">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes?page=0&amp;size=100" time="0.145"/>
+    <testcase name="the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER" status="pass" classname="https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes?page=0&amp;size=100" time="0.145"/>
+  </testsuite>
+  <testsuite name="05-Both onboarding requests are approved" file="02-Governance-Authority/05-Both onboarding requests are approved.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.604">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.151"/>
+    <testcase name="Local Data Provider: APPROVED" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.151"/>
+    <testcase name="Local Consumer: APPROVED" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.151"/>
+    <testcase name="each has a participant id" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.151"/>
+  </testsuite>
+  <testsuite name="06-The participants and their active credentials" file="02-Governance-Authority/06-The participants and their active credentials.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.443">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/identityManagementApi/tier1/v2/participants?page=0&amp;size=50" time="0.221"/>
+    <testcase name="Authority, Local Data Provider and Local Consumer" status="pass" classname="https://authority.be.authority.simpl.test/identityManagementApi/tier1/v2/participants?page=0&amp;size=50" time="0.221"/>
+  </testsuite>
+  <testsuite name="01-Participant types are public (registration form)" file="03-Applicant/01-Participant types are public (registration form).yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.057">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/onboardingApplicantApi/v1/participantTypes" time="0.029"/>
+    <testcase name="four types" status="pass" classname="https://authority.be.authority.simpl.test/onboardingApplicantApi/v1/participantTypes" time="0.029"/>
+  </testsuite>
+  <testsuite name="02-The applicant's own data" file="03-Applicant/02-The applicant's own data.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.049">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/onboardingApplicantApi/v1/user/onboardingData" time="0.025"/>
+    <testcase name="it is the provider's applicant" status="pass" classname="https://authority.be.authority.simpl.test/onboardingApplicantApi/v1/user/onboardingData" time="0.025"/>
+  </testsuite>
+  <testsuite name="01-Provider echo says connected as DATA_PROVIDER" file="04-Trust/01-Provider echo says connected as DATA_PROVIDER.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="1.847">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/echo" time="0.616"/>
+    <testcase name="CONNECTED" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/echo" time="0.616"/>
+    <testcase name="identity attribute DATA_PROVIDER" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/echo" time="0.616"/>
+  </testsuite>
+  <testsuite name="02-Consumer echo says connected as CONSUMER" file="04-Trust/02-Consumer echo says connected as CONSUMER.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="1.129">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/authApi/tier1/v2/echo" time="0.376"/>
+    <testcase name="CONNECTED" status="pass" classname="https://participant.be.consumer.simpl.test/authApi/tier1/v2/echo" time="0.376"/>
+    <testcase name="identity attribute CONSUMER" status="pass" classname="https://participant.be.consumer.simpl.test/authApi/tier1/v2/echo" time="0.376"/>
+  </testsuite>
+  <testsuite name="03-Provider pings the Consumer" file="04-Trust/03-Provider pings the Consumer.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="1.886">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.participant.consumer.simpl.test" time="0.943"/>
+    <testcase name="the other side has identity attribute CONSUMER" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.participant.consumer.simpl.test" time="0.943"/>
+  </testsuite>
+  <testsuite name="04-Consumer pings the Provider" file="04-Trust/04-Consumer pings the Provider.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="2.008">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/authApi/tier1/v2/ping?fqdn=tls.participant.provider.simpl.test" time="1.004"/>
+    <testcase name="the other side has identity attribute DATA_PROVIDER" status="pass" classname="https://participant.be.consumer.simpl.test/authApi/tier1/v2/ping?fqdn=tls.participant.provider.simpl.test" time="1.004"/>
+  </testsuite>
+  <testsuite name="05-Provider pings the Authority" file="04-Trust/05-Provider pings the Authority.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.586">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.authority.authority.simpl.test" time="0.293"/>
+    <testcase name="the Authority answers" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.authority.authority.simpl.test" time="0.293"/>
+  </testsuite>
+  <testsuite name="06-Provider has a keypair" file="04-Trust/06-Provider has a keypair.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.109">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/keypairs?page=0&amp;size=10" time="0.055"/>
+    <testcase name="at least one keypair" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/keypairs?page=0&amp;size=10" time="0.055"/>
+  </testsuite>
+  <testsuite name="01-A forged token is refused" file="05-Refusals/01-A forged token is refused.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.060">
+    <testcase name="status 401" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.060"/>
+  </testsuite>
+  <testsuite name="02-A participant token is refused at the Authority" file="05-Refusals/02-A participant token is refused at the Authority.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.344">
+    <testcase name="status 401" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.344"/>
+  </testsuite>
+  <testsuite name="03-An applicant may not approve" file="05-Refusals/03-An applicant may not approve.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.069">
+    <testcase name="refused (401/403)" status="pass" classname="https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests/00000000-0000-0000-0000-000000000000/approve" time="0.069"/>
+  </testsuite>
+  <testsuite name="04-An onboarder may not read identity attributes" file="05-Refusals/04-An onboarder may not read identity attributes.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.052">
+    <testcase name="status 403" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/participant/identityAttributes" time="0.052"/>
+  </testsuite>
+  <testsuite name="05-A second onboarding request is refused" file="05-Refusals/05-A second onboarding request is refused.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.253">
+    <testcase name="status 409" status="pass" classname="https://authority.be.authority.simpl.test/onboardingApplicantApi/tier1/v2/onboardingRequests" time="0.253"/>
+  </testsuite>
+  <testsuite name="06-Ping to an unknown participant fails" file="05-Refusals/06-Ping to an unknown participant fails.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.197">
+    <testcase name="an error, not 200" status="pass" classname="https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.unknown.simpl.test" time="0.197"/>
+  </testsuite>
+  <testsuite name="01-Schema admin ga.manager logs in (Authority)" file="06-Data-exchange/01-Schema admin ga.manager logs in (Authority).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.706">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.235"/>
+    <testcase name="an access token from realm authority" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.235"/>
+    <testcase name="role GA_SCHEMA_ADMIN" status="pass" classname="https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token" time="0.235"/>
+  </testsuite>
+  <testsuite name="02-The data offering schema is in the Schema Manager" file="06-Data-exchange/02-The data offering schema is in the Schema Manager.yml" errors="0" failures="1" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.149">
+    <testcase name="201 created or 409 already there" status="fail" classname="https://authority.be.authority.simpl.test/schema-manager/schemas" time="0.149">
+      <failure type="failure" message="expected [ 201, 409 ] to include 500"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="03-Users-and-roles manager t.w logs in (Provider)" file="06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.814">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.271"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.271"/>
+    <testcase name="role T1UAR_M" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.271"/>
+  </testsuite>
+  <testsuite name="04-The Provider role SD_PUBLISHER" file="06-Data-exchange/04-The Provider role SD_PUBLISHER.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.112">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/userApi/tier1/v2/roles?code=SD_PUBLISHER" time="0.056"/>
+    <testcase name="role SD_PUBLISHER found" status="pass" classname="https://participant.be.provider.simpl.test/userApi/tier1/v2/roles?code=SD_PUBLISHER" time="0.056"/>
+  </testsuite>
+  <testsuite name="05-SD_PUBLISHER may publish to the federated catalogue" file="06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.255">
+    <testcase name="2xx" status="pass" classname="https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/de888b1b-bd13-4fe3-b2a8-ee5481ff1322/identityAttributes" time="0.255"/>
+  </testsuite>
+  <testsuite name="06-Publisher provider.user logs in (Provider)" file="06-Data-exchange/06-Publisher provider.user logs in (Provider).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.769">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.256"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.256"/>
+    <testcase name="role SD_PUBLISHER" status="pass" classname="https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.256"/>
+  </testsuite>
+  <testsuite name="07-The Provider SD tooling lists the schema" file="06-Data-exchange/07-The Provider SD tooling lists the schema.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="2.187">
+    <testcase name="status 200" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v2/schemas" time="1.094">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="schema DataOffering is available" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v2/schemas" time="1.094">
+      <failure type="failure" message="expected [] to include 'DataOffering'"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="08-The access policy is generated" file="06-Data-exchange/08-The access policy is generated.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.076">
+    <testcase name="200/201" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/policies/access" time="0.038">
+      <failure type="failure" message="expected [ 200, 201 ] to include 500"/>
+    </testcase>
+    <testcase name="an ODRL access policy with a uid" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/policies/access" time="0.038">
+      <failure type="failure" message="expected undefined to be a string"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="09-The usage policy is generated" file="06-Data-exchange/09-The usage policy is generated.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.078">
+    <testcase name="200/201" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/policies/usage" time="0.039">
+      <failure type="failure" message="expected [ 200, 201 ] to include 500"/>
+    </testcase>
+    <testcase name="an ODRL usage policy with a uid" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/policies/usage" time="0.039">
+      <failure type="failure" message="expected undefined to be a string"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="10-The data offering is registered and signed" file="06-Data-exchange/10-The data offering is registered and signed.yml" errors="0" failures="3" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.109">
+    <testcase name="status 200" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering" time="0.036">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="a verifiable credential signed by the Provider" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering" time="0.036">
+      <failure type="failure" message="expected undefined to be an object"/>
+    </testcase>
+    <testcase name="the EDC asset and contract definition are registered" status="fail" classname="https://participant.be.provider.simpl.test/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering" time="0.036">
+      <failure type="failure" message="cannot read property 'simpl:edcRegistration' of undefined"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="11-The data offering is published" file="06-Data-exchange/11-The data offering is published.yml" errors="1" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.032">
+    <testcase name="Test suite has no errors" status="fail" classname="{{provider_be}}/sdtooling-api/v1/selfDescriptions/publications" time="0.032">
+      <error type="error" message="The previous step (finalized) did not return a signed self-description."/>
+    </testcase>
+  </testsuite>
+  <testsuite name="12-Users-and-roles manager t.w logs in (Consumer)" file="06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.964">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.321"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.321"/>
+    <testcase name="role T1UAR_M" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.321"/>
+  </testsuite>
+  <testsuite name="13-The Consumer role SD_CONSUMER" file="06-Data-exchange/13-The Consumer role SD_CONSUMER.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.114">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/userApi/tier1/v2/roles?code=SD_CONSUMER" time="0.057"/>
+    <testcase name="role SD_CONSUMER found" status="pass" classname="https://participant.be.consumer.simpl.test/userApi/tier1/v2/roles?code=SD_CONSUMER" time="0.057"/>
+  </testsuite>
+  <testsuite name="14-SD_CONSUMER may search the catalogue" file="06-Data-exchange/14-SD_CONSUMER may search the catalogue.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="5.038">
+    <testcase name="2xx" status="pass" classname="https://participant.be.consumer.simpl.test/userApi/tier1/v2/roles/08e97cf4-37e5-4844-ba83-e6e82411a278/identityAttributes" time="5.038"/>
+  </testsuite>
+  <testsuite name="15-Consumer m.b logs in" file="06-Data-exchange/15-Consumer m.b logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.871">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.290"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.290"/>
+    <testcase name="role SD_CONSUMER" status="pass" classname="https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token" time="0.290"/>
+  </testsuite>
+  <testsuite name="16-The Consumer finds the offering" file="06-Data-exchange/16-The Consumer finds the offering.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="3.173">
+    <testcase name="status 200" status="fail" classname="https://participant.be.consumer.simpl.test/xfsc-advsearch-be/v1/selfDescriptions?q=SIMPL512" time="1.587">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="the published offering is in the results" status="fail" classname="https://participant.be.consumer.simpl.test/xfsc-advsearch-be/v1/selfDescriptions?q=SIMPL512" time="1.587">
+      <failure type="failure" message="expected '{&quot;timestamp&quot;:&quot;2026-12-05T16:43:49.687…' to include 'SIMPL512'"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="17-The offering names its EDC asset and contract definition" file="06-Data-exchange/17-The offering names its EDC asset and contract definition.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.088">
+    <testcase name="status 200" status="fail" classname="https://participant.be.consumer.simpl.test/xfsc-advsearch-be/v1/selfDescriptions/{{sd_resource_id}}" time="0.044">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="simpl:assetId and simpl:contractDefinitionId" status="fail" classname="https://participant.be.consumer.simpl.test/xfsc-advsearch-be/v1/selfDescriptions/{{sd_resource_id}}" time="0.044">
+      <failure type="failure" message="expected undefined to be a string"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="18-The Provider EDC offers the asset" file="06-Data-exchange/18-The Provider EDC offers the asset.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.084">
+    <testcase name="status 200" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/connectorCatalog/assets" time="0.042">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="at least one offer" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/connectorCatalog/assets" time="0.042">
+      <failure type="failure" message="expected +0 to be at least 1"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="19-The contract negotiation starts" file="06-Data-exchange/19-The contract negotiation starts.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.089">
+    <testcase name="200/201" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/contracts" time="0.044">
+      <failure type="failure" message="expected [ 200, 201 ] to include 500"/>
+    </testcase>
+    <testcase name="a negotiation id" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/contracts" time="0.044">
+      <failure type="failure" message="expected undefined to be a string"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="20-The contract is agreed" file="06-Data-exchange/20-The contract is agreed.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="3.366">
+    <testcase name="status 200" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/contracts/{{contract_negotiation_id}}" time="1.683">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="FINALIZED (polls up to 20 times)" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/contracts/{{contract_negotiation_id}}" time="1.683">
+      <failure type="failure" message="expected undefined to equal 'FINALIZED'"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="21-A destination template for MinIO S3" file="06-Data-exchange/21-A destination template for MinIO S3.yml" errors="0" failures="1" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.735" hostname="AM-JQG7RV7HXW" time="0.091">
+    <testcase name="status 200" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/resourceAddresses/sharingMethods/MINIO_S3/templates?offeringType=DATA" time="0.046">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="at least one template" status="pass" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/resourceAddresses/sharingMethods/MINIO_S3/templates?offeringType=DATA" time="0.046"/>
+  </testsuite>
+  <testsuite name="22-The transfer starts" file="06-Data-exchange/22-The transfer starts.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.736" hostname="AM-JQG7RV7HXW" time="0.080">
+    <testcase name="200/201" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/transfers" time="0.040">
+      <failure type="failure" message="expected [ 200, 201 ] to include 500"/>
+    </testcase>
+    <testcase name="a transfer process id" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/transfers" time="0.040">
+      <failure type="failure" message="expected undefined to be a string"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="23-The transfer is completed" file="06-Data-exchange/23-The transfer is completed.yml" errors="0" failures="2" skipped="0" tests="2" timestamp="2026-12-05T16:43:56.736" hostname="AM-JQG7RV7HXW" time="3.133">
+    <testcase name="status 200" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/transfers/{{transfer_process_id}}" time="1.567">
+      <failure type="failure" message="expected 500 to equal 200"/>
+    </testcase>
+    <testcase name="COMPLETED (polls up to 20 times)" status="fail" classname="https://participant.be.consumer.simpl.test/contract-consumption/v1/transfers/{{transfer_process_id}}" time="1.567">
+      <failure type="failure" message="expected [ 'COMPLETED', 'FINALIZED' ] to include undefined"/>
+    </testcase>
+  </testsuite>
+</testsuites>

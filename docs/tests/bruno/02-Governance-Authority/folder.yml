@@ -1,0 +1,15 @@
+info:
+  name: 02-Governance-Authority
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 02 · Governance Authority: what onboarding is built on
+
+    Participant types, onboarding templates, identity attributes and the onboarding requests of Provider and
+    Consumer, through the Authority's tier-1 gateway (`/onboardingManagementApi`, `/sapApi`, `/identityManagementApi`).
+  type: text/markdown

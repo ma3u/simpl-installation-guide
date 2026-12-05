@@ -1,0 +1,38 @@
+info:
+  name: 04-Identity attributes of the dataspace
+  type: http
+  seq: 4
+  tags:
+    - authority
+    - positive
+    - security-attributes
+
+http:
+  method: GET
+  url: "{{ga}}/sapApi/tier1/v2/identityAttributes?page=0&size=100"
+  auth:
+    type: bearer
+    token: "{{t2iaa_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER", function () {
+          const c = items(res.getBody()).map(function (a) { return a.code; });
+          ["CONSUMER", "DATA_PROVIDER", "DATA_SEARCHER", "CATALOGUE_SEARCHER"].forEach(function (x) { expect(c).to.include(x); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `e.j` → security attributes provider (SAP).
+
+  **What:** identity attributes are what a participant's credential carries; roles in each agent's
+  users-and-roles service are mapped to them.

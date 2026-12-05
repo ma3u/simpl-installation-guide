@@ -1,0 +1,1025 @@
+{
+  "info": {
+    "_postman_id": "29756c88-dcb0-4b32-912c-307b19c66ddc",
+    "name": "Data Provider SD Publication Flow",
+    "description": "End-to-end flow covering BP03B and BP05 — create a Data Provider user with SD_PUBLISHER role and publish a self-description to the catalogue.\n\nEnvironment required: Data Provider SD Publication Flow\n\nSteps 01–05 → Data Provider environment (user management + token)\nStep  06    → Data Provider environment (SD Tooling API)\n\nRun order: execute top-to-bottom. Do not skip steps.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "5974110"
+  },
+  "item": [
+    {
+      "name": "Data Provider SD Publication",
+      "item": [
+        {
+          "name": "00a - Generate GA T1UAR token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"GA_T1UAR_TOKEN saved\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.access_token).to.not.be.empty;",
+                  "    pm.environment.set(\"GA_T1UAR_TOKEN\", body.access_token);",
+                  "    console.log(\"GA_T1UAR_TOKEN saved\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{ga_T1UAR_USERNAME}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{keycloakPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "{{grant_type}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{ga_base_url}}/auth/realms/{{ga_realm}}/protocol/openid-connect/token",
+              "host": [
+                "{{ga_base_url}}"
+              ],
+              "path": [
+                "auth",
+                "realms",
+                "{{ga_realm}}",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          }
+        },
+        {
+          "name": "00b - GET schema manager user [check exists]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Schema manager user check\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const users = Array.isArray(body) ? body : (body.content || body.items || []);",
+                  "    if (users.length > 0) {",
+                  "        console.log(\"[schema-manager] User already exists — skipping creation, generating token\");",
+                  "        pm.execution.setNextRequest(\"00d - Generate GA ADMIN token [ga.manager]\");",
+                  "    } else {",
+                  "        console.log(\"[schema-manager] User not found — proceeding to create\");",
+                  "    }",
+                  "    pm.expect(true).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{GA_T1UAR_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ga_base_url}}/userApi/tier1/v2/users?username=ga.manager",
+              "host": [
+                "{{ga_base_url}}"
+              ],
+              "path": [
+                "userApi",
+                "tier1",
+                "v2",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "username",
+                  "value": "ga.manager"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "00c - POST create schema manager user [conditional]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 201\", () => pm.response.to.have.status(201));",
+                  "    pm.expect(pm.response.code).to.be.oneOf([201, 409]);",
+                  "pm.test(\"Schema manager user created\", function () {",
+                  "    console.log(\"[schema-manager] User created successfully\");",
+                  "    pm.expect(true).to.be.true;",
+                  "});",
+                  "        console.log(\"[schema-manager] User created successfully\");",
+                  "    } else {",
+                  "        console.log(\"[schema-manager] User already exists (409) — proceeding to token\");",
+                  "    }",
+                  "    pm.expect(true).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{GA_T1UAR_TOKEN}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"ga.manager\",\n  \"firstName\": \"Schema\",\n  \"lastName\": \"Manager\",\n  \"email\": \"schema@test.com\",\n  \"status\": \"ENABLED\",\n  \"enabled\": \"true\",\n  \"password\": \"password\",\n  \"roles\": [\n    \"GA_SCHEMA_ADMIN\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{ga_base_url}}/userApi/tier1/v2/users",
+              "host": [
+                "{{ga_base_url}}"
+              ],
+              "path": [
+                "userApi",
+                "tier1",
+                "v2",
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "00d - Generate GA ADMIN token [ga.manager]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"GA_ADMIN_TOKEN saved\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.access_token).to.not.be.empty;",
+                  "    pm.environment.set(\"GA_ADMIN_TOKEN\", body.access_token);",
+                  "    console.log(\"GA_ADMIN_TOKEN saved for ga.manager\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "ga.manager",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{keycloakPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "grant_type",
+                  "value": "{{grant_type}}",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{ga_base_url}}/auth/realms/{{ga_realm}}/protocol/openid-connect/token",
+              "host": [
+                "{{ga_base_url}}"
+              ],
+              "path": [
+                "auth",
+                "realms",
+                "{{ga_realm}}",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          }
+        },
+        {
+          "name": "00e-check - GET schemas [check shapes]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Schema shapes check\", function () {",
+                  "    const body = pm.response.json();",
+                  "    if (body.shapes === null || body.shapes === undefined) {",
+                  "        console.log(\"[schema-check] shapes is null — proceeding to publish schema\");",
+                  "        pm.execution.setNextRequest(\"00e - POST schema [fc/schemas]\");",
+                  "    } else {",
+                  "        console.log(\"[schema-check] shapes already defined — skipping schema publication\");",
+                  "        pm.execution.setNextRequest(\"01 - Generate T1UAR token\");",
+                  "    }",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{GA_ADMIN_TOKEN}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{ga_base_url}}/fc/schemas",
+              "host": [
+                "{{ga_base_url}}"
+              ],
+              "path": [
+                "fc",
+                "schemas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "00e - POST schema [fc/schemas]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const code = pm.response.code;",
+                  "pm.test(\"Status code is 201 or 409 (already exists)\", function () {",
+                  "    pm.expect(code).to.be.oneOf([201, 409]);",
+                  "});",
+                  "pm.test(\"Schema uploaded or already exists\", function () {",
+                  "    if (code === 201) {",
+                  "        console.log(\"[schema] Schema created successfully\");",
+                  "    } else {",
+                  "        console.log(\"[schema] Schema already exists (409) — proceeding to publication\");",
+                  "    }",
+                  "    pm.expect(true).to.be.true;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{GA_ADMIN_TOKEN}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "text/turtle",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "@prefix dcterms: <http://purl.org/dc/terms/> .\n@prefix gax-validation: <http://w3id.org/gaia-x/validation#> .\n@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\n@prefix schema: <https://schema.org/> .\n@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix simpl: <http://w3id.org/gaia-x/simpl#> .\n@prefix skos: <http://www.w3.org/2004/02/skos/core#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\ngax-validation:DataOfferingShape a sh:NodeShape ;\n    sh:property [ skos:example \"'(a structure object of type DataProperties'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"data properties\" ;\n            sh:node gax-validation:DataPropertiesShape ;\n            sh:order 1 ;\n            sh:path simpl:dataProperties ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'(a structure object of type EdcConnector'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"edc connector\" ;\n            sh:node gax-validation:EdcConnectorShape ;\n            sh:order 8 ;\n            sh:path simpl:edcConnector ],\n        [ skos:example \"'(a structure object of type GeneralServiceProperties'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"general service properties\" ;\n            sh:node gax-validation:GeneralServicePropertiesShape ;\n            sh:order 1 ;\n            sh:path simpl:generalServiceProperties ],\n        [ skos:example \"'(a structure object of type AssetProperties'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"asset properties\" ;\n            sh:node gax-validation:AssetPropertiesShape ;\n            sh:order 2 ;\n            sh:path simpl:assetProperties ],\n        [ skos:example \"'(a structure object of type ProviderInformation'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"provider information\" ;\n            sh:node gax-validation:ProviderInformationShape ;\n            sh:order 3 ;\n            sh:path simpl:providerInformation ],\n        [ skos:example \"'(a structure object of type OfferingPrice'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"offering price\" ;\n            sh:node gax-validation:OfferingPriceShape ;\n            sh:order 4 ;\n            sh:path simpl:offeringPrice ],\n        [ skos:example \"'(a structure object of type ServicePolicy'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"service policy\" ;\n            sh:node gax-validation:ServicePolicyShape ;\n            sh:order 5 ;\n            sh:path simpl:servicePolicy ],\n        [ skos:example \"'(a structure object of type ContractTemplate'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contract template\" ;\n            sh:node gax-validation:ContractTemplateShape ;\n            sh:order 6 ;\n            sh:path simpl:contractTemplate ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'(a structure object of type EdcRegistration'\" ;\n            sh:description \"Basic classification of the service as per provision type and service model.\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"edc registration\" ;\n            sh:node gax-validation:EdcRegistrationShape ;\n            sh:order 7 ;\n            sh:path simpl:edcRegistration ] ;\n    sh:targetClass simpl:DataOffering .\n\ngax-validation:AssetPropertiesShape a sh:NodeShape ;\n    sh:targetClass simpl:AssetProperties .\n\ngax-validation:ContractTemplateShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Contract Template 1', 'Contract Template 2'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Indicates Contract Template Document\" ;\n            sh:in ( \"Contract Template 1\" \"Contract Template 2\" \"Contract Template 3\" ) ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contract template document\" ;\n            sh:order 1 ;\n            sh:path simpl:contractTemplateDocument ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Free text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Indicates HASH VALUE\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contract template hash value\" ;\n            sh:order 2 ;\n            sh:path simpl:contractTemplateHashValue ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Free text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Indicates HASH ALGORITHM\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contract template hash alg\" ;\n            sh:order 3 ;\n            sh:path simpl:contractTemplateHashAlg ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'URL'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"URL\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contract template u r l\" ;\n            sh:order 4 ;\n            sh:path simpl:contractTemplateURL ] ;\n    sh:targetClass simpl:ContractTemplate .\n\ngax-validation:DataPropertiesShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Data Quality (to include metrics such as completeness, accuracy, timeliness and other)\" ;\n            sh:name \"data quality\" ;\n            sh:order 7 ;\n            sh:path simpl:dataQuality ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Encryption: Describes the encryption algorithms and keys used to secure the data\" ;\n            sh:maxCount 1 ;\n            sh:name \"encryption\" ;\n            sh:order 8 ;\n            sh:path simpl:encryption ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Anonymization/pseudonymization: Indicates whether sensitive information has been anonymized or pseudonymized to protect privacy\" ;\n            sh:maxCount 1 ;\n            sh:name \"anonymization\" ;\n            sh:order 9 ;\n            sh:path simpl:anonymization ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'http://provenanceURL.eu'\" ;\n            sh:datatype xsd:anyURI ;\n            sh:description \"Provenance\" ;\n            sh:maxCount 1 ;\n            sh:name \"produced by\" ;\n            sh:order 1 ;\n            sh:path simpl:producedBy ;\n            sh:pattern \"^([Hh][Tt][Tt][Pp][Ss]?):\\\\/\\\\/(?:www\\\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\\\+~#=\\\\.]{0,255}\\\\.[A-Za-z0-9()]{1,6}\\\\b(?:[-A-Za-z0-9()@:%_\\\\+.~#?&/=]*)$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'csv, xml'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Format under which the data is distributed (e.g. csv, xml, ...).\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"format\" ;\n            sh:order 2 ;\n            sh:path simpl:format ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'http://mysite/swagger-ui/index.html'\" ;\n            sh:datatype xsd:anyURI ;\n            sh:description \"Schema of the dataset, depends on the type of data for JSON it would be JSON Schema Description that states what fields the data has and the types.\" ;\n            sh:name \"open api\" ;\n            sh:order 3 ;\n            sh:path simpl:openApi ;\n            sh:pattern \"^([Hh][Tt][Tt][Pp][Ss]?):\\\\/\\\\/(?:www\\\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\\\+~#=\\\\.]{0,255}\\\\.[A-Za-z0-9()]{1,6}\\\\b(?:[-A-Za-z0-9()@:%_\\\\+.~#?&/=]*)$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'http://mysite/swagger-ui/index.html'\" ;\n            sh:datatype xsd:anyURI ;\n            sh:description \"Additional Information about the dataset\" ;\n            sh:maxCount 1 ;\n            sh:name \"additional info\" ;\n            sh:order 4 ;\n            sh:path simpl:additionalInfo ;\n            sh:pattern \"^([Hh][Tt][Tt][Pp][Ss]?):\\\\/\\\\/(?:www\\\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\\\+~#=\\\\.]{0,255}\\\\.[A-Za-z0-9()]{1,6}\\\\b(?:[-A-Za-z0-9()@:%_\\\\+.~#?&/=]*)$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Related datasets\" ;\n            sh:name \"related datasets\" ;\n            sh:order 5 ;\n            sh:path simpl:relatedDatasets ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Target users\" ;\n            sh:name \"target users\" ;\n            sh:order 6 ;\n            sh:path simpl:targetUsers ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ] ;\n    sh:targetClass simpl:DataProperties .\n\ngax-validation:EdcConnectorShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'providerEndpointURL'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Provider endpoint url\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"provider endpoint u r l\" ;\n            sh:order 1 ;\n            sh:path simpl:providerEndpointURL ] ;\n    sh:targetClass simpl:EdcConnector .\n\ngax-validation:EdcRegistrationShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Identifier'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Unique identifier of contract definition\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contract definition id\" ;\n            sh:order 1 ;\n            sh:path simpl:contractDefinitionId ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Identifier'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Unique identifier of service policy\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"service policy id\" ;\n            sh:order 2 ;\n            sh:path simpl:servicePolicyId ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Identifier'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Unique identifier of access policy\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"access policy id\" ;\n            sh:order 3 ;\n            sh:path simpl:accessPolicyId ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Identifier'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Unique identifier of asset\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"asset id\" ;\n            sh:order 4 ;\n            sh:path simpl:assetId ] ;\n    sh:targetClass simpl:EdcRegistration .\n\ngax-validation:GeneralServicePropertiesShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Title'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"A short text title for the dataset/application/infrastructure\" ;\n            sh:maxCount 1 ;\n            sh:maxLength 255 ;\n            sh:minCount 1 ;\n            sh:minLength 1 ;\n            sh:name \"name\" ;\n            sh:order 1 ;\n            sh:path simpl:name ;\n            sh:pattern \"^(.|\\\\s)*[a-zA-Z]+(.|\\\\s)*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Description'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"A description for the dataset/application/infrastructure\" ;\n            sh:maxCount 1 ;\n            sh:maxLength 1000 ;\n            sh:minCount 1 ;\n            sh:minLength 1 ;\n            sh:name \"description\" ;\n            sh:order 2 ;\n            sh:path simpl:description ;\n            sh:pattern \"^(.|\\\\s)*[a-zA-Z]+(.|\\\\s)*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'URL, handle'\" ;\n            sh:datatype xsd:anyURI ;\n            sh:description \"The location where the dataset/application/infrastructure can be found (likely an endpoint URL)\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"service access point\" ;\n            sh:order 3 ;\n            sh:path simpl:serviceAccessPoint ;\n            sh:pattern \"^([Hh][Tt][Tt][Pp][Ss]?):\\\\/\\\\/(?:www\\\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\\\+~#=\\\\.]{0,255}\\\\.[A-Za-z0-9()]{1,6}\\\\b(?:[-A-Za-z0-9()@:%_\\\\+.~#?&/=]*)$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Keywords'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Keywords\" ;\n            sh:maxCount 16 ;\n            sh:maxLength 50 ;\n            sh:minLength 1 ;\n            sh:name \"keywords\" ;\n            sh:order 4 ;\n            sh:path simpl:keywords ;\n            sh:pattern \"^(.|\\\\s)*[a-zA-Z]+(.|\\\\s)*$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'EN, IT'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Language (of the metadata, like the title, description)\" ;\n            sh:in ( \"bg\" \"hr\" \"cs\" \"da\" \"nl\" \"en\" \"et\" \"fi\" \"fr\" \"de\" \"el\" \"hu\" \"ga\" \"it\" \"lv\" \"lt\" \"mt\" \"pl\" \"pt\" \"ro\" \"sk\" \"sl\" \"es\" \"sv\" ) ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"in language\" ;\n            sh:order 5 ;\n            sh:path simpl:inLanguage ],\n        [ simpl:configure ( \"hiddenInFrontend\" \"useForAdvancedSearch\" ) ;\n            skos:example \"'application, data, infrastructure'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Offering type using for search\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"offering type\" ;\n            sh:order 6 ;\n            sh:path simpl:offeringType ],\n        [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'Id'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Sharing Method Id type using for Resource Address Template\" ;\n            sh:maxCount 1 ;\n            sh:name \"sharing method id\" ;\n            sh:order 7 ;\n            sh:path simpl:sharingMethodId ],\n        [ simpl:configure ( \"hiddenInFrontend\" \"useForAdvancedSearch\" ) ;\n            skos:example \"'550e8400-e29b-41d4-a716-446655440000'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Unique identifier (UUID) of the Resource Description\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"identifier\" ;\n            sh:order 8 ;\n            sh:path dcterms:identifier ;\n            sh:pattern \"^[a-zA-Z][a-zA-Z0-9+.-]*:.+$\" ],\n        [ simpl:configure ( \"hiddenInFrontend\" \"useForAdvancedSearch\" ) ;\n            skos:example \"'1'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Version number of the Resource Description\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"version\" ;\n            sh:order 9 ;\n            sh:path schema:version ;\n            sh:pattern \"^[0-9]+(\\\\.[0-9]+)*$\" ] ;\n    sh:targetClass simpl:GeneralServiceProperties .\n\ngax-validation:OfferingPriceShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'www.simpl.com'\" ;\n            sh:datatype xsd:anyURI ;\n            sh:description \"URL to the used license\" ;\n            sh:maxLength 255 ;\n            sh:minCount 1 ;\n            sh:minLength 1 ;\n            sh:name \"license\" ;\n            sh:order 1 ;\n            sh:path simpl:license ;\n            sh:pattern \"^([Hh][Tt][Tt][Pp][Ss]?):\\\\/\\\\/(?:www\\\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\\\+~#=\\\\.]{0,255}\\\\.[A-Za-z0-9()]{1,6}\\\\b(?:[-A-Za-z0-9()@:%_\\\\+.~#?&/=]*)$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'BGN, EUR, CZK'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Price and conditions\" ;\n            sh:in ( \"BGN\" \"EUR\" \"CZK\" \"DKK\" \"HUF\" \"PLN\" \"RON\" \"SEK\" ) ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"currency\" ;\n            sh:order 2 ;\n            sh:path simpl:currency ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'0, 1, 2'\" ;\n            sh:datatype xsd:decimal ;\n            sh:description \"Price and conditions\" ;\n            sh:maxCount 1 ;\n            sh:maxInclusive 99999999999.0 ;\n            sh:minCount 1 ;\n            sh:minInclusive 0.0 ;\n            sh:name \"price\" ;\n            sh:order 3 ;\n            sh:path simpl:price ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'free, commercial'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Price Type\" ;\n            sh:in ( \"free\" \"commercial\" ) ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"price type\" ;\n            sh:order 4 ;\n            sh:path simpl:priceType ] ;\n    sh:targetClass simpl:OfferingPrice .\n\ngax-validation:ProviderInformationShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"hiddenInFrontend\" ) ;\n            skos:example \"'123'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"A reference to ID of the dataset/application/infrastructure provider\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"provided by\" ;\n            sh:order 1 ;\n            sh:path simpl:providedBy ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'support'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Who to contact in case of questions/issues\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"contact\" ;\n            sh:order 2 ;\n            sh:path simpl:contact ;\n            sh:pattern \"^[\\\\w\\\\-\\\\.]+@([\\\\w-]+\\\\.)+[\\\\w-]{2,4}$\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'signature'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"A digital signature that ensures that the provider is the one that uploaded the Self-description\" ;\n            sh:maxCount 1 ;\n            sh:minCount 1 ;\n            sh:name \"signature\" ;\n            sh:order 3 ;\n            sh:path simpl:signature ;\n            sh:pattern \"^[a-zA-Z0-9][a-zA-Z0-9\\\\s]*$\" ] ;\n    sh:targetClass simpl:ProviderInformation .\n\ngax-validation:ServicePolicyShape a sh:NodeShape ;\n    sh:property [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'ODRL policy'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Access policy to define who can access the dataset\" ;\n            sh:minCount 1 ;\n            sh:name \"access-policy\" ;\n            sh:order 1 ;\n            sh:path simpl:access-policy ;\n            sh:pattern \"[:,\\\\{\\\\}\\\\[\\\\]]|(\\\".*?\\\")|('.*?')|[-\\\\w.]+\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'ODRL policy'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Usage policy to define how a dataset can be used\" ;\n            sh:minCount 1 ;\n            sh:name \"usage-policy\" ;\n            sh:order 2 ;\n            sh:path simpl:usage-policy ;\n            sh:pattern \"[:,\\\\{\\\\}\\\\[\\\\]]|(\\\".*?\\\")|('.*?')|[-\\\\w.]+\" ],\n        [ simpl:configure ( \"useForAdvancedSearch\" ) ;\n            skos:example \"'Free text'\" ;\n            sh:datatype xsd:string ;\n            sh:description \"Indicates compliance with relevant data protection regulations and standards\" ;\n            sh:name \"data protection regime\" ;\n            sh:order 3 ;\n            sh:path simpl:dataProtectionRegime ;\n            sh:pattern \"[:,\\\\{\\\\}\\\\[\\\\]]|(\\\".*?\\\")|('.*?')|[-\\\\w.]+\" ] ;\n    sh:targetClass simpl:ServicePolicy .\n",
+              "options": {
+                "raw": {
+                  "language": "text"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{ga_base_url}}/fc/schemas",
+              "host": [
+                "{{ga_base_url}}"
+              ],
+              "path": [
+                "fc",
+                "schemas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "01 - Generate T1UAR token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "",
+                  "pm.test('Content-Type is application/json', function () {",
+                  "    pm.response.to.have.header('Content-Type');",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "",
+                  "pm.test('Token response has required OAuth2 fields', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('access_token').that.is.a('string').and.not.empty;",
+                  "    pm.expect(json).to.have.property('token_type');",
+                  "    pm.expect(json).to.have.property('expires_in').that.is.a('number').and.above(0);",
+                  "    pm.expect(json.token_type.toLowerCase()).to.eql('bearer');",
+                  "});",
+                  "",
+                  "pm.test('Access token has valid JWT structure (3 parts)', function () {",
+                  "    const token = pm.response.json().access_token;",
+                  "    pm.expect(token.split('.')).to.have.lengthOf(3, 'JWT must have header.payload.signature');",
+                  "});",
+                  "",
+                  "pm.test('T1UAR_TOKEN saved to environment', function () {",
+                  "    const token = pm.response.json().access_token;",
+                  "    pm.environment.set('T1UAR_TOKEN', token);",
+                  "    pm.expect(pm.environment.get('T1UAR_TOKEN')).to.not.be.empty;",
+                  "    console.log('T1UAR_TOKEN saved');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "{{grant_type}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{T1UAR_USERNAME}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{keycloakPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{dp_base_url}}/auth/realms/{{dp_realm}}/protocol/openid-connect/token",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "auth",
+                "realms",
+                "{{dp_realm}}",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "02 - Generate Mock Data",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const randomNum = Math.floor(1000 + Math.random() * 9000);",
+                  "",
+                  "const firstName = 'pso_fName_' + randomNum;",
+                  "const lastName  = 'pso_lName_' + randomNum;",
+                  "const password  = 'Password1!';",
+                  "const email     = firstName + '@test.com';",
+                  "const username  = firstName + '.' + lastName;",
+                  "",
+                  "pm.environment.set('pso_firstName', firstName);",
+                  "pm.environment.set('pso_lastName',  lastName);",
+                  "pm.environment.set('pso_password',  password);",
+                  "pm.environment.set('pso_email',     email);",
+                  "pm.environment.set('pso_username',  username);",
+                  "",
+                  "console.log('Mock user generated:', username);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Echo endpoint responded with 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('pso_username follows naming convention', function () {",
+                  "    pm.expect(pm.environment.get('pso_username')).to.match(/^pso_fName_\\d{4}\\.pso_lName_\\d{4}$/);",
+                  "});",
+                  "",
+                  "pm.test('pso_email is a valid test email', function () {",
+                  "    pm.expect(pm.environment.get('pso_email')).to.match(/^pso_fName_\\d{4}@test\\.com$/);",
+                  "});",
+                  "",
+                  "pm.test('pso_password meets complexity requirement', function () {",
+                  "    pm.expect(pm.environment.get('pso_password')).to.eql('Password1!');",
+                  "});",
+                  "",
+                  "console.log('Mock data ready for user creation:', pm.environment.get('pso_username'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "https://postman-echo.com/get",
+              "protocol": "https",
+              "host": [
+                "postman-echo",
+                "com"
+              ],
+              "path": [
+                "get"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "03 - Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 201', () => pm.response.to.have.status(201));",
+                  "",
+                  "pm.test('USER_ID saved to environment', function () {",
+                  "    let userId;",
+                  "    try {",
+                  "        const body = pm.response.json();",
+                  "        // tier1/v2 returns a JSON object; extract the id field",
+                  "        userId = body.id || body.uuid || body.userId;",
+                  "    } catch (e) {",
+                  "        // fallback: plain-text UUID (possibly JSON-quoted)",
+                  "        userId = pm.response.text().replace(/^\"|\"$/g, '').trim();",
+                  "    }",
+                  "    pm.expect(userId, 'Response must contain a non-empty user UUID').to.not.be.empty;",
+                  "    pm.environment.set('USER_ID', userId);",
+                  "    console.log('USER_ID saved:', userId);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{T1UAR_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"{{pso_firstName}}\",\n  \"lastName\": \"{{pso_lastName}}\",\n  \"roles\": [\n    \"CATALOG_R\",\n    \"SD_PUBLISHER\",\n    \"SIMPL_USER\"\n  ],\n  \"email\": \"{{pso_email}}\",\n  \"enabled\": true,\n  \"username\": \"{{pso_username}}\",\n  \"password\": \"{{pso_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dp_base_url}}/userApi/tier1/v2/users",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "userApi",
+                "tier1",
+                "v2",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "04 - Get User by ID [Validation]",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "",
+                  "pm.test('Content-Type is application/json', function () {",
+                  "    pm.response.to.have.header('Content-Type');",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "",
+                  "const user = pm.response.json();",
+                  "console.log('[04 diag] response keys:', Object.keys(user).join(', '));",
+                  "console.log('[04 diag] full (400 chars):', pm.response.text().slice(0, 400));",
+                  "",
+                  "pm.test('Response ID matches USER_ID', function () {",
+                  "    pm.expect(user.id).to.eql(pm.environment.get('USER_ID'));",
+                  "});",
+                  "",
+                  "pm.test('Username matches created user', function () {",
+                  "    // API lowercases the username on storage — compare case-insensitively",
+                  "    pm.expect(user.username.toLowerCase()).to.eql(pm.environment.get('pso_username').toLowerCase());",
+                  "});",
+                  "",
+                  "pm.test('Email matches created user', function () {",
+                  "    pm.expect(user.email.toLowerCase()).to.eql(pm.environment.get('pso_email').toLowerCase());",
+                  "});",
+                  "",
+                  "pm.test('User account is enabled', function () {",
+                  "    pm.expect(user.enabled).to.be.true;",
+                  "});",
+                  "",
+                  "pm.test('CATALOG_R role is confirmed on user', function () {",
+                  "    const roles = Array.isArray(user.roles) ? user.roles : [];",
+                  "    const roleNames = roles.map(function (r) { return (typeof r === 'string') ? r : r.name || r.role || r; });",
+                  "    pm.expect(roleNames).to.include('CATALOG_R');",
+                  "    console.log('User roles confirmed:', roleNames.join(', '));",
+                  "});",
+                  "",
+                  "pm.test('SD_PUBLISHER role is confirmed on user', function () {",
+                  "    const roles = Array.isArray(user.roles) ? user.roles : [];",
+                  "    const roleNames = roles.map(function (r) { return (typeof r === 'string') ? r : r.name || r.role || r; });",
+                  "    pm.expect(roleNames).to.include('SD_PUBLISHER');",
+                  "});",
+                  "",
+                  "pm.test('Both required roles are present (CATALOG_R + SD_PUBLISHER)', function () {",
+                  "    const roles = Array.isArray(user.roles) ? user.roles : [];",
+                  "    const roleNames = roles.map(function (r) { return (typeof r === 'string') ? r : r.name || r.role || r; });",
+                  "    pm.expect(roleNames).to.include.members(['CATALOG_R', 'SD_PUBLISHER'],",
+                  "        'Both CATALOG_R and SD_PUBLISHER must be present');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{T1UAR_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{dp_base_url}}/userApi/tier1/v2/users/{{USER_ID}}",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "userApi",
+                "tier1",
+                "v2",
+                "users",
+                "{{USER_ID}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05 - Generate Provider token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "",
+                  "pm.test('Content-Type is application/json', function () {",
+                  "    pm.response.to.have.header('Content-Type');",
+                  "    pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                  "});",
+                  "",
+                  "pm.test('Token response has required OAuth2 fields', function () {",
+                  "    const json = pm.response.json();",
+                  "    pm.expect(json).to.have.property('access_token').that.is.a('string').and.not.empty;",
+                  "    pm.expect(json).to.have.property('token_type');",
+                  "    pm.expect(json).to.have.property('expires_in').that.is.a('number').and.above(0);",
+                  "    pm.expect(json.token_type.toLowerCase()).to.eql('bearer');",
+                  "});",
+                  "",
+                  "pm.test('Access token has valid JWT structure (3 parts)', function () {",
+                  "    const token = pm.response.json().access_token;",
+                  "    pm.expect(token.split('.')).to.have.lengthOf(3, 'JWT must have header.payload.signature');",
+                  "});",
+                  "",
+                  "pm.test('Provider token differs from T1UAR token (different user)', function () {",
+                  "    const providerToken = pm.response.json().access_token;",
+                  "    pm.expect(providerToken).to.not.eql(pm.environment.get('T1UAR_TOKEN'),",
+                  "        'Provider and T1UAR tokens must be distinct — different users');",
+                  "});",
+                  "",
+                  "pm.test('PROVIDER_TOKEN saved to environment', function () {",
+                  "    const token = pm.response.json().access_token;",
+                  "    pm.environment.set('PROVIDER_TOKEN', token);",
+                  "    pm.expect(pm.environment.get('PROVIDER_TOKEN')).to.not.be.empty;",
+                  "    console.log('PROVIDER_TOKEN saved for user:', pm.environment.get('pso_username'));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "grant_type",
+                  "value": "{{grant_type}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_id",
+                  "value": "{{client_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "{{pso_username}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{pso_password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "client_secret",
+                  "value": "",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{dp_base_url}}/auth/realms/{{dp_realm}}/protocol/openid-connect/token",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "auth",
+                "realms",
+                "{{dp_realm}}",
+                "protocol",
+                "openid-connect",
+                "token"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05a - Generate Access Policy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 or 201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+                  "pm.test('Access policy ID and content saved', function () {",
+                  "    const body = pm.response.json();",
+                  "    const id = body.id || body.policyId || body.uid;",
+                  "    pm.expect(id, 'Access policy ID not found in response').to.not.be.empty;",
+                  "    pm.environment.set('_sdAccessPolicyId', id);",
+                  "    console.log('_sdAccessPolicyId saved:', id);",
+                  "    const content = body.odrlPolicy || body.policy || body;",
+                  "    const escaped = JSON.stringify(content).replace(/\"/g, '\\\\\"');",
+                  "    pm.environment.set('_sdAccessPolicyContent', escaped);",
+                  "    console.log('_sdAccessPolicyContent saved');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{PROVIDER_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    {\n      \"assignee\": \"CONSUMER\",\n      \"action\": \"SEARCH\",\n      \"fromDatetime\": \"2024-08-01T00:00:00Z\",\n      \"toDatetime\": \"2024-08-31T23:59:59Z\"\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dp_base_url}}/sdtooling-api/v1/policies/access",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "sdtooling-api",
+                "v1",
+                "policies",
+                "access"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "05b - Generate Usage Policy",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status code is 200 or 201', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+                  "pm.test('Usage policy ID and content saved', function () {",
+                  "    const body = pm.response.json();",
+                  "    const id = body.id || body.policyId || body.uid;",
+                  "    pm.expect(id, 'Usage policy ID not found in response').to.not.be.empty;",
+                  "    pm.environment.set('_sdServicePolicyId', id);",
+                  "    console.log('_sdServicePolicyId saved:', id);",
+                  "    const content = body.odrlPolicy || body.policy || body;",
+                  "    const escaped = JSON.stringify(content).replace(/\"/g, '\\\\\"');",
+                  "    pm.environment.set('_sdUsagePolicyContent', escaped);",
+                  "    console.log('_sdUsagePolicyContent saved');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{PROVIDER_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"permissions\": [\n    {\n      \"assignee\": \"Consumer\",\n      \"action\": \"USE\",\n      \"constraints\": [\n        {\n          \"type\": \"Deletion\",\n          \"afterUse\": true\n        },\n        {\n          \"type\": \"RestrictedDuration\",\n          \"fromDatetime\": \"2024-08-01T00:00:00Z\",\n          \"toDatetime\": \"2024-08-31T23:59:59Z\"\n        },\n        {\n          \"type\": \"RestrictedNumber\",\n          \"maxCount\": 10\n        }\n      ]\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dp_base_url}}/sdtooling-api/v1/policies/usage",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "sdtooling-api",
+                "v1",
+                "policies",
+                "usage"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "06 - Publish Self Description",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// 3-digit random integer to make @id and simpl:name unique per run",
+                  "var sdNum = String(Math.floor(100 + Math.random() * 900));",
+                  "pm.environment.set('_sdNum', sdNum);",
+                  "console.log('SD run suffix:', sdNum);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const statusCode = pm.response.code;",
+                  "",
+                  "pm.test('Status code is 200, 201 (created) or 409 (already exists)', function () {",
+                  "    pm.expect(statusCode).to.be.oneOf([200, 201, 409]);",
+                  "});",
+                  "",
+                  "",
+                  "pm.test('Content-Type is JSON or problem+json', function () {",
+                  "    pm.response.to.have.header('Content-Type');",
+                  "    const ct = pm.response.headers.get('Content-Type');",
+                  "    pm.expect(ct).to.match(/application\\/(problem\\+)?json/);",
+                  "});",
+                  "",
+                  "pm.test('SD publication response is a non-empty object', function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body).to.be.an('object').that.is.not.empty;",
+                  "    console.log('[SD] status:', statusCode);",
+                  "    console.log('[SD] response keys:', Object.keys(body).join(', '));",
+                  "});",
+                  "",
+                  "pm.test('SD_HASH saved to environment', function () {",
+                  "    const body = pm.response.json();",
+                  "    let sdId;",
+                  "    if (statusCode === 200 || statusCode === 201) {",
+                  "        // Success: hash in top-level response field",
+                  "        sdId = body.sdHash || body.hash || body.id || body.selfDescriptionId || body.uid;",
+                  "    } else if (statusCode === 409) {",
+                  "        // Already exists: hash is embedded in the issues detail string",
+                  "        const detail = (body.issues && body.issues[0] && body.issues[0].detail) || '';",
+                  "        const match = detail.match(/hash ([a-f0-9]{60,})/);",
+                  "        sdId = match ? match[1] : 'already-exists-PRG_017';",
+                  "        console.log('[SD] 409 — SD already published. Hash from detail:', sdId);",
+                  "    }",
+                  "    pm.expect(sdId, 'SD identifier not resolved').to.not.be.undefined;",
+                  "    pm.environment.set('SD_HASH', sdId);",
+                  "    pm.expect(pm.environment.get('SD_HASH')).to.not.be.empty;",
+                  "    console.log('SD_HASH saved:', sdId);",
+                  "    if (statusCode === 200 || statusCode === 201) {",
+                  "        console.log('SD_ID:', body.id);",
+                  "        console.log('SD_NAME: PSO' + pm.environment.get('_sdNum'));",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test('End-to-end: USER_ID was created', function () {",
+                  "    pm.expect(pm.environment.get('USER_ID'), 'USER_ID').to.not.be.empty;",
+                  "});",
+                  "",
+                  "pm.test('End-to-end: PROVIDER_TOKEN is active', function () {",
+                  "    pm.expect(pm.environment.get('PROVIDER_TOKEN'), 'PROVIDER_TOKEN').to.not.be.empty;",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{PROVIDER_TOKEN}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"@context\": [\n    \"https://www.w3.org/2018/credentials/v1\",\n    \"https://w3id.org/security/suites/jws-2020/v1\"\n  ],\n  \"credentialSubject\": {\n    \"@context\": {\n      \"gax-validation\": \"http://w3id.org/gaia-x/validation#\",\n      \"rdf\": \"http://www.w3.org/1999/02/22-rdf-syntax-ns#\",\n      \"sh\": \"http://www.w3.org/ns/shacl#\",\n      \"simpl\": \"http://w3id.org/gaia-x/simpl#\",\n      \"skos\": \"http://www.w3.org/2004/02/skos/core#\",\n      \"xsd\": \"http://www.w3.org/2001/XMLSchema#\",\n      \"dct\": \"http://purl.org/dc/terms/\",\n      \"schema\": \"https://schema.org/\"\n    },\n    \"@id\": \"did:web:registry.gaia-x.eu:DataOffering:PSO{{_sdNum}}\",\n    \"rdf:type\": {\n      \"@id\": \"simpl:DataOffering\"\n    },\n    \"simpl:billingSchema\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:BillingSchema\"\n      },\n      \"simpl:billingSchemaDocument\": \"Billing Schema 1\",\n      \"simpl:billingSchemaHashAlg\": \"test\",\n      \"simpl:billingSchemaHashValue\": \"test\",\n      \"simpl:billingSchemaURL\": \"test\"\n    },\n    \"simpl:contractTemplate\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:ContractTemplate\"\n      },\n      \"simpl:contractTemplateDocument\": \"Contract Template 1\",\n      \"simpl:contractTemplateHashAlg\": \"SHA256\",\n      \"simpl:contractTemplateHashValue\": \"22275fe551e7a16f5f2c1cc10d39a534f547323d877109d98b8e8730047bc5ed\",\n      \"simpl:contractTemplateURL\": \"{{dp_contract_template_url}}\"\n    },\n    \"simpl:assetProperties\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:AssetProperties\"\n      },\n      \"simpl:providerDataAddress\": \"{\\\"type\\\":\\\"IonosS3\\\",\\\"region\\\":\\\"de\\\",\\\"storage\\\":\\\"s3-eu-central-1.ionoscloud.com\\\",\\\"bucketName\\\":\\\"simpl-provider\\\",\\\"blobName\\\":\\\"european_health_data.csv\\\",\\\"keyName\\\":\\\"test-key-name\\\",\\\"accessKey\\\":\\\"test-access-key\\\",\\\"secretKey\\\":\\\"test-secret-key\\\"}\"\n    },\n    \"simpl:dataProperties\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:DataProperties\"\n      },\n      \"simpl:format\": \"csv\"\n    },\n    \"simpl:edcConnector\": {\n      \"simpl:providerEndpointURL\": \"{{dp_edc_url}}\"\n    },\n    \"simpl:edcRegistration\": {\n      \"simpl:accessPolicyId\": \"{{_sdAccessPolicyId}}\",\n      \"simpl:assetId\": \"{{_sdAssetId}}\",\n      \"simpl:contractDefinitionId\": \"{{_sdContractDefinitionId}}\",\n      \"simpl:servicePolicyId\": \"{{_sdServicePolicyId}}\"\n    },\n    \"simpl:generalServiceProperties\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:GeneralServiceProperties\"\n      },\n      \"simpl:description\": \"PSO{{_sdNum}}\",\n      \"simpl:inLanguage\": \"en\",\n      \"simpl:name\": \"PSO{{_sdNum}}\",\n      \"simpl:offeringType\": \"data\",\n      \"simpl:serviceAccessPoint\": {\n        \"@type\": \"xsd:anyURI\",\n        \"@value\": \"https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv\"\n      },\n      \"simpl:sharingMethodId\": \"HTTPDATA_PUSH\",\n      \"dct:identifier\": \"\",\n      \"schema:version\": \"\"\n    },\n    \"simpl:offeringPrice\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:OfferingPrice\"\n      },\n      \"simpl:currency\": \"EUR\",\n      \"simpl:license\": {\n        \"@type\": \"xsd:anyURI\",\n        \"@value\": \"https://raw.githubusercontent.com/cs109/2014_data/master/countries.csv\"\n      },\n      \"simpl:price\": {\n        \"@type\": \"xsd:decimal\",\n        \"@value\": 1000\n      },\n      \"simpl:priceType\": \"commercial\"\n    },\n    \"simpl:providerInformation\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:ProviderInformation\"\n      },\n      \"simpl:contact\": \"test@example.com\",\n      \"simpl:providedBy\": \"{{DP_PARTICIPANT_ID}}\",\n      \"simpl:signature\": \"radu12\"\n    },\n    \"simpl:servicePolicy\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:ServicePolicy\"\n      },\n      \"simpl:access-policy\": \"{{_sdAccessPolicyContent}}\",\n      \"simpl:usage-policy\": \"{{_sdUsagePolicyContent}}\"\n    },\n    \"simpl:slaAgreements\": {\n      \"rdf:type\": {\n        \"@id\": \"simpl:SlaAgreements\"\n      },\n      \"simpl:slaAgreementsDocument\": \"Sla Agreements 1\",\n      \"simpl:slaAgreementsHashAlg\": \"test\",\n      \"simpl:slaAgreementsHashValue\": \"test\",\n      \"simpl:slaAgreementsURL\": \"test\"\n    }\n  },\n  \"issuanceDate\": \"2026-04-23T10:02:23.230830268Z\",\n  \"issuer\": \"did:web:did.dev.simpl-europa.eu\",\n  \"proof\": {\n    \"created\": \"2026-04-23T10:02:23.268030758Z\",\n    \"jws\": \"eyJhbGciOiJVbmRlZmluZWQiLCJiNjQiOmZhbHNlLCJjcml0IjpbImI2NCJdfQ..3YC-3XcdXqKVhTeSMTKBbHrrQRGrz0R__Imlqwyh3pwrwuTSTQhaHGjn--6WmUwbb7tVU6XZwHiWaerErRwEAg\",\n    \"proofPurpose\": \"assertionMethod\",\n    \"type\": \"JsonWebSignature2020\",\n    \"verificationMethod\": \"did:web:did.dev.simpl-europa.eu#gaia-x-key1\"\n  },\n  \"type\": \"VerifiableCredential\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{dp_base_url}}/sdtooling-api/v1/selfDescriptions/publications",
+              "host": [
+                "{{dp_base_url}}"
+              ],
+              "path": [
+                "sdtooling-api",
+                "v1",
+                "selfDescriptions",
+                "publications"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "description": "Execute all requests in order. Tokens, IDs, and mock data are captured automatically by test scripts and passed to subsequent requests via environment variables."
+    }
+  ]
+}

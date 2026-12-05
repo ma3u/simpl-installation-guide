@@ -17,7 +17,7 @@ Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon
 | EJBCA heap | **15.7 GiB maximum** (sized from the node) | capped by a 1.5 GiB limit |
 | Scheduler reservations | 94 % of node memory requested (pods refused) | 54 % |
 
-Measurements: `kubectl top` per pod before and after the changes (raw tables kept in the lab notes).
+Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv) vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv), comparison in [memory/compare.tsv](local-lab/memory/compare.tsv).
 
 **What didn't help as much as expected:** most Simpl Spring services already had a 1 GiB limit, so the JVM default heap was only 256 MiB. Capping metaspace and code cache, C1-only JIT and 2 visible CPUs saved only ~10 % per service. A heap of 50 % of the limit made things **worse** (OOM kills with the OpenTelemetry agent) and was reverted. Pods created while it was active kept it until they were recreated: 21 Provider pods, one of them OOM-killed 10 times. **After changing an admission policy, recreate every pod that was created with the old version.**
 
@@ -67,8 +67,8 @@ Measurements: `kubectl top` per pod before and after the changes (raw tables kep
 | [50-onboard.sh](local-lab/50-onboard.sh) | Onboard Provider and Consumer through the real tier-1 APIs: templates, applicant + request + PDF + submit, NOTARY approval, keypair + CSR + credential + install **(L35)** |
 | [24-fix-kubectl-job-role.yaml](local-lab/24-fix-kubectl-job-role.yaml) | Creates the ClusterRole the Consumer's secret-sync hook is bound to (chart names it wrongly); unblocks Consumer syncs **↑ upstream (L36)** |
 | [check-endpoints.sh](local-lab/check-endpoints.sh) | Check all endpoints (DNS, TLS, HTTP, ready pods, tier-2) |
-| `scan-images.sh` (see the image-scanning merge request) | Trivy scan of all running images |
-| [show-credentials.sh](local-lab/show-credentials.sh) | Collects the lab logins into a local file (mode 600) |
+| [scan-images.sh](local-lab/scan-images.sh) | Trivy scan of all running images |
+| [show-credentials.sh](local-lab/show-credentials.sh), [save-to-1password.sh](local-lab/save-to-1password.sh) | Logins → local file (mode 600) / 1Password vault Simpl-Open |
 
 ## 6. Values that differ from the official examples
 

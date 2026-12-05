@@ -1,0 +1,70 @@
+# nodes
+NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
+simpl-control-plane   Ready    control-plane   5d3h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+
+# pods per namespace (ready / running / all)
+argocd                   5 /   5 /   5
+authority               17 /  17 /  17
+cert-manager             4 /   4 /   4
+common                  11 /  11 /  13
+common-vswh              2 /   2 /   2
+consumer                11 /  11 /  13
+ingress-nginx            1 /   1 /   1
+kube-system             10 /  10 /  10
+local-path-storage       1 /   1 /   1
+metallb-system           2 /   2 /   2
+nfs-server               1 /   1 /   1
+provider                12 /  12 /  18
+s3                       1 /   1 /   2
+
+# pods not ready
+
+# paused data services (local-install/22-pause-data-services.sh)
+provider   deployment/asset-orchestrator                          0  1
+provider   deployment/catalogue-ui                                0  1
+provider   deployment/contract-dataprovider                       0  1
+provider   deployment/dagster-application-template-code-location  0  1
+provider   deployment/dagster-daemon                              0  1
+provider   deployment/dagster-semaphore-ui                        0  1
+provider   deployment/dagster-template-code-location              0  1
+provider   deployment/dagster-webserver                           0  4
+provider   deployment/edc-connector-adapter                       0  1
+provider   deployment/gateway-oauth2-client                       0  1
+provider   deployment/orchestration-platform-gitea                0  1
+provider   deployment/schema-sync-adapter                         0  1
+provider   deployment/sd-creation-wizard-api                      0  1
+provider   deployment/sd-ui                                       0  1
+provider   deployment/sd-validation                               0  1
+provider   deployment/simpl-edc-deployment                        0  1
+provider   deployment/simpl-files                                 0  1
+provider   deployment/simpl-signing-service                       0  1
+provider   deployment/simpl-stubs                                 0  1
+provider   deployment/simpl-vc-issuer-service                     0  1
+provider   deployment/simpl-wallet-service                        0  1
+provider   deployment/superset                                    0  1
+provider   deployment/superset-worker                             0  1
+provider   deployment/xfsc-advsearch-be                           0  1
+provider   statefulset/orchestration-platform-gitea-act-runner    0  1
+provider   statefulset/superset-redis-master                      0  1
+consumer   deployment/catalogue-ui                                0  1
+consumer   deployment/contract-consumer                           0  1
+consumer   deployment/contract-consumption-be                     0  1
+consumer   deployment/edc-connector-adapter                       0  1
+consumer   deployment/schema-sync-adapter                         0  1
+consumer   deployment/sd-validation                               0  1
+consumer   deployment/simpl-edc-deployment                        0  1
+consumer   deployment/simpl-signing-service                       0  1
+consumer   deployment/simpl-stubs                                 0  1
+consumer   deployment/simpl-vc-issuer-service                     0  1
+consumer   deployment/simpl-wallet-service                        0  1
+consumer   deployment/xfsc-advsearch-be                           0  1
+authority  deployment/adapter-deployment                          0  1
+authority  deployment/quality-scoring-service-deployment          0  1
+authority  deployment/schema-manager-ui                           0  1
+authority  deployment/simpl-schema-manager-deployment             0  1
+authority  deployment/simpl-vocabulary-manager-deployment         0  1
+authority  deployment/vocabulary-manager-ui                       0  1
+authority  deployment/xsfc-service                                0  1
+authority  statefulset/simpl-schema-manager-statefulset           0  1
+authority  statefulset/simpl-vocabulary-manager-statefulset       0  1
+authority  statefulset/xsfc-neo4j                                 0  1

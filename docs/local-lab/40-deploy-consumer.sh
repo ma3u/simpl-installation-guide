@@ -21,3 +21,6 @@ echo "S3 settings written to simpl/consumer-simpl-edc"
 
 until [ -n "$(k -n consumer get svc tier2-gateway -o jsonpath='{.status.loadBalancer.ingress[0].ip}' 2>/dev/null)" ]; do sleep 15; done
 [ -n "${SKIP_TIER2_DNS:-}" ] || ./14-tier2-dns.sh   # on STACKIT the SKE DNS extension does this
+
+# Login redirect of catalogue-ui on domains other than simpl-europe.eu (finding L47)
+./34-ui-allowed-domains.sh consumer

@@ -1,0 +1,31 @@
+info:
+  name: 05-Provider pings the Authority
+  type: http
+  seq: 5
+  tags:
+    - tier2
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/ping?fqdn={{authority_tier2}}"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the Authority answers", function () { expect(res.getBody().organization).to.equal("Authority"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** Provider `a.w` → Authority's tier-2 gateway.

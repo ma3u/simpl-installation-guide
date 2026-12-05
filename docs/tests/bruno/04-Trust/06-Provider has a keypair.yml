@@ -1,0 +1,32 @@
+info:
+  name: 06-Provider has a keypair
+  type: http
+  seq: 6
+  tags:
+    - tier2
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/keypairs?page=0&size=10"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one keypair", function () { expect(items(res.getBody()).length).to.be.at.least(1); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** Provider `a.w` → authentication provider. **What:** the keypair whose CSR the Authority signed during onboarding.

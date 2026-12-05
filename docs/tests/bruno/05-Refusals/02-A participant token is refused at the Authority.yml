@@ -1,0 +1,29 @@
+info:
+  name: 02-A participant token is refused at the Authority
+  type: http
+  seq: 2
+  tags:
+    - negative
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingProcedureTemplates"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** Provider `a.w` (issued by the Provider's Keycloak) → Authority gateway. **What:** tokens are only valid at their own agent.

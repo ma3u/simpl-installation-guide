@@ -1,0 +1,12 @@
+{
+  "firstName": "{{pso_firstName}}",
+  "lastName": "{{pso_lastName}}",
+  "roles": [
+    "SD_CONSUMER",
+    "SIMPL_USER"
+  ],
+  "email": "{{pso_email}}",
+  "enabled": true,
+  "username": "{{pso_username}}",
+  "password": "{{pso_password}}"
+}

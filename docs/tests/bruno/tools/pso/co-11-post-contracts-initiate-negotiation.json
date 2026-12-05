@@ -1,0 +1,5 @@
+{
+  "providerEndpoint": "https://tls.participant.greendataprovider.sdevops.es/edc",
+  "contractDefinitionId": "{{CONTRACT_DEF_ID}}",
+  "assetId": "{{ASSET_ID}}"
+}

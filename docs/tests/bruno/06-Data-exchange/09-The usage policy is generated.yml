@@ -1,0 +1,38 @@
+info:
+  name: 09-The usage policy is generated
+  type: http
+  seq: 9
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: POST
+  url: "{{provider_be}}/sdtooling-api/v1/policies/usage"
+  auth:
+    type: bearer
+    token: "{{publisher_token}}"
+  body:
+    type: json
+    data: |-
+      {"permissions": [{"assignee": "CONSUMER", "action": "USE", "constraints": [{"type": "Deletion", "afterUse": true}, {"type": "RestrictedDuration", "fromDatetime": "2026-01-01T00:00:00Z", "toDatetime": "2030-12-31T23:59:59Z"}, {"type": "RestrictedNumber", "maxCount": 10}]}]}
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if ([200, 201].includes(res.getStatus())) { bru.setVar("sd_usage_policy", JSON.stringify(res.getBody())); }
+    - type: tests
+      code: |-
+        test("200/201", function () { expect([200, 201]).to.include(res.getStatus()); });
+        test("an ODRL usage policy with a uid", function () { expect(res.getBody().uid).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** `provider.user` → SD tooling. **What:** turns a simple usage rule (for identity attribute CONSUMER) into an ODRL policy for the offering.

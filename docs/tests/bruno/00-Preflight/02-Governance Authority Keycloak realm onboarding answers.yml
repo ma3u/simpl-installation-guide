@@ -1,0 +1,36 @@
+info:
+  name: 02-Governance Authority Keycloak realm onboarding answers
+  type: http
+  seq: 2
+  tags:
+    - smoke
+    - positive
+    - keycloak
+
+http:
+  method: GET
+  url: "{{ga}}/auth/realms/onboarding/.well-known/openid-configuration"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("issuer is this agent's realm onboarding", function () {
+          expect(res.getBody().issuer).to.equal(bru.interpolate("{{ga}}/auth/realms/onboarding"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** anyone → Governance Authority, applicant realm (`{{ga}}`).
+
+  **What:** the OpenID discovery document of Keycloak realm `onboarding`, served through the agent's tier-1 gateway.
+
+  **Look at:** `issuer` must be the public URL; a wrong `domainSuffix` or a missing ingress shows here first.

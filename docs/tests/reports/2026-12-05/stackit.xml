@@ -1,0 +1,223 @@
+<?xml version="1.0"?>
+<testsuites>
+  <testsuite name="01-Governance Authority Keycloak realm authority answers" file="00-Preflight/01-Governance Authority Keycloak realm authority answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.255">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/.well-known/openid-configuration" time="0.128"/>
+    <testcase name="issuer is this agent's realm authority" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/.well-known/openid-configuration" time="0.128"/>
+  </testsuite>
+  <testsuite name="02-Governance Authority Keycloak realm onboarding answers" file="00-Preflight/02-Governance Authority Keycloak realm onboarding answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.149">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/onboarding/.well-known/openid-configuration" time="0.074"/>
+    <testcase name="issuer is this agent's realm onboarding" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/onboarding/.well-known/openid-configuration" time="0.074"/>
+  </testsuite>
+  <testsuite name="03-Data Provider Keycloak answers" file="00-Preflight/03-Data Provider Keycloak answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.161">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/.well-known/openid-configuration" time="0.080"/>
+    <testcase name="issuer is this agent's realm participant" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/.well-known/openid-configuration" time="0.080"/>
+  </testsuite>
+  <testsuite name="04-Consumer Keycloak answers" file="00-Preflight/04-Consumer Keycloak answers.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.234">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/.well-known/openid-configuration" time="0.117"/>
+    <testcase name="issuer is this agent's realm participant" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/.well-known/openid-configuration" time="0.117"/>
+  </testsuite>
+  <testsuite name="05-The gateway refuses a call without a token" file="00-Preflight/05-The gateway refuses a call without a token.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.174">
+    <testcase name="status 401" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.174"/>
+  </testsuite>
+  <testsuite name="01-Tier-2 manager e.j logs in (Authority)" file="01-Tokens/01-Tier-2 manager e.j logs in (Authority).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.425">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.142"/>
+    <testcase name="an access token from realm authority" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.142"/>
+    <testcase name="role T2IAA_M" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.142"/>
+  </testsuite>
+  <testsuite name="02-Notary m.t logs in (Authority)" file="01-Tokens/02-Notary m.t logs in (Authority).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.472">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.157"/>
+    <testcase name="an access token from realm authority" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.157"/>
+    <testcase name="role NOTARY" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.157"/>
+  </testsuite>
+  <testsuite name="03-Provider applicant logs in" file="01-Tokens/03-Provider applicant logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.278">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/onboarding/protocol/openid-connect/token" time="0.093"/>
+    <testcase name="an access token from realm onboarding" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/onboarding/protocol/openid-connect/token" time="0.093"/>
+    <testcase name="role APPLICANT" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/onboarding/protocol/openid-connect/token" time="0.093"/>
+  </testsuite>
+  <testsuite name="04-Provider onboarder a.w logs in" file="01-Tokens/04-Provider onboarder a.w logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.545">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.182"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.182"/>
+    <testcase name="role ONBOARDER_M" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.182"/>
+  </testsuite>
+  <testsuite name="05-Consumer onboarder a.w logs in" file="01-Tokens/05-Consumer onboarder a.w logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.533">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.178"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.178"/>
+    <testcase name="role ONBOARDER_M" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.178"/>
+  </testsuite>
+  <testsuite name="01-Four participant types" file="02-Governance-Authority/01-Four participant types.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.230">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/participantTypes" time="0.115"/>
+    <testcase name="CONSUMER, DATA_PROVIDER, APPLICATION_PROVIDER, INFRASTRUCTURE_PROVIDER" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/participantTypes" time="0.115"/>
+  </testsuite>
+  <testsuite name="02-One onboarding template per participant type" file="02-Governance-Authority/02-One onboarding template per participant type.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.267">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.067"/>
+    <testcase name="a template for DATA_PROVIDER and for CONSUMER" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.067"/>
+    <testcase name="the Data Provider template grants DATA_PROVIDER" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.067"/>
+    <testcase name="the Consumer template grants CONSUMER" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.067"/>
+  </testsuite>
+  <testsuite name="03-PDF is an accepted document type" file="02-Governance-Authority/03-PDF is an accepted document type.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.169">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/mimeTypes" time="0.085"/>
+    <testcase name="application/pdf" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/mimeTypes" time="0.085"/>
+  </testsuite>
+  <testsuite name="04-Identity attributes of the dataspace" file="02-Governance-Authority/04-Identity attributes of the dataspace.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.153">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/sapApi/tier1/v2/identityAttributes?page=0&amp;size=100" time="0.076"/>
+    <testcase name="the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/sapApi/tier1/v2/identityAttributes?page=0&amp;size=100" time="0.076"/>
+  </testsuite>
+  <testsuite name="05-Both onboarding requests are approved" file="02-Governance-Authority/05-Both onboarding requests are approved.yml" errors="0" failures="0" skipped="0" tests="4" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.263">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.066"/>
+    <testcase name="Local Data Provider: APPROVED" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.066"/>
+    <testcase name="Local Consumer: APPROVED" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.066"/>
+    <testcase name="each has a participant id" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingRequests?page=0&amp;size=50" time="0.066"/>
+  </testsuite>
+  <testsuite name="06-The participants and their active credentials" file="02-Governance-Authority/06-The participants and their active credentials.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.264">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/identityManagementApi/tier1/v2/participants?page=0&amp;size=50" time="0.132"/>
+    <testcase name="Authority, Local Data Provider and Local Consumer" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/identityManagementApi/tier1/v2/participants?page=0&amp;size=50" time="0.132"/>
+  </testsuite>
+  <testsuite name="01-Participant types are public (registration form)" file="03-Applicant/01-Participant types are public (registration form).yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.185">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingApplicantApi/v1/participantTypes" time="0.093"/>
+    <testcase name="four types" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingApplicantApi/v1/participantTypes" time="0.093"/>
+  </testsuite>
+  <testsuite name="02-The applicant's own data" file="03-Applicant/02-The applicant's own data.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.169">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingApplicantApi/v1/user/onboardingData" time="0.085"/>
+    <testcase name="it is the provider's applicant" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingApplicantApi/v1/user/onboardingData" time="0.085"/>
+  </testsuite>
+  <testsuite name="01-Provider echo says connected as DATA_PROVIDER" file="04-Trust/01-Provider echo says connected as DATA_PROVIDER.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.891">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/echo" time="0.297"/>
+    <testcase name="CONNECTED" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/echo" time="0.297"/>
+    <testcase name="identity attribute DATA_PROVIDER" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/echo" time="0.297"/>
+  </testsuite>
+  <testsuite name="02-Consumer echo says connected as CONSUMER" file="04-Trust/02-Consumer echo says connected as CONSUMER.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.597">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/authApi/tier1/v2/echo" time="0.199"/>
+    <testcase name="CONNECTED" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/authApi/tier1/v2/echo" time="0.199"/>
+    <testcase name="identity attribute CONSUMER" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/authApi/tier1/v2/echo" time="0.199"/>
+  </testsuite>
+  <testsuite name="03-Provider pings the Consumer" file="04-Trust/03-Provider pings the Consumer.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.903">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.participant.consumer.simplhack.runs.onstackit.cloud" time="0.452"/>
+    <testcase name="the other side has identity attribute CONSUMER" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.participant.consumer.simplhack.runs.onstackit.cloud" time="0.452"/>
+  </testsuite>
+  <testsuite name="04-Consumer pings the Provider" file="04-Trust/04-Consumer pings the Provider.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="1.281">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.participant.provider.simplhack.runs.onstackit.cloud" time="0.640"/>
+    <testcase name="the other side has identity attribute DATA_PROVIDER" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.participant.provider.simplhack.runs.onstackit.cloud" time="0.640"/>
+  </testsuite>
+  <testsuite name="05-Provider pings the Authority" file="04-Trust/05-Provider pings the Authority.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.496">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.authority.authority.simplhack.runs.onstackit.cloud" time="0.248"/>
+    <testcase name="the Authority answers" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.authority.authority.simplhack.runs.onstackit.cloud" time="0.248"/>
+  </testsuite>
+  <testsuite name="06-Provider has a keypair" file="04-Trust/06-Provider has a keypair.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="1.159">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/keypairs?page=0&amp;size=10" time="0.580"/>
+    <testcase name="at least one keypair" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/keypairs?page=0&amp;size=10" time="0.580"/>
+  </testsuite>
+  <testsuite name="01-A forged token is refused" file="05-Refusals/01-A forged token is refused.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.136">
+    <testcase name="status 401" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.136"/>
+  </testsuite>
+  <testsuite name="02-A participant token is refused at the Authority" file="05-Refusals/02-A participant token is refused at the Authority.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.175">
+    <testcase name="status 401" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingProcedureTemplates" time="0.175"/>
+  </testsuite>
+  <testsuite name="03-An applicant may not approve" file="05-Refusals/03-An applicant may not approve.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.181">
+    <testcase name="refused (401/403)" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingManagementApi/v1/onboardingRequests/00000000-0000-0000-0000-000000000000/approve" time="0.181"/>
+  </testsuite>
+  <testsuite name="04-An onboarder may not read identity attributes" file="05-Refusals/04-An onboarder may not read identity attributes.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.167">
+    <testcase name="status 403" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/participant/identityAttributes" time="0.167"/>
+  </testsuite>
+  <testsuite name="05-A second onboarding request is refused" file="05-Refusals/05-A second onboarding request is refused.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.164">
+    <testcase name="status 409" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/onboardingApplicantApi/tier1/v2/onboardingRequests" time="0.164"/>
+  </testsuite>
+  <testsuite name="06-Ping to an unknown participant fails" file="05-Refusals/06-Ping to an unknown participant fails.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.183">
+    <testcase name="an error, not 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/authApi/tier1/v2/ping?fqdn=tls.unknown.simplhack.runs.onstackit.cloud" time="0.183"/>
+  </testsuite>
+  <testsuite name="01-Schema admin ga.manager logs in (Authority)" file="06-Data-exchange/01-Schema admin ga.manager logs in (Authority).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.451">
+    <testcase name="status 200" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.150"/>
+    <testcase name="an access token from realm authority" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.150"/>
+    <testcase name="role GA_SCHEMA_ADMIN" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/auth/realms/authority/protocol/openid-connect/token" time="0.150"/>
+  </testsuite>
+  <testsuite name="02-The data offering schema is in the Schema Manager" file="06-Data-exchange/02-The data offering schema is in the Schema Manager.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.304">
+    <testcase name="201 created or 409 already there" status="pass" classname="https://authority.be.authority.simplhack.runs.onstackit.cloud/schema-manager/schemas" time="0.304"/>
+  </testsuite>
+  <testsuite name="03-Users-and-roles manager t.w logs in (Provider)" file="06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.415">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.138"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.138"/>
+    <testcase name="role T1UAR_M" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.138"/>
+  </testsuite>
+  <testsuite name="04-The Provider role SD_PUBLISHER" file="06-Data-exchange/04-The Provider role SD_PUBLISHER.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.233">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/userApi/tier1/v2/roles?code=SD_PUBLISHER" time="0.116"/>
+    <testcase name="role SD_PUBLISHER found" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/userApi/tier1/v2/roles?code=SD_PUBLISHER" time="0.116"/>
+  </testsuite>
+  <testsuite name="05-SD_PUBLISHER may publish to the federated catalogue" file="06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.278">
+    <testcase name="2xx" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/userApi/tier1/v2/roles/ecde4f46-2037-43d9-a310-5c8e55eba92b/identityAttributes" time="0.278"/>
+  </testsuite>
+  <testsuite name="06-Publisher provider.user logs in (Provider)" file="06-Data-exchange/06-Publisher provider.user logs in (Provider).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.426">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.142"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.142"/>
+    <testcase name="role SD_PUBLISHER" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.142"/>
+  </testsuite>
+  <testsuite name="07-The Provider SD tooling lists the schema" file="06-Data-exchange/07-The Provider SD tooling lists the schema.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="2.237">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v2/schemas" time="1.118"/>
+    <testcase name="schema DataOffering is available" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v2/schemas" time="1.118"/>
+  </testsuite>
+  <testsuite name="08-The access policy is generated" file="06-Data-exchange/08-The access policy is generated.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.180">
+    <testcase name="200/201" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/policies/access" time="0.090"/>
+    <testcase name="an ODRL access policy with a uid" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/policies/access" time="0.090"/>
+  </testsuite>
+  <testsuite name="09-The usage policy is generated" file="06-Data-exchange/09-The usage policy is generated.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.208">
+    <testcase name="200/201" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/policies/usage" time="0.104"/>
+    <testcase name="an ODRL usage policy with a uid" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/policies/usage" time="0.104"/>
+  </testsuite>
+  <testsuite name="10-The data offering is registered and signed" file="06-Data-exchange/10-The data offering is registered and signed.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="14.622">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering" time="4.874"/>
+    <testcase name="a verifiable credential signed by the Provider" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering" time="4.874"/>
+    <testcase name="the EDC asset and contract definition are registered" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering" time="4.874"/>
+  </testsuite>
+  <testsuite name="11-The data offering is published" file="06-Data-exchange/11-The data offering is published.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="2.273">
+    <testcase name="status 200" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/selfDescriptions/publications" time="1.136"/>
+    <testcase name="active in the federated catalogue, version 1" status="pass" classname="https://participant.be.provider.simplhack.runs.onstackit.cloud/sdtooling-api/v1/selfDescriptions/publications" time="1.136"/>
+  </testsuite>
+  <testsuite name="12-Users-and-roles manager t.w logs in (Consumer)" file="06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer).yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.483">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.161"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.161"/>
+    <testcase name="role T1UAR_M" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.161"/>
+  </testsuite>
+  <testsuite name="13-The Consumer role SD_CONSUMER" file="06-Data-exchange/13-The Consumer role SD_CONSUMER.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.240">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/userApi/tier1/v2/roles?code=SD_CONSUMER" time="0.120"/>
+    <testcase name="role SD_CONSUMER found" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/userApi/tier1/v2/roles?code=SD_CONSUMER" time="0.120"/>
+  </testsuite>
+  <testsuite name="14-SD_CONSUMER may search the catalogue" file="06-Data-exchange/14-SD_CONSUMER may search the catalogue.yml" errors="0" failures="0" skipped="0" tests="1" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.210">
+    <testcase name="2xx" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/userApi/tier1/v2/roles/970b4f56-758e-4e75-a49e-1695154ee06d/identityAttributes" time="0.210"/>
+  </testsuite>
+  <testsuite name="15-Consumer m.b logs in" file="06-Data-exchange/15-Consumer m.b logs in.yml" errors="0" failures="0" skipped="0" tests="3" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.479">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.160"/>
+    <testcase name="an access token from realm participant" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.160"/>
+    <testcase name="role SD_CONSUMER" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/auth/realms/participant/protocol/openid-connect/token" time="0.160"/>
+  </testsuite>
+  <testsuite name="16-The Consumer finds the offering" file="06-Data-exchange/16-The Consumer finds the offering.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="3.997">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/xfsc-advsearch-be/v1/selfDescriptions?q=SIMPL342" time="1.999"/>
+    <testcase name="the published offering is in the results" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/xfsc-advsearch-be/v1/selfDescriptions?q=SIMPL342" time="1.999"/>
+  </testsuite>
+  <testsuite name="17-The offering names its EDC asset and contract definition" file="06-Data-exchange/17-The offering names its EDC asset and contract definition.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.685">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/xfsc-advsearch-be/v1/selfDescriptions/web%3Adid%3A4e10efdd-706a-4b8b-87b3-aa0ab3cfc64f" time="0.343"/>
+    <testcase name="simpl:assetId and simpl:contractDefinitionId" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/xfsc-advsearch-be/v1/selfDescriptions/web%3Adid%3A4e10efdd-706a-4b8b-87b3-aa0ab3cfc64f" time="0.343"/>
+  </testsuite>
+  <testsuite name="18-The Provider EDC offers the asset" file="06-Data-exchange/18-The Provider EDC offers the asset.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.782">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/connectorCatalog/assets" time="0.391"/>
+    <testcase name="at least one offer" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/connectorCatalog/assets" time="0.391"/>
+  </testsuite>
+  <testsuite name="19-The contract negotiation starts" file="06-Data-exchange/19-The contract negotiation starts.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.384">
+    <testcase name="200/201" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/contracts" time="0.192"/>
+    <testcase name="a negotiation id" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/contracts" time="0.192"/>
+  </testsuite>
+  <testsuite name="20-The contract is agreed" file="06-Data-exchange/20-The contract is agreed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="3.285">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/contracts/d5ab0613-eba2-410d-b88b-238ae8c7d915" time="1.643"/>
+    <testcase name="FINALIZED (polls up to 20 times)" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/contracts/d5ab0613-eba2-410d-b88b-238ae8c7d915" time="1.643"/>
+  </testsuite>
+  <testsuite name="21-A destination template for MinIO S3" file="06-Data-exchange/21-A destination template for MinIO S3.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.252">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/resourceAddresses/sharingMethods/MINIO_S3/templates?offeringType=DATA" time="0.126"/>
+    <testcase name="at least one template" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/resourceAddresses/sharingMethods/MINIO_S3/templates?offeringType=DATA" time="0.126"/>
+  </testsuite>
+  <testsuite name="22-The transfer starts" file="06-Data-exchange/22-The transfer starts.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="0.226">
+    <testcase name="200/201" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/transfers" time="0.113"/>
+    <testcase name="a transfer process id" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/transfers" time="0.113"/>
+  </testsuite>
+  <testsuite name="23-The transfer is completed" file="06-Data-exchange/23-The transfer is completed.yml" errors="0" failures="0" skipped="0" tests="0" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="3.335"/>
+  <testsuite name="23-The transfer is completed" file="06-Data-exchange/23-The transfer is completed.yml" errors="0" failures="0" skipped="0" tests="2" timestamp="2026-12-05T16:44:06.887" hostname="AM-JQG7RV7HXW" time="3.338">
+    <testcase name="status 200" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/transfers/2dd0caaa-28b7-4d1a-b210-a65ad9a3f946" time="1.669"/>
+    <testcase name="COMPLETED (polls up to 20 times)" status="pass" classname="https://participant.be.consumer.simplhack.runs.onstackit.cloud/contract-consumption/v1/transfers/2dd0caaa-28b7-4d1a-b210-a65ad9a3f946" time="1.669"/>
+  </testsuite>
+</testsuites>

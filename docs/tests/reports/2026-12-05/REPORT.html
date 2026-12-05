@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Simpl-Open test report 2026-12-05</title><style>body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1180px;margin:32px auto;
+padding:0 24px;color:#1f2328}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:2em}
+table{border-collapse:collapse;margin:1em 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid #d1d9e0;padding:6px 10px;vertical-align:top}th{background:#f6f8fa}
+code{background:#eff1f3;padding:.15em .35em;border-radius:5px;font-size:85%}
+pre{background:#f6f8fa;padding:14px;border-radius:6px;overflow:auto;font-size:12.5px}pre code{background:none;padding:0}
+img{border:1px solid #d1d9e0;border-radius:6px;margin:4px}a{color:#0969da}
+td.ok{background:#dafbe1;color:#116329}td.bad{background:#ffebe9;color:#a40e26;font-weight:600}
+td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#57606a}
+tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
+tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
+<h1 id="test-report-2026-12-05">Test report 2026-12-05</h1>
+<p>All tests of the Bruno collection <strong>SIMPL</strong> (54 requests incl. poll rounds, 113 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
+<h2 id="summary">Summary</h2>
+<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
+<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-05T16:43:13Z</td><td class="">44 s</td><td class="paused">39/53 ⏸</td><td class="paused">86/111 ⏸</td><td class="ok"><strong>64/64</strong> ✅</td><td class="paused">22/47 ⏸</td><td class="paused">32/32 ✅ / 23/32 ⏸</td><td class=""><a href="local.html">HTML</a> · <a href="local.xml">JUnit</a> · <a href="local.log">log</a></td></tr>
+<tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-05T16:43:13Z</td><td class="">54 s</td><td class="ok">54/54 ✅</td><td class="ok">113/113 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">49/49 ✅</td><td class="ok">32/32 ✅ / 32/32 ✅</td><td class=""><a href="stackit.html">HTML</a> · <a href="stackit.xml">JUnit</a> · <a href="stackit.log">log</a></td></tr>
+</tbody></table>
+<p><img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400"></p>
+<p><strong>Legend:</strong> ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).</p>
+<p><strong>Reading it:</strong> folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run <code>local-lab/33-data-exchange-prereqs.sh</code> once per install). In the local lab its data services are paused on purpose (see <a href="#failures-and-causes">Failures</a>).</p>
+<h2 id="results-per-folder">Results per folder</h2>
+<table><thead><tr><th>Folder</th><th>local: requests</th><th>local: tests</th><th>stackit: requests</th><th>stackit: tests</th></tr></thead><tbody>
+<tr class=""><td class="">00-Preflight</td><td class="ok">5/5 ✅</td><td class="ok">9/9 ✅</td><td class="ok">5/5 ✅</td><td class="ok">9/9 ✅</td></tr>
+<tr class=""><td class="">01-Tokens</td><td class="ok">5/5 ✅</td><td class="ok">15/15 ✅</td><td class="ok">5/5 ✅</td><td class="ok">15/15 ✅</td></tr>
+<tr class=""><td class="">02-Governance-Authority</td><td class="ok">6/6 ✅</td><td class="ok">16/16 ✅</td><td class="ok">6/6 ✅</td><td class="ok">16/16 ✅</td></tr>
+<tr class=""><td class="">03-Applicant</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td></tr>
+<tr class=""><td class="">04-Trust</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td></tr>
+<tr class=""><td class="">05-Refusals</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td></tr>
+<tr class=""><td class="">06-Data-exchange</td><td class="paused">9/23 ⏸</td><td class="paused">22/47 ⏸</td><td class="ok">24/24 ✅</td><td class="ok">49/49 ✅</td></tr>
+</tbody></table>
+<h2 id="failures-and-causes">Failures and causes</h2>
+<h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
+<table><thead><tr><th>Request</th><th>HTTP</th><th>Failed checks</th><th>Cause</th></tr></thead><tbody>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/02-The data offering schema is in the Schema Manager</td><td class="">500</td><td class="">201 created or 409 already there</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/07-The Provider SD tooling lists the schema</td><td class="">500</td><td class="">status 200; schema DataOffering is available</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/08-The access policy is generated</td><td class="">500</td><td class="">200/201; an ODRL access policy with a uid</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/09-The usage policy is generated</td><td class="">500</td><td class="">200/201; an ODRL usage policy with a uid</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/10-The data offering is registered and signed</td><td class="">500</td><td class="">status 200; a verifiable credential signed by the Provider; the EDC asset and contract definition are registered</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/11-The data offering is published</td><td class="">error</td><td class="">The previous step (finalized) did not return a signed self-description.</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/16-The Consumer finds the offering</td><td class="">500</td><td class="">status 200; the published offering is in the results</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/17-The offering names its EDC asset and contract definition</td><td class="">500</td><td class="">status 200; simpl:assetId and simpl:contractDefinitionId</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/18-The Provider EDC offers the asset</td><td class="">500</td><td class="">status 200; at least one offer</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/19-The contract negotiation starts</td><td class="">500</td><td class="">200/201; a negotiation id</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/20-The contract is agreed</td><td class="">500</td><td class="">status 200; FINALIZED (polls up to 20 times)</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/21-A destination template for MinIO S3</td><td class="">500</td><td class="">status 200</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/22-The transfer starts</td><td class="">500</td><td class="">200/201; a transfer process id</td><td class="">(1)</td></tr>
+<tr class="paused"><td class="paused">⏸ 06-Data-exchange/23-The transfer is completed</td><td class="">500</td><td class="">status 200; COMPLETED (polls up to 20 times)</td><td class="">(1)</td></tr>
+</tbody></table>
+<p>(1) The data services are <strong>paused on purpose</strong> in the local lab (<code>local-lab/22-pause-data-services.sh</code>, memory): the federated catalogue, SD tooling, search, contract and EDC services answer 5xx. Run this folder on STACKIT, or resume the services first.<br></p>
+<h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
+<p>✅ None.</p>
+<h2 id="endpoints">Endpoints</h2>
+<p>Every host of every Ingress, called from this Mac: DNS answer, certificate verified by curl against the system trust store (Let's Encrypt on STACKIT, the lab CA in the keychain locally), HTTP status of the Ingress path. 401/302/307 are logins or redirects (the service is up); 503 means no ready backend.</p>
+<h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
+<table><thead><tr><th>Namespace</th><th>URL</th><th>IP</th><th>HTTP</th><th>Certificate</th></tr></thead><tbody>
+<tr class=""><td class="">argocd</td><td class="">https://argocd.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.be.authority.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/identity-provider</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/onboarding</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/participant-utility</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/sap</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/users-roles</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://quality-scoring-service.authority.simpl.test/v1</td><td class="">127.0.0.1</td><td class="ok">404 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://schema-manager-fe.authority.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://vocabulary-manager.authority.simpl.test/v1</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka-bootstrap.common.simpl.test</td><td class="">127.0.0.1</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka0.common.simpl.test</td><td class="">127.0.0.1</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://mailpit.common.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://redpanda.common.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://secrets.common.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">307 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://catalogue-ui.consumer.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.be.consumer.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simpl.test/participant-utility</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simpl.test/users-roles</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://catalogue-ui.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://files.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://gitea.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant-oauth-client.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.be.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/consent-management</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/participant-utility</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/users-roles</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://sd-ui.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://superset.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+</tbody></table>
+<h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
+<table><thead><tr><th>Namespace</th><th>URL</th><th>IP</th><th>HTTP</th><th>Certificate</th></tr></thead><tbody>
+<tr class=""><td class="">argocd</td><td class="">https://argocd.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.be.authority.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/identity-provider</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/onboarding</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/participant-utility</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/sap</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/users-roles</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://quality-scoring-service.authority.simplhack.runs.onstackit.cloud/v1</td><td class="">188.34.68.120</td><td class="ok">404 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://schema-manager-fe.authority.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://vocabulary-manager.authority.simplhack.runs.onstackit.cloud/v1</td><td class="">188.34.68.120</td><td class="ok">500 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka-bootstrap.common.simplhack.runs.onstackit.cloud</td><td class="">188.34.68.120</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka0.common.simplhack.runs.onstackit.cloud</td><td class="">188.34.68.120</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://mailpit.common.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://redpanda.common.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://secrets.common.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">307 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://catalogue-ui.consumer.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.be.consumer.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simplhack.runs.onstackit.cloud/participant-utility</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simplhack.runs.onstackit.cloud/users-roles</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://catalogue-ui.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://files.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">403 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://gitea.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant-oauth-client.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.be.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/consent-management</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/participant-utility</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/users-roles</td><td class="">188.34.68.120</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://sd-ui.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://superset.provider.simplhack.runs.onstackit.cloud/</td><td class="">188.34.68.120</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+</tbody></table>
+<h2 id="cluster-state-at-test-time">Cluster state at test time</h2>
+<h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
+<pre><code># nodes
+NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
+simpl-control-plane   Ready    control-plane   5d3h   v1.37.0   192.168.97.2   &lt;none&gt;        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+
+# pods per namespace (ready / running / all)
+argocd                   5 /   5 /   5
+authority               17 /  17 /  17
+cert-manager             4 /   4 /   4
+common                  11 /  11 /  13
+common-vswh              2 /   2 /   2
+consumer                11 /  11 /  13
+ingress-nginx            1 /   1 /   1
+kube-system             10 /  10 /  10
+local-path-storage       1 /   1 /   1
+metallb-system           2 /   2 /   2
+nfs-server               1 /   1 /   1
+provider                12 /  12 /  18
+s3                       1 /   1 /   2
+
+# pods not ready
+
+# paused data services (local-lab/22-pause-data-services.sh)
+provider   deployment/asset-orchestrator                          0  1
+provider   deployment/catalogue-ui                                0  1
+provider   deployment/contract-dataprovider                       0  1
+provider   deployment/dagster-application-template-code-location  0  1
+provider   deployment/dagster-daemon                              0  1
+provider   deployment/dagster-semaphore-ui                        0  1
+provider   deployment/dagster-template-code-location              0  1
+provider   deployment/dagster-webserver                           0  4
+provider   deployment/edc-connector-adapter                       0  1
+provider   deployment/gateway-oauth2-client                       0  1
+provider   deployment/orchestration-platform-gitea                0  1
+provider   deployment/schema-sync-adapter                         0  1
+provider   deployment/sd-creation-wizard-api                      0  1
+provider   deployment/sd-ui                                       0  1
+provider   deployment/sd-validation                               0  1
+provider   deployment/simpl-edc-deployment                        0  1
+provider   deployment/simpl-files                                 0  1
+provider   deployment/simpl-signing-service                       0  1
+provider   deployment/simpl-stubs                                 0  1
+provider   deployment/simpl-vc-issuer-service                     0  1
+provider   deployment/simpl-wallet-service                        0  1
+provider   deployment/superset                                    0  1
+provider   deployment/superset-worker                             0  1
+provider   deployment/xfsc-advsearch-be                           0  1
+provider   statefulset/orchestration-platform-gitea-act-runner    0  1
+provider   statefulset/superset-redis-master                      0  1
+consumer   deployment/catalogue-ui                                0  1
+consumer   deployment/contract-consumer                           0  1
+consumer   deployment/contract-consumption-be                     0  1
+consumer   deployment/edc-connector-adapter                       0  1
+consumer   deployment/schema-sync-adapter                         0  1
+consumer   deployment/sd-validation                               0  1
+consumer   deployment/simpl-edc-deployment                        0  1
+consumer   deployment/simpl-signing-service                       0  1
+consumer   deployment/simpl-stubs                                 0  1
+consumer   deployment/simpl-vc-issuer-service                     0  1
+consumer   deployment/simpl-wallet-service                        0  1
+consumer   deployment/xfsc-advsearch-be                           0  1
+authority  deployment/adapter-deployment                          0  1
+authority  deployment/quality-scoring-service-deployment          0  1
+authority  deployment/schema-manager-ui                           0  1
+authority  deployment/simpl-schema-manager-deployment             0  1
+authority  deployment/simpl-vocabulary-manager-deployment         0  1
+authority  deployment/vocabulary-manager-ui                       0  1
+authority  deployment/xsfc-service                                0  1
+authority  statefulset/simpl-schema-manager-statefulset           0  1
+authority  statefulset/simpl-vocabulary-manager-statefulset       0  1
+authority  statefulset/xsfc-neo4j                                 0  1</code></pre>
+<h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
+<pre><code># nodes
+NAME                                                STATUS   ROLES    AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                      KERNEL-VERSION     CONTAINER-RUNTIME
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-58whz   Ready    worker   107m   v1.35.9   10.250.2.76    &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-dp898   Ready    worker   107m   v1.35.9   10.250.0.166   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6d4c5-n25n5   Ready    worker   107m   v1.35.9   10.250.1.160   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.2   6.12.113-flatcar   containerd://2.2.10
+
+# pods per namespace (ready / running / all)
+argocd                   5 /   5 /   5
+authority               26 /  26 /  26
+cert-manager             3 /   3 /   3
+common                  13 /  13 /  15
+common-vswh              2 /   2 /   2
+consumer                23 /  23 /  25
+ingress-nginx            1 /   1 /   1
+kube-state-metrics       1 /   1 /   1
+kube-system             30 /  30 /  30
+nfs-server               1 /   1 /   1
+provider                39 /  39 /  45
+
+# pods not ready</code></pre>
+<h2 id="run-it-again">Run it again</h2>
+<pre><code>tests/run-all.sh                    # both targets, writes tests/reports/&lt;date&gt;/
+TARGETS=stackit tests/run-all.sh    # one target</code></pre>
+<p>Or in Bruno: open the collection <strong>SIMPL</strong>, pick the environment <strong>simpl-local</strong> or <strong>simpl-stackit</strong>, Runner → Run. <code>--exclude-tags dataexchange</code> gives the green core run.</p>
+</body></html>

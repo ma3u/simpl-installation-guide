@@ -1,0 +1,43 @@
+info:
+  name: 19-The contract negotiation starts
+  type: http
+  seq: 19
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/contracts"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "providerEndpoint": "{{offer_edc}}",
+        "contractDefinitionId": "{{contract_definition_id}}",
+        "assetId": "{{asset_id}}"
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if ([200, 201].includes(res.getStatus())) { bru.setVar("contract_negotiation_id", res.getBody().contractNegotiationId); }
+    - type: tests
+      code: |-
+        test("200/201", function () { expect([200, 201]).to.include(res.getStatus()); });
+        test("a negotiation id", function () { expect(bru.getVar("contract_negotiation_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the Consumer's EDC negotiates the offer's usage policy with the Provider's EDC.

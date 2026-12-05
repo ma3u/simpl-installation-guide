@@ -1,0 +1,12 @@
+{
+  "username": "ga.manager",
+  "firstName": "Schema",
+  "lastName": "Manager",
+  "email": "schema@test.com",
+  "status": "ENABLED",
+  "enabled": "true",
+  "password": "password",
+  "roles": [
+    "GA_SCHEMA_ADMIN"
+  ]
+}

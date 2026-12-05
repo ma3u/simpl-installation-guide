@@ -1,13 +1,15 @@
 # Testing the local Simpl-Open lab
 
-How to check that the installation works, from "pods are up" to "data moved from Provider to Consumer". Levels 1–3 pass today (1 Dec 2026). Level 4 needs the paused data-exchange services back (`docs/local-lab/22-pause-data-services.sh resume`).
+**Run everything:** `tests/run-all.sh` runs the Bruno collection **SIMPL** (about 54 requests incl. poll rounds, 113 tests) and the endpoint check against the local lab and STACKIT and writes `tests/reports/<date>/REPORT.md` and the same as `REPORT.html` for the browser (secrets redacted). Latest: **[5 Dec 2026](tests/reports/2026-12-05/REPORT.md)** ([HTML](tests/reports/2026-12-05/REPORT.html)): core folders 00–05 64/64 on both targets; data exchange (06) end to end on STACKIT (publish → find → contract → S3 transfer), paused in the local lab. The demo users of all agents need the demo password first: `local-lab/50-onboard.sh demousers`.
+
+How to check that the installation works, from "pods are up" to "data moved from Provider to Consumer". Levels 1–3 pass today (1 Dec 2026). Level 4 passes on STACKIT (5 Dec 2026); in the local lab it needs the paused data-exchange services back (`local-lab/22-pause-data-services.sh resume`).
 
 | Level | What it proves | How | Status |
 |---|---|---|---|
-| 1. Platform | Pods ready, DNS, trusted TLS, every endpoint answers | `docs/local-lab/check-endpoints.sh` | ✅ |
-| 2. Identity (tier 1) | Keycloak logins, gateway JWT checks, onboarding APIs | `docs/local-lab/50-onboard.sh all` (idempotent; reruns as a check) | ✅ |
+| 1. Platform | Pods ready, DNS, trusted TLS, every endpoint answers | `local-lab/check-endpoints.sh` | ✅ |
+| 2. Identity (tier 1) | Keycloak logins, gateway JWT checks, onboarding APIs | `local-lab/50-onboard.sh all` (idempotent; reruns as a check) | ✅ |
 | 3. Trust (tier 2, mTLS) | Credentials installed, participants reach each other | echo + ping, see below | ✅ Provider↔Consumer, Provider→Authority |
-| 4. Data exchange | Publish an offer → find it → contract → transfer | official PSO Postman flows, see below | ⏸ services paused |
+| 4. Data exchange | Publish an offer → find it → contract → transfer | Bruno folder 06-Data-exchange after `local-lab/33-data-exchange-prereqs.sh`, see below | ✅ STACKIT · ⏸ local (services paused) |
 
 ## Level 3: echo and ping
 
@@ -18,14 +20,23 @@ As `a.w` (realm `participant`) on `https://participant.be.<provider|consumer>.si
 
 The same check is the **Echo** page in `https://participant.fe.<agent>.simpl.test/participant-utility`.
 
-## Level 4: official data-exchange flows (PSO Postman collection)
+## Level 4: data exchange (Bruno folder 06-Data-exchange)
 
-Source: [simpl/pso/pso-test/pso-testing-postman-collection](https://code.europa.eu/simpl/pso/pso-test/pso-testing-postman-collection) (the Simpl test team's collection, public). Copies in [pso-postman/](https://code.europa.eu/simpl/pso/pso-test/pso-testing-postman-collection).
+The Simpl-Open 4.1 flow, 23 steps: schema `DataOffering` in the Authority's Schema Manager → Provider role mapping → access and usage policies → `selfDescriptions/finalized` (registers asset, policies and contract definition in the Provider EDC and signs the VC) → `selfDescriptions/publications` → Consumer search → catalog → contract until `FINALIZED` → MinIO S3 transfer of `simpl-sample.csv` into the Consumer bucket until `COMPLETED`.
+
+Once per install: `local-lab/33-data-exchange-prereqs.sh` (VC issuer test identity for `actor_1`, catalogue ontology fix, sample object in the Provider bucket; FINDINGS L51, L52; STACKIT values in its header and in `stackit/README.md`). Then `bru run 06-Data-exchange --env simpl-stackit` in the Bruno collection.
+
+### Origin: the test team's PSO Postman collection
+
+The Bruno flow started as a port of it; it needed the changes in FINDINGS L44, L45.
+
+
+Source: [simpl/pso/pso-test/pso-testing-postman-collection](https://code.europa.eu/simpl/pso/pso-test/pso-testing-postman-collection) (the Simpl test team's collection, public). Copies in [pso-postman/](tests/pso-postman/).
 
 1. **Data-Provider-SD-Publication-Flow**: GA schema (`/fc/schemas`, as `ga.manager`) → Provider user → access and usage policies (`/sdtooling-api/v1/policies/…`) → publish a self-description (`/sdtooling-api/v1/selfDescriptions/publications`).
 2. **Consumer-Search-And-Consume-Flow**: Consumer user with `SD_CONSUMER`/`DATA_SEARCHER` → search (`/xfsc-advsearch-be/v1/selfDescriptions`) → catalogue assets (`/contract-consumption/v1/connectorCatalog/assets`) → contract negotiation until `FINALIZED` → transfer until `FINALIZED`.
 
-Local values: `dp_base_url=https://participant.be.provider.simpl.test`, `consumer_base_url=https://participant.be.consumer.simpl.test`, `ga_base_url=https://authority.be.authority.simpl.test`, realms `participant` / `authority`, client `frontend-cli`. The Consumer environment file here is already localised. Passwords stay empty: fill them in Postman from `show-credentials.sh`. Run with Postman or `npx newman run <collection> -e <environment>`.
+Local values: `dp_base_url=https://participant.be.provider.simpl.test`, `consumer_base_url=https://participant.be.consumer.simpl.test`, `ga_base_url=https://authority.be.authority.simpl.test`, realms `participant` / `authority`, client `frontend-cli`. The Consumer environment file here is already localised. Passwords stay empty: fill them in Postman from 1Password ("Simpl Local – Demo users"). Run with Postman or `npx newman run <collection> -e <environment>`.
 
 Notes:
 - Step "Generate Mock Data" calls `https://postman-echo.com` (an outside service) for random names.

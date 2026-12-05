@@ -1,0 +1,10 @@
+{
+  "permissions": [
+    {
+      "assignee": "CONSUMER",
+      "action": "SEARCH",
+      "fromDatetime": "2024-08-01T00:00:00Z",
+      "toDatetime": "2024-08-31T23:59:59Z"
+    }
+  ]
+}

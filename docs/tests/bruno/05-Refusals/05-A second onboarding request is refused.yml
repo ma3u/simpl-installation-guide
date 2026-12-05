@@ -1,0 +1,37 @@
+info:
+  name: 05-A second onboarding request is refused
+  type: http
+  seq: 5
+  tags:
+    - negative
+    - onboarding
+
+http:
+  method: POST
+  url: "{{ga}}/onboardingApplicantApi/tier1/v2/onboardingRequests"
+  auth:
+    type: bearer
+    token: "{{applicant_provider_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "organization": "Local Data Provider",
+        "participantType": { "id": "{{data_provider_type_id}}" },
+        "applicant": { "firstName": "Lab", "lastName": "Applicant", "email": "{{applicant_provider}}" }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 409", function () { expect(res.getStatus()).to.equal(409); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **Who:** the Provider's applicant, already onboarded. **What:** one request per applicant.

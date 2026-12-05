@@ -1,0 +1,16 @@
+info:
+  name: 04-Trust
+  type: folder
+  seq: 5
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 04 · Trust: tier-2 mTLS between the participants
+
+    After onboarding each participant holds a credential issued by the Authority. **Echo** asks the Authority
+    over tier-2 who the agent is; **ping** reaches another participant's tier-2 gateway with mutual TLS and
+    returns its identity attributes. These are the end-to-end checks of an installation.
+  type: text/markdown

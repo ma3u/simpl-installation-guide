@@ -1,0 +1,36 @@
+info:
+  name: 21-A destination template for MinIO S3
+  type: http
+  seq: 21
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/resourceAddresses/sharingMethods/MINIO_S3/templates?offeringType=DATA"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const t = [].concat(res.getBody() || [])[0]; if (t) { bru.setVar("template_id", String(t.id)); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one template", function () { expect(bru.getVar("template_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  **What:** the destination address templates the Consumer offers for the offering's sharing method. 4.1 has
+  MinIO S3 (5), Bulk S3 (7) and DataStream (10), but **no HTTP push** template (the PSO flow used a fixed id 3).

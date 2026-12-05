@@ -1,0 +1,13 @@
+{
+  "firstName": "{{pso_firstName}}",
+  "lastName": "{{pso_lastName}}",
+  "roles": [
+    "CATALOG_R",
+    "SD_PUBLISHER",
+    "SIMPL_USER"
+  ],
+  "email": "{{pso_email}}",
+  "enabled": true,
+  "username": "{{pso_username}}",
+  "password": "{{pso_password}}"
+}
