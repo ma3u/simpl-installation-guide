@@ -4,35 +4,36 @@
 # you reinstall. Test environment only.
 set -uo pipefail
 cd "$(dirname "$0")"
-k() { kubectl --context kind-simpl "$@"; }
+DOMAIN=${DOMAIN:-simpl.test}
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 sec() { k -n "$1" get secret "$2" -o jsonpath="{.data.$3}" 2>/dev/null | base64 -d 2>/dev/null; }
 ROOT=$(sec common secrets-root-token token)
 bao() { k -n common exec openbao-common-0 -- env BAO_ADDR=http://127.0.0.1:8200 BAO_TOKEN="$ROOT" bao "$@" 2>/dev/null; }
 kv() { bao kv get -field="$2" "simpl/$1"; }
 MAILPIT=$(sec common mailpit-secrets ui)
-DEMO=$(cat .demo-user-password 2>/dev/null)
+DEMO=$(cat "${PWFILE:-.demo-user-password}" 2>/dev/null)
 EJBCA=$(k -n authority logs deploy/ejbca-community-helm 2>/dev/null | grep -m1 -oE 'Password: [^ *]+' | cut -d' ' -f2)
-OUT=LOCAL-CREDENTIALS.md
+OUT=${OUT:-LOCAL-CREDENTIALS.md}
 umask 077
 cat > "$OUT" <<EOF
-# Local Simpl-Open lab: logins (generated $(date '+%Y-%m-%d %H:%M'))
+# Simpl-Open on $DOMAIN: logins (generated $(date '+%Y-%m-%d %H:%M'))
 
 Test environment only. Regenerate with \`./show-credentials.sh\`.
 
 | Endpoint | URL | User | Password / token |
 |---|---|---|---|
-| Argo CD | https://argocd.simpl.test | admin | \`$(sec argocd argocd-initial-admin-secret password)\` |
-| OpenBao UI (method: Token) | https://secrets.common.simpl.test | – | \`$ROOT\` |
-| Mailpit (test mailbox) | https://mailpit.common.simpl.test | ${MAILPIT%%:*} | \`${MAILPIT#*:}\` |
-| Redpanda Console (Kafka UI) | https://redpanda.common.simpl.test | admin | \`$(sec common redpanda-secret password)\` |
-| Keycloak admin console (Governance Authority) | https://authority.be.authority.simpl.test/auth/admin/ | admin | \`$(kv authority-keycloak admin)\` |
-| EJBCA SuperAdmin enrolment (one-time, from pod log) | https://authority.be.authority.simpl.test (EJBCA via port-forward, see guide) | superadmin | \`${EJBCA:-not printed yet – EJBCA still initialising}\` |
+| Argo CD | https://argocd.$DOMAIN | admin | \`$(sec argocd argocd-initial-admin-secret password)\` |
+| OpenBao UI (method: Token) | https://secrets.common.$DOMAIN | – | \`$ROOT\` |
+| Mailpit (test mailbox) | https://mailpit.common.$DOMAIN | ${MAILPIT%%:*} | \`${MAILPIT#*:}\` |
+| Redpanda Console (Kafka UI) | https://redpanda.common.$DOMAIN | admin | \`$(sec common redpanda-secret password)\` |
+| Keycloak admin console (Governance Authority) | https://authority.be.authority.$DOMAIN/auth/admin/ | admin | \`$(kv authority-keycloak admin)\` |
+| EJBCA SuperAdmin enrolment (one-time, from pod log) | https://authority.be.authority.$DOMAIN (EJBCA via port-forward, see guide) | superadmin | \`${EJBCA:-not printed yet – EJBCA still initialising}\` |
 | PostgreSQL superuser (port-forward \`svc/pg-cluster\` 5432 in \`common\`) | localhost:5432 | $(sec common postgres.pg-cluster.credentials.postgresql.acid.zalan.do username) | \`$(sec common postgres.pg-cluster.credentials.postgresql.acid.zalan.do password)\` |
-| S3 (SeaweedFS, in cluster) | http://s3.s3.svc.cluster.local:8333 | simpladmin | \`simpl-local-s3-secret\` |
+| S3 | ${S3_ENDPOINT:-http://s3.s3.svc.cluster.local:8333} | ${S3_ACCESS_KEY:-simpladmin} | \`${S3_SECRET_KEY:-simpl-local-s3-secret}\` |
 
 ## Governance Authority demo users (Keycloak realm \`authority\`)
 
-Front-ends: https://authority.fe.authority.simpl.test/onboarding · /identity-provider · /users-roles · /sap · /participant-utility
+Front-ends: https://authority.fe.authority.$DOMAIN/onboarding · /identity-provider · /users-roles · /sap · /participant-utility
 
 All 15 demo users below share one generated **test password: \`${DEMO:-not set – see guide}\`** (set via Keycloak's admin CLI on $(date '+%d %b'); the realm itself ships only undocumented argon2 hashes). Log in at the front-ends above with e.g. \`e.j\` / that password.
 

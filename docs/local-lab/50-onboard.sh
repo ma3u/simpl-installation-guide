@@ -12,8 +12,10 @@
 # (local lab only). Nothing is printed.
 set -euo pipefail
 cd "$(dirname "$0")"
-PW=$(cat .demo-user-password)
-AUTH=https://authority.be.authority.simpl.test
+DOMAIN=${DOMAIN:-simpl.test}                      # e.g. simplhack.runs.onstackit.cloud
+PW=$(cat "${PWFILE:-.demo-user-password}")
+STATE=".state-$DOMAIN"; mkdir -p "$STATE"                   # request ids per environment
+AUTH=https://authority.be.authority.$DOMAIN
 curl() { command curl -sS --fail-with-body --max-time 120 "$@"; }
 
 token() { # realm user [base]
@@ -34,9 +36,10 @@ ptype()  { case $1 in provider) echo DATA_PROVIDER ;; consumer) echo CONSUMER ;;
 attrs()  { case $1 in provider) echo '["DATA_PROVIDER","DATA_PROVIDER_PUBLISHER","CATALOGUE_SEARCHER"]' ;;
                       consumer) echo '["CONSUMER","DATA_SEARCHER","CATALOGUE_SEARCHER"]' ;; esac; }
 org()    { case $1 in provider) echo 'Local Data Provider' ;; consumer) echo 'Local Consumer' ;; esac; }
-applicant_email() { echo "applicant.$1@simpl.test"; }
+applicant_email() { echo "applicant.$1@$DOMAIN"; }
 
 templates() {
+  for u in e.j m.t; do kcadm authority set-password -r authority --username "$u" --new-password "$PW" >/dev/null; done
   local t; t=$(token authority e.j)
   local types mime existing
   types=$(api "$t" GET /onboardingManagementApi/v1/participantTypes)
@@ -64,7 +67,7 @@ templates() {
   done
 }
 
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 kcadm() { # namespace args... (admin of the master realm, password from the chart's secret)
   local ns=$1; shift
   local apw; apw=$(k -n "$ns" get secret -o json | jq -r '.items[] | select(.metadata.name|test("keycloak")) | .data |
@@ -103,7 +106,7 @@ request() { # participant
 
   # 2. onboarding request (one per applicant)
   local req=""
-  [ -f ".onboarding-request-$p" ] && req=$(cat ".onboarding-request-$p")
+  [ -f "$STATE/request-$p" ] && req=$(cat "$STATE/request-$p")
   [ -z "$req" ] && req=$(api "$t" GET "/onboardingApplicantApi/v1/onboardingRequests?page=0&size=1" 2>/dev/null | jq -r '(.content // .items // .)[0].id // empty' || true)
   if [ -z "$req" ]; then
     local ptid; ptid=$(api "$t" GET /onboardingApplicantApi/v1/participantTypes | jq -r --arg v "$(ptype "$p")" 'map(select(.value==$v))[0].id')
@@ -124,11 +127,11 @@ request() { # participant
     api "$t" POST "/onboardingApplicantApi/v1/onboardingRequests/$req/submit" >/dev/null
     echo "request $p: submitted"
   fi
-  echo "$req" > ".onboarding-request-$p"
+  echo "$req" > "$STATE/request-$p"
 }
 
 approve() { # participant
-  local p=$1 req t; req=$(cat ".onboarding-request-$p")
+  local p=$1 req t; req=$(cat "$STATE/request-$p")
   t=$(token authority m.t)
   local st; st=$(api "$t" GET "/onboardingManagementApi/v1/onboardingRequests/$req" | jq -r .status.value)
   if [ "$st" = IN_REVIEW ]; then
@@ -139,8 +142,8 @@ approve() { # participant
 }
 
 credential() { # participant
-  local p=$1 req pid email; req=$(cat ".onboarding-request-$p"); email=$(applicant_email "$p")
-  local PB="https://participant.be.$p.simpl.test"
+  local p=$1 req pid email; req=$(cat "$STATE/request-$p"); email=$(applicant_email "$p")
+  local PB="https://participant.be.$p.$DOMAIN"
   local at; at=$(token onboarding "$email")
   pid=$(api "$at" GET "/onboardingApplicantApi/v1/onboardingRequests/$req" | jq -r .participantId)
 
@@ -155,7 +158,7 @@ credential() { # participant
     kp=$(api "$ot" POST /authApi/tier1/v2/keypairs '{"name":"lab-keypair"}' "$PB" | jq -r .id)
     echo "credential $p: keypair $kp created"
   fi
-  local subj; subj=$(jq -n --arg cn "$p.simpl.test" --arg o "$(org "$p")" '{commonName: $cn, organization: $o, organizationalUnit: "Local lab", country: "BE"}')
+  local subj; subj=$(jq -n --arg cn "$p.$DOMAIN" --arg o "$(org "$p")" '{commonName: $cn, organization: $o, organizationalUnit: "Simpl lab", country: "BE"}')
   local csr; csr=$(api "$ot" POST "/authApi/tier1/v2/keypairs/$kp/csr" "$subj" "$PB" | jq -r .csr)
   echo "credential $p: CSR generated ($(echo -n "$csr" | wc -c | tr -d ' ') bytes)"
 

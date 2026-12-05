@@ -5,7 +5,7 @@
 # Usage: ./11-fix-openbao-init-pvc.sh <namespace>   (e.g. common)
 set -euo pipefail
 NS=${1:?namespace}; PVC="init-bao-${NS}-pvc"
-k() { kubectl --context kind-simpl "$@"; }
+k() { kubectl --context "${KCTX:-kind-simpl}" "$@"; }
 until k -n "$NS" get pvc "$PVC" >/dev/null 2>&1; do sleep 5; done
 if [ "$(k -n "$NS" get pvc "$PVC" -o jsonpath='{.status.phase}')" = Bound ]; then echo "$PVC already bound"; exit 0; fi
 k -n "$NS" delete pvc "$PVC" --wait=false
