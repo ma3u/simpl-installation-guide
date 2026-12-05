@@ -1,12 +1,12 @@
 # Test report 2026-12-05
 
-All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
+All tests of the Bruno collection **SIMPL** (139 requests incl. poll rounds, 279 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
 
 ## Summary
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T20:53:13Z | 758 s | 137/137 ✅ | 261/279 🟡 | **64/64** ✅ | 40/50 🟡 | 157/165 🟡 | 32/32 ✅ / 23/32 🟡 | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T21:31:47Z | 566 s | 139/139 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 32/32 ✅ / 23/32 🟡 | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 | STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:18:49Z | 67 s | 138/138 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 31/31 ✅ / 31/31 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
 
 <img src="img/local-summary.jpg" alt="Bruno run dashboard, local" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400">
@@ -27,11 +27,11 @@ All tests of the Bruno collection **SIMPL** (138 requests incl. poll rounds, 279
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ |
-| 06-Data-exchange | 18/23 🟡 | 40/50 🟡 | 24/24 ✅ | 50/50 ✅ |
+| 06-Data-exchange | 25/25 ✅ | 50/50 ✅ | 24/24 ✅ | 50/50 ✅ |
 | 07-Users-and-roles | 16/16 ✅ | 29/29 ✅ | 16/16 ✅ | 29/29 ✅ |
 | 08-Identity-attributes | 22/22 ✅ | 43/43 ✅ | 22/22 ✅ | 43/43 ✅ |
 | 09-Credentials | 15/15 ✅ | 33/33 ✅ | 15/15 ✅ | 33/33 ✅ |
-| 10-Catalogue-and-contract-negative | 14/19 🟡 | 27/35 🟡 | 19/19 ✅ | 35/35 ✅ |
+| 10-Catalogue-and-contract-negative | 19/19 ✅ | 35/35 ✅ | 19/19 ✅ | 35/35 ✅ |
 | 11-Consent-and-quality | 12/12 ✅ | 25/25 ✅ | 12/12 ✅ | 25/25 ✅ |
 
 ## Official Simpl IAA suite (STACKIT)
@@ -46,21 +46,7 @@ The Simpl test team's own [simpl-iaa-test-automation](https://code.europa.eu/sim
 
 ### Local lab (kind on OrbStack, `simpl.test`)
 
-| Request | HTTP | Failed checks | Cause |
-|---|---|---|---|
-| ❌ 06-Data-exchange/18-The Provider EDC offers the asset | 502 | status 200; at least one offer | (1) |
-| ❌ 06-Data-exchange/19-The contract negotiation starts | 502 | 200/201; a negotiation id | (1) |
-| ❌ 06-Data-exchange/20-The contract is agreed | 404 | status 200; FINALIZED (polls up to 20 times) | (2) |
-| ❌ 06-Data-exchange/22-The transfer starts | 400 | 200/201; a transfer process id | (2) |
-| ❌ 06-Data-exchange/23-The transfer is completed | 404 | status 200; COMPLETED (polls up to 20 times) | (2) |
-| ❌ 10-Catalogue-and-contract-negative/10-The catalogue's schemas | 200 | DataOffering with a version | unknown |
-| ❌ 10-Catalogue-and-contract-negative/11-A schema version as SHACL | 503 | status 200; Turtle with the DataOffering node shape | unknown |
-| ❌ 10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling | 404 | status 200; the Provider publishes against the same shape | unknown |
-| ❌ 10-Catalogue-and-contract-negative/14-An unknown schema version | 503 | status 404 | unknown |
-| ❌ 10-Catalogue-and-contract-negative/19-No offer for an unknown asset | 502 | status 200; an empty offer list | unknown |
-
-(1) Follows from the publication steps 10/11 (nothing to find, contract or transfer).  
-(2) Contract or transfer failed; if earlier steps failed, this follows from them. A transfer that never completes: check the sample object in the Provider bucket (33-data-exchange-prereqs.sh).  
+✅ None.
 
 ### STACKIT (SKE, `simplhack.runs.onstackit.cloud`)
 
@@ -150,7 +136,7 @@ Every host of every Ingress, called from this Mac: DNS answer, certificate verif
 ```text
 # nodes
 NAME                  STATUS   ROLES           AGE    VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
-simpl-control-plane   Ready    control-plane   5d7h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+simpl-control-plane   Ready    control-plane   5d8h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5

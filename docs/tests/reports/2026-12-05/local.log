@@ -43,192 +43,192 @@ toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
-00-Preflight/01-Governance Authority Keycloak realm authority answers (200 OK) - 118 ms
+00-Preflight/01-Governance Authority Keycloak realm authority answers (200 OK) - 18 ms
 Tests
    ✓ status 200
    ✓ issuer is this agent's realm authority
-00-Preflight/02-Governance Authority Keycloak realm onboarding answers (200 OK) - 26 ms
+00-Preflight/02-Governance Authority Keycloak realm onboarding answers (200 OK) - 9 ms
 Tests
    ✓ status 200
    ✓ issuer is this agent's realm onboarding
-00-Preflight/03-Data Provider Keycloak answers (200 OK) - 87 ms
+00-Preflight/03-Data Provider Keycloak answers (200 OK) - 17 ms
 Tests
    ✓ status 200
    ✓ issuer is this agent's realm participant
-00-Preflight/04-Consumer Keycloak answers (200 OK) - 753 ms
+00-Preflight/04-Consumer Keycloak answers (200 OK) - 13 ms
 Tests
    ✓ status 200
    ✓ issuer is this agent's realm participant
-00-Preflight/05-The gateway refuses a call without a token (401 Unauthorized) - 99 ms
+00-Preflight/05-The gateway refuses a call without a token (401 Unauthorized) - 9 ms
 Tests
    ✓ status 401
-01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 2161 ms
+01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 362 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role T2IAA_M
-01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 295 ms
+01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 200 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role NOTARY
-01-Tokens/03-Provider applicant logs in (200 OK) - 145 ms
+01-Tokens/03-Provider applicant logs in (200 OK) - 63 ms
 Tests
    ✓ status 200
    ✓ an access token from realm onboarding
    ✓ role APPLICANT
-01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 1568 ms
+01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 424 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 2016 ms
+01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 358 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-02-Governance-Authority/01-Four participant types (200 OK) - 268 ms
+02-Governance-Authority/01-Four participant types (200 OK) - 98 ms
 Tests
    ✓ status 200
    ✓ CONSUMER, DATA_PROVIDER, APPLICATION_PROVIDER, INFRASTRUCTURE_PROVIDER
-02-Governance-Authority/02-One onboarding template per participant type (200 OK) - 1836 ms
+02-Governance-Authority/02-One onboarding template per participant type (200 OK) - 325 ms
 Tests
    ✓ status 200
    ✓ a template for DATA_PROVIDER and for CONSUMER
    ✓ the Data Provider template grants DATA_PROVIDER
    ✓ the Consumer template grants CONSUMER
-02-Governance-Authority/03-PDF is an accepted document type (200 OK) - 135 ms
+02-Governance-Authority/03-PDF is an accepted document type (200 OK) - 82 ms
 Tests
    ✓ status 200
    ✓ application/pdf
-02-Governance-Authority/04-Identity attributes of the dataspace (200 OK) - 324 ms
+02-Governance-Authority/04-Identity attributes of the dataspace (200 OK) - 32 ms
 Tests
    ✓ status 200
    ✓ the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER
-02-Governance-Authority/05-Both onboarding requests are approved (200 OK) - 345 ms
+02-Governance-Authority/05-Both onboarding requests are approved (200 OK) - 301 ms
 Tests
    ✓ status 200
    ✓ Local Data Provider: APPROVED
    ✓ Local Consumer: APPROVED
    ✓ each has a participant id
-02-Governance-Authority/06-The participants and their active credentials (200 OK) - 286 ms
+02-Governance-Authority/06-The participants and their active credentials (200 OK) - 43 ms
 Tests
    ✓ status 200
    ✓ Authority, Local Data Provider and Local Consumer
-03-Applicant/01-Participant types are public (registration form) (200 OK) - 17 ms
+03-Applicant/01-Participant types are public (registration form) (200 OK) - 15 ms
 Tests
    ✓ status 200
    ✓ four types
-03-Applicant/02-The applicant's own data (200 OK) - 23 ms
+03-Applicant/02-The applicant's own data (200 OK) - 15 ms
 Tests
    ✓ status 200
    ✓ it is the provider's applicant
-04-Trust/01-Provider echo says connected as DATA_PROVIDER (200 OK) - 4477 ms
+04-Trust/01-Provider echo says connected as DATA_PROVIDER (200 OK) - 5641 ms
 Tests
    ✓ status 200
    ✓ CONNECTED
    ✓ identity attribute DATA_PROVIDER
-04-Trust/02-Consumer echo says connected as CONSUMER (200 OK) - 2573 ms
+04-Trust/02-Consumer echo says connected as CONSUMER (200 OK) - 1510 ms
 Tests
    ✓ status 200
    ✓ CONNECTED
    ✓ identity attribute CONSUMER
-04-Trust/03-Provider pings the Consumer (200 OK) - 3978 ms
+04-Trust/03-Provider pings the Consumer (200 OK) - 1082 ms
 Tests
    ✓ status 200
    ✓ the other side has identity attribute CONSUMER
-04-Trust/04-Consumer pings the Provider (200 OK) - 3267 ms
+04-Trust/04-Consumer pings the Provider (200 OK) - 1101 ms
 Tests
    ✓ status 200
    ✓ the other side has identity attribute DATA_PROVIDER
-04-Trust/05-Provider pings the Authority (200 OK) - 315 ms
+04-Trust/05-Provider pings the Authority (200 OK) - 238 ms
 Tests
    ✓ status 200
    ✓ the Authority answers
-04-Trust/06-Provider has a keypair (200 OK) - 56 ms
+04-Trust/06-Provider has a keypair (200 OK) - 23 ms
 Tests
    ✓ status 200
    ✓ at least one keypair
-05-Refusals/01-A forged token is refused (401 Unauthorized) - 11 ms
+05-Refusals/01-A forged token is refused (401 Unauthorized) - 10 ms
 Tests
    ✓ status 401
-05-Refusals/02-A participant token is refused at the Authority (401 Unauthorized) - 20 ms
+05-Refusals/02-A participant token is refused at the Authority (401 Unauthorized) - 39 ms
 Tests
    ✓ status 401
-05-Refusals/03-An applicant may not approve (401 Unauthorized) - 11 ms
+05-Refusals/03-An applicant may not approve (401 Unauthorized) - 12 ms
 Tests
    ✓ refused (401/403)
-05-Refusals/04-An onboarder may not read identity attributes (403 Forbidden) - 608 ms
+05-Refusals/04-An onboarder may not read identity attributes (403 Forbidden) - 10 ms
 Tests
    ✓ status 403
-05-Refusals/05-A second onboarding request is refused (409 Conflict) - 341 ms
+05-Refusals/05-A second onboarding request is refused (409 Conflict) - 340 ms
 Tests
    ✓ status 409
-05-Refusals/06-Ping to an unknown participant fails (500 Internal Server Error) - 365 ms
+05-Refusals/06-Ping to an unknown participant fails (500 Internal Server Error) - 94 ms
 Tests
    ✓ an error, not 200
-07-Users-and-roles/01-Users-and-roles manager t.w logs in (Provider) (200 OK) - 422 ms
+07-Users-and-roles/01-Users-and-roles manager t.w logs in (Provider) (200 OK) - 390 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role T1UAR_M
-07-Users-and-roles/02-The session of t.w (200 OK) - 110 ms
+07-Users-and-roles/02-The session of t.w (200 OK) - 19 ms
 Tests
    ✓ status 200
    ✓ user t.w with role T1UAR_M
-07-Users-and-roles/03-The Provider's users (200 OK) - 1255 ms
+07-Users-and-roles/03-The Provider's users (200 OK) - 77 ms
 Tests
    ✓ status 200
    ✓ a paged list with several users
-07-Users-and-roles/04-Search the user a.w (200 OK) - 75 ms
+07-Users-and-roles/04-Search the user a.w (200 OK) - 47 ms
 Tests
    ✓ status 200
    ✓ exactly a.w, with role ONBOARDER_M
-07-Users-and-roles/05-The Provider's roles (200 OK) - 85 ms
+07-Users-and-roles/05-The Provider's roles (200 OK) - 22 ms
 Tests
    ✓ status 200
    ✓ built-in roles, more than one page
-07-Users-and-roles/06-Search the role SD_PUBLISHER (200 OK) - 22 ms
+07-Users-and-roles/06-Search the role SD_PUBLISHER (200 OK) - 17 ms
 Tests
    ✓ status 200
    ✓ found, built in
-07-Users-and-roles/07-SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER (200 OK) - 34 ms
+07-Users-and-roles/07-SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER (200 OK) - 14 ms
 Tests
    ✓ status 200
    ✓ DATA_PROVIDER_PUBLISHER
-07-Users-and-roles/08-A test role is created (201 Created) - 354 ms
+07-Users-and-roles/08-A test role is created (201 Created) - 44 ms
 Tests
    ✓ status 201
    ✓ role BRUNO_TEST_ROLE with an id, enabled
-07-Users-and-roles/09-The test role gets an identity attribute (204 No Content) - 329 ms
+07-Users-and-roles/09-The test role gets an identity attribute (204 No Content) - 48 ms
 Tests
    ✓ status 204
-07-Users-and-roles/10-The test role is mapped to CATALOGUE_SEARCHER (200 OK) - 27 ms
+07-Users-and-roles/10-The test role is mapped to CATALOGUE_SEARCHER (200 OK) - 17 ms
 Tests
    ✓ status 200
    ✓ exactly CATALOGUE_SEARCHER
-07-Users-and-roles/11-A second role with the same code is refused (409 Conflict) - 57 ms
+07-Users-and-roles/11-A second role with the same code is refused (409 Conflict) - 18 ms
 Tests
    ✓ status 409
-07-Users-and-roles/12-A role without code and name is refused (400 Bad Request) - 132 ms
+07-Users-and-roles/12-A role without code and name is refused (400 Bad Request) - 20 ms
 Tests
    ✓ status 400
    ✓ the validation errors name code and name
-07-Users-and-roles/13-Onboarder a.w logs in (Provider) (200 OK) - 294 ms
+07-Users-and-roles/13-Onboarder a.w logs in (Provider) (200 OK) - 187 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-07-Users-and-roles/14-An onboarder may not create roles (403 Forbidden) - 13 ms
+07-Users-and-roles/14-An onboarder may not create roles (403 Forbidden) - 9 ms
 Tests
    ✓ status 403
-07-Users-and-roles/15-The test role is deleted (204 No Content) - 126 ms
+07-Users-and-roles/15-The test role is deleted (204 No Content) - 163 ms
 Tests
    ✓ status 204
-07-Users-and-roles/16-The test role is gone (404 Not Found) - 19 ms
+07-Users-and-roles/16-The test role is gone (404 Not Found) - 16 ms
 Tests
    ✓ status 404
-08-Identity-attributes/01-Attribute manager m.m logs in (Authority) (200 OK) - 303 ms
+08-Identity-attributes/01-Attribute manager m.m logs in (Authority) (200 OK) - 294 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
@@ -237,145 +237,145 @@ Tests
 Tests
    ✓ status 200
    ✓ the built-in attributes, each with public and federable flags
-08-Identity-attributes/03-The Provider's participant id (public endpoint) (200 OK) - 3024 ms
+08-Identity-attributes/03-The Provider's participant id (public endpoint) (200 OK) - 55 ms
 Tests
    ✓ status 200
    ✓ a participant id
-08-Identity-attributes/04-The Provider's attributes before the test (200 OK) - 874 ms
+08-Identity-attributes/04-The Provider's attributes before the test (200 OK) - 32 ms
 Tests
    ✓ status 200
    ✓ DATA_PROVIDER is assigned
-08-Identity-attributes/05-A test attribute is created (201 Created) - 767 ms
+08-Identity-attributes/05-A test attribute is created (201 Created) - 27 ms
 Tests
    ✓ status 201
    ✓ BRUNO_TEST_ATTR: not built in, not used yet
-08-Identity-attributes/06-The test attribute is assigned to the Provider (204 No Content) - 537 ms
+08-Identity-attributes/06-The test attribute is assigned to the Provider (204 No Content) - 52 ms
 Tests
    ✓ status 204
-08-Identity-attributes/07-The Provider now has the test attribute (200 OK) - 41 ms
+08-Identity-attributes/07-The Provider now has the test attribute (200 OK) - 28 ms
 Tests
    ✓ status 200
    ✓ BRUNO_TEST_ATTR next to DATA_PROVIDER
-08-Identity-attributes/08-An assigned attribute can't be deleted (403 Forbidden) - 54 ms
+08-Identity-attributes/08-An assigned attribute can't be deleted (403 Forbidden) - 25 ms
 Tests
    ✓ status 403
    ✓ identityAttributeInUse
-08-Identity-attributes/09-Users-and-roles manager t.w logs in (Provider) (200 OK) - 422 ms
+08-Identity-attributes/09-Users-and-roles manager t.w logs in (Provider) (200 OK) - 209 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role T1UAR_M
-08-Identity-attributes/10-The Provider synchronises the attributes (204 No Content) - 1964 ms
+08-Identity-attributes/10-The Provider synchronises the attributes (204 No Content) - 677 ms
 Tests
    ✓ status 204
-08-Identity-attributes/11-The Provider's local copy has the test attribute (200 OK) - 28 ms
+08-Identity-attributes/11-The Provider's local copy has the test attribute (200 OK) - 19 ms
 Tests
    ✓ status 200
    ✓ BRUNO_TEST_ATTR is in the local copy
-08-Identity-attributes/12-Onboarder a.w logs in (Provider) (200 OK) - 332 ms
+08-Identity-attributes/12-Onboarder a.w logs in (Provider) (200 OK) - 180 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-08-Identity-attributes/13-The Provider's echo shows the test attribute (200 OK) - 536 ms
+08-Identity-attributes/13-The Provider's echo shows the test attribute (200 OK) - 521 ms
 Tests
    ✓ status 200
    ✓ CONNECTED
    ✓ BRUNO_TEST_ATTR is listed
-08-Identity-attributes/14-An onboarder may not synchronise (403 Forbidden) - 15 ms
+08-Identity-attributes/14-An onboarder may not synchronise (403 Forbidden) - 8 ms
 Tests
    ✓ status 403
-08-Identity-attributes/15-The original assignment is restored (204 No Content) - 51 ms
+08-Identity-attributes/15-The original assignment is restored (204 No Content) - 50 ms
 Tests
    ✓ status 204
-08-Identity-attributes/16-The test attribute is deleted (204 No Content) - 26 ms
+08-Identity-attributes/16-The test attribute is deleted (204 No Content) - 20 ms
 Tests
    ✓ status 204
-08-Identity-attributes/17-The test attribute is gone (404 Not Found) - 22 ms
+08-Identity-attributes/17-The test attribute is gone (404 Not Found) - 17 ms
 Tests
    ✓ status 404
-08-Identity-attributes/18-The Provider synchronises again (204 No Content) - 701 ms
+08-Identity-attributes/18-The Provider synchronises again (204 No Content) - 637 ms
 Tests
    ✓ status 204
-08-Identity-attributes/19-The Provider's echo no longer shows it (200 OK) - 488 ms
+08-Identity-attributes/19-The Provider's echo no longer shows it (200 OK) - 432 ms
 Tests
    ✓ status 200
    ✓ CONNECTED
    ✓ BRUNO_TEST_ATTR is gone, DATA_PROVIDER stays
-08-Identity-attributes/20-Federation manager f.a logs in (Authority) (200 OK) - 326 ms
+08-Identity-attributes/20-Federation manager f.a logs in (Authority) (200 OK) - 186 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role FED_M
-08-Identity-attributes/21-The Authority's trusted authorities (200 OK) - 96 ms
+08-Identity-attributes/21-The Authority's trusted authorities (200 OK) - 34 ms
 Tests
    ✓ status 200
    ✓ a list (empty while the dataspace is not federated)
-08-Identity-attributes/22-No federation mapping for an unknown authority (404 Not Found) - 65 ms
+08-Identity-attributes/22-No federation mapping for an unknown authority (404 Not Found) - 19 ms
 Tests
    ✓ status 404
    ✓ federationMappingNotFound
-09-Credentials/01-The Authority's dataspace information is public (200 OK) - 37 ms
+09-Credentials/01-The Authority's dataspace information is public (200 OK) - 19 ms
 Tests
    ✓ status 200
    ✓ a name and a contact email
-09-Credentials/02-The Authority's public identity attributes (200 OK) - 13 ms
+09-Credentials/02-The Authority's public identity attributes (200 OK) - 14 ms
 Tests
    ✓ status 200
    ✓ only public attributes, CONSUMER among them
-09-Credentials/03-The Authority's public profile (200 OK) - 99 ms
+09-Credentials/03-The Authority's public profile (200 OK) - 44 ms
 Tests
    ✓ status 200
    ✓ a governance authority
    ✓ its tier-2 and public gateway URLs
    ✓ a link to the active credential
-09-Credentials/04-The Authority's DID document (200 OK) - 119 ms
+09-Credentials/04-The Authority's DID document (200 OK) - 13 ms
 Tests
    ✓ status 200
    ✓ did:web of the Authority's public host
    ✓ one JsonWebKey2020 method pointing at the active certificate
-09-Credentials/05-The Authority's certificate chain as PEM (200 OK) - 34 ms
+09-Credentials/05-The Authority's certificate chain as PEM (200 OK) - 12 ms
 Tests
    ✓ status 200
    ✓ a PEM chain of at least two certificates (agent, onboarding CA)
-09-Credentials/06-No certificate for an unknown credential (404 Not Found) - 40 ms
+09-Credentials/06-No certificate for an unknown credential (404 Not Found) - 15 ms
 Tests
    ✓ status 404
-09-Credentials/07-The Provider's public profile (200 OK) - 102 ms
+09-Credentials/07-The Provider's public profile (200 OK) - 51 ms
 Tests
    ✓ status 200
    ✓ a participant, not an authority
    ✓ its tier-2 gateway
-09-Credentials/08-The Provider's DID document (200 OK) - 50 ms
+09-Credentials/08-The Provider's DID document (200 OK) - 13 ms
 Tests
    ✓ status 200
    ✓ did:web of the Provider, key linked to its active certificate
-09-Credentials/09-The Provider's certificate chain as PEM (200 OK) - 25 ms
+09-Credentials/09-The Provider's certificate chain as PEM (200 OK) - 12 ms
 Tests
    ✓ status 200
    ✓ PEM, issued by the Authority's onboarding CA
-09-Credentials/10-Onboarder a.w logs in (Provider) (200 OK) - 268 ms
+09-Credentials/10-Onboarder a.w logs in (Provider) (200 OK) - 296 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-09-Credentials/11-The Provider's renewal configuration (200 OK) - 18 ms
+09-Credentials/11-The Provider's renewal configuration (200 OK) - 14 ms
 Tests
    ✓ status 200
    ✓ says whether automatic renewal is set
-09-Credentials/12-The Provider's active credential (200 OK) - 46 ms
+09-Credentials/12-The Provider's active credential (200 OK) - 43 ms
 Tests
    ✓ status 200
    ✓ VALID, with a certificate and a validity period
-09-Credentials/13-The Provider's key algorithm (200 OK) - 18 ms
+09-Credentials/13-The Provider's key algorithm (200 OK) - 13 ms
 Tests
    ✓ status 200
    ✓ ECDSA P-256 with SHA-256
-09-Credentials/14-The Provider's participant details (200 OK) - 14 ms
+09-Credentials/14-The Provider's participant details (200 OK) - 11 ms
 Tests
    ✓ status 200
    ✓ Local Data Provider, same id as the public profile
-09-Credentials/15-The renewal configuration needs a login (401 Unauthorized) - 8 ms
+09-Credentials/15-The renewal configuration needs a login (401 Unauthorized) - 7 ms
 Tests
    ✓ status 401
 
@@ -391,7 +391,7 @@ Tests
 ├───────────────┼────────────────┤
 │ Assertions    │      0/0       │
 ├───────────────┼────────────────┤
-│ Duration (ms) │     46033      │
+│ Duration (ms) │     21080      │
 └───────────────┴────────────────┘
 Wrote html results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-A.html
 Wrote json results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-A.json
@@ -441,282 +441,266 @@ toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
 toBrunoAuth failed: Unsupported auth type
-01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 605 ms
+01-Tokens/01-Tier-2 manager e.j logs in (Authority) (200 OK) - 566 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role T2IAA_M
-01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 405 ms
+01-Tokens/02-Notary m.t logs in (Authority) (200 OK) - 301 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role NOTARY
-01-Tokens/03-Provider applicant logs in (200 OK) - 85 ms
+01-Tokens/03-Provider applicant logs in (200 OK) - 98 ms
 Tests
    ✓ status 200
    ✓ an access token from realm onboarding
    ✓ role APPLICANT
-01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 3884 ms
+01-Tokens/04-Provider onboarder a.w logs in (200 OK) - 885 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 1562 ms
+01-Tokens/05-Consumer onboarder a.w logs in (200 OK) - 884 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-06-Data-exchange/01-Schema admin ga.manager logs in (Authority) (200 OK) - 578 ms
+06-Data-exchange/01-Schema admin ga.manager logs in (Authority) (200 OK) - 385 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role GA_SCHEMA_ADMIN
-06-Data-exchange/02-The data offering schema is in the Schema Manager (409 Conflict) - 4224 ms
+06-Data-exchange/02-The data offering schema is in the Schema Manager (409 Conflict) - 3131 ms
 Tests
    ✓ 201 created or 409 already there
-06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider) (200 OK) - 776 ms
+06-Data-exchange/03-Users-and-roles manager t.w logs in (Provider) (200 OK) - 339 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role T1UAR_M
-06-Data-exchange/04-The Provider role SD_PUBLISHER (200 OK) - 65 ms
+06-Data-exchange/04-The Provider role SD_PUBLISHER (200 OK) - 29 ms
 Tests
    ✓ status 200
    ✓ role SD_PUBLISHER found
-06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue (204 No Content) - 125 ms
+06-Data-exchange/05-SD_PUBLISHER may publish to the federated catalogue (204 No Content) - 70 ms
 Tests
    ✓ 2xx
-06-Data-exchange/06-Publisher provider.user logs in (Provider) (200 OK) - 297 ms
+06-Data-exchange/06-Publisher provider.user logs in (Provider) (200 OK) - 271 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_PUBLISHER
-06-Data-exchange/07-The Provider SD tooling lists the schema (200 OK) - 191 ms
+06-Data-exchange/07-The Provider SD tooling lists the schema (200 OK) - 242 ms
 Tests
    ✓ status 200
    ✓ schema DataOffering is available
-06-Data-exchange/08-The access policy is generated (200 OK) - 501 ms
+06-Data-exchange/08-The access policy is generated (200 OK) - 424 ms
 Tests
    ✓ 200/201
    ✓ an ODRL access policy with a uid
-06-Data-exchange/09-The usage policy is generated (200 OK) - 111 ms
+06-Data-exchange/09-The usage policy is generated (200 OK) - 90 ms
 Tests
    ✓ 200/201
    ✓ an ODRL usage policy with a uid
-06-Data-exchange/10-The data offering is registered and signed (200 OK) - 18287 ms
+06-Data-exchange/10-The data offering is registered and signed (200 OK) - 19450 ms
 Tests
    ✓ status 200
    ✓ a verifiable credential signed by the Provider
    ✓ the EDC asset and contract definition are registered
-06-Data-exchange/11-The data offering is published (200 OK) - 15357 ms
+06-Data-exchange/11-The data offering is published (200 OK) - 15551 ms
 Tests
    ✓ the previous step (finalized) returned a signed self-description
    ✓ status 200
    ✓ active in the federated catalogue, version 1
-06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer) (200 OK) - 730 ms
+06-Data-exchange/12-Users-and-roles manager t.w logs in (Consumer) (200 OK) - 847 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role T1UAR_M
-06-Data-exchange/13-The Consumer role SD_CONSUMER (200 OK) - 222 ms
+06-Data-exchange/13-The Consumer role SD_CONSUMER (200 OK) - 53 ms
 Tests
    ✓ status 200
    ✓ role SD_CONSUMER found
-06-Data-exchange/14-SD_CONSUMER may search the catalogue (204 No Content) - 796 ms
+06-Data-exchange/14-SD_CONSUMER may search the catalogue (204 No Content) - 85 ms
 Tests
    ✓ 2xx
-06-Data-exchange/15-Consumer m.b logs in (200 OK) - 383 ms
+06-Data-exchange/15-Consumer m.b logs in (200 OK) - 300 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_CONSUMER
-06-Data-exchange/16-The Consumer finds the offering (200 OK) - 5603 ms
+06-Data-exchange/16-The Consumer finds the offering (200 OK) - 6157 ms
 Tests
    ✓ status 200
    ✓ the published offering is in the results
-06-Data-exchange/17-The offering names its EDC asset and contract definition (200 OK) - 919 ms
+06-Data-exchange/17-The offering names its EDC asset and contract definition (200 OK) - 1048 ms
 Tests
    ✓ status 200
    ✓ simpl:assetId and simpl:contractDefinitionId
-06-Data-exchange/18-The Provider EDC offers the asset (502 Bad Gateway) - 23425 ms
+06-Data-exchange/18-The Provider EDC offers the asset (200 OK) - 4591 ms
 Tests
-   ✕ status 200
-      expected 502 to equal 200
-   ✕ at least one offer
-      expected +0 to be at least 1
-06-Data-exchange/19-The contract negotiation starts (502 Bad Gateway) - 17880 ms
+   ✓ status 200
+   ✓ at least one offer
+06-Data-exchange/19-The contract negotiation starts (200 OK) - 431 ms
 Tests
-   ✕ 200/201
-      expected [ 200, 201 ] to include 502
-   ✕ a negotiation id
-      expected undefined to be a string
-06-Data-exchange/20-The contract is agreed (404 Not Found) - 150 ms
+   ✓ 200/201
+   ✓ a negotiation id
+06-Data-exchange/20-The contract is agreed (200 OK) - 186 ms
+06-Data-exchange/20-The contract is agreed (200 OK) - 44 ms
 Tests
-   ✕ status 200
-      expected 404 to equal 200
-   ✕ FINALIZED (polls up to 20 times)
-      expected undefined to equal 'FINALIZED'
-06-Data-exchange/21-A destination template for MinIO S3 (200 OK) - 43 ms
+   ✓ status 200
+   ✓ FINALIZED (polls up to 20 times)
+06-Data-exchange/21-A destination template for MinIO S3 (200 OK) - 37 ms
 Tests
    ✓ status 200
    ✓ at least one template
-06-Data-exchange/22-The transfer starts (400 Bad Request) - 675 ms
+06-Data-exchange/22-The transfer starts (200 OK) - 512 ms
 Tests
-   ✕ 200/201
-      expected [ 200, 201 ] to include 400
-   ✕ a transfer process id
-      expected undefined to be a string
-06-Data-exchange/23-The transfer is completed (404 Not Found) - 84 ms
+   ✓ 200/201
+   ✓ a transfer process id
+06-Data-exchange/23-The transfer is completed (200 OK) - 161 ms
+06-Data-exchange/23-The transfer is completed (200 OK) - 164 ms
 Tests
-   ✕ status 200
-      expected 404 to equal 200
-   ✕ COMPLETED (polls up to 20 times)
-      expected [ 'COMPLETED', 'FINALIZED' ] to include undefined
-10-Catalogue-and-contract-negative/01-Consumer m.b logs in (200 OK) - 682 ms
+   ✓ status 200
+   ✓ COMPLETED (polls up to 20 times)
+10-Catalogue-and-contract-negative/01-Consumer m.b logs in (200 OK) - 726 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_CONSUMER
-10-Catalogue-and-contract-negative/02-Quick search finds the test offerings (200 OK) - 1445 ms
+10-Catalogue-and-contract-negative/02-Quick search finds the test offerings (200 OK) - 1471 ms
 Tests
    ✓ status 200
    ✓ at least one hit, with name, description and quality score
-10-Catalogue-and-contract-negative/03-Advanced search by name (200 OK) - 1472 ms
+10-Catalogue-and-contract-negative/03-Advanced search by name (200 OK) - 960 ms
 Tests
    ✓ status 200
    ✓ hits, every name contains SIMPL
-10-Catalogue-and-contract-negative/04-Advanced search by language (200 OK) - 869 ms
+10-Catalogue-and-contract-negative/04-Advanced search by language (200 OK) - 1149 ms
 Tests
    ✓ status 200
    ✓ hits, all in English
-10-Catalogue-and-contract-negative/05-Quick search without hits (200 OK) - 692 ms
+10-Catalogue-and-contract-negative/05-Quick search without hits (200 OK) - 731 ms
 Tests
    ✓ status 200
    ✓ an empty page, not an error
-10-Catalogue-and-contract-negative/06-Advanced search without hits (200 OK) - 743 ms
+10-Catalogue-and-contract-negative/06-Advanced search without hits (200 OK) - 775 ms
 Tests
    ✓ status 200
    ✓ an empty page
-10-Catalogue-and-contract-negative/07-Quick search needs a search term (400 Bad Request) - 215 ms
+10-Catalogue-and-contract-negative/07-Quick search needs a search term (400 Bad Request) - 103 ms
 Tests
    ✓ status 400
    ✓ names the missing parameter q
-10-Catalogue-and-contract-negative/08-Advanced search refuses page 0 (400 Bad Request) - 1119 ms
+10-Catalogue-and-contract-negative/08-Advanced search refuses page 0 (400 Bad Request) - 3105 ms
 Tests
    ✓ status 400
-10-Catalogue-and-contract-negative/09-Search needs a login (401 Unauthorized) - 89 ms
+10-Catalogue-and-contract-negative/09-Search needs a login (401 Unauthorized) - 12 ms
 Tests
    ✓ status 401
-10-Catalogue-and-contract-negative/10-The catalogue's schemas (200 OK) - 50 ms
+10-Catalogue-and-contract-negative/10-The catalogue's schemas (200 OK) - 64 ms
 Tests
-   ✕ DataOffering with a version
-      expected undefined to match /^\d+$/
    ✓ status 200
-10-Catalogue-and-contract-negative/11-A schema version as SHACL (503 Service Unavailable) - 51 ms
+   ✓ DataOffering with a version
+10-Catalogue-and-contract-negative/11-A schema version as SHACL (200 OK) - 33 ms
 Tests
-   ✕ status 200
-      expected 503 to equal 200
-   ✕ Turtle with the DataOffering node shape
-      expected '[object Object]' to include 'sh:NodeShape'
-10-Catalogue-and-contract-negative/12-Publisher provider.user logs in (Provider) (200 OK) - 774 ms
+   ✓ status 200
+   ✓ Turtle with the DataOffering node shape
+10-Catalogue-and-contract-negative/12-Publisher provider.user logs in (Provider) (200 OK) - 994 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role SD_PUBLISHER
-10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling (404 Not Found) - 2996 ms
+10-Catalogue-and-contract-negative/13-The same version in the Provider's SD tooling (200 OK) - 123 ms
 Tests
-   ✕ status 200
-      expected 404 to equal 200
-   ✕ the Provider publishes against the same shape
-      expected '[object Object]' to include 'sh:NodeShape'
-10-Catalogue-and-contract-negative/14-An unknown schema version (503 Service Unavailable) - 65 ms
+   ✓ status 200
+   ✓ the Provider publishes against the same shape
+10-Catalogue-and-contract-negative/14-An unknown schema version (404 Not Found) - 2699 ms
 Tests
-   ✕ status 404
-      expected 503 to equal 404
-10-Catalogue-and-contract-negative/15-An unknown schema (404 Not Found) - 28 ms
+   ✓ status 404
+10-Catalogue-and-contract-negative/15-An unknown schema (404 Not Found) - 38 ms
 Tests
    ✓ status 404
    ✓ resourcesNotFound
-10-Catalogue-and-contract-negative/16-No contract for an unknown negotiation id (404 Not Found) - 84 ms
+10-Catalogue-and-contract-negative/16-No contract for an unknown negotiation id (404 Not Found) - 494 ms
 Tests
    ✓ status 404
-10-Catalogue-and-contract-negative/17-No transfer for an unknown id (404 Not Found) - 68 ms
+10-Catalogue-and-contract-negative/17-No transfer for an unknown id (404 Not Found) - 49 ms
 Tests
    ✓ status 404
-10-Catalogue-and-contract-negative/18-A transfer for an unknown agreement is refused (400 Bad Request) - 96 ms
+10-Catalogue-and-contract-negative/18-A transfer for an unknown agreement is refused (400 Bad Request) - 100 ms
 Tests
    ✓ status 400
    ✓ no transfer process was started
-10-Catalogue-and-contract-negative/19-No offer for an unknown asset (502 Bad Gateway) - 17796 ms
+10-Catalogue-and-contract-negative/19-No offer for an unknown asset (200 OK) - 522 ms
 Tests
-   ✕ status 200
-      expected 502 to equal 200
-   ✕ an empty offer list
-      expected undefined to deeply equal []
-11-Consent-and-quality/01-Quality scoring is up (200 OK) - 555 ms
+   ✓ status 200
+   ✓ an empty offer list
+11-Consent-and-quality/01-Quality scoring is up (200 OK) - 909 ms
 Tests
    ✓ status 200
    ✓ UP
-11-Consent-and-quality/02-Attribute manager m.m logs in (Authority) (200 OK) - 380 ms
+11-Consent-and-quality/02-Attribute manager m.m logs in (Authority) (200 OK) - 888 ms
 Tests
    ✓ status 200
    ✓ an access token from realm authority
    ✓ role IATTR_M
-11-Consent-and-quality/03-A data offering gets a quality score (200 OK) - 1891 ms
+11-Consent-and-quality/03-A data offering gets a quality score (200 OK) - 2181 ms
 Tests
    ✓ status 200
    ✓ rule evaluations and dimension scores
    ✓ a profile score with classification and threshold
-11-Consent-and-quality/04-An empty document is not scored (400 Bad Request) - 80 ms
+11-Consent-and-quality/04-An empty document is not scored (400 Bad Request) - 257 ms
 Tests
    ✓ status 400
    ✓ explains that the input can't be identified
-11-Consent-and-quality/05-Quality scoring needs a login (401 Unauthorized) - 12 ms
+11-Consent-and-quality/05-Quality scoring needs a login (401 Unauthorized) - 14 ms
 Tests
    ✓ status 401
-11-Consent-and-quality/06-Onboarder a.w logs in (Provider) (200 OK) - 516 ms
+11-Consent-and-quality/06-Onboarder a.w logs in (Provider) (200 OK) - 514 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-11-Consent-and-quality/07-A Provider token is refused (401 Unauthorized) - 105 ms
+11-Consent-and-quality/07-A Provider token is refused (401 Unauthorized) - 78 ms
 Tests
    ✓ status 401
-11-Consent-and-quality/08-Consent manager d.c logs in (Provider) (200 OK) - 374 ms
+11-Consent-and-quality/08-Consent manager d.c logs in (Provider) (200 OK) - 280 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role CONSENT_M
-11-Consent-and-quality/09-The Provider's consent assertions (200 OK) - 3668 ms
+11-Consent-and-quality/09-The Provider's consent assertions (200 OK) - 83 ms
 Tests
    ✓ status 200
    ✓ a paged list
-11-Consent-and-quality/10-Consent management needs a login (401 Unauthorized) - 16 ms
+11-Consent-and-quality/10-Consent management needs a login (401 Unauthorized) - 19 ms
 Tests
    ✓ status 401
-11-Consent-and-quality/11-Onboarder a.w logs in (Provider) (200 OK) - 358 ms
+11-Consent-and-quality/11-Onboarder a.w logs in (Provider) (200 OK) - 470 ms
 Tests
    ✓ status 200
    ✓ an access token from realm participant
    ✓ role ONBOARDER_M
-11-Consent-and-quality/12-An onboarder may not read consents (403 Forbidden) - 13 ms
+11-Consent-and-quality/12-An onboarder may not read consents (403 Forbidden) - 21 ms
 Tests
    ✓ status 403
 
 📊 Execution Summary
-┌───────────────┬───────────────────────────┐
-│ Metric        │          Result           │
-├───────────────┼───────────────────────────┤
-│ Status        │          ✗ FAIL           │
-├───────────────┼───────────────────────────┤
-│ Requests      │ 59 (49 Passed, 10 Failed) │
-├───────────────┼───────────────────────────┤
-│ Tests         │          107/125          │
-├───────────────┼───────────────────────────┤
-│ Assertions    │            0/0            │
-├───────────────┼───────────────────────────┤
-│ Duration (ms) │          149732           │
-└───────────────┴───────────────────────────┘
+┌───────────────┬────────────────┐
+│ Metric        │     Result     │
+├───────────────┼────────────────┤
+│ Status        │     ✓ PASS     │
+├───────────────┼────────────────┤
+│ Requests      │ 61 (61 Passed) │
+├───────────────┼────────────────┤
+│ Tests         │    125/125     │
+├───────────────┼────────────────┤
+│ Assertions    │      0/0       │
+├───────────────┼────────────────┤
+│ Duration (ms) │     97927      │
+└───────────────┴────────────────┘
 Wrote html results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-B.html
 Wrote json results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-B.json
 Wrote junit results to /Users/mbuchhorn/projects/simpl-open/tests/reports/2026-12-05/local-B.xml

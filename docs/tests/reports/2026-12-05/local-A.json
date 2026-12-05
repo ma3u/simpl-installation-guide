@@ -17,7 +17,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:17 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:49 GMT",
             "content-type": "application/json",
             "content-length": "7181",
             "connection": "close",
@@ -378,7 +378,7 @@
             "authorization_response_iss_parameter_supported": true
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/authority/.well-known/openid-configuration",
-          "responseTime": 118
+          "responseTime": 18
         },
         "error": null,
         "status": "pass",
@@ -387,18 +387,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "1wHdE9JFmKosRqMm9hlo_"
+            "uid": "0r6W3pq4wcnOwS3GDWPGf"
           },
           {
             "description": "issuer is this agent's realm authority",
             "status": "pass",
-            "uid": "rEBvSbqCqX6vc9YE2nm1d"
+            "uid": "_qK6s0urIJIxu_5xYYnMl"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.380777833,
+        "runDuration": 0.111256375,
         "name": "01-Governance Authority Keycloak realm authority answers",
         "path": "00-Preflight/01-Governance Authority Keycloak realm authority answers.yml",
         "iterationIndex": 0
@@ -418,7 +418,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:17 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "7137",
             "connection": "close",
@@ -775,7 +775,7 @@
             "authorization_response_iss_parameter_supported": true
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/onboarding/.well-known/openid-configuration",
-          "responseTime": 26
+          "responseTime": 9
         },
         "error": null,
         "status": "pass",
@@ -784,18 +784,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "MvTq-Hb6GEjgqF7rMTy_i"
+            "uid": "KBnhq2fA_UabNzFMVk5lb"
           },
           {
             "description": "issuer is this agent's realm onboarding",
             "status": "pass",
-            "uid": "MTYPT2ZOoZx3XO_RZELma"
+            "uid": "3pamdGIAmhLyZLY33NeQ1"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.058483333,
+        "runDuration": 0.034436959,
         "name": "02-Governance Authority Keycloak realm onboarding answers",
         "path": "00-Preflight/02-Governance Authority Keycloak realm onboarding answers.yml",
         "iterationIndex": 0
@@ -815,7 +815,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:17 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "7230",
             "connection": "close",
@@ -1175,7 +1175,7 @@
             "authorization_response_iss_parameter_supported": true
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/.well-known/openid-configuration",
-          "responseTime": 87
+          "responseTime": 17
         },
         "error": null,
         "status": "pass",
@@ -1184,18 +1184,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "gvexE4ttFvk5Ee8A0afdX"
+            "uid": "QobwEP_x7FO6wHX7hHMqw"
           },
           {
             "description": "issuer is this agent's realm participant",
             "status": "pass",
-            "uid": "fxZ_XEgnBzPdbCF2Bw0Nv"
+            "uid": "K2dx4wbnlf75qCsB0xxXE"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.115385459,
+        "runDuration": 0.041242792,
         "name": "03-Data Provider Keycloak answers",
         "path": "00-Preflight/03-Data Provider Keycloak answers.yml",
         "iterationIndex": 0
@@ -1215,7 +1215,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:18 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "7230",
             "connection": "close",
@@ -1575,7 +1575,7 @@
             "authorization_response_iss_parameter_supported": true
           },
           "url": "https://participant.be.consumer.simpl.test/auth/realms/participant/.well-known/openid-configuration",
-          "responseTime": 753
+          "responseTime": 13
         },
         "error": null,
         "status": "pass",
@@ -1584,18 +1584,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "-2eXjUTEW6uGbgDOH0IXq"
+            "uid": "mhvVz7n6p9-wxaOscJ8qf"
           },
           {
             "description": "issuer is this agent's realm participant",
             "status": "pass",
-            "uid": "Gc98Ob4gZDm4KvhQzqx0n"
+            "uid": "GXeM8rlMHfXnJbDHRruRE"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.789479625,
+        "runDuration": 0.0381675,
         "name": "04-Consumer Keycloak answers",
         "path": "00-Preflight/04-Consumer Keycloak answers.yml",
         "iterationIndex": 0
@@ -1615,7 +1615,7 @@
           "status": 401,
           "statusText": "Unauthorized",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:18 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "174",
             "connection": "close",
@@ -1638,7 +1638,7 @@
             "properties": null
           },
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates",
-          "responseTime": 99
+          "responseTime": 9
         },
         "error": null,
         "status": "pass",
@@ -1647,13 +1647,13 @@
           {
             "description": "status 401",
             "status": "pass",
-            "uid": "Xaa1au_L09hgOeylWYk7v"
+            "uid": "5bAj495TfN_Nezy5i347S"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.127522875,
+        "runDuration": 0.040070833,
         "name": "05-The gateway refuses a call without a token",
         "path": "00-Preflight/05-The gateway refuses a call without a token.yml",
         "iterationIndex": 0
@@ -1674,7 +1674,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:20 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "2560",
             "connection": "close",
@@ -1696,11 +1696,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "e385c467-76d6-2905-7c18-2c8e6f77e016",
+            "session_state": "8580e568-39b0-6189-8530-c2db699f6884",
             "scope": "email profile"
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token",
-          "responseTime": 2161
+          "responseTime": 362
         },
         "error": null,
         "status": "pass",
@@ -1709,23 +1709,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "Z6QQZQJp0wfnz4nnTiS-5"
+            "uid": "ZmUKFiVb-olYAOCF1AbIi"
           },
           {
             "description": "an access token from realm authority",
             "status": "pass",
-            "uid": "EgJedh4O4aqd3eIVDJjio"
+            "uid": "khOUhhaHnC_6cp3zKLKg4"
           },
           {
             "description": "role T2IAA_M",
             "status": "pass",
-            "uid": "2awjCLoGO0Huwfcy4Z2zs"
+            "uid": "O9kszc4qDAw5QGkWQWOrg"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 2.255506583,
+        "runDuration": 0.438427583,
         "name": "01-Tier-2 manager e.j logs in (Authority)",
         "path": "01-Tokens/01-Tier-2 manager e.j logs in (Authority).yml",
         "iterationIndex": 0
@@ -1746,7 +1746,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:21 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "2566",
             "connection": "close",
@@ -1768,11 +1768,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "47457518-3b8e-f6a1-a439-7983979eb094",
+            "session_state": "6d4ee173-3efe-a7c3-dab5-2d9b1298c75f",
             "scope": "email profile"
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token",
-          "responseTime": 295
+          "responseTime": 200
         },
         "error": null,
         "status": "pass",
@@ -1781,23 +1781,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "bmW5Fldcd1GH00epa8V8V"
+            "uid": "wcJqJWdZw_GMOdDGvWUwU"
           },
           {
             "description": "an access token from realm authority",
             "status": "pass",
-            "uid": "4dJJ5f-_V_u4FNmrzLwwD"
+            "uid": "Kd4Y2DcnMr_tCbzcYX9N4"
           },
           {
             "description": "role NOTARY",
             "status": "pass",
-            "uid": "f2fkkGf3XtIpABUZiCLyU"
+            "uid": "6xDUEM0EMwZRYN7Uu-Lus"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.381807416,
+        "runDuration": 0.277594917,
         "name": "02-Notary m.t logs in (Authority)",
         "path": "01-Tokens/02-Notary m.t logs in (Authority).yml",
         "iterationIndex": 0
@@ -1818,7 +1818,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:21 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:50 GMT",
             "content-type": "application/json",
             "content-length": "2507",
             "connection": "close",
@@ -1840,11 +1840,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "43c3e08a-783e-3976-fed9-1c25754aaeb7",
+            "session_state": "c0d2844c-4afa-bcee-ab8f-102338d5e1f5",
             "scope": "email profile"
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/onboarding/protocol/openid-connect/token",
-          "responseTime": 145
+          "responseTime": 63
         },
         "error": null,
         "status": "pass",
@@ -1853,23 +1853,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "HY_LvqfLjPXEsjPnbTvxt"
+            "uid": "wT8A03YlYN3l5VTT5Vsbv"
           },
           {
             "description": "an access token from realm onboarding",
             "status": "pass",
-            "uid": "dQqsl2zBkbXdCEhJTe0Bp"
+            "uid": "ll8-u6vwWD-IaovOU7nG7"
           },
           {
             "description": "role APPLICANT",
             "status": "pass",
-            "uid": "y1qcR_TYYe5jB1K2SaLT1"
+            "uid": "_ZkOtF40KYRAhHmQB3SaQ"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.228557417,
+        "runDuration": 0.142630084,
         "name": "03-Provider applicant logs in",
         "path": "01-Tokens/03-Provider applicant logs in.yml",
         "iterationIndex": 0
@@ -1890,7 +1890,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:23 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:51 GMT",
             "content-type": "application/json",
             "content-length": "2718",
             "connection": "close",
@@ -1912,11 +1912,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "516d0fa4-d354-152b-41bd-8b0573c7957c",
+            "session_state": "d29dc603-1bae-11ef-721b-7fd34f872acc",
             "scope": "profile email"
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 1568
+          "responseTime": 424
         },
         "error": null,
         "status": "pass",
@@ -1925,23 +1925,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "XeKHxgeTThCpQsO4sk0g3"
+            "uid": "sYHTlIiFuMx49oi6Jomi9"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "Cgzw-sce_O8U101PXLkYj"
+            "uid": "-3Gn137mPIFNiXlX8TydN"
           },
           {
             "description": "role ONBOARDER_M",
             "status": "pass",
-            "uid": "lTXfpPmLNJ_Sdt2Pb_jl3"
+            "uid": "kClM-4bf_3FE_SjCZhMwu"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 1.654762292,
+        "runDuration": 0.501450208,
         "name": "04-Provider onboarder a.w logs in",
         "path": "01-Tokens/04-Provider onboarder a.w logs in.yml",
         "iterationIndex": 0
@@ -1962,7 +1962,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:25 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:51 GMT",
             "content-type": "application/json",
             "content-length": "2718",
             "connection": "close",
@@ -1984,11 +1984,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "55cb17b0-c57a-463c-0217-fe64bda97c70",
+            "session_state": "53bc188c-69b1-5e09-1d91-53c9fb88b574",
             "scope": "profile email"
           },
           "url": "https://participant.be.consumer.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 2016
+          "responseTime": 358
         },
         "error": null,
         "status": "pass",
@@ -1997,23 +1997,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "hLYoNtLD5XuQZht5SBB4U"
+            "uid": "KdGQvWXty5iinotEuYPOz"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "hozU5bfbjDwowMtd5zZUQ"
+            "uid": "rn_SmtFw70AJOxfUATpzy"
           },
           {
             "description": "role ONBOARDER_M",
             "status": "pass",
-            "uid": "hBW8PPZgTvf2_btk303N8"
+            "uid": "GmnAPiAOj3xnLumA5eU8s"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 2.108596708,
+        "runDuration": 0.451906625,
         "name": "05-Consumer onboarder a.w logs in",
         "path": "01-Tokens/05-Consumer onboarder a.w logs in.yml",
         "iterationIndex": 0
@@ -2034,7 +2034,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:25 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:52 GMT",
             "content-type": "application/json",
             "content-length": "401",
             "connection": "close",
@@ -2073,7 +2073,7 @@
             }
           ],
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/participantTypes",
-          "responseTime": 268
+          "responseTime": 98
         },
         "error": null,
         "status": "pass",
@@ -2082,18 +2082,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "sBN0mGYlyWMm5fhWJIv88"
+            "uid": "fbrNgQtyyYihbJB-HPaHg"
           },
           {
             "description": "CONSUMER, DATA_PROVIDER, APPLICATION_PROVIDER, INFRASTRUCTURE_PROVIDER",
             "status": "pass",
-            "uid": "-HRYNoG5_ogUqDcpSHhh3"
+            "uid": "o4lbdEwJ3n22jX4KjeFOQ"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.326839292,
+        "runDuration": 0.158714583,
         "name": "01-Four participant types",
         "path": "02-Governance-Authority/01-Four participant types.yml",
         "iterationIndex": 0
@@ -2114,7 +2114,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:27 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:52 GMT",
             "content-type": "application/json",
             "content-length": "1917",
             "connection": "close",
@@ -2156,10 +2156,10 @@
               "id": "01a22ec5-d563-75e8-8b4f-74240a3e7232",
               "identityAttributes": [
                 {
-                  "code": "DATA_PROVIDER_PUBLISHER"
+                  "code": "DATA_PROVIDER"
                 },
                 {
-                  "code": "DATA_PROVIDER"
+                  "code": "DATA_PROVIDER_PUBLISHER"
                 },
                 {
                   "code": "CATALOGUE_SEARCHER"
@@ -2200,10 +2200,10 @@
                   "code": "CONSUMER"
                 },
                 {
-                  "code": "DATA_SEARCHER"
+                  "code": "CATALOGUE_SEARCHER"
                 },
                 {
-                  "code": "CATALOGUE_SEARCHER"
+                  "code": "DATA_SEARCHER"
                 }
               ],
               "participantType": {
@@ -2215,7 +2215,7 @@
             }
           ],
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates",
-          "responseTime": 1836
+          "responseTime": 325
         },
         "error": null,
         "status": "pass",
@@ -2224,28 +2224,28 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "kcATsOpfiZmbcRoGnsYiI"
+            "uid": "Q1Akwhr3A9x2OPDFFc27Z"
           },
           {
             "description": "a template for DATA_PROVIDER and for CONSUMER",
             "status": "pass",
-            "uid": "rQLK_03KxhllHwLs53ujb"
+            "uid": "qF4wwmUbtzllpYDSjblKR"
           },
           {
             "description": "the Data Provider template grants DATA_PROVIDER",
             "status": "pass",
-            "uid": "f_v5CEDqqlK_-C-3XIpKM"
+            "uid": "BXGjlUPaQC2cfmklc8Ls_"
           },
           {
             "description": "the Consumer template grants CONSUMER",
             "status": "pass",
-            "uid": "rGIDV-YOPCVfW7ge5EiQ6"
+            "uid": "DVS5oP4U8hSxE4SRYorbH"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 1.864833833,
+        "runDuration": 0.354709667,
         "name": "02-One onboarding template per participant type",
         "path": "02-Governance-Authority/02-One onboarding template per participant type.yml",
         "iterationIndex": 0
@@ -2266,7 +2266,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:27 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:52 GMT",
             "content-type": "application/json",
             "content-length": "178",
             "connection": "close",
@@ -2298,7 +2298,7 @@
             }
           },
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/mimeTypes",
-          "responseTime": 135
+          "responseTime": 82
         },
         "error": null,
         "status": "pass",
@@ -2307,18 +2307,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "RpmLiEhf7CaWjaAli0tDM"
+            "uid": "LXfHkVJZhIv-mxC1oiYlV"
           },
           {
             "description": "application/pdf",
             "status": "pass",
-            "uid": "dNkytigC_utLiDzqYE3Vv"
+            "uid": "ION0itWp2jiwWvW_0Yi4m"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.163779916,
+        "runDuration": 0.107617875,
         "name": "03-PDF is an accepted document type",
         "path": "02-Governance-Authority/03-PDF is an accepted document type.yml",
         "iterationIndex": 0
@@ -2339,7 +2339,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:28 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:52 GMT",
             "content-type": "application/json",
             "content-length": "3830",
             "connection": "close",
@@ -2420,51 +2420,6 @@
               {
                 "assignableToRoles": false,
                 "builtIn": true,
-                "code": "DATA_PROVIDER",
-                "creationTimestamp": "2026-11-30T17:48:31.326877Z",
-                "description": "Identity attribute used to tag the data provider",
-                "enabled": true,
-                "federable": false,
-                "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
-                "name": "Data Provider",
-                "public": false,
-                "right": false,
-                "updateTimestamp": "2026-12-05T20:06:18.005223Z",
-                "used": true
-              },
-              {
-                "assignableToRoles": true,
-                "builtIn": true,
-                "code": "DATA_PROVIDER_PUBLISHER",
-                "creationTimestamp": "2026-11-30T17:48:31.331668Z",
-                "description": "Identity attribute needed for publishing Data Catalogue",
-                "enabled": true,
-                "federable": false,
-                "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
-                "name": "Data Provider Publisher",
-                "public": false,
-                "right": true,
-                "updateTimestamp": "2026-12-05T20:06:18.009565Z",
-                "used": true
-              },
-              {
-                "assignableToRoles": true,
-                "builtIn": true,
-                "code": "CATALOGUE_SEARCHER",
-                "creationTimestamp": "2026-11-30T17:48:31.335321Z",
-                "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
-                "enabled": true,
-                "federable": true,
-                "id": "01a22d92-966e-7bb7-b551-703482a258c0",
-                "name": "Catalogue Searcher",
-                "public": true,
-                "right": true,
-                "updateTimestamp": "2026-12-05T20:06:18.010160Z",
-                "used": true
-              },
-              {
-                "assignableToRoles": false,
-                "builtIn": true,
                 "code": "CONSUMER",
                 "creationTimestamp": "2026-11-30T17:48:31.235765Z",
                 "description": "Identity attribute used for tagging an end user able to act as a user of a data consumer participant",
@@ -2491,6 +2446,51 @@
                 "right": true,
                 "updateTimestamp": "2026-11-30T23:27:58.148099Z",
                 "used": true
+              },
+              {
+                "assignableToRoles": false,
+                "builtIn": true,
+                "code": "DATA_PROVIDER",
+                "creationTimestamp": "2026-11-30T17:48:31.326877Z",
+                "description": "Identity attribute used to tag the data provider",
+                "enabled": true,
+                "federable": false,
+                "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
+                "name": "Data Provider",
+                "public": false,
+                "right": false,
+                "updateTimestamp": "2026-12-05T21:22:44.579834Z",
+                "used": true
+              },
+              {
+                "assignableToRoles": true,
+                "builtIn": true,
+                "code": "DATA_PROVIDER_PUBLISHER",
+                "creationTimestamp": "2026-11-30T17:48:31.331668Z",
+                "description": "Identity attribute needed for publishing Data Catalogue",
+                "enabled": true,
+                "federable": false,
+                "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
+                "name": "Data Provider Publisher",
+                "public": false,
+                "right": true,
+                "updateTimestamp": "2026-12-05T21:22:44.580747Z",
+                "used": true
+              },
+              {
+                "assignableToRoles": true,
+                "builtIn": true,
+                "code": "CATALOGUE_SEARCHER",
+                "creationTimestamp": "2026-11-30T17:48:31.335321Z",
+                "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
+                "enabled": true,
+                "federable": true,
+                "id": "01a22d92-966e-7bb7-b551-703482a258c0",
+                "name": "Catalogue Searcher",
+                "public": true,
+                "right": true,
+                "updateTimestamp": "2026-12-05T21:22:44.581167Z",
+                "used": true
               }
             ],
             "page": 0,
@@ -2499,7 +2499,7 @@
             "total": 9
           },
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes?page=0&size=100",
-          "responseTime": 324
+          "responseTime": 32
         },
         "error": null,
         "status": "pass",
@@ -2508,18 +2508,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "f1VE1WcX-3BlOaOotHQQj"
+            "uid": "MavDLKk_4frjxxXTNKIhu"
           },
           {
             "description": "the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER",
             "status": "pass",
-            "uid": "HDKBJBZt4Vp733Xjz2E9C"
+            "uid": "UZc86RxlWbMesdO-Hb9bh"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.35853625,
+        "runDuration": 0.061946792,
         "name": "04-Identity attributes of the dataspace",
         "path": "02-Governance-Authority/04-Identity attributes of the dataspace.yml",
         "iterationIndex": 0
@@ -2540,7 +2540,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:28 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:52 GMT",
             "content-type": "application/json",
             "content-length": "5246",
             "connection": "close",
@@ -2606,13 +2606,13 @@
                 "id": "01a22ec6-fd27-7e6a-ae2f-21febf54c4b3",
                 "identityAttributes": [
                   {
-                    "code": "CATALOGUE_SEARCHER"
-                  },
-                  {
                     "code": "DATA_PROVIDER_PUBLISHER"
                   },
                   {
                     "code": "DATA_PROVIDER"
+                  },
+                  {
+                    "code": "CATALOGUE_SEARCHER"
                   }
                 ],
                 "lastStatusUpdateTimestamp": "2026-11-30T23:25:56.062131Z",
@@ -2681,10 +2681,10 @@
                 "id": "01a22ec9-5669-7977-b138-83f70d838be5",
                 "identityAttributes": [
                   {
-                    "code": "DATA_SEARCHER"
+                    "code": "CONSUMER"
                   },
                   {
-                    "code": "CONSUMER"
+                    "code": "DATA_SEARCHER"
                   },
                   {
                     "code": "CATALOGUE_SEARCHER"
@@ -2718,7 +2718,7 @@
             }
           },
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests?page=0&size=50",
-          "responseTime": 345
+          "responseTime": 301
         },
         "error": null,
         "status": "pass",
@@ -2727,28 +2727,28 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "6RU7gXxTbex2Fm1iTNDbT"
+            "uid": "YpDxFgpBs5dBAkelkVkpu"
           },
           {
             "description": "Local Data Provider: APPROVED",
             "status": "pass",
-            "uid": "O3yLknEROj3-207svwbHr"
+            "uid": "RgGKHVRestmcCvNfLaQNF"
           },
           {
             "description": "Local Consumer: APPROVED",
             "status": "pass",
-            "uid": "kDERmigLlRUqZ9mb94HJa"
+            "uid": "UQ1sU47DxIrniwaICvsPk"
           },
           {
             "description": "each has a participant id",
             "status": "pass",
-            "uid": "-GkkANqgK7hlOuXLF3jvJ"
+            "uid": "S14wB06ZIJIQH2XlcZd5q"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.373030458,
+        "runDuration": 0.329709083,
         "name": "05-Both onboarding requests are approved",
         "path": "02-Governance-Authority/05-Both onboarding requests are approved.yml",
         "iterationIndex": 0
@@ -2769,7 +2769,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:28 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:53 GMT",
             "content-type": "application/json",
             "content-length": "2954",
             "connection": "close",
@@ -2788,35 +2788,35 @@
           "data": {
             "items": [
               {
-                "creationTimestamp": "2026-11-30T18:00:12.043744Z",
-                "credential": {
-                  "credentialId": "z3twNk4kd1qBnVuKnjtdpMmiM1ehat76yDD76knQo3eVL4Tv9v3MdgXrHsskMgdgrwc",
-                  "expiryDate": "2028-11-29T17:50:13Z",
-                  "issuanceDate": "2026-11-30T17:50:14Z",
-                  "lastStatusChangeDate": "2026-12-05T20:48:41.898045Z",
-                  "status": "VALID"
-                },
-                "id": "01a22d9d-4803-7d08-8c99-398c0192888e",
-                "isAuthority": true,
-                "organization": "Authority",
-                "tierOnePublicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwmf2FTssDigmFZlQSiPI\nkHzgt+BODWk0Q3BCJRIcI9yNEcumhLHMM8TfOWT0X4cFC3UysE1UO9iyJoOMmvxL\nQF+7BLz4JItlCIi3WaG2J1SaeA+ja17HIRgHZtUJ8wVyxLrq7JcfCWu+nKUBEJFv\nRF0auk1jdWIViAKkMPJNsDRojWkH7kDf/skW6GZJTReF18x0m09Cmwp55HbWuozv\nq9MZqsP7e51lG9mpxce4ZtO/vdjvEK6loQU5j9+MuBniB//4KlNRP3B1HwIe6Lf9\nLiEpkEEDbuIPOdTHxB2suFHodFLNqXScQy5WdrxqBmZYgxsKnEOWTY2z7NY+89sn\neQIDAQAB\n-----END PUBLIC KEY-----\n",
-                "updateTimestamp": "2026-12-05T20:48:41.895955Z"
-              },
-              {
                 "applicantEmail": "applicant.provider@simpl.test",
                 "creationTimestamp": "2026-11-30T23:25:55.108848Z",
                 "credential": {
                   "credentialId": "z2KLKjZeHZNwoGoEd7iRHnLwQ5dEoGHuU69ZK7zyp5ym66P3NFk2mQNHTS6ds1LxZ2B",
                   "expiryDate": "2028-11-29T23:17:39Z",
                   "issuanceDate": "2026-11-30T23:17:40Z",
-                  "lastStatusChangeDate": "2026-12-05T20:47:52.400427Z",
+                  "lastStatusChangeDate": "2026-12-05T21:27:52.999754Z",
                   "status": "VALID"
                 },
                 "id": "01a22ec7-7c17-74f1-b30a-47654ee2f677",
                 "isAuthority": false,
                 "organization": "Local Data Provider",
                 "tierOnePublicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAywIzzNtvSqsJGfDrU1ex\n3DrqE4eKXZkNJUoTjK9+IaHnnnn76xGj4wWee7kbDxoasdjuoyD9LCfl4Vjhaf0a\nUzsXnf3AhUqPWsxD/HHRWyOBo/RhjrR/0QtdAAEWLkKad6u3gLqamHFopT1T8oZV\nslLHnL3nDsBOcVbejskrc5rs9pGNFM70cans+hlCQG2TU5ELGXQFIPSZWwPILVKO\nbknV+IGov0t1qfrXHSvPMbnVMpSju61GS8Vr6cDoR2N8PgADqwaxi5zBSx4e5ryc\n3/rvpiVi3flpYCtZcWPKoCikYejwU7rnoplOUvXmVar4ij4pYF3EqgCCLYJ10Exp\nAwIDAQAB\n-----END PUBLIC KEY-----\n",
-                "updateTimestamp": "2026-12-05T20:47:52.398418Z"
+                "updateTimestamp": "2026-12-05T21:27:52.998120Z"
+              },
+              {
+                "creationTimestamp": "2026-11-30T18:00:12.043744Z",
+                "credential": {
+                  "credentialId": "z3twNk4kd1qBnVuKnjtdpMmiM1ehat76yDD76knQo3eVL4Tv9v3MdgXrHsskMgdgrwc",
+                  "expiryDate": "2028-11-29T17:50:13Z",
+                  "issuanceDate": "2026-11-30T17:50:14Z",
+                  "lastStatusChangeDate": "2026-12-05T21:27:52.999392Z",
+                  "status": "VALID"
+                },
+                "id": "01a22d9d-4803-7d08-8c99-398c0192888e",
+                "isAuthority": true,
+                "organization": "Authority",
+                "tierOnePublicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwmf2FTssDigmFZlQSiPI\nkHzgt+BODWk0Q3BCJRIcI9yNEcumhLHMM8TfOWT0X4cFC3UysE1UO9iyJoOMmvxL\nQF+7BLz4JItlCIi3WaG2J1SaeA+ja17HIRgHZtUJ8wVyxLrq7JcfCWu+nKUBEJFv\nRF0auk1jdWIViAKkMPJNsDRojWkH7kDf/skW6GZJTReF18x0m09Cmwp55HbWuozv\nq9MZqsP7e51lG9mpxce4ZtO/vdjvEK6loQU5j9+MuBniB//4KlNRP3B1HwIe6Lf9\nLiEpkEEDbuIPOdTHxB2suFHodFLNqXScQy5WdrxqBmZYgxsKnEOWTY2z7NY+89sn\neQIDAQAB\n-----END PUBLIC KEY-----\n",
+                "updateTimestamp": "2026-12-05T21:27:52.996268Z"
               },
               {
                 "applicantEmail": "applicant.consumer@simpl.test",
@@ -2825,14 +2825,14 @@
                   "credentialId": "z2XxoxEeg2KkYqUc9p98XVDE2BNCmXSjBzqCYK7SD7gfHwm7vPWN6gVajmzA3KACTKr",
                   "expiryDate": "2028-11-29T23:18:08Z",
                   "issuanceDate": "2026-11-30T23:18:09Z",
-                  "lastStatusChangeDate": "2026-12-05T20:52:28.289240Z",
+                  "lastStatusChangeDate": "2026-12-05T21:28:46.746800Z",
                   "status": "VALID"
                 },
                 "id": "01a22ec9-5c0b-7368-a055-9aaaa4829f28",
                 "isAuthority": false,
                 "organization": "Local Consumer",
                 "tierOnePublicKey": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAttZQY4HwVgD2KAHAjB3T\niiVLdIg2o7RkGCKV6DMp6xkDpKVcGoKElLQRq6C2XbKEWA9i/gcthuXWIABjReUh\nR908/u9ERuBDEQOplK6Vh1H4zE4v4Wxx74AQwKT9rsltq64H0r/tBQoxxKjnAfKk\nY4EVCFR9HViDJeRj1dzd0wKbNKkEaTAjQOb/yjBhKm0CGff8Srt8JZl6l2KwP8BP\nWbTqvSL8pEVXQn5J9gHj8XmtjDbj9q3zOkoaoeY6v4ALzVT2awyEsuHx8TvpIELc\nplI5uZba9KKLPe+rQXoHyeTQYerM1+l1trtxGj3D7pr90CwTxDcsVoVC1Gzt7spM\nlwIDAQAB\n-----END PUBLIC KEY-----\n",
-                "updateTimestamp": "2026-12-05T20:52:28.248690Z"
+                "updateTimestamp": "2026-12-05T21:28:46.745768Z"
               }
             ],
             "page": 0,
@@ -2841,7 +2841,7 @@
             "total": 3
           },
           "url": "https://authority.be.authority.simpl.test/identityManagementApi/tier1/v2/participants?page=0&size=50",
-          "responseTime": 286
+          "responseTime": 43
         },
         "error": null,
         "status": "pass",
@@ -2850,18 +2850,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "7r48fgmEpF32xU9dpuGKg"
+            "uid": "8EBSNNbhuK5LsUipeMDPo"
           },
           {
             "description": "Authority, Local Data Provider and Local Consumer",
             "status": "pass",
-            "uid": "hBotk1aTsd-RtkxI7uusD"
+            "uid": "UVoRNx_VGYJSWH1uxv7kW"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.314237542,
+        "runDuration": 0.071986542,
         "name": "06-The participants and their active credentials",
         "path": "02-Governance-Authority/06-The participants and their active credentials.yml",
         "iterationIndex": 0
@@ -2881,7 +2881,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:28 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:53 GMT",
             "content-type": "application/json",
             "content-length": "401",
             "connection": "close",
@@ -2920,7 +2920,7 @@
             }
           ],
           "url": "https://authority.be.authority.simpl.test/onboardingApplicantApi/v1/participantTypes",
-          "responseTime": 17
+          "responseTime": 15
         },
         "error": null,
         "status": "pass",
@@ -2929,18 +2929,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "MTRarjIx-KZ1bBo5P1Q6-"
+            "uid": "tSioBI5EUSoli-A6ju55m"
           },
           {
             "description": "four types",
             "status": "pass",
-            "uid": "KyKbuHQhVZl6UfAiXOkwy"
+            "uid": "5xq1iDmqxDvThn_FgpF8j"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.04792675,
+        "runDuration": 0.044114708,
         "name": "01-Participant types are public (registration form)",
         "path": "03-Applicant/01-Participant types are public (registration form).yml",
         "iterationIndex": 0
@@ -2961,7 +2961,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:28 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:53 GMT",
             "content-type": "application/json",
             "content-length": "126",
             "connection": "close",
@@ -2984,7 +2984,7 @@
             "username": "applicant.provider@simpl.test"
           },
           "url": "https://authority.be.authority.simpl.test/onboardingApplicantApi/v1/user/onboardingData",
-          "responseTime": 23
+          "responseTime": 15
         },
         "error": null,
         "status": "pass",
@@ -2993,18 +2993,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "wKhVeiSjdxcAUvmNWb85z"
+            "uid": "T9cbbbG-n9biLf9W3DuZ7"
           },
           {
             "description": "it is the provider's applicant",
             "status": "pass",
-            "uid": "AtZxjuIVoeXpTuS_WyDMU"
+            "uid": "iShrdJSROuTGmJOsKroZu"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.054804042,
+        "runDuration": 0.043724334,
         "name": "02-The applicant's own data",
         "path": "03-Applicant/02-The applicant's own data.yml",
         "iterationIndex": 0
@@ -3025,7 +3025,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:33 GMT",
+            "date": "Sat, 05 Dec 2026 21:31:58 GMT",
             "content-type": "application/json",
             "content-length": "1481",
             "connection": "close",
@@ -3057,7 +3057,7 @@
                 "enabled": true,
                 "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
                 "name": "Data Provider",
-                "updateTimestamp": "2026-12-05T20:06:18.005223Z"
+                "updateTimestamp": "2026-12-05T21:22:44.579834Z"
               },
               {
                 "assignableToRoles": true,
@@ -3067,7 +3067,7 @@
                 "enabled": true,
                 "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
                 "name": "Data Provider Publisher",
-                "updateTimestamp": "2026-12-05T20:06:18.009565Z"
+                "updateTimestamp": "2026-12-05T21:22:44.580747Z"
               },
               {
                 "assignableToRoles": true,
@@ -3077,17 +3077,17 @@
                 "enabled": true,
                 "id": "01a22d92-966e-7bb7-b551-703482a258c0",
                 "name": "Catalogue Searcher",
-                "updateTimestamp": "2026-12-05T20:06:18.010160Z"
+                "updateTimestamp": "2026-12-05T21:22:44.581167Z"
               }
             ],
             "mtlsStatus": "SECURED",
             "organization": "Local Data Provider",
-            "updateTimestamp": "2026-12-05T20:53:31.422607Z",
+            "updateTimestamp": "2026-12-05T21:31:57.721995Z",
             "userIdentityAttributes": [],
             "username": "a.w"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/echo",
-          "responseTime": 4477
+          "responseTime": 5641
         },
         "error": null,
         "status": "pass",
@@ -3096,23 +3096,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "W03dgzqplXywvJ28VK1Ct"
+            "uid": "EnWSrpbc9Dh4N1aqIjbOb"
           },
           {
             "description": "CONNECTED",
             "status": "pass",
-            "uid": "CTTNQGD-dOauuVG_lNApU"
+            "uid": "N4EE1HvAnWTrCXnYlrUQD"
           },
           {
             "description": "identity attribute DATA_PROVIDER",
             "status": "pass",
-            "uid": "WuIUWhtIwP2fK3wjMebn_"
+            "uid": "0KIlYhwwEsDH2gEw05tu8"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 4.5064860410000005,
+        "runDuration": 5.670714375,
         "name": "01-Provider echo says connected as DATA_PROVIDER",
         "path": "04-Trust/01-Provider echo says connected as DATA_PROVIDER.yml",
         "iterationIndex": 0
@@ -3133,7 +3133,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:35 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:00 GMT",
             "content-type": "application/json",
             "content-length": "1602",
             "connection": "close",
@@ -3158,16 +3158,6 @@
             "id": "01a22ec9-5c0b-7368-a055-9aaaa4829f28",
             "identityAttributes": [
               {
-                "assignableToRoles": true,
-                "code": "CATALOGUE_SEARCHER",
-                "creationTimestamp": "2026-11-30T17:48:31.335321Z",
-                "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
-                "enabled": true,
-                "id": "01a22d92-966e-7bb7-b551-703482a258c0",
-                "name": "Catalogue Searcher",
-                "updateTimestamp": "2026-12-05T20:06:18.010160Z"
-              },
-              {
                 "assignableToRoles": false,
                 "code": "CONSUMER",
                 "creationTimestamp": "2026-11-30T17:48:31.235765Z",
@@ -3186,16 +3176,26 @@
                 "id": "01a22d92-966e-7635-b36f-5bae91b223e5",
                 "name": "Data searcher",
                 "updateTimestamp": "2026-11-30T23:27:58.148099Z"
+              },
+              {
+                "assignableToRoles": true,
+                "code": "CATALOGUE_SEARCHER",
+                "creationTimestamp": "2026-11-30T17:48:31.335321Z",
+                "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
+                "enabled": true,
+                "id": "01a22d92-966e-7bb7-b551-703482a258c0",
+                "name": "Catalogue Searcher",
+                "updateTimestamp": "2026-12-05T21:22:44.581167Z"
               }
             ],
             "mtlsStatus": "SECURED",
             "organization": "Local Consumer",
-            "updateTimestamp": "2026-12-05T20:52:28.248690Z",
+            "updateTimestamp": "2026-12-05T21:31:59.661917Z",
             "userIdentityAttributes": [],
             "username": "a.w"
           },
           "url": "https://participant.be.consumer.simpl.test/authApi/tier1/v2/echo",
-          "responseTime": 2573
+          "responseTime": 1510
         },
         "error": null,
         "status": "pass",
@@ -3204,23 +3204,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "pvHZ_n5RMO4ui6EAPr769"
+            "uid": "TTSg2nIUp9wSDqdo5qv_w"
           },
           {
             "description": "CONNECTED",
             "status": "pass",
-            "uid": "yfMST5CknsH7nfCaD7vSk"
+            "uid": "OMWWNQTWk1OchNHFxJHFt"
           },
           {
             "description": "identity attribute CONSUMER",
             "status": "pass",
-            "uid": "j4L7SPUcj1_2WITIsdkCs"
+            "uid": "Sy8xO7YL0Gm3tjgwTOG4a"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 2.604874542,
+        "runDuration": 1.54343625,
         "name": "02-Consumer echo says connected as CONSUMER",
         "path": "04-Trust/02-Consumer echo says connected as CONSUMER.yml",
         "iterationIndex": 0
@@ -3241,7 +3241,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:39 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:01 GMT",
             "content-type": "application/json",
             "content-length": "342",
             "connection": "close",
@@ -3261,23 +3261,23 @@
             "id": "01a22ec9-5c0b-7368-a055-9aaaa4829f28",
             "identityAttributes": [
               {
-                "code": "CATALOGUE_SEARCHER",
-                "id": "01a22d92-966e-7bb7-b551-703482a258c0"
-              },
-              {
                 "code": "CONSUMER",
                 "id": "01a22d92-9608-7bb2-a981-630939b76572"
               },
               {
                 "code": "DATA_SEARCHER",
                 "id": "01a22d92-966e-7635-b36f-5bae91b223e5"
+              },
+              {
+                "code": "CATALOGUE_SEARCHER",
+                "id": "01a22d92-966e-7bb7-b551-703482a258c0"
               }
             ],
             "isPartOfFederatedDataspace": false,
             "organization": "Local Consumer"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.participant.consumer.simpl.test",
-          "responseTime": 3978
+          "responseTime": 1082
         },
         "error": null,
         "status": "pass",
@@ -3286,18 +3286,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "5fCA9p40X_H5bNxYPETLK"
+            "uid": "a4-kLiykKQdf9zvZRgCt1"
           },
           {
             "description": "the other side has identity attribute CONSUMER",
             "status": "pass",
-            "uid": "1vLn_Muu5PhG10pnxcJjp"
+            "uid": "WqJnSdJuvxXuujoRlDHrj"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 4.009367,
+        "runDuration": 1.11285725,
         "name": "03-Provider pings the Consumer",
         "path": "04-Trust/03-Provider pings the Consumer.yml",
         "iterationIndex": 0
@@ -3318,7 +3318,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:43 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:02 GMT",
             "content-type": "application/json",
             "content-length": "362",
             "connection": "close",
@@ -3354,7 +3354,7 @@
             "organization": "Local Data Provider"
           },
           "url": "https://participant.be.consumer.simpl.test/authApi/tier1/v2/ping?fqdn=tls.participant.provider.simpl.test",
-          "responseTime": 3267
+          "responseTime": 1101
         },
         "error": null,
         "status": "pass",
@@ -3363,18 +3363,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "88yWtlP9hBfgsDPR5eEe-"
+            "uid": "sp0SdN5piyEC0g_tu6-IS"
           },
           {
             "description": "the other side has identity attribute DATA_PROVIDER",
             "status": "pass",
-            "uid": "9_54VNLtnBMzvzQ6yZ4yz"
+            "uid": "hn9w_wDnylcSwMAwr7hP0"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 3.297674583,
+        "runDuration": 1.129964875,
         "name": "04-Consumer pings the Provider",
         "path": "04-Trust/04-Consumer pings the Provider.yml",
         "iterationIndex": 0
@@ -3395,7 +3395,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:43 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:02 GMT",
             "content-type": "application/json",
             "content-length": "131",
             "connection": "close",
@@ -3418,7 +3418,7 @@
             "organization": "Authority"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.authority.authority.simpl.test",
-          "responseTime": 315
+          "responseTime": 238
         },
         "error": null,
         "status": "pass",
@@ -3427,18 +3427,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "PlW8k1CXfrrF4O_YpH0BY"
+            "uid": "VGeCERWCWMhUKmm59eDMX"
           },
           {
             "description": "the Authority answers",
             "status": "pass",
-            "uid": "PeOrAkNEKERDyWSGAeyCa"
+            "uid": "bosJkdFiZ3INPP07fcrKo"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.345594333,
+        "runDuration": 0.26731375,
         "name": "05-Provider pings the Authority",
         "path": "04-Trust/05-Provider pings the Authority.yml",
         "iterationIndex": 0
@@ -3459,7 +3459,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:43 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:02 GMT",
             "content-type": "application/json",
             "content-length": "980",
             "connection": "close",
@@ -3492,7 +3492,7 @@
             "total": 1
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/keypairs?page=0&size=10",
-          "responseTime": 56
+          "responseTime": 23
         },
         "error": null,
         "status": "pass",
@@ -3501,18 +3501,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "Y86DcNbk93Q2cYp2Kwrbu"
+            "uid": "o8IisLwG0ze6MK6dPzA2j"
           },
           {
             "description": "at least one keypair",
             "status": "pass",
-            "uid": "lC8aYcQhiJht1Q3BCpK4Z"
+            "uid": "QnbypUMQFdotmS9MQlJxw"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.086559125,
+        "runDuration": 0.052903666,
         "name": "06-Provider has a keypair",
         "path": "04-Trust/06-Provider has a keypair.yml",
         "iterationIndex": 0
@@ -3533,7 +3533,7 @@
           "status": 401,
           "statusText": "Unauthorized",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:43 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:02 GMT",
             "content-type": "application/json",
             "content-length": "164",
             "connection": "close",
@@ -3556,7 +3556,7 @@
             "properties": null
           },
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates",
-          "responseTime": 11
+          "responseTime": 10
         },
         "error": null,
         "status": "pass",
@@ -3565,13 +3565,13 @@
           {
             "description": "status 401",
             "status": "pass",
-            "uid": "FTvnm5gOMJbjh2ip7R9y4"
+            "uid": "SIvhUiOwklV6SbLu9Miyd"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.041535875,
+        "runDuration": 0.039996958,
         "name": "01-A forged token is refused",
         "path": "05-Refusals/01-A forged token is refused.yml",
         "iterationIndex": 0
@@ -3592,7 +3592,7 @@
           "status": 401,
           "statusText": "Unauthorized",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:43 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:03 GMT",
             "content-type": "application/json",
             "content-length": "164",
             "connection": "close",
@@ -3615,7 +3615,7 @@
             "properties": null
           },
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingProcedureTemplates",
-          "responseTime": 20
+          "responseTime": 39
         },
         "error": null,
         "status": "pass",
@@ -3624,13 +3624,13 @@
           {
             "description": "status 401",
             "status": "pass",
-            "uid": "mfqpudxEw-7Ut60okMyQr"
+            "uid": "ioRkaFhzrBSIrvtUEs8Co"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.050485875,
+        "runDuration": 0.070794708,
         "name": "02-A participant token is refused at the Authority",
         "path": "05-Refusals/02-A participant token is refused at the Authority.yml",
         "iterationIndex": 0
@@ -3651,7 +3651,7 @@
           "status": 401,
           "statusText": "Unauthorized",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:43 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:03 GMT",
             "content-type": "application/json",
             "content-length": "164",
             "connection": "close",
@@ -3674,7 +3674,7 @@
             "properties": null
           },
           "url": "https://authority.be.authority.simpl.test/onboardingManagementApi/v1/onboardingRequests/00000000-0000-0000-0000-000000000000/approve",
-          "responseTime": 11
+          "responseTime": 12
         },
         "error": null,
         "status": "pass",
@@ -3683,13 +3683,13 @@
           {
             "description": "refused (401/403)",
             "status": "pass",
-            "uid": "YnLJdghFQ2v6xqYw7Ub2D"
+            "uid": "oFBpkkCCd05CYfywX7rZu"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.042089833,
+        "runDuration": 0.041633041,
         "name": "03-An applicant may not approve",
         "path": "05-Refusals/03-An applicant may not approve.yml",
         "iterationIndex": 0
@@ -3710,7 +3710,7 @@
           "status": 403,
           "statusText": "Forbidden",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:44 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:03 GMT",
             "content-type": "application/json",
             "content-length": "227",
             "connection": "close",
@@ -3733,7 +3733,7 @@
             "properties": null
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/participant/identityAttributes",
-          "responseTime": 608
+          "responseTime": 10
         },
         "error": null,
         "status": "pass",
@@ -3742,13 +3742,13 @@
           {
             "description": "status 403",
             "status": "pass",
-            "uid": "UkMp9KqtGCv5Jdb1jGYRV"
+            "uid": "MMQQCF00nxWB9RLcb8wpv"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.6412925,
+        "runDuration": 0.04033925,
         "name": "04-An onboarder may not read identity attributes",
         "path": "05-Refusals/04-An onboarder may not read identity attributes.yml",
         "iterationIndex": 0
@@ -3770,7 +3770,7 @@
           "status": 409,
           "statusText": "Conflict",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:44 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:03 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -3794,7 +3794,7 @@
             "type": "urn:problem-type:simpl:conflict"
           },
           "url": "https://authority.be.authority.simpl.test/onboardingApplicantApi/tier1/v2/onboardingRequests",
-          "responseTime": 341
+          "responseTime": 340
         },
         "error": null,
         "status": "pass",
@@ -3803,13 +3803,13 @@
           {
             "description": "status 409",
             "status": "pass",
-            "uid": "zZcFYSqJwkRlj-MXb2RaV"
+            "uid": "zg_RJ18DftsbMDG9okJFB"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.372344959,
+        "runDuration": 0.370130292,
         "name": "05-A second onboarding request is refused",
         "path": "05-Refusals/05-A second onboarding request is refused.yml",
         "iterationIndex": 0
@@ -3830,7 +3830,7 @@
           "status": 500,
           "statusText": "Internal Server Error",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:45 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:03 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -3859,7 +3859,7 @@
             "type": "https://simpl.ec.europa.eu/errors/clientError"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/ping?fqdn=tls.unknown.simpl.test",
-          "responseTime": 365
+          "responseTime": 94
         },
         "error": null,
         "status": "pass",
@@ -3868,13 +3868,13 @@
           {
             "description": "an error, not 200",
             "status": "pass",
-            "uid": "TGFNsOAWIxbtm_oG2M-Ht"
+            "uid": "v-Njc9v2ckt9jUWoRPrA1"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.395416917,
+        "runDuration": 0.125807167,
         "name": "06-Ping to an unknown participant fails",
         "path": "05-Refusals/06-Ping to an unknown participant fails.yml",
         "iterationIndex": 0
@@ -3895,7 +3895,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:45 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "2691",
             "connection": "close",
@@ -3917,11 +3917,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "bf650de6-177c-7c1a-6d95-40feb5bf5182",
+            "session_state": "88defa68-5241-ccd9-2a5f-8fe1eb40ac57",
             "scope": "profile email"
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 422
+          "responseTime": 390
         },
         "error": null,
         "status": "pass",
@@ -3930,23 +3930,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "8CmjPJBwqHzZ-UHGFuy_P"
+            "uid": "66Q5bCgWQntKdP74rlrQD"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "fpyGr_xHLbpVBM2lZao1-"
+            "uid": "iCOXzQvtrcaN4HbWZmi-D"
           },
           {
             "description": "role T1UAR_M",
             "status": "pass",
-            "uid": "dZAYQMFWjm7bTXUsm6mx7"
+            "uid": "etEnfKFu6Vjd4p18ao14V"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.509153875,
+        "runDuration": 0.479081917,
         "name": "01-Users-and-roles manager t.w logs in (Provider)",
         "path": "07-Users-and-roles/01-Users-and-roles manager t.w logs in (Provider).yml",
         "iterationIndex": 0
@@ -3967,7 +3967,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:45 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "143",
             "connection": "close",
@@ -3995,7 +3995,7 @@
             "username": "t.w"
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/user",
-          "responseTime": 110
+          "responseTime": 19
         },
         "error": null,
         "status": "pass",
@@ -4004,18 +4004,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "g9Mx368MdS9fH0D0uDvzO"
+            "uid": "JH4rqvRXB2pcOKT0WTIpi"
           },
           {
             "description": "user t.w with role T1UAR_M",
             "status": "pass",
-            "uid": "qSwexySpTEGO5_jNlfbO_"
+            "uid": "EJvYQmZFFHMwUs5bG3d0P"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.140413375,
+        "runDuration": 0.04896175,
         "name": "02-The session of t.w",
         "path": "07-Users-and-roles/02-The session of t.w.yml",
         "iterationIndex": 0
@@ -4036,7 +4036,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:47 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "2296",
             "connection": "close",
@@ -4076,8 +4076,8 @@
                 "id": "01a22ea2-0a23-789a-8017-a55b1228689b",
                 "lastName": "Cooper",
                 "roles": [
-                  "SIMPL_USER",
-                  "CONSENT_M"
+                  "CONSENT_M",
+                  "SIMPL_USER"
                 ],
                 "username": "d.c"
               },
@@ -4102,9 +4102,9 @@
                 "id": "01a22ea2-0a4f-761d-b3cd-78b3bd04ac08",
                 "lastName": "Roberts",
                 "roles": [
-                  "CATALOG_R",
+                  "SD_PUBLISHER",
                   "SIMPL_USER",
-                  "SD_PUBLISHER"
+                  "CATALOG_R"
                 ],
                 "username": "j.r"
               },
@@ -4116,8 +4116,8 @@
                 "id": "01a22ea2-0a81-7cc3-b6c9-5c60170251ee",
                 "lastName": "Brown",
                 "roles": [
-                  "CATALOG_R",
                   "SIMPL_USER",
+                  "CATALOG_R",
                   "SD_CONSUMER"
                 ],
                 "username": "m.b"
@@ -4130,8 +4130,8 @@
                 "id": "01a22ea2-0a9e-79ba-8046-228460a0e565",
                 "lastName": "Brown",
                 "roles": [
-                  "SIMPL_USER",
-                  "CONTRACT_M"
+                  "CONTRACT_M",
+                  "SIMPL_USER"
                 ],
                 "username": "o.b"
               },
@@ -4156,8 +4156,8 @@
                 "id": "01a22ea2-0ace-78fe-b6f1-2a317451721f",
                 "lastName": "User",
                 "roles": [
-                  "SIMPL_USER",
-                  "SD_PUBLISHER"
+                  "SD_PUBLISHER",
+                  "SIMPL_USER"
                 ],
                 "username": "provider.user"
               },
@@ -4181,8 +4181,8 @@
                 "id": "01a22ea2-0ae7-7019-a4e4-ad8cb5c874a5",
                 "lastName": "Palmer",
                 "roles": [
-                  "SERVICE_PROVIDER",
-                  "SIMPL_USER"
+                  "SIMPL_USER",
+                  "SERVICE_PROVIDER"
                 ],
                 "username": "s.p"
               }
@@ -4195,7 +4195,7 @@
             "total": 12
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/users?page=0&pageSize=10",
-          "responseTime": 1255
+          "responseTime": 77
         },
         "error": null,
         "status": "pass",
@@ -4204,18 +4204,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "wmEJSyEeQrPx-h2-26UqF"
+            "uid": "OO-1DzW6tI8YqjxJOPoy6"
           },
           {
             "description": "a paged list with several users",
             "status": "pass",
-            "uid": "hagt-6kHIJU_3UsxuK18y"
+            "uid": "2TsqtMnde0e1bElUWPxDz"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 1.2857224170000001,
+        "runDuration": 0.103458042,
         "name": "03-The Provider's users",
         "path": "07-Users-and-roles/03-The Provider's users.yml",
         "iterationIndex": 0
@@ -4236,7 +4236,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:47 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "300",
             "connection": "close",
@@ -4262,8 +4262,8 @@
                 "id": "01a22ea2-0a16-7bae-9d15-d28b9d20d760",
                 "lastName": "Williams",
                 "roles": [
-                  "ONBOARDER_M",
-                  "SIMPL_USER"
+                  "SIMPL_USER",
+                  "ONBOARDER_M"
                 ],
                 "username": "a.w"
               }
@@ -4274,7 +4274,7 @@
             "total": 1
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/users?username=a.w",
-          "responseTime": 75
+          "responseTime": 47
         },
         "error": null,
         "status": "pass",
@@ -4283,18 +4283,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "3udJvMHNbg3xrO_yij3dz"
+            "uid": "NbRODc0gjBuUJLfyAIE9e"
           },
           {
             "description": "exactly a.w, with role ONBOARDER_M",
             "status": "pass",
-            "uid": "WzBtrubArT-CR1_OqvvEk"
+            "uid": "O5jvWOlL8Y-sxmUWBPQKI"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.10580025,
+        "runDuration": 0.074195833,
         "name": "04-Search the user a.w",
         "path": "07-Users-and-roles/04-Search the user a.w.yml",
         "iterationIndex": 0
@@ -4315,7 +4315,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:47 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "2415",
             "connection": "close",
@@ -4423,7 +4423,7 @@
             "total": 22
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles?page=0&pageSize=10",
-          "responseTime": 85
+          "responseTime": 22
         },
         "error": null,
         "status": "pass",
@@ -4432,18 +4432,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "iIVUGhUR0Koar1t8fx_bR"
+            "uid": "n5deYG9kcnHUfeQviwr4F"
           },
           {
             "description": "built-in roles, more than one page",
             "status": "pass",
-            "uid": "H2jfGoSjO8-QEkXi_rBsR"
+            "uid": "qCgM4h6U0EPc2EkXXhyQ2"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.11208425,
+        "runDuration": 0.050895334,
         "name": "05-The Provider's roles",
         "path": "07-Users-and-roles/05-The Provider's roles.yml",
         "iterationIndex": 0
@@ -4464,7 +4464,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:47 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "349",
             "connection": "close",
@@ -4497,7 +4497,7 @@
             "total": 1
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles?code=SD_PUBLISHER",
-          "responseTime": 22
+          "responseTime": 17
         },
         "error": null,
         "status": "pass",
@@ -4506,18 +4506,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "_LLoLognkfIwYdnuEf9Az"
+            "uid": "3nc93522vUF2QnB9o4lCB"
           },
           {
             "description": "found, built in",
             "status": "pass",
-            "uid": "OOKx76U4fJ_aQV-3Dos_Y"
+            "uid": "-CnXvlhUS0ozlBWL_DsnC"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.078735375,
+        "runDuration": 0.071856958,
         "name": "06-Search the role SD_PUBLISHER",
         "path": "07-Users-and-roles/06-Search the role SD_PUBLISHER.yml",
         "iterationIndex": 0
@@ -4538,7 +4538,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:47 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "66",
             "connection": "close",
@@ -4563,7 +4563,7 @@
             }
           ],
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/de888b1b-bd13-4fe3-b2a8-ee5481ff1322/identityAttributes",
-          "responseTime": 34
+          "responseTime": 14
         },
         "error": null,
         "status": "pass",
@@ -4572,18 +4572,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "mRvD1_mU3RbUu1yKTW1Ff"
+            "uid": "c0NwrvdK13crQ1xrAxaMj"
           },
           {
             "description": "DATA_PROVIDER_PUBLISHER",
             "status": "pass",
-            "uid": "Kg9QFBd9EsBceE7sevsRF"
+            "uid": "eDEEeYhaBNvdg1HBN_TvP"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.06309575,
+        "runDuration": 0.041539791,
         "name": "07-SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER",
         "path": "07-Users-and-roles/07-SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER.yml",
         "iterationIndex": 0
@@ -4605,7 +4605,7 @@
           "status": 201,
           "statusText": "Created",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:47 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "176",
             "connection": "close",
@@ -4625,11 +4625,11 @@
             "code": "BRUNO_TEST_ROLE",
             "description": "created and deleted by the Bruno collection SIMPL",
             "enabled": true,
-            "id": "d3ea37f5-97b5-431b-9758-5d36f52be98d",
+            "id": "8cf63c5e-16b5-4bc1-841f-a50805c807c7",
             "name": "Bruno test role"
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles",
-          "responseTime": 354
+          "responseTime": 44
         },
         "error": null,
         "status": "pass",
@@ -4638,18 +4638,18 @@
           {
             "description": "status 201",
             "status": "pass",
-            "uid": "M7RLDl_vlU9G0MFwucD_a"
+            "uid": "Eybjwaaf7dKIZkj5tOAEe"
           },
           {
             "description": "role BRUNO_TEST_ROLE with an id, enabled",
             "status": "pass",
-            "uid": "KESjLVRPGd0tOkXH7hP5w"
+            "uid": "PmXpgONzPH77ptjPlODtl"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.499652542,
+        "runDuration": 0.176937792,
         "name": "08-A test role is created",
         "path": "07-Users-and-roles/08-A test role is created.yml",
         "iterationIndex": 0
@@ -4660,7 +4660,7 @@
         },
         "request": {
           "method": "PUT",
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d/identityAttributes",
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7/identityAttributes",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": "application/json"
@@ -4671,7 +4671,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:48 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -4686,8 +4686,8 @@
             "expires": "0"
           },
           "data": "",
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d/identityAttributes",
-          "responseTime": 329
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7/identityAttributes",
+          "responseTime": 48
         },
         "error": null,
         "status": "pass",
@@ -4696,13 +4696,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "HSjNIAtOApkcDyEMQnii1"
+            "uid": "pugTJm8y3qSNMwNM05mse"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.356643958,
+        "runDuration": 0.082259,
         "name": "09-The test role gets an identity attribute",
         "path": "07-Users-and-roles/09-The test role gets an identity attribute.yml",
         "iterationIndex": 0
@@ -4713,7 +4713,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d/identityAttributes",
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7/identityAttributes",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": null
@@ -4723,7 +4723,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:48 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/json",
             "content-length": "31",
             "connection": "close",
@@ -4744,8 +4744,8 @@
               "code": "CATALOGUE_SEARCHER"
             }
           ],
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d/identityAttributes",
-          "responseTime": 27
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7/identityAttributes",
+          "responseTime": 17
         },
         "error": null,
         "status": "pass",
@@ -4754,18 +4754,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "aOXhWj6sDNxA2JzOqwHCt"
+            "uid": "2N2cU9tponKsuokgjfBt4"
           },
           {
             "description": "exactly CATALOGUE_SEARCHER",
             "status": "pass",
-            "uid": "JE9PiXhBu2q4-KjXNR_ek"
+            "uid": "i19zN_j2SKzA44APdKFNQ"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.054773417,
+        "runDuration": 0.047414792,
         "name": "10-The test role is mapped to CATALOGUE_SEARCHER",
         "path": "07-Users-and-roles/10-The test role is mapped to CATALOGUE_SEARCHER.yml",
         "iterationIndex": 0
@@ -4787,7 +4787,7 @@
           "status": 409,
           "statusText": "Conflict",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:48 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -4811,7 +4811,7 @@
             "type": "urn:problem-type:simpl:conflict"
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles",
-          "responseTime": 57
+          "responseTime": 18
         },
         "error": null,
         "status": "pass",
@@ -4820,13 +4820,13 @@
           {
             "description": "status 409",
             "status": "pass",
-            "uid": "ffEAc7Ry2wfulAPdZ7g9L"
+            "uid": "1mT3409lw_v7xCq-qW71l"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.084950833,
+        "runDuration": 0.044133,
         "name": "11-A second role with the same code is refused",
         "path": "07-Users-and-roles/11-A second role with the same code is refused.yml",
         "iterationIndex": 0
@@ -4848,7 +4848,7 @@
           "status": 400,
           "statusText": "Bad Request",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:48 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:04 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -4879,23 +4879,23 @@
                 "message": "Error on field [ name ], rejected value [ null ] with reason [ must not be blank ]"
               },
               {
-                "key": "enabled",
-                "value": null,
-                "reason": "must not be null",
-                "type": "FIELD",
-                "message": "Error on field [ enabled ], rejected value [ null ] with reason [ must not be null ]"
-              },
-              {
                 "key": "code",
                 "value": null,
                 "reason": "must not be blank",
                 "type": "FIELD",
                 "message": "Error on field [ code ], rejected value [ null ] with reason [ must not be blank ]"
+              },
+              {
+                "key": "enabled",
+                "value": null,
+                "reason": "must not be null",
+                "type": "FIELD",
+                "message": "Error on field [ enabled ], rejected value [ null ] with reason [ must not be null ]"
               }
             ]
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles",
-          "responseTime": 132
+          "responseTime": 20
         },
         "error": null,
         "status": "pass",
@@ -4904,18 +4904,18 @@
           {
             "description": "status 400",
             "status": "pass",
-            "uid": "IUeJ-xQ3WeCcZQ2SpTEaq"
+            "uid": "4nX388WNMTSnVKcmf69fK"
           },
           {
             "description": "the validation errors name code and name",
             "status": "pass",
-            "uid": "UjSfnR2vGRKNVbWwAMDqH"
+            "uid": "ej9K-VPlZDqArg9Klk2oh"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.16210275,
+        "runDuration": 0.04588,
         "name": "12-A role without code and name is refused",
         "path": "07-Users-and-roles/12-A role without code and name is refused.yml",
         "iterationIndex": 0
@@ -4936,7 +4936,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:49 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "content-type": "application/json",
             "content-length": "2718",
             "connection": "close",
@@ -4958,11 +4958,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "ed8deb14-1791-d001-e84d-6ee009e257ad",
+            "session_state": "8cc9184a-add8-2219-fbb4-bb99bc40534d",
             "scope": "profile email"
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 294
+          "responseTime": 187
         },
         "error": null,
         "status": "pass",
@@ -4971,23 +4971,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "b5dqUEFnYN8tzCghe2dRz"
+            "uid": "7LTm9vEE-1gVqF90JB8PD"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "NCGGwdwGQlPjNgI2FDRAs"
+            "uid": "85csl2QdZyy3VWopyBqRa"
           },
           {
             "description": "role ONBOARDER_M",
             "status": "pass",
-            "uid": "1OfgxrHVn5MK5PMm1kQEb"
+            "uid": "TIHDpONVIQ9Qx-5BMNbMu"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.38057,
+        "runDuration": 0.2716095,
         "name": "13-Onboarder a.w logs in (Provider)",
         "path": "07-Users-and-roles/13-Onboarder a.w logs in (Provider).yml",
         "iterationIndex": 0
@@ -5009,7 +5009,7 @@
           "status": 403,
           "statusText": "Forbidden",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:49 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "content-type": "application/json",
             "content-length": "227",
             "connection": "close",
@@ -5032,7 +5032,7 @@
             "properties": null
           },
           "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles",
-          "responseTime": 13
+          "responseTime": 9
         },
         "error": null,
         "status": "pass",
@@ -5041,13 +5041,13 @@
           {
             "description": "status 403",
             "status": "pass",
-            "uid": "Gw_rjOmlZfQZC7Z-vtSiN"
+            "uid": "Sww7HJOzZCWh8HiobirM1"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.044190292,
+        "runDuration": 0.037414167,
         "name": "14-An onboarder may not create roles",
         "path": "07-Users-and-roles/14-An onboarder may not create roles.yml",
         "iterationIndex": 0
@@ -5058,7 +5058,7 @@
         },
         "request": {
           "method": "DELETE",
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d",
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": null
@@ -5068,7 +5068,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:49 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -5083,8 +5083,8 @@
             "expires": "0"
           },
           "data": "",
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d",
-          "responseTime": 126
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7",
+          "responseTime": 163
         },
         "error": null,
         "status": "pass",
@@ -5093,13 +5093,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "Yzb9xA1VmEgBgRbCNP1SJ"
+            "uid": "iiaN51ChKw18Gwxp3UV38"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.155978458,
+        "runDuration": 0.191066083,
         "name": "15-The test role is deleted",
         "path": "07-Users-and-roles/15-The test role is deleted.yml",
         "iterationIndex": 0
@@ -5110,7 +5110,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d",
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": null
@@ -5120,7 +5120,7 @@
           "status": 404,
           "statusText": "Not Found",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:49 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -5137,14 +5137,14 @@
             "expires": "0"
           },
           "data": {
-            "detail": "Role d3ea37f5-97b5-431b-9758-5d36f52be98d not found ",
-            "instance": "/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d",
+            "detail": "Role 8cf63c5e-16b5-4bc1-841f-a50805c807c7 not found ",
+            "instance": "/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7",
             "status": 404,
-            "title": "Role d3ea37f5-97b5-431b-9758-5d36f52be98d not found ",
+            "title": "Role 8cf63c5e-16b5-4bc1-841f-a50805c807c7 not found ",
             "type": "urn:problem-type:simpl:notFound"
           },
-          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/d3ea37f5-97b5-431b-9758-5d36f52be98d",
-          "responseTime": 19
+          "url": "https://participant.be.provider.simpl.test/userApi/tier1/v2/roles/8cf63c5e-16b5-4bc1-841f-a50805c807c7",
+          "responseTime": 16
         },
         "error": null,
         "status": "pass",
@@ -5153,13 +5153,13 @@
           {
             "description": "status 404",
             "status": "pass",
-            "uid": "Vt5XXocV2loRRbzJtyXzF"
+            "uid": "oNGmwWCjOEZ6hliQqgDCH"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.047406292,
+        "runDuration": 0.042466125,
         "name": "16-The test role is gone",
         "path": "07-Users-and-roles/16-The test role is gone.yml",
         "iterationIndex": 0
@@ -5180,7 +5180,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:49 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "content-type": "application/json",
             "content-length": "2555",
             "connection": "close",
@@ -5202,11 +5202,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "f97e48f7-2be1-ad8f-a89b-90e76b5dfb91",
+            "session_state": "e5f02ea5-e4ab-a821-b91e-1ad758fd398a",
             "scope": "email profile"
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token",
-          "responseTime": 303
+          "responseTime": 294
         },
         "error": null,
         "status": "pass",
@@ -5215,23 +5215,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "QJshh6N1X1m_KHmMgunX2"
+            "uid": "cKAgBCkhv_vgJriXb_6DW"
           },
           {
             "description": "an access token from realm authority",
             "status": "pass",
-            "uid": "UBFmV1x8Yemak606IwS0r"
+            "uid": "eTLDCR2v6lxtiMCIRLkat"
           },
           {
             "description": "role IATTR_M",
             "status": "pass",
-            "uid": "mIlv1So8kfg6__GgXMQ5T"
+            "uid": "ZOx0nR0CJmRsTHwwI3LlM"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.386443125,
+        "runDuration": 0.374221041,
         "name": "01-Attribute manager m.m logs in (Authority)",
         "path": "08-Identity-attributes/01-Attribute manager m.m logs in (Authority).yml",
         "iterationIndex": 0
@@ -5252,7 +5252,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:49 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "content-type": "application/json",
             "content-length": "3845",
             "connection": "close",
@@ -5333,51 +5333,6 @@
               {
                 "assignableToRoles": false,
                 "builtIn": true,
-                "code": "DATA_PROVIDER",
-                "creationTimestamp": "2026-11-30T17:48:31.326877Z",
-                "description": "Identity attribute used to tag the data provider",
-                "enabled": true,
-                "federable": false,
-                "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
-                "name": "Data Provider",
-                "public": false,
-                "right": false,
-                "updateTimestamp": "2026-12-05T20:06:18.005223Z",
-                "used": true
-              },
-              {
-                "assignableToRoles": true,
-                "builtIn": true,
-                "code": "DATA_PROVIDER_PUBLISHER",
-                "creationTimestamp": "2026-11-30T17:48:31.331668Z",
-                "description": "Identity attribute needed for publishing Data Catalogue",
-                "enabled": true,
-                "federable": false,
-                "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
-                "name": "Data Provider Publisher",
-                "public": false,
-                "right": true,
-                "updateTimestamp": "2026-12-05T20:06:18.009565Z",
-                "used": true
-              },
-              {
-                "assignableToRoles": true,
-                "builtIn": true,
-                "code": "CATALOGUE_SEARCHER",
-                "creationTimestamp": "2026-11-30T17:48:31.335321Z",
-                "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
-                "enabled": true,
-                "federable": true,
-                "id": "01a22d92-966e-7bb7-b551-703482a258c0",
-                "name": "Catalogue Searcher",
-                "public": true,
-                "right": true,
-                "updateTimestamp": "2026-12-05T20:06:18.010160Z",
-                "used": true
-              },
-              {
-                "assignableToRoles": false,
-                "builtIn": true,
                 "code": "CONSUMER",
                 "creationTimestamp": "2026-11-30T17:48:31.235765Z",
                 "description": "Identity attribute used for tagging an end user able to act as a user of a data consumer participant",
@@ -5404,6 +5359,51 @@
                 "right": true,
                 "updateTimestamp": "2026-11-30T23:27:58.148099Z",
                 "used": true
+              },
+              {
+                "assignableToRoles": false,
+                "builtIn": true,
+                "code": "DATA_PROVIDER",
+                "creationTimestamp": "2026-11-30T17:48:31.326877Z",
+                "description": "Identity attribute used to tag the data provider",
+                "enabled": true,
+                "federable": false,
+                "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
+                "name": "Data Provider",
+                "public": false,
+                "right": false,
+                "updateTimestamp": "2026-12-05T21:22:44.579834Z",
+                "used": true
+              },
+              {
+                "assignableToRoles": true,
+                "builtIn": true,
+                "code": "DATA_PROVIDER_PUBLISHER",
+                "creationTimestamp": "2026-11-30T17:48:31.331668Z",
+                "description": "Identity attribute needed for publishing Data Catalogue",
+                "enabled": true,
+                "federable": false,
+                "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
+                "name": "Data Provider Publisher",
+                "public": false,
+                "right": true,
+                "updateTimestamp": "2026-12-05T21:22:44.580747Z",
+                "used": true
+              },
+              {
+                "assignableToRoles": true,
+                "builtIn": true,
+                "code": "CATALOGUE_SEARCHER",
+                "creationTimestamp": "2026-11-30T17:48:31.335321Z",
+                "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
+                "enabled": true,
+                "federable": true,
+                "id": "01a22d92-966e-7bb7-b551-703482a258c0",
+                "name": "Catalogue Searcher",
+                "public": true,
+                "right": true,
+                "updateTimestamp": "2026-12-05T21:22:44.581167Z",
+                "used": true
               }
             ],
             "page": 0,
@@ -5421,18 +5421,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "n2JXYmJsWXMQoTy6FhPgm"
+            "uid": "nCHOvZGj0gUAGyzhtbVjk"
           },
           {
             "description": "the built-in attributes, each with public and federable flags",
             "status": "pass",
-            "uid": "JUb-dvGv0l9T0WG8LAJlA"
+            "uid": "djEOR2U6sb9BJnr1hQaVX"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.052636042,
+        "runDuration": 0.0489315,
         "name": "02-The dataspace's identity attributes",
         "path": "08-Identity-attributes/02-The dataspace's identity attributes.yml",
         "iterationIndex": 0
@@ -5452,7 +5452,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:52 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:05 GMT",
             "content-type": "application/json",
             "content-length": "354",
             "connection": "close",
@@ -5476,7 +5476,7 @@
             "tierTwoGatewayUrl": "https://tls.participant.provider.simpl.test"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identity/participant",
-          "responseTime": 3024
+          "responseTime": 55
         },
         "error": null,
         "status": "pass",
@@ -5485,18 +5485,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "ODvmOgGBXVTEChXf0Key3"
+            "uid": "sCz7r_x-ND8ZKvzZd5Qn6"
           },
           {
             "description": "a participant id",
             "status": "pass",
-            "uid": "sInGfyQJ3pYrz7LXKnY2A"
+            "uid": "fh85olPiG6ykxzxcR3IUR"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 3.08221325,
+        "runDuration": 0.105137625,
         "name": "03-The Provider's participant id (public endpoint)",
         "path": "08-Identity-attributes/03-The Provider's participant id (public endpoint).yml",
         "iterationIndex": 0
@@ -5517,7 +5517,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:53 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:06 GMT",
             "content-type": "application/json",
             "content-length": "1253",
             "connection": "close",
@@ -5546,7 +5546,7 @@
               "name": "Data Provider",
               "public": false,
               "right": false,
-              "updateTimestamp": "2026-12-05T20:06:18.005223Z",
+              "updateTimestamp": "2026-12-05T21:22:44.579834Z",
               "used": true
             },
             {
@@ -5561,7 +5561,7 @@
               "name": "Data Provider Publisher",
               "public": false,
               "right": true,
-              "updateTimestamp": "2026-12-05T20:06:18.009565Z",
+              "updateTimestamp": "2026-12-05T21:22:44.580747Z",
               "used": true
             },
             {
@@ -5576,12 +5576,12 @@
               "name": "Catalogue Searcher",
               "public": true,
               "right": true,
-              "updateTimestamp": "2026-12-05T20:06:18.010160Z",
+              "updateTimestamp": "2026-12-05T21:22:44.581167Z",
               "used": true
             }
           ],
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/participants/01a22ec7-7c17-74f1-b30a-47654ee2f677/identityAttributes",
-          "responseTime": 874
+          "responseTime": 32
         },
         "error": null,
         "status": "pass",
@@ -5590,18 +5590,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "dmfoQf2ceWpvFC207iO3s"
+            "uid": "yN7nz8NBsCoiE2OhKLciy"
           },
           {
             "description": "DATA_PROVIDER is assigned",
             "status": "pass",
-            "uid": "Otv91davCiKF_mbOT6jlL"
+            "uid": "heP03ZDCWXfkRwZUbdxYi"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.933417041,
+        "runDuration": 0.081840625,
         "name": "04-The Provider's attributes before the test",
         "path": "08-Identity-attributes/04-The Provider's attributes before the test.yml",
         "iterationIndex": 0
@@ -5623,7 +5623,7 @@
           "status": 201,
           "statusText": "Created",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:55 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:06 GMT",
             "content-type": "application/json",
             "content-length": "380",
             "connection": "close",
@@ -5643,19 +5643,19 @@
             "assignableToRoles": true,
             "builtIn": false,
             "code": "BRUNO_TEST_ATTR",
-            "creationTimestamp": "2026-12-05T20:53:55.287124Z",
+            "creationTimestamp": "2026-12-05T21:32:06.106276Z",
             "description": "created and deleted by the Bruno collection SIMPL",
             "enabled": true,
             "federable": false,
-            "id": "01a247fc-1f94-73e4-881c-9d981e953be5",
+            "id": "01a2481f-1458-7edc-a200-c8476b837a38",
             "name": "Bruno test attribute",
             "public": false,
             "right": false,
-            "updateTimestamp": "2026-12-05T20:53:55.287253Z",
+            "updateTimestamp": "2026-12-05T21:32:06.106291Z",
             "used": false
           },
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes",
-          "responseTime": 767
+          "responseTime": 27
         },
         "error": null,
         "status": "pass",
@@ -5664,18 +5664,18 @@
           {
             "description": "status 201",
             "status": "pass",
-            "uid": "IdKOFZaktfoyV0CTg1tqc"
+            "uid": "Hqunp84NQc5_Nbwg_oMKh"
           },
           {
             "description": "BRUNO_TEST_ATTR: not built in, not used yet",
             "status": "pass",
-            "uid": "7UmsETuKgsrGRUfbj1Ojc"
+            "uid": "-epsyz9NRbIV7gJxW6ky8"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 1.6857297500000001,
+        "runDuration": 0.116546083,
         "name": "05-A test attribute is created",
         "path": "08-Identity-attributes/05-A test attribute is created.yml",
         "iterationIndex": 0
@@ -5697,7 +5697,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:55 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:06 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -5713,7 +5713,7 @@
           },
           "data": "",
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/participants/01a22ec7-7c17-74f1-b30a-47654ee2f677/identityAttributes",
-          "responseTime": 537
+          "responseTime": 52
         },
         "error": null,
         "status": "pass",
@@ -5722,13 +5722,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "2Kby6HkrfXifL2ve8nPiX"
+            "uid": "72itAQJAo9WV0OG0AGVEC"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.564559375,
+        "runDuration": 0.0812395,
         "name": "06-The test attribute is assigned to the Provider",
         "path": "08-Identity-attributes/06-The test attribute is assigned to the Provider.yml",
         "iterationIndex": 0
@@ -5749,7 +5749,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:56 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:06 GMT",
             "content-type": "application/json",
             "content-length": "1633",
             "connection": "close",
@@ -5778,7 +5778,7 @@
               "name": "Data Provider",
               "public": false,
               "right": false,
-              "updateTimestamp": "2026-12-05T20:53:55.877406Z",
+              "updateTimestamp": "2026-12-05T21:32:06.202134Z",
               "used": true
             },
             {
@@ -5793,7 +5793,7 @@
               "name": "Data Provider Publisher",
               "public": false,
               "right": true,
-              "updateTimestamp": "2026-12-05T20:53:55.886757Z",
+              "updateTimestamp": "2026-12-05T21:32:06.203386Z",
               "used": true
             },
             {
@@ -5808,27 +5808,27 @@
               "name": "Catalogue Searcher",
               "public": true,
               "right": true,
-              "updateTimestamp": "2026-12-05T20:53:55.887328Z",
+              "updateTimestamp": "2026-12-05T21:32:06.205556Z",
               "used": true
             },
             {
               "assignableToRoles": true,
               "builtIn": false,
               "code": "BRUNO_TEST_ATTR",
-              "creationTimestamp": "2026-12-05T20:53:55.287124Z",
+              "creationTimestamp": "2026-12-05T21:32:06.106276Z",
               "description": "created and deleted by the Bruno collection SIMPL",
               "enabled": true,
               "federable": false,
-              "id": "01a247fc-1f94-73e4-881c-9d981e953be5",
+              "id": "01a2481f-1458-7edc-a200-c8476b837a38",
               "name": "Bruno test attribute",
               "public": false,
               "right": false,
-              "updateTimestamp": "2026-12-05T20:53:55.887747Z",
+              "updateTimestamp": "2026-12-05T21:32:06.206499Z",
               "used": true
             }
           ],
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/participants/01a22ec7-7c17-74f1-b30a-47654ee2f677/identityAttributes",
-          "responseTime": 41
+          "responseTime": 28
         },
         "error": null,
         "status": "pass",
@@ -5837,18 +5837,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "d7K1g_6437dF8NavvAGi1"
+            "uid": "DDh87meFL0t989Wwt9Qz_"
           },
           {
             "description": "BRUNO_TEST_ATTR next to DATA_PROVIDER",
             "status": "pass",
-            "uid": "sNGALTMbd46tlf3PsB60x"
+            "uid": "GfjN4LMK1JwVFWfeGHwvQ"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.067700625,
+        "runDuration": 0.057053208,
         "name": "07-The Provider now has the test attribute",
         "path": "08-Identity-attributes/07-The Provider now has the test attribute.yml",
         "iterationIndex": 0
@@ -5859,7 +5859,7 @@
         },
         "request": {
           "method": "DELETE",
-          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
+          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": null
@@ -5869,7 +5869,7 @@
           "status": 403,
           "statusText": "Forbidden",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:56 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:06 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -5886,14 +5886,14 @@
             "expires": "0"
           },
           "data": {
-            "detail": "Identity Attribute 01a247fc-1f94-73e4-881c-9d981e953be5 is assigned to participants and cannot be deleted",
-            "instance": "/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
+            "detail": "Identity Attribute 01a2481f-1458-7edc-a200-c8476b837a38 is assigned to participants and cannot be deleted",
+            "instance": "/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
             "status": 403,
-            "title": "Identity Attribute 01a247fc-1f94-73e4-881c-9d981e953be5 is assigned to participants and cannot be deleted",
+            "title": "Identity Attribute 01a2481f-1458-7edc-a200-c8476b837a38 is assigned to participants and cannot be deleted",
             "type": "urn:problem-type:simpl:forbidden:identityAttributeInUse"
           },
-          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
-          "responseTime": 54
+          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
+          "responseTime": 25
         },
         "error": null,
         "status": "pass",
@@ -5902,18 +5902,18 @@
           {
             "description": "status 403",
             "status": "pass",
-            "uid": "6zzsz6rpzQ0h_1oC9dU6r"
+            "uid": "wIzFOEeE6uPKuBfe98Fa8"
           },
           {
             "description": "identityAttributeInUse",
             "status": "pass",
-            "uid": "wrr4UJPSa4CUVwNwHRKnN"
+            "uid": "k6CAN6vyDL7EQBzdNai8J"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.081174792,
+        "runDuration": 0.052675584,
         "name": "08-An assigned attribute can't be deleted",
         "path": "08-Identity-attributes/08-An assigned attribute can't be deleted.yml",
         "iterationIndex": 0
@@ -5934,7 +5934,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:56 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:06 GMT",
             "content-type": "application/json",
             "content-length": "2691",
             "connection": "close",
@@ -5956,11 +5956,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "902173a7-f3e2-be64-a7e3-a2813ecb9d1a",
+            "session_state": "28f255d2-22c1-5104-8909-3b2179aa209a",
             "scope": "profile email"
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 422
+          "responseTime": 209
         },
         "error": null,
         "status": "pass",
@@ -5969,23 +5969,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "xqaxYcw5NIP1j5u_0_JiU"
+            "uid": "-Dn-6-beDsQ5EmpbMCNKy"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "2f8D2LfAUqv8tQUd9QbI5"
+            "uid": "CYEopzWfZEif1RzfZRi1m"
           },
           {
             "description": "role T1UAR_M",
             "status": "pass",
-            "uid": "OmxZXhW6VWCRoxPytw1Ew"
+            "uid": "kgR-Ez6p82u-e7Re-piEg"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.5106795,
+        "runDuration": 0.286623917,
         "name": "09-Users-and-roles manager t.w logs in (Provider)",
         "path": "08-Identity-attributes/09-Users-and-roles manager t.w logs in (Provider).yml",
         "iterationIndex": 0
@@ -6006,7 +6006,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:58 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:07 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -6022,7 +6022,7 @@
           },
           "data": "",
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identityAttributes/synchronize",
-          "responseTime": 1964
+          "responseTime": 677
         },
         "error": null,
         "status": "pass",
@@ -6031,13 +6031,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "CPJfkYTdG1XOmCmQGvXDt"
+            "uid": "-Q3330OHxE1E0AFiJeSiN"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 1.993626292,
+        "runDuration": 0.704709709,
         "name": "10-The Provider synchronises the attributes",
         "path": "08-Identity-attributes/10-The Provider synchronises the attributes.yml",
         "iterationIndex": 0
@@ -6058,7 +6058,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:58 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:07 GMT",
             "content-type": "application/json",
             "content-length": "3475",
             "connection": "close",
@@ -6084,7 +6084,7 @@
                 "enabled": true,
                 "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
                 "name": "Data Provider",
-                "updateTimestamp": "2026-12-05T20:53:55.877406Z"
+                "updateTimestamp": "2026-12-05T21:32:06.202134Z"
               },
               {
                 "assignableToRoles": true,
@@ -6094,7 +6094,7 @@
                 "enabled": true,
                 "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
                 "name": "Data Provider Publisher",
-                "updateTimestamp": "2026-12-05T20:53:55.886757Z"
+                "updateTimestamp": "2026-12-05T21:32:06.203386Z"
               },
               {
                 "assignableToRoles": true,
@@ -6104,17 +6104,17 @@
                 "enabled": true,
                 "id": "01a22d92-966e-7bb7-b551-703482a258c0",
                 "name": "Catalogue Searcher",
-                "updateTimestamp": "2026-12-05T20:53:55.887328Z"
+                "updateTimestamp": "2026-12-05T21:32:06.205556Z"
               },
               {
                 "assignableToRoles": true,
                 "code": "BRUNO_TEST_ATTR",
-                "creationTimestamp": "2026-12-05T20:53:55.287124Z",
+                "creationTimestamp": "2026-12-05T21:32:06.106276Z",
                 "description": "created and deleted by the Bruno collection SIMPL",
                 "enabled": true,
-                "id": "01a247fc-1f94-73e4-881c-9d981e953be5",
+                "id": "01a2481f-1458-7edc-a200-c8476b837a38",
                 "name": "Bruno test attribute",
-                "updateTimestamp": "2026-12-05T20:53:55.887747Z"
+                "updateTimestamp": "2026-12-05T21:32:06.206499Z"
               },
               {
                 "assignableToRoles": false,
@@ -6183,7 +6183,7 @@
             "total": 10
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identityAttributes",
-          "responseTime": 28
+          "responseTime": 19
         },
         "error": null,
         "status": "pass",
@@ -6192,18 +6192,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "StGcjS8uPuy4_QNwlzBLa"
+            "uid": "-gRo-CNfCaGU5vyfnUgSM"
           },
           {
             "description": "BRUNO_TEST_ATTR is in the local copy",
             "status": "pass",
-            "uid": "JX6Sxpzh9rJ2ZrX0nykqC"
+            "uid": "QoL1VgRqO-cAtdx8WQBjl"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.06125425,
+        "runDuration": 0.046823375,
         "name": "11-The Provider's local copy has the test attribute",
         "path": "08-Identity-attributes/11-The Provider's local copy has the test attribute.yml",
         "iterationIndex": 0
@@ -6224,7 +6224,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:59 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:07 GMT",
             "content-type": "application/json",
             "content-length": "2718",
             "connection": "close",
@@ -6246,11 +6246,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "1939278a-a4f1-7606-0622-765458e404ff",
+            "session_state": "f34a9d67-bf54-ed58-8136-e3e87767a9c0",
             "scope": "profile email"
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 332
+          "responseTime": 180
         },
         "error": null,
         "status": "pass",
@@ -6259,23 +6259,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "Bz11JAo_TQ_2cv6D1XYCd"
+            "uid": "aB3nAsVLSB1Woq6Iu4-VB"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "W2czxhWpk4C03kQGUztA-"
+            "uid": "cTqPXKhZsQ0Odn9QkuZ09"
           },
           {
             "description": "role ONBOARDER_M",
             "status": "pass",
-            "uid": "iSiysYjztPrOW-URQ1Ncb"
+            "uid": "-w0EbCWE5IckgpzKuHvj7"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.423040333,
+        "runDuration": 0.257051208,
         "name": "12-Onboarder a.w logs in (Provider)",
         "path": "08-Identity-attributes/12-Onboarder a.w logs in (Provider).yml",
         "iterationIndex": 0
@@ -6296,7 +6296,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:59 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:08 GMT",
             "content-type": "application/json",
             "content-length": "1786",
             "connection": "close",
@@ -6328,7 +6328,7 @@
                 "enabled": true,
                 "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
                 "name": "Data Provider",
-                "updateTimestamp": "2026-12-05T20:53:55.877406Z"
+                "updateTimestamp": "2026-12-05T21:32:06.202134Z"
               },
               {
                 "assignableToRoles": true,
@@ -6338,7 +6338,7 @@
                 "enabled": true,
                 "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
                 "name": "Data Provider Publisher",
-                "updateTimestamp": "2026-12-05T20:53:55.886757Z"
+                "updateTimestamp": "2026-12-05T21:32:06.203386Z"
               },
               {
                 "assignableToRoles": true,
@@ -6348,27 +6348,27 @@
                 "enabled": true,
                 "id": "01a22d92-966e-7bb7-b551-703482a258c0",
                 "name": "Catalogue Searcher",
-                "updateTimestamp": "2026-12-05T20:53:55.887328Z"
+                "updateTimestamp": "2026-12-05T21:32:06.205556Z"
               },
               {
                 "assignableToRoles": true,
                 "code": "BRUNO_TEST_ATTR",
-                "creationTimestamp": "2026-12-05T20:53:55.287124Z",
+                "creationTimestamp": "2026-12-05T21:32:06.106276Z",
                 "description": "created and deleted by the Bruno collection SIMPL",
                 "enabled": true,
-                "id": "01a247fc-1f94-73e4-881c-9d981e953be5",
+                "id": "01a2481f-1458-7edc-a200-c8476b837a38",
                 "name": "Bruno test attribute",
-                "updateTimestamp": "2026-12-05T20:53:55.887747Z"
+                "updateTimestamp": "2026-12-05T21:32:06.206499Z"
               }
             ],
             "mtlsStatus": "SECURED",
             "organization": "Local Data Provider",
-            "updateTimestamp": "2026-12-05T20:53:31.422607Z",
+            "updateTimestamp": "2026-12-05T21:31:57.721995Z",
             "userIdentityAttributes": [],
             "username": "a.w"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/echo",
-          "responseTime": 536
+          "responseTime": 521
         },
         "error": null,
         "status": "pass",
@@ -6377,23 +6377,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "peAFSys4t3_hlB-Az5KhQ"
+            "uid": "n7qXvOdVAO5pfVKs9evfp"
           },
           {
             "description": "CONNECTED",
             "status": "pass",
-            "uid": "PjLfKSjFLtNORuIXvHH26"
+            "uid": "bEDketMdIW7Ldo8ToASR4"
           },
           {
             "description": "BRUNO_TEST_ATTR is listed",
             "status": "pass",
-            "uid": "gvFPqD0udrHFWS05Lv2J4"
+            "uid": "ChvTbLJZi6czCJK_thusV"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.566760167,
+        "runDuration": 0.55002425,
         "name": "13-The Provider's echo shows the test attribute",
         "path": "08-Identity-attributes/13-The Provider's echo shows the test attribute.yml",
         "iterationIndex": 0
@@ -6414,7 +6414,7 @@
           "status": 403,
           "statusText": "Forbidden",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:59 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:08 GMT",
             "content-type": "application/json",
             "content-length": "227",
             "connection": "close",
@@ -6437,7 +6437,7 @@
             "properties": null
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identityAttributes/synchronize",
-          "responseTime": 15
+          "responseTime": 8
         },
         "error": null,
         "status": "pass",
@@ -6446,13 +6446,13 @@
           {
             "description": "status 403",
             "status": "pass",
-            "uid": "ljaiywhNl_HAfpqsQoHMJ"
+            "uid": "ZukNz122OSqhM4W_DTtey"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.049815,
+        "runDuration": 0.034914833,
         "name": "14-An onboarder may not synchronise",
         "path": "08-Identity-attributes/14-An onboarder may not synchronise.yml",
         "iterationIndex": 0
@@ -6474,7 +6474,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:59 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:08 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -6490,7 +6490,7 @@
           },
           "data": "",
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/participants/01a22ec7-7c17-74f1-b30a-47654ee2f677/identityAttributes",
-          "responseTime": 51
+          "responseTime": 50
         },
         "error": null,
         "status": "pass",
@@ -6499,13 +6499,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "V3517oB6yAPOC_0czgL9R"
+            "uid": "MKiX9OjwfvFzmaAs_B3No"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.082587083,
+        "runDuration": 0.077558417,
         "name": "15-The original assignment is restored",
         "path": "08-Identity-attributes/15-The original assignment is restored.yml",
         "iterationIndex": 0
@@ -6516,7 +6516,7 @@
         },
         "request": {
           "method": "DELETE",
-          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
+          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": null
@@ -6526,7 +6526,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:59 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:08 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -6541,8 +6541,8 @@
             "expires": "0"
           },
           "data": "",
-          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
-          "responseTime": 26
+          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
+          "responseTime": 20
         },
         "error": null,
         "status": "pass",
@@ -6551,13 +6551,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "1IzAU5zyReEXtAFrZvQ4_"
+            "uid": "Qb7Sga-S1ZKdUpWshYTzg"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.053811709,
+        "runDuration": 0.048408833,
         "name": "16-The test attribute is deleted",
         "path": "08-Identity-attributes/16-The test attribute is deleted.yml",
         "iterationIndex": 0
@@ -6568,7 +6568,7 @@
         },
         "request": {
           "method": "GET",
-          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
+          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
           "headers": {
             "Authorization": "Bearer ********",
             "content-type": null
@@ -6578,7 +6578,7 @@
           "status": 404,
           "statusText": "Not Found",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:53:59 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:08 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -6595,14 +6595,14 @@
             "expires": "0"
           },
           "data": {
-            "detail": "Identity Attribute 01a247fc-1f94-73e4-881c-9d981e953be5 not found",
-            "instance": "/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
+            "detail": "Identity Attribute 01a2481f-1458-7edc-a200-c8476b837a38 not found",
+            "instance": "/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
             "status": 404,
-            "title": "Identity Attribute 01a247fc-1f94-73e4-881c-9d981e953be5 not found",
+            "title": "Identity Attribute 01a2481f-1458-7edc-a200-c8476b837a38 not found",
             "type": "urn:problem-type:simpl:notFound"
           },
-          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a247fc-1f94-73e4-881c-9d981e953be5",
-          "responseTime": 22
+          "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/identityAttributes/01a2481f-1458-7edc-a200-c8476b837a38",
+          "responseTime": 17
         },
         "error": null,
         "status": "pass",
@@ -6611,13 +6611,13 @@
           {
             "description": "status 404",
             "status": "pass",
-            "uid": "o49dSbfBTKbCoQnjOeoPv"
+            "uid": "SUERoMF3SZvAxct52j2RI"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.048847125,
+        "runDuration": 0.042282583,
         "name": "17-The test attribute is gone",
         "path": "08-Identity-attributes/17-The test attribute is gone.yml",
         "iterationIndex": 0
@@ -6638,7 +6638,7 @@
           "status": 204,
           "statusText": "No Content",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:00 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "connection": "close",
             "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers",
             "x-xss-protection": "1 ; mode=block",
@@ -6654,7 +6654,7 @@
           },
           "data": "",
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identityAttributes/synchronize",
-          "responseTime": 701
+          "responseTime": 637
         },
         "error": null,
         "status": "pass",
@@ -6663,13 +6663,13 @@
           {
             "description": "status 204",
             "status": "pass",
-            "uid": "hIGAzjhk7xlWVQXgtUgTq"
+            "uid": "ODeEXDrsnXSDfqWPf4Eu7"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.733834583,
+        "runDuration": 0.66415325,
         "name": "18-The Provider synchronises again",
         "path": "08-Identity-attributes/18-The Provider synchronises again.yml",
         "iterationIndex": 0
@@ -6690,7 +6690,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:01 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "content-type": "application/json",
             "content-length": "1481",
             "connection": "close",
@@ -6722,7 +6722,7 @@
                 "enabled": true,
                 "id": "01a22d92-9668-792e-beb8-e8c21f22422b",
                 "name": "Data Provider",
-                "updateTimestamp": "2026-12-05T20:53:59.799205Z"
+                "updateTimestamp": "2026-12-05T21:32:08.274597Z"
               },
               {
                 "assignableToRoles": true,
@@ -6732,7 +6732,7 @@
                 "enabled": true,
                 "id": "01a22d92-966c-7a8a-a082-9e400d132e96",
                 "name": "Data Provider Publisher",
-                "updateTimestamp": "2026-12-05T20:53:59.804125Z"
+                "updateTimestamp": "2026-12-05T21:32:08.276565Z"
               },
               {
                 "assignableToRoles": true,
@@ -6742,17 +6742,17 @@
                 "enabled": true,
                 "id": "01a22d92-966e-7bb7-b551-703482a258c0",
                 "name": "Catalogue Searcher",
-                "updateTimestamp": "2026-12-05T20:53:59.804653Z"
+                "updateTimestamp": "2026-12-05T21:32:08.277794Z"
               }
             ],
             "mtlsStatus": "SECURED",
             "organization": "Local Data Provider",
-            "updateTimestamp": "2026-12-05T20:53:31.422607Z",
+            "updateTimestamp": "2026-12-05T21:31:57.721995Z",
             "userIdentityAttributes": [],
             "username": "a.w"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/echo",
-          "responseTime": 488
+          "responseTime": 432
         },
         "error": null,
         "status": "pass",
@@ -6761,23 +6761,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "2alhDk8S1pfqfoVI7_n8I"
+            "uid": "OJPsO0zqAn7rrJO2RwM6i"
           },
           {
             "description": "CONNECTED",
             "status": "pass",
-            "uid": "zC_kKWWyFOeSn4ImPO3XD"
+            "uid": "wWyIX54C4IgW676auh1Bv"
           },
           {
             "description": "BRUNO_TEST_ATTR is gone, DATA_PROVIDER stays",
             "status": "pass",
-            "uid": "BGFkGiiQlCYfZi_MI-PhN"
+            "uid": "zAnRl66acLWD7iWYI-e4J"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.515499542,
+        "runDuration": 0.459527833,
         "name": "19-The Provider's echo no longer shows it",
         "path": "08-Identity-attributes/19-The Provider's echo no longer shows it.yml",
         "iterationIndex": 0
@@ -6798,7 +6798,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:01 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "content-type": "application/json",
             "content-length": "2560",
             "connection": "close",
@@ -6820,11 +6820,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "c97d331f-26b7-d29b-f6cb-8633d4852bf0",
+            "session_state": "4baa987f-7fcd-85bf-56ab-ee3a87ac082d",
             "scope": "email profile"
           },
           "url": "https://authority.be.authority.simpl.test/auth/realms/authority/protocol/openid-connect/token",
-          "responseTime": 326
+          "responseTime": 186
         },
         "error": null,
         "status": "pass",
@@ -6833,23 +6833,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "kw6U4ktVF1McYmEAUGmsE"
+            "uid": "7lmIt0GnURFVa-tDsu8yJ"
           },
           {
             "description": "an access token from realm authority",
             "status": "pass",
-            "uid": "ItX6_1TrQWcCzeDle42T0"
+            "uid": "eVSPbuAlyPICE5njOS7BJ"
           },
           {
             "description": "role FED_M",
             "status": "pass",
-            "uid": "-VOr2FMFbyYVD8mR_m3du"
+            "uid": "I4e7TY9A7ES5Jfn1KAcbU"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.402832292,
+        "runDuration": 0.261556625,
         "name": "20-Federation manager f.a logs in (Authority)",
         "path": "08-Identity-attributes/20-Federation manager f.a logs in (Authority).yml",
         "iterationIndex": 0
@@ -6870,7 +6870,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:01 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "content-type": "application/json",
             "content-length": "110",
             "connection": "close",
@@ -6894,7 +6894,7 @@
             "total": 0
           },
           "url": "https://authority.be.authority.simpl.test/identityManagementApi/tier1/v2/trustedAuthorities?page=0&pageSize=10",
-          "responseTime": 96
+          "responseTime": 34
         },
         "error": null,
         "status": "pass",
@@ -6903,18 +6903,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "dW_04OohJykfxvEQqDZ7W"
+            "uid": "GkN9PIpqvU8Zv3ei0jQMd"
           },
           {
             "description": "a list (empty while the dataspace is not federated)",
             "status": "pass",
-            "uid": "s4vB9sjJKj9T5cskruljV"
+            "uid": "aQ5MRfxFmO0T4s_XJT_YL"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.123525875,
+        "runDuration": 0.061758875,
         "name": "21-The Authority's trusted authorities",
         "path": "08-Identity-attributes/21-The Authority's trusted authorities.yml",
         "iterationIndex": 0
@@ -6935,7 +6935,7 @@
           "status": 404,
           "statusText": "Not Found",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:01 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -6959,7 +6959,7 @@
             "type": "urn:problem-type:simpl:notFound:federationMappingNotFound"
           },
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/trustedAuthorities/00000000-0000-0000-0000-000000000000/mapping",
-          "responseTime": 65
+          "responseTime": 19
         },
         "error": null,
         "status": "pass",
@@ -6968,18 +6968,18 @@
           {
             "description": "status 404",
             "status": "pass",
-            "uid": "loZHe1-xCK2TUgaW-ex2P"
+            "uid": "xg6l1okpbNeYxFwkIu_07"
           },
           {
             "description": "federationMappingNotFound",
             "status": "pass",
-            "uid": "L7ya-fogFGXjW_VRXKNj7"
+            "uid": "w4ePSHkJqCWG3AyQSC2OL"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.096532375,
+        "runDuration": 0.044318583,
         "name": "22-No federation mapping for an unknown authority",
         "path": "08-Identity-attributes/22-No federation mapping for an unknown authority.yml",
         "iterationIndex": 0
@@ -6999,7 +6999,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:01 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "content-type": "application/json",
             "content-length": "77",
             "connection": "close",
@@ -7020,7 +7020,7 @@
             "name": "initialization-authority"
           },
           "url": "https://authority.be.authority.simpl.test/authApi/tier1/v2/identity/dataspace",
-          "responseTime": 37
+          "responseTime": 19
         },
         "error": null,
         "status": "pass",
@@ -7029,18 +7029,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "7XxuUGgJ3Xsd_lBrKKPnR"
+            "uid": "i1IP41Jhwnxt8PbX1k3N_"
           },
           {
             "description": "a name and a contact email",
             "status": "pass",
-            "uid": "fnn-DlJ6cfXWaIRf0Lp_z"
+            "uid": "Zi2JCVuGCiOf3OClxtVRz"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.067698458,
+        "runDuration": 0.045243125,
         "name": "01-The Authority's dataspace information is public",
         "path": "09-Credentials/01-The Authority's dataspace information is public.yml",
         "iterationIndex": 0
@@ -7060,7 +7060,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:01 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:09 GMT",
             "content-type": "application/json",
             "content-length": "898",
             "connection": "close",
@@ -7078,6 +7078,21 @@
           },
           "data": [
             {
+              "assignableToRoles": true,
+              "builtIn": true,
+              "code": "CATALOGUE_SEARCHER",
+              "creationTimestamp": "2026-11-30T17:48:31.335321Z",
+              "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
+              "enabled": true,
+              "federable": true,
+              "id": "01a22d92-966e-7bb7-b551-703482a258c0",
+              "name": "Catalogue Searcher",
+              "public": true,
+              "right": true,
+              "updateTimestamp": "2026-12-05T21:32:08.277794Z",
+              "used": true
+            },
+            {
               "assignableToRoles": false,
               "builtIn": true,
               "code": "CONSUMER",
@@ -7091,25 +7106,10 @@
               "right": false,
               "updateTimestamp": "2026-11-30T23:27:58.146861Z",
               "used": true
-            },
-            {
-              "assignableToRoles": true,
-              "builtIn": true,
-              "code": "CATALOGUE_SEARCHER",
-              "creationTimestamp": "2026-11-30T17:48:31.335321Z",
-              "description": "Identity Attributes used for tagging an end user able to act only as a searcher in the catalogue, but he can't start a contract negotiation or transfer process",
-              "enabled": true,
-              "federable": true,
-              "id": "01a22d92-966e-7bb7-b551-703482a258c0",
-              "name": "Catalogue Searcher",
-              "public": true,
-              "right": true,
-              "updateTimestamp": "2026-12-05T20:53:59.804653Z",
-              "used": true
             }
           ],
           "url": "https://authority.be.authority.simpl.test/sapApi/tier1/v2/publicIdentityAttributes",
-          "responseTime": 13
+          "responseTime": 14
         },
         "error": null,
         "status": "pass",
@@ -7118,18 +7118,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "yUHtDrcSz-Z-P5kHxCfh4"
+            "uid": "xa9Km3YXX7L_CzBYSgFZr"
           },
           {
             "description": "only public attributes, CONSUMER among them",
             "status": "pass",
-            "uid": "3faGoAqGx60bgubUE8EMa"
+            "uid": "Fy8QBci9OfNfRpV8z-oC-"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.0441435,
+        "runDuration": 0.043331667,
         "name": "02-The Authority's public identity attributes",
         "path": "09-Credentials/02-The Authority's public identity attributes.yml",
         "iterationIndex": 0
@@ -7149,7 +7149,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "350",
             "connection": "close",
@@ -7173,7 +7173,7 @@
             "tierTwoGatewayUrl": "https://tls.authority.authority.simpl.test"
           },
           "url": "https://authority.be.authority.simpl.test/authApi/tier1/v2/identity/participant",
-          "responseTime": 99
+          "responseTime": 44
         },
         "error": null,
         "status": "pass",
@@ -7182,28 +7182,28 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "XiSbSwSnkGUgmpQM5tvxJ"
+            "uid": "WHlCzu2JobG6nNwwC6-YE"
           },
           {
             "description": "a governance authority",
             "status": "pass",
-            "uid": "YgARba7os0gUn7k32MGIR"
+            "uid": "OsxneDMRmJXo7hHmNhz1k"
           },
           {
             "description": "its tier-2 and public gateway URLs",
             "status": "pass",
-            "uid": "MNc6fWDWi12LWQ2IWJqiB"
+            "uid": "GSoO9_YMjE9U4AXIoM3Pm"
           },
           {
             "description": "a link to the active credential",
             "status": "pass",
-            "uid": "AvlORom0XMbOLyXxmrMjw"
+            "uid": "Wb-Z1Wc_kNXG4URopHFeK"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.15135825,
+        "runDuration": 0.098648333,
         "name": "03-The Authority's public profile",
         "path": "09-Credentials/03-The Authority's public profile.yml",
         "iterationIndex": 0
@@ -7223,7 +7223,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/did",
             "content-length": "571",
             "connection": "close",
@@ -7262,7 +7262,7 @@
             ]
           },
           "url": "https://authority.be.authority.simpl.test/authApi/tier1/v2/identity/did",
-          "responseTime": 119
+          "responseTime": 13
         },
         "error": null,
         "status": "pass",
@@ -7271,23 +7271,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "bYVL8H6pQyZNE5ZfJ-VyA"
+            "uid": "mL4MIcQWCPmiAQJfUoEoP"
           },
           {
             "description": "did:web of the Authority's public host",
             "status": "pass",
-            "uid": "WUA3m3fWwKW7lTQnnlDjP"
+            "uid": "otsw487YqtZOkG00hB7Tt"
           },
           {
             "description": "one JsonWebKey2020 method pointing at the active certificate",
             "status": "pass",
-            "uid": "qJMCH9KgYQmHMW5frc1AW"
+            "uid": "A4GCULZLmACxDK9cHRWDp"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.149686834,
+        "runDuration": 0.042575125,
         "name": "04-The Authority's DID document",
         "path": "09-Credentials/04-The Authority's DID document.yml",
         "iterationIndex": 0
@@ -7307,7 +7307,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/problem+json",
             "content-length": "2264",
             "connection": "close",
@@ -7325,7 +7325,7 @@
           },
           "data": "-----BEGIN CERTIFICATE-----\nMIIDCzCCArGgAwIBAgIUTDIc0PQAYdQYeq1Lh38KIBIOCfEwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMT25Cb2FyZGluZ0NBMB4XDTI2MTEzMDE3NTAxNFoXDTI4MTEy\nOTE3NTAxM1owazELMAkGA1UEBhMCSVQxEjAQBgNVBAoMCUF1dGhvcml0eTEcMBoG\nA1UECwwTT3JnYW5pemF0aW9uYWwgVW5pdDEqMCgGA1UEAwwhdGxzLmF1dGhvcml0\neS5hdXRob3JpdHkuYXV0aG9yaXR5MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE\nMA1Pug5ql0Cycvh4k8Slk2DYTCjUSYH7xoyYM9isksgI6TsOKUtc/TbJjiDDTEwW\nKRXt/rxPeKas1J8k0rKVBqOCAYUwggGBMB8GA1UdIwQYMBaAFF27dhE7ICN3gNRW\nZkN8Dj55fXyUMIGTBggrBgEFBQcBAQSBhjCBgzBFBggrBgEFBQcwAoY5aHR0cHM6\nLy9hdXRob3JpdHkuYmUuYXV0aG9yaXR5LnNpbXBsLnRlc3QvY2EvT25Cb2FyZGlu\nZ0NBMDoGCCsGAQUFBzABhi5odHRwczovL2F1dGhvcml0eS5iZS5hdXRob3JpdHku\nc2ltcGwudGVzdC9vY3NwMC0GA1UdEQQmMCSCInRscy5hdXRob3JpdHkuYXV0aG9y\naXR5LnNpbXBsLnRlc3QwHQYDVR0lBBYwFAYIKwYBBQUHAwIGCCsGAQUFBwMBMEsG\nA1UdHwREMEIwQKA+oDyGOmh0dHBzOi8vYXV0aG9yaXR5LmJlLmF1dGhvcml0eS5z\naW1wbC50ZXN0L2NybC9PbkJvYXJkaW5nQ0EwHQYDVR0OBBYEFMCQXg0iZwlBUOrT\nJ0C/2aaCjck1MA4GA1UdDwEB/wQEAwIFoDAKBggqhkjOPQQDAgNIADBFAiBtjFxC\nBkCawI9gArvZ95ZmPplZK8t5ER6o8Wr19U+PpAIhAJebOuzURvBGXtwVF5V7+bmQ\nOtoRAblgVJtHx1qkH61W\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIBjjCCATSgAwIBAgIUcVs+R7KWJzM4EZc4l8RUkju/wPQwCgYIKoZIzj0EAwIw\nEjEQMA4GA1UEAwwHU2ltcGxDQTAeFw0yNjExMzAxNzQ2NTZaFw00MTExMjYxNzQ2\nNTVaMBcxFTATBgNVBAMMDE9uQm9hcmRpbmdDQTBZMBMGByqGSM49AgEGCCqGSM49\nAwEHA0IABLsPWzwjaMjOA/AJKo35+61Bm8GGZrduSURaRLhF2sTcqE1J2U10JNfZ\ngoaqKuZL98QgHRhINXsFteMUlkJcjJCjYzBhMA8GA1UdEwEB/wQFMAMBAf8wHwYD\nVR0jBBgwFoAUd/XBTAZQIhoMW7tLZG0/6KggeOwwHQYDVR0OBBYEFF27dhE7ICN3\ngNRWZkN8Dj55fXyUMA4GA1UdDwEB/wQEAwIBhjAKBggqhkjOPQQDAgNIADBFAiEA\nk4jH88bV2k9d6DbEDfsHnaGRbf8qum43xuc0MZfTWAQCICqcEnBkWJ5cDA7FaVPs\n6DIVZN5ghGECD7ZU7vJjYTeN\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIBajCCARCgAwIBAgIUGGSgnEbS2B59e3INa6NjW1JFBu0wCgYIKoZIzj0EAwIw\nEjEQMA4GA1UEAwwHU2ltcGxDQTAgFw0yNjExMzAxNzQ1MzNaGA8yMDU2MTEyMjE3\nNDUzMlowEjEQMA4GA1UEAwwHU2ltcGxDQTBZMBMGByqGSM49AgEGCCqGSM49AwEH\nA0IABA/GYu/PTxULJ8nyjKIRFRUwACKWSo9KXEPIDZ5bnmfJF1dbpWmqFo7cz3YY\nMHQ3NYctvHkydCP3vascBaSofbujQjBAMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O\nBBYEFHf1wUwGUCIaDFu7S2RtP+ioIHjsMA4GA1UdDwEB/wQEAwIBhjAKBggqhkjO\nPQQDAgNIADBFAiBX0zwVF8sgfXbuZX+6G8hRh/JYvLpwe4EOclp2hCtYPAIhAPuQ\nPEkJ/5gmKe2+x0LqNhLbVkW3iCqBRJ1suYBysqsW\n-----END CERTIFICATE-----\n",
           "url": "https://authority.be.authority.simpl.test/.well-known/certificates/01a22d9d-6537-7464-a3fb-b47c969ce32d/cert.pem",
-          "responseTime": 34
+          "responseTime": 12
         },
         "error": null,
         "status": "pass",
@@ -7334,18 +7334,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "ubOEhmPkDjWsW_wGrr6PW"
+            "uid": "WxWis5mcaieNnGizY2y9G"
           },
           {
             "description": "a PEM chain of at least two certificates (agent, onboarding CA)",
             "status": "pass",
-            "uid": "HxrcWirm7-LhtqR6kLCMV"
+            "uid": "LKzMuxD4MAhElsvmZEag6"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.062980833,
+        "runDuration": 0.038088167,
         "name": "05-The Authority's certificate chain as PEM",
         "path": "09-Credentials/05-The Authority's certificate chain as PEM.yml",
         "iterationIndex": 0
@@ -7365,7 +7365,7 @@
           "status": 404,
           "statusText": "Not Found",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/problem+json",
             "transfer-encoding": "chunked",
             "connection": "close",
@@ -7389,7 +7389,7 @@
             "type": "urn:problem-type:simpl:notFound"
           },
           "url": "https://authority.be.authority.simpl.test/authApi/tier1/v2/identity/certificates/00000000-0000-0000-0000-000000000000",
-          "responseTime": 40
+          "responseTime": 15
         },
         "error": null,
         "status": "pass",
@@ -7398,13 +7398,13 @@
           {
             "description": "status 404",
             "status": "pass",
-            "uid": "_tc9lRkKKF_t_50l_GZqe"
+            "uid": "w6rJS5YMPyBsRCJkMcn19"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.067749083,
+        "runDuration": 0.041458167,
         "name": "06-No certificate for an unknown credential",
         "path": "09-Credentials/06-No certificate for an unknown credential.yml",
         "iterationIndex": 0
@@ -7424,7 +7424,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "354",
             "connection": "close",
@@ -7448,7 +7448,7 @@
             "tierTwoGatewayUrl": "https://tls.participant.provider.simpl.test"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identity/participant",
-          "responseTime": 102
+          "responseTime": 51
         },
         "error": null,
         "status": "pass",
@@ -7457,23 +7457,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "DDMXSbCilVvT9DNFgHTyw"
+            "uid": "wcSR3CU9-N58-RM3robbG"
           },
           {
             "description": "a participant, not an authority",
             "status": "pass",
-            "uid": "9mPzaysb2I7PHmIVC_Kxj"
+            "uid": "a9JkdEZpI_rxNPQ8oNIcD"
           },
           {
             "description": "its tier-2 gateway",
             "status": "pass",
-            "uid": "4tiPsIj63OyeLj8cRRTSJ"
+            "uid": "qTumGqq-K4nSTOeJTu2JP"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.160020292,
+        "runDuration": 0.104665833,
         "name": "07-The Provider's public profile",
         "path": "09-Credentials/07-The Provider's public profile.yml",
         "iterationIndex": 0
@@ -7493,7 +7493,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/did",
             "content-length": "575",
             "connection": "close",
@@ -7532,7 +7532,7 @@
             ]
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/identity/did",
-          "responseTime": 50
+          "responseTime": 13
         },
         "error": null,
         "status": "pass",
@@ -7541,18 +7541,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "XYObQCZAgKC7xHFHiW5EA"
+            "uid": "p-EDzpx5dSHEBRGX3_RzE"
           },
           {
             "description": "did:web of the Provider, key linked to its active certificate",
             "status": "pass",
-            "uid": "iatMEwatw154n65_WMgna"
+            "uid": "2uWS4lugFWcz5FIIhyGAe"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.079857459,
+        "runDuration": 0.042070125,
         "name": "08-The Provider's DID document",
         "path": "09-Credentials/08-The Provider's DID document.yml",
         "iterationIndex": 0
@@ -7572,7 +7572,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/problem+json",
             "content-length": "2248",
             "connection": "close",
@@ -7590,7 +7590,7 @@
           },
           "data": "-----BEGIN CERTIFICATE-----\nMIIC/zCCAqSgAwIBAgIUWEZ26vQsx9PZ5Suj7Zzo9AYpNdkwCgYIKoZIzj0EAwIw\nFzEVMBMGA1UEAwwMT25Cb2FyZGluZ0NBMB4XDTI2MTEzMDIzMTc0MFoXDTI4MTEy\nOTIzMTczOVowXTELMAkGA1UEBhMCQkUxHDAaBgNVBAoME0xvY2FsIERhdGEgUHJv\ndmlkZXIxEjAQBgNVBAsMCUxvY2FsIGxhYjEcMBoGA1UEAwwTcHJvdmlkZXIuc2lt\ncGwudGVzdDBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABBKYOVw5LFA/0WqlX+7m\nNtZE4/N8O9Enf6pAyLQup02SXPjMs4JF8uTOEBZrCzRKB1U8nBrIKuDWOuZvWAB3\nrymjggGGMIIBgjAfBgNVHSMEGDAWgBRdu3YROyAjd4DUVmZDfA4+eX18lDCBkwYI\nKwYBBQUHAQEEgYYwgYMwRQYIKwYBBQUHMAKGOWh0dHBzOi8vYXV0aG9yaXR5LmJl\nLmF1dGhvcml0eS5zaW1wbC50ZXN0L2NhL09uQm9hcmRpbmdDQTA6BggrBgEFBQcw\nAYYuaHR0cHM6Ly9hdXRob3JpdHkuYmUuYXV0aG9yaXR5LnNpbXBsLnRlc3Qvb2Nz\ncDAuBgNVHREEJzAlgiN0bHMucGFydGljaXBhbnQucHJvdmlkZXIuc2ltcGwudGVz\ndDAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwEwSwYDVR0fBEQwQjBAoD6g\nPIY6aHR0cHM6Ly9hdXRob3JpdHkuYmUuYXV0aG9yaXR5LnNpbXBsLnRlc3QvY3Js\nL09uQm9hcmRpbmdDQTAdBgNVHQ4EFgQUkgdm15pc7jCXgVafCIIGQwe4EEAwDgYD\nVR0PAQH/BAQDAgWgMAoGCCqGSM49BAMCA0kAMEYCIQCzVUk41JUxgUpXHLHS+MdO\nEyRQZgESAmNg96eJgN8mRQIhAPRbPVT2O5BDHruoXoT+AopCFoOXccVGHWWWSB+C\n2z3N\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIBjjCCATSgAwIBAgIUcVs+R7KWJzM4EZc4l8RUkju/wPQwCgYIKoZIzj0EAwIw\nEjEQMA4GA1UEAwwHU2ltcGxDQTAeFw0yNjExMzAxNzQ2NTZaFw00MTExMjYxNzQ2\nNTVaMBcxFTATBgNVBAMMDE9uQm9hcmRpbmdDQTBZMBMGByqGSM49AgEGCCqGSM49\nAwEHA0IABLsPWzwjaMjOA/AJKo35+61Bm8GGZrduSURaRLhF2sTcqE1J2U10JNfZ\ngoaqKuZL98QgHRhINXsFteMUlkJcjJCjYzBhMA8GA1UdEwEB/wQFMAMBAf8wHwYD\nVR0jBBgwFoAUd/XBTAZQIhoMW7tLZG0/6KggeOwwHQYDVR0OBBYEFF27dhE7ICN3\ngNRWZkN8Dj55fXyUMA4GA1UdDwEB/wQEAwIBhjAKBggqhkjOPQQDAgNIADBFAiEA\nk4jH88bV2k9d6DbEDfsHnaGRbf8qum43xuc0MZfTWAQCICqcEnBkWJ5cDA7FaVPs\n6DIVZN5ghGECD7ZU7vJjYTeN\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\nMIIBajCCARCgAwIBAgIUGGSgnEbS2B59e3INa6NjW1JFBu0wCgYIKoZIzj0EAwIw\nEjEQMA4GA1UEAwwHU2ltcGxDQTAgFw0yNjExMzAxNzQ1MzNaGA8yMDU2MTEyMjE3\nNDUzMlowEjEQMA4GA1UEAwwHU2ltcGxDQTBZMBMGByqGSM49AgEGCCqGSM49AwEH\nA0IABA/GYu/PTxULJ8nyjKIRFRUwACKWSo9KXEPIDZ5bnmfJF1dbpWmqFo7cz3YY\nMHQ3NYctvHkydCP3vascBaSofbujQjBAMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0O\nBBYEFHf1wUwGUCIaDFu7S2RtP+ioIHjsMA4GA1UdDwEB/wQEAwIBhjAKBggqhkjO\nPQQDAgNIADBFAiBX0zwVF8sgfXbuZX+6G8hRh/JYvLpwe4EOclp2hCtYPAIhAPuQ\nPEkJ/5gmKe2+x0LqNhLbVkW3iCqBRJ1suYBysqsW\n-----END CERTIFICATE-----\n",
           "url": "https://participant.be.provider.simpl.test/.well-known/certificates/01a22ec9-2dca-7dbe-a0ec-ce8440de9c3d/cert.pem",
-          "responseTime": 25
+          "responseTime": 12
         },
         "error": null,
         "status": "pass",
@@ -7599,18 +7599,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "pOSaUvS2mySHL-wr3YPph"
+            "uid": "cq8ljuZv5TgXVuS8xNkQ6"
           },
           {
             "description": "PEM, issued by the Authority's onboarding CA",
             "status": "pass",
-            "uid": "95DRMHlRmSlJPvOsnjgTj"
+            "uid": "JVHt9kmEIylKTdI2TTJOm"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.055856917,
+        "runDuration": 0.039597333,
         "name": "09-The Provider's certificate chain as PEM",
         "path": "09-Credentials/09-The Provider's certificate chain as PEM.yml",
         "iterationIndex": 0
@@ -7631,7 +7631,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:02 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "2718",
             "connection": "close",
@@ -7653,11 +7653,11 @@
             "refresh_token": "REDACTED-JWT",
             "token_type": "Bearer",
             "not-before-policy": 0,
-            "session_state": "58bd08e0-e437-31da-0b02-f5cf4da19b77",
+            "session_state": "d47e5e29-8298-73df-6953-938fce3c3367",
             "scope": "profile email"
           },
           "url": "https://participant.be.provider.simpl.test/auth/realms/participant/protocol/openid-connect/token",
-          "responseTime": 268
+          "responseTime": 296
         },
         "error": null,
         "status": "pass",
@@ -7666,23 +7666,23 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "QAlmy4Tienvqw8dPZD8JL"
+            "uid": "KYimMmYhugJCtohTRIqJY"
           },
           {
             "description": "an access token from realm participant",
             "status": "pass",
-            "uid": "PwM5gkqdblmqezM28EhHX"
+            "uid": "DD2PNkgeQTEmbgVOBWq0O"
           },
           {
             "description": "role ONBOARDER_M",
             "status": "pass",
-            "uid": "SscW7ZTN01Xcu1OYPbHuc"
+            "uid": "Iu_J8qew8HUSQUPj9NQiE"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.351069375,
+        "runDuration": 0.374500708,
         "name": "10-Onboarder a.w logs in (Provider)",
         "path": "09-Credentials/10-Onboarder a.w logs in (Provider).yml",
         "iterationIndex": 0
@@ -7703,7 +7703,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:03 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "13",
             "connection": "close",
@@ -7723,7 +7723,7 @@
             "set": false
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/automaticRenewal",
-          "responseTime": 18
+          "responseTime": 14
         },
         "error": null,
         "status": "pass",
@@ -7732,18 +7732,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "gzWQ_RTySi3JmUTzzBn6v"
+            "uid": "HgfC4MqtBIBV2xKqvS62_"
           },
           {
             "description": "says whether automatic renewal is set",
             "status": "pass",
-            "uid": "vcOANgrX6cWCCx8DaDpqa"
+            "uid": "agqtwZhRjn983dRU09REK"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.045195709,
+        "runDuration": 0.042232333,
         "name": "11-The Provider's renewal configuration",
         "path": "09-Credentials/11-The Provider's renewal configuration.yml",
         "iterationIndex": 0
@@ -7765,7 +7765,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:03 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "2478",
             "connection": "close",
@@ -7789,7 +7789,7 @@
             "status": "VALID"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/credentials/active",
-          "responseTime": 46
+          "responseTime": 43
         },
         "error": null,
         "status": "pass",
@@ -7798,18 +7798,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "f1rqw8S7wtC6h-kevXbvi"
+            "uid": "vF9uxPGOp0DVSqsG3AXdX"
           },
           {
             "description": "VALID, with a certificate and a validity period",
             "status": "pass",
-            "uid": "VMnEmYqzbFhd_ZL3sCG6B"
+            "uid": "GqiYUrDgf6CchQbCPqjp_"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.072924666,
+        "runDuration": 0.068804708,
         "name": "12-The Provider's active credential",
         "path": "09-Credentials/12-The Provider's active credential.yml",
         "iterationIndex": 0
@@ -7830,7 +7830,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:03 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "97",
             "connection": "close",
@@ -7853,7 +7853,7 @@
             "signatureAlgorithm": "SHA256withECDSA"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/keypairs/algorithm",
-          "responseTime": 18
+          "responseTime": 13
         },
         "error": null,
         "status": "pass",
@@ -7862,18 +7862,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "xVlS-yz7Q2x8fM8bfTQyO"
+            "uid": "HoqBaYGocrbkJHrGeQC45"
           },
           {
             "description": "ECDSA P-256 with SHA-256",
             "status": "pass",
-            "uid": "_HygSSGl0Rs-vdumomjE2"
+            "uid": "r1vkIGQ0OgWkzwukeV6ND"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.0483475,
+        "runDuration": 0.040995833,
         "name": "13-The Provider's key algorithm",
         "path": "09-Credentials/13-The Provider's key algorithm.yml",
         "iterationIndex": 0
@@ -7894,7 +7894,7 @@
           "status": 200,
           "statusText": "OK",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:03 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "198",
             "connection": "close",
@@ -7917,7 +7917,7 @@
             "organization": "Local Data Provider"
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/participant",
-          "responseTime": 14
+          "responseTime": 11
         },
         "error": null,
         "status": "pass",
@@ -7926,18 +7926,18 @@
           {
             "description": "status 200",
             "status": "pass",
-            "uid": "Ka0vZlEPNhrDqBkv1WBGA"
+            "uid": "Bsiz6oJkpN3f56Mb6onEU"
           },
           {
             "description": "Local Data Provider, same id as the public profile",
             "status": "pass",
-            "uid": "ye1yx39Kx0DrlbD2VAxnv"
+            "uid": "kiVxhN8KSsa2k7QXEHvaO"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.045053375,
+        "runDuration": 0.04005325,
         "name": "14-The Provider's participant details",
         "path": "09-Credentials/14-The Provider's participant details.yml",
         "iterationIndex": 0
@@ -7957,7 +7957,7 @@
           "status": 401,
           "statusText": "Unauthorized",
           "headers": {
-            "date": "Sat, 05 Dec 2026 20:54:03 GMT",
+            "date": "Sat, 05 Dec 2026 21:32:10 GMT",
             "content-type": "application/json",
             "content-length": "174",
             "connection": "close",
@@ -7980,7 +7980,7 @@
             "properties": null
           },
           "url": "https://participant.be.provider.simpl.test/authApi/tier1/v2/automaticRenewal",
-          "responseTime": 8
+          "responseTime": 7
         },
         "error": null,
         "status": "pass",
@@ -7989,13 +7989,13 @@
           {
             "description": "status 401",
             "status": "pass",
-            "uid": "3qPd4Zz7dVuc5e6mMdAIr"
+            "uid": "G2mDpM6oOCi9yVdW5AKC2"
           }
         ],
         "preRequestTestResults": [],
         "postResponseTestResults": [],
         "shouldStopRunnerExecution": false,
-        "runDuration": 0.034819958,
+        "runDuration": 0.035153083,
         "name": "15-The renewal configuration needs a login",
         "path": "09-Credentials/15-The renewal configuration needs a login.yml",
         "iterationIndex": 0
