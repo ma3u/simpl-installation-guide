@@ -283,7 +283,14 @@ def main():
                  f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx_cell} | {ext_cell} | "
                  f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo or ep_paused)} | "
                  f"{links} |")
-    shots = [(f"img/{t}-summary.jpg", f"Bruno run dashboard, {t}") for t in targets if (R / "img" / f"{t}-summary.jpg").exists()]
+    shots = []
+    for t in targets:
+        phases = [(f"img/{t}-{p}-summary.jpg", f"Bruno run dashboard, {t}, phase {p} ({what})")
+                  for p, what in (("A", "core"), ("B", "data exchange")) if (R / "img" / f"{t}-{p}-summary.jpg").exists()]
+        if phases:      # two-phase run (tests/local-phases.sh): one dashboard per phase
+            shots += phases
+        elif (R / "img" / f"{t}-summary.jpg").exists():
+            shots.append((f"img/{t}-summary.jpg", f"Bruno run dashboard, {t}"))
     if (R / "img" / "stackit-requests.jpg").exists():
         shots.append(("img/stackit-requests.jpg", "Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange"))
     if shots:
