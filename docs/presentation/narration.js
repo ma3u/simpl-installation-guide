@@ -17,7 +17,7 @@ window.NARRATION = [
   },
   {
     "id": "05-macbook",
-    "text": "Second: it runs on a MacBook. All four agents live in a local Kubernetes cluster with 28 gigabytes of memory. Here you see the live system: Argo CD with its applications, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS."
+    "text": "Second: it runs on a MacBook. All four agents live in a local Kubernetes cluster with 28 gigabytes of memory. The Simpl images are built for Intel only, so we rebuilt the nineteen core services natively for Apple silicon: about a quarter less memory per service, and the Java start twice as fast. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. The whole collection now runs on the MacBook: 333 of 335 tests pass. One step of the data exchange, publishing the offering, is still open."
   },
   {
     "id": "06-roles",

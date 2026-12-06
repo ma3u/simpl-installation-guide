@@ -61,6 +61,7 @@ p, li { font-size: 30px; line-height: 1.4; }
 .num { font: 800 96px/1 var(--display); color: var(--cyan); font-variant-numeric: tabular-nums; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; display: flex; gap: 28px; align-items: center; }
 .tile .num { min-width: 250px; }
+#s5 .stack { gap: 14px; } #s5 .tile { padding: 18px 28px; } #s5 .tile .num { font-size: 76px; }
 .tile p { font-size: 28px; color: var(--mute); } .tile b { color: var(--paper); font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 12px; font: 500 24px/1 var(--mono); padding: 14px 20px; border-radius: 999px;
   border: 1px solid var(--line); background: #08224f; color: var(--paper); }
@@ -459,7 +460,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 5 -->
-<section class="slide" id="s5" data-steps=".1,.3,.5">
+<section class="slide" id="s5" data-steps=".08,.16,.27,.55">
   <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
   <p class="eyebrow a">Achievement 2</p>
   <h2 class="a" style="--d:.1">It runs on a <span class="gold">MacBook</span></h2>
@@ -467,7 +468,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="stack">
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="4">4</span></span><p><b>agents on one laptop</b><br>kind on OrbStack, Apple Silicon</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="28">28</span><span style="font-size:48px"> GiB</span></span><p><b>for the whole cluster</b><br>on a MacBook with 32 GB</p></div>
-      <div class="row" data-step="3"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>19 core services native arm64, JVM start 2× faster</p></div>
+      <div class="row" data-step="4"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
+      <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">333 of 335 tests</b> pass. Open: the publish step (503).</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test</em><b class="live">live system</b></div>
@@ -479,7 +482,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="3">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
 </section>
 
 <!-- 5b -->
