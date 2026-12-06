@@ -25,6 +25,12 @@ rebase_args() {
       echo "--base public.ecr.aws/nginx/nginx-unprivileged:1.31.2-alpine-perl" ;;
     sd-tooling-fe:1.17.1|catalogue-client-fe:2.10.1)   # plus the arm64 builds of their native npm packages
       echo "--base public.ecr.aws/docker/library/node:22.23.3-bookworm --allow-x86 node_modules/ --post node-arm64.sh" ;;
+    consent-management-fe:1.0.2|onboarding-fe:3.0.5|users-roles-fe:3.0.4|authentication-provider-fe:3.0.5|identity-provider-fe:3.0.8|security-attribute-provider-fe:3.0.2)
+      # Docker Hardened Image nginx (needs `docker login dhi.io`). The tag was rebuilt with another layer layout
+      # since, so --base can't match it: the 5 base layers are dropped and the app's own layers (web app, nginx
+      # template) go on the arm64 build of the same tag (same nginx 1.31.10, Alpine 3.24, user 65532)
+      docker pull -q --platform linux/arm64 dhi.io/nginx:1.31.10-alpine3.24 >/dev/null
+      echo "--skip 5 --onto dhi.io/nginx:1.31.10-alpine3.24" ;;
   esac
 }
 
