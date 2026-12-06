@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061d44">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Simpl Hackathon Day Results</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -28,11 +32,14 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
-body { background: var(--night); color: var(--paper); font-family: var(--body); overflow: hidden; }
-#viewport { position: fixed; inset: 0 0 64px 0; overflow: hidden; }
-body.cc #viewport { bottom: 132px; }   /* captions get their own band under the stage */
+body { background: var(--night); color: var(--paper); font-family: var(--body); overflow: hidden; overscroll-behavior: none;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+body.idle { cursor: none; }
+#viewport { position: fixed; inset: 0; overflow: hidden; }   /* the stage gets the whole window; the controls lie over it */
+body.cc #viewport { bottom: calc(68px + env(safe-area-inset-bottom)); }   /* subtitles get their own band under the stage */
 #stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; transform-origin: center;
-  background: radial-gradient(1200px 700px at 78% 30%, #0d3c8a 0%, transparent 70%), var(--night); overflow: hidden; }
+  background: linear-gradient(to right, transparent 80%, var(--night)), linear-gradient(to bottom, var(--night), transparent 16%),
+    radial-gradient(1200px 700px at 78% 30%, #0d3c8a 0%, transparent 70%), var(--night);   /* fades to the page colour at the edges */ overflow: hidden; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
 
 #brand { position: absolute; top: 34px; right: 38px; height: 84px; width: auto; z-index: 1; transition: opacity .6s ease; }
@@ -218,31 +225,43 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--cyan); }
 .who a:focus-visible, .qr:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 
 /* ---------- controls ---------- */
-#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 16px;
-  background: #031027; border-top: 1px solid var(--line); font: 500 15px/1 var(--body); }
+#hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; box-sizing: content-box; height: 64px; display: flex; align-items: center; gap: 12px;
+  padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
+  background: #031027e0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); font: 500 15px/1 var(--body);
+  transition: opacity .35s ease, transform .35s ease; }
+body.idle #hud { opacity: 0; transform: translateY(100%); pointer-events: none; }   /* hidden until the pointer moves, a tap or a key */
+#hud button[hidden] { display: none; }
+#progress { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; pointer-events: none; }
+#progress i { display: block; height: 100%; background: var(--cyan); transform-origin: left; transform: scaleX(0); opacity: .75; }
 #hud button { font: inherit; color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   height: 40px; min-width: 40px; padding: 0 14px; cursor: pointer; }
 #hud button:hover { border-color: var(--orange); }
 #hud button:focus-visible, #start button:focus-visible, .repo:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 #hud button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #061d44; }
 #play { min-width: 104px; }
-#dots { display: flex; gap: 6px; flex: 1; align-items: center; min-width: 0; }
+#dots { display: flex; gap: 6px; flex: 1; align-items: center; min-width: 0; overflow: hidden; }
 #dots button { flex: 1; min-width: 8px; height: 10px; padding: 0; border-radius: 5px; background: var(--line); border: 0; position: relative; overflow: hidden; }
 #dots button.seen { background: #5d88c9; }
 #dots button i { position: absolute; inset: 0; background: var(--cyan); transform-origin: left; transform: scaleX(0); }
 #count { color: var(--mute); font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
 #voice { color: var(--mute); white-space: nowrap; }
-#captions { position: fixed; left: 0; right: 0; bottom: 64px; height: 68px; display: none; align-items: center; justify-content: center; text-align: center;
+#captions { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1; box-sizing: content-box; height: 68px; padding-bottom: env(safe-area-inset-bottom); display: none; align-items: center; justify-content: center; text-align: center;
   background: #031027; border-top: 1px solid var(--line); padding: 0 20px; font: 500 clamp(14px, 1.45vw, 21px)/1.3 var(--body); color: var(--paper); text-wrap: balance; }
 body.cc #captions { display: flex; }
 #captions:empty::before { content: "Captions appear here while the presentation plays"; color: #5d88c9; }
-#start { position: fixed; inset: 0 0 64px 0; z-index: 2; display: grid; place-items: center; background: #061d44b3; backdrop-filter: blur(3px); }
+#start { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; background: #061d44b3; backdrop-filter: blur(3px); }
 #start[hidden] { display: none; }
 #start div { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 16px; }
 #start button { font: 700 clamp(18px, 2.2vw, 28px)/1 var(--display); color: #061d44; background: var(--orange); border: 0; border-radius: 999px;
   padding: 22px 40px; cursor: pointer; box-shadow: 0 16px 60px #ff8f0066; }
 #start small { color: var(--mute); font-size: 15px; max-width: 46ch; line-height: 1.5; }
-@media (max-width: 640px) { #voice, #count { display: none; } #hud { gap: 8px; padding: 0 8px; } #play { min-width: 76px; } }
+@media (max-width: 900px) { #voice { display: none; } #hud { gap: 8px; } #play { min-width: 84px; } }
+@media (max-width: 480px) { #count { display: none; } #dots { gap: 3px; } #dots button { min-width: 0; } }
+@media (max-height: 500px) {   /* a phone held sideways: smaller controls */
+  #hud { height: 46px; font-size: 13px; } #hud > button { height: 34px; min-width: 34px; padding: 0 10px; } #hud > #play { min-width: 78px; } #voice { display: none; }
+  #start small { font-size: 13px; } #start button { padding: 16px 30px; }
+}
+@media (orientation: portrait) and (max-width: 600px) { #startnote::after { content: " Turn your phone sideways for a larger picture."; color: var(--cyan); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
   .term pre span { width: 100% !important; }
@@ -509,6 +528,7 @@ body.cc #captions { display: flex; }
 <div id="captions" aria-live="off"></div>
 <div id="start"><div><button id="startbtn" type="button">▶ Play with narration</button><small id="startnote">About four and a half minutes. Arrow keys change slides, Space pauses.</small></div></div>
 
+<div id="progress" aria-hidden="true"><i></i></div>
 <div id="hud">
   <button id="prev" type="button" aria-label="Previous slide">‹</button>
   <button id="play" type="button">▶ Play</button>
@@ -609,7 +629,7 @@ body.cc #captions { display: flex; }
     cur = i; elapsed = 0; t0 = performance.now();
     slides.forEach((s, j) => s.classList.toggle('active', j === i));
     [...dots.children].forEach((b, j) => { b.classList.toggle('seen', j < i); b.firstChild.style.transform = j === i ? '' : 'scaleX(0)'; });
-    $('count').textContent = (i + 1) + ' / ' + slides.length;
+    $('count').textContent = (i + 1) + ' / ' + slides.length; progress(i / slides.length);
     const s = slides[i]; setSteps(s, 0);
     if (!playing) {   // browsing by hand: everything appears at once, staggered
       s.querySelectorAll('[data-step]').forEach(el => { el.style.transitionDelay = (.25 + (+el.dataset.step - 1) * .22) + 's'; });
@@ -618,6 +638,7 @@ body.cc #captions { display: flex; }
       startReel(s, 14); caption('');
     }
   }
+  function progress(v) { $('progress').firstChild.style.transform = `scaleX(${v})`; }
   function caption(t) { const c = $('captions'); c.textContent = captionsOn ? t : ''; }
 
   async function playSlide(i) {
@@ -639,7 +660,7 @@ body.cc #captions { display: flex; }
     if (!playing) return;
     const i = cur, total = duration(i);
     const t = audio ? audio.currentTime : elapsed + (now - t0) / 1000, f = Math.min(1, t / total);
-    dots.children[i].firstChild.style.transform = `scaleX(${f})`;
+    dots.children[i].firstChild.style.transform = `scaleX(${f})`; progress((i + f) / slides.length);
     const marks = (slides[i].dataset.steps || '').split(',').filter(Boolean).map(Number);
     setSteps(slides[i], marks.filter(m => f + .04 >= m).length);
     const sen = sentences(i).filter(x => f * 1.02 >= x.from).pop(); caption(sen ? sen.text : '');
@@ -654,7 +675,7 @@ body.cc #captions { display: flex; }
   function pause(done) {
     if (playing && !audio) elapsed += (performance.now() - t0) / 1000;
     playing = false; cancelAnimationFrame(raf); if (audio) audio.pause();
-    $('play').textContent = done ? '↺ Replay' : '▶ Play'; if (done) { caption(''); cur = 0; replay = true; }
+    $('play').textContent = done ? '↺ Replay' : '▶ Play'; if (done) { caption(''); cur = 0; replay = true; progress(1); wake(8000); }
   }
   let replay = false;
   function toggle() { if (playing) return pause(); if (replay) { replay = false; cur = 0; } play(); }
@@ -663,7 +684,42 @@ body.cc #captions { display: flex; }
   $('play').onclick = toggle; $('startbtn').onclick = play;
   $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
   $('cc').onclick = () => { captionsOn = !captionsOn; $('cc').setAttribute('aria-pressed', captionsOn); document.body.classList.toggle('cc', captionsOn); if (!captionsOn) caption(''); };
-  $('full').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  // ---- full screen (where the browser offers it; a phone also turns to landscape if it allows that)
+  const root = document.documentElement, fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
+  if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled)) $('full').hidden = true;
+  $('full').onclick = async () => {
+    try {
+      if (fsOn()) await (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else { await (root.requestFullscreen || root.webkitRequestFullscreen).call(root); try { await screen.orientation.lock('landscape'); } catch (e) {} }
+    } catch (e) {}
+  };
+
+  // ---- the controls hide themselves; moving the mouse, a tap or a key brings them back
+  const hud = $('hud'), canHover = matchMedia('(hover: hover)').matches; let idleTimer = 0, lastTouch = 0;
+  function wake(ms) { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(doze, ms || 2600); }
+  function doze() {
+    const a = document.activeElement;
+    if (!$('start').hidden || (canHover && hud.matches(':hover')) || (hud.contains(a) && a.matches(':focus-visible'))) return wake();
+    document.body.classList.add('idle');
+  }
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wake(); });
+  addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') lastTouch = performance.now(); });
+  addEventListener('keydown', () => wake());
+  hud.addEventListener('click', () => wake());
+  $('viewport').addEventListener('click', e => {
+    if (e.target.closest('a, button')) return;
+    const touch = performance.now() - lastTouch < 800;     // a tap toggles the controls, like a video player
+    if (touch && !document.body.classList.contains('idle')) { clearTimeout(idleTimer); document.body.classList.add('idle'); } else wake(touch ? 4000 : 0);
+  });
+  $('viewport').addEventListener('dblclick', e => { if (!e.target.closest('a, button') && !$('full').hidden) $('full').click(); });
+  // swipe left or right changes the slide
+  let sx = 0, sy = 0;
+  $('viewport').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  $('viewport').addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  wake();
   addEventListener('keydown', e => {
     if (e.target.closest('a')) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(cur + 1); e.preventDefault(); }
