@@ -64,6 +64,10 @@ k apply -f 23-postgres-failsafe.yaml    # lab only: Patroni failsafe mode, so a 
 k apply -f 24-fix-kubectl-job-role.yaml # chart bug: ClusterRole name the Consumer secret-sync hook is bound to
 keycloak-optimized/build.sh             # pre-built Keycloak image (start --optimized) ...
 k apply -f 18-keycloak-optimized.yaml   # ... and the policy that switches the IAA Keycloaks to it
+if [ "$(uname -m)" = arm64 ]; then     # Apple Silicon: Simpl publishes amd64 images only (Rosetta)
+  native/build.sh                       # native arm64 copies of the core back ends (same jar) ...
+  k apply -f native/native-images.yaml  # ... and the policy that starts them (~27 % less memory, ~2x faster start)
+fi
 
 echo "== RWX storage class 'nfs' (single node: in-cluster NFS server, as in the official guide)"
 ./05-storage.sh

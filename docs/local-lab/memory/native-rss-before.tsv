@@ -1,0 +1,21 @@
+# 19 core JVMs, VmRSS in MiB, 6 Dec 2026 09:33 UTC: before the rollout (17 amd64 under Rosetta, up ~13 h; 2 arm64 from the spike)
+# pod	arch	MiB
+authority/authentication-provider-be	x86_64	891
+authority/identity-provider-be	x86_64	555
+authority/onboarding-be	x86_64	499
+authority/security-attributes-provider-be	x86_64	538
+authority/tier1-gateway	x86_64	362
+authority/tier2-gateway	x86_64	449
+authority/tier2-proxy	x86_64	266
+authority/users-roles-be	x86_64	527
+consumer/authentication-provider-be	x86_64	563
+consumer/tier1-gateway	x86_64	361
+consumer/tier2-gateway	x86_64	440
+consumer/tier2-proxy	x86_64	298
+consumer/users-roles-be	x86_64	522
+provider/authentication-provider-be	arm64	412
+provider/consent-management-be	x86_64	471
+provider/tier1-gateway	x86_64	359
+provider/tier2-gateway	x86_64	441
+provider/tier2-proxy	x86_64	288
+provider/users-roles-be	arm64	380

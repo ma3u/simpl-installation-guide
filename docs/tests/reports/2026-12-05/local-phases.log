@@ -1,40 +1,40 @@
-[phases 21:31:47] phase A: data services paused, core up
-[phases 21:32:11] phase A done
-[phases 21:32:11] phase B: holding onboarding-be, Apprise (EJBCA stays up for tier-2 trust)
-[phases 21:32:11] held authority/deployment/onboarding-be (1)
-[phases 21:32:11] held common/deployment/apprise-notification-apprise (1)
-[phases 21:32:31] MemAvailable 10800 MiB
-[phases 21:32:31] resumed authority/deployment/adapter-deployment (1)
-[phases 21:32:31] resumed authority/deployment/simpl-schema-manager-deployment (1)
-[phases 21:32:32] resumed authority/deployment/xsfc-service (1)
-[phases 21:32:32] resumed authority/statefulset/simpl-schema-manager-statefulset (1)
-[phases 21:32:32] resumed authority/statefulset/xsfc-neo4j (1)
-[phases 21:34:04] MemAvailable 9011 MiB
-[phases 21:34:04] resumed provider/deployment/contract-dataprovider (1)
-[phases 21:34:04] resumed provider/deployment/edc-connector-adapter (1)
-[phases 21:34:05] resumed provider/deployment/schema-sync-adapter (1)
-[phases 21:34:05] resumed provider/deployment/sd-creation-wizard-api (1)
-[phases 21:34:05] resumed provider/deployment/sd-validation (1)
-[phases 21:34:05] resumed provider/deployment/simpl-edc-deployment (1)
-[phases 21:34:05] resumed provider/deployment/simpl-signing-service (1)
-[phases 21:34:05] resumed provider/deployment/simpl-stubs (1)
-[phases 21:34:06] resumed provider/deployment/simpl-vc-issuer-service (1)
-[phases 21:34:06] resumed provider/deployment/simpl-wallet-service (1)
-[phases 21:35:28] MemAvailable 5057 MiB
-[phases 21:35:28] resumed consumer/deployment/contract-consumer (1)
-[phases 21:35:29] resumed consumer/deployment/contract-consumption-be (1)
-[phases 21:35:29] resumed consumer/deployment/edc-connector-adapter (1)
-[phases 21:35:29] resumed consumer/deployment/schema-sync-adapter (1)
-[phases 21:35:29] resumed consumer/deployment/sd-validation (1)
-[phases 21:35:29] resumed consumer/deployment/simpl-edc-deployment (1)
-[phases 21:35:29] resumed consumer/deployment/simpl-stubs (1)
-[phases 21:35:29] resumed consumer/deployment/xfsc-advsearch-be (1)
-[phases 21:36:52] MemAvailable 1989 MiB
-[phases 21:36:52] resumed authority/deployment/quality-scoring-service-deployment (1)
-[phases 21:37:03] data-exchange prerequisites
-[phases 21:38:53] phase B done
-[phases 21:38:53] restore: pausing data services, releasing held workloads
-[phases 21:38:59] released common/deployment/apprise-notification-apprise (1)
-[phases 21:39:00] released authority/deployment/onboarding-be (1)
-[phases 21:41:13] restore done (CA 200)
-merged 139 requests, 279/279 tests passed
+[phases 22:04:39] phase A: data services paused, core up
+[phases 22:05:04] phase A done
+[phases 22:05:04] phase B: holding onboarding-be, Apprise (EJBCA stays up for tier-2 trust)
+[phases 22:05:04] held authority/deployment/onboarding-be (1)
+[phases 22:05:04] held common/deployment/apprise-notification-apprise (1)
+[phases 22:05:25] MemAvailable 10790 MiB
+[phases 22:05:25] resumed authority/deployment/adapter-deployment (1)
+[phases 22:05:25] resumed authority/deployment/simpl-schema-manager-deployment (1)
+[phases 22:05:25] resumed authority/deployment/xsfc-service (1)
+[phases 22:05:25] resumed authority/statefulset/simpl-schema-manager-statefulset (1)
+[phases 22:05:25] resumed authority/statefulset/xsfc-neo4j (1)
+[phases 22:06:47] MemAvailable 9265 MiB
+[phases 22:06:48] resumed provider/deployment/contract-dataprovider (1)
+[phases 22:06:48] resumed provider/deployment/edc-connector-adapter (1)
+[phases 22:06:48] resumed provider/deployment/schema-sync-adapter (1)
+[phases 22:06:48] resumed provider/deployment/sd-creation-wizard-api (1)
+[phases 22:06:48] resumed provider/deployment/sd-validation (1)
+[phases 22:06:48] resumed provider/deployment/simpl-edc-deployment (1)
+[phases 22:06:48] resumed provider/deployment/simpl-signing-service (1)
+[phases 22:06:49] resumed provider/deployment/simpl-stubs (1)
+[phases 22:06:49] resumed provider/deployment/simpl-vc-issuer-service (1)
+[phases 22:06:49] resumed provider/deployment/simpl-wallet-service (1)
+[phases 22:08:33] MemAvailable 4900 MiB
+[phases 22:08:33] resumed consumer/deployment/contract-consumer (1)
+[phases 22:08:33] resumed consumer/deployment/contract-consumption-be (1)
+[phases 22:08:33] resumed consumer/deployment/edc-connector-adapter (1)
+[phases 22:08:33] resumed consumer/deployment/schema-sync-adapter (1)
+[phases 22:08:34] resumed consumer/deployment/sd-validation (1)
+[phases 22:08:34] resumed consumer/deployment/simpl-edc-deployment (1)
+[phases 22:08:34] resumed consumer/deployment/simpl-stubs (1)
+[phases 22:08:34] resumed consumer/deployment/xfsc-advsearch-be (1)
+[phases 22:10:19] MemAvailable 1767 MiB
+[phases 22:10:19] resumed authority/deployment/quality-scoring-service-deployment (1)
+[phases 22:10:30] data-exchange prerequisites
+[phases 22:12:42] phase B done
+[phases 22:12:42] restore: pausing data services, releasing held workloads
+[phases 22:12:48] released common/deployment/apprise-notification-apprise (1)
+[phases 22:12:48] released authority/deployment/onboarding-be (1)
+[phases 22:15:02] restore done (CA 200)
+merged 167 requests, 333/335 tests passed

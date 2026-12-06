@@ -1,12 +1,12 @@
 # Test report 2026-12-05
 
-All tests of the Bruno collection **SIMPL** (139 requests incl. poll rounds, 279 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
+All tests of the Bruno collection **SIMPL** (167 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
 
 ## Summary
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T21:31:47Z | 566 s | 139/139 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 32/32 ✅ / 23/32 ⏸ | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-05T22:04:39Z | 623 s | 167/167 ✅ | 333/335 🟡 | **64/64** ✅ | 48/50 🟡 | 221/221 ✅ | 32/32 ✅ / 23/32 ⏸ | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 | STACKIT (SKE, `simplhack.runs.onstackit.cloud`) | 2026-12-05T19:18:49Z | 67 s | 138/138 ✅ | 279/279 ✅ | **64/64** ✅ | 50/50 ✅ | 165/165 ✅ | 31/31 ✅ / 31/31 ✅ | [HTML](stackit.html) · [JUnit](stackit.xml) · [log](stackit.log) |
 
 <img src="img/local-A-summary.jpg" alt="Bruno run dashboard, local, phase A (core)" width="400"> <img src="img/local-B-summary.jpg" alt="Bruno run dashboard, local, phase B (data exchange)" width="400"> <img src="img/stackit-summary.jpg" alt="Bruno run dashboard, stackit" width="400"> <img src="img/stackit-requests.jpg" alt="Bruno run dashboard, STACKIT, requests of folder 06-Data-exchange" width="400">
@@ -29,10 +29,10 @@ All tests of the Bruno collection **SIMPL** (139 requests incl. poll rounds, 279
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ | 6/6 ✅ |
-| 06-Data-exchange | 25/25 ✅ | 50/50 ✅ | 24/24 ✅ | 50/50 ✅ |
-| 07-Users-and-roles | 16/16 ✅ | 29/29 ✅ | 16/16 ✅ | 29/29 ✅ |
-| 08-Identity-attributes | 22/22 ✅ | 43/43 ✅ | 22/22 ✅ | 43/43 ✅ |
-| 09-Credentials | 15/15 ✅ | 33/33 ✅ | 15/15 ✅ | 33/33 ✅ |
+| 06-Data-exchange | 24/25 🟡 | 48/50 🟡 | 24/24 ✅ | 50/50 ✅ |
+| 07-Users-and-roles | 28/28 ✅ | 50/50 ✅ | 16/16 ✅ | 29/29 ✅ |
+| 08-Identity-attributes | 30/30 ✅ | 60/60 ✅ | 22/22 ✅ | 43/43 ✅ |
+| 09-Credentials | 23/23 ✅ | 51/51 ✅ | 15/15 ✅ | 33/33 ✅ |
 | 10-Catalogue-and-contract-negative | 19/19 ✅ | 35/35 ✅ | 19/19 ✅ | 35/35 ✅ |
 | 11-Consent-and-quality | 12/12 ✅ | 25/25 ✅ | 12/12 ✅ | 25/25 ✅ |
 
@@ -48,7 +48,11 @@ The Simpl test team's own [simpl-iaa-test-automation](https://code.europa.eu/sim
 
 ### Local lab (kind on OrbStack, `simpl.test`)
 
-✅ None.
+| Request | HTTP | Failed checks | Cause |
+|---|---|---|---|
+| ❌ 06-Data-exchange/11-The data offering is published | 503 | status 200; active in the federated catalogue, version 1 | (1) |
+
+(1) Publication refused. 422 'Expected domain: ...#SlaAgreements' = catalogue ontology not fixed: run `local-lab/33-data-exchange-prereqs.sh` (L52).  
 
 ### STACKIT (SKE, `simplhack.runs.onstackit.cloud`)
 
