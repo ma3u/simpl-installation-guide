@@ -1,7 +1,7 @@
 window.NARRATION = [
   {
     "id": "01-title",
-    "text": "This is our Simpl hackathon day in three minutes. We started with an installation guide. We ended with a complete data space, running in two places: on a MacBook, and on the German sovereign cloud STACKIT."
+    "text": "This is our Simpl hackathon day in under five minutes. We started with an installation guide. We ended with a complete data space, running in two places: on a MacBook, and on the German sovereign cloud STACKIT."
   },
   {
     "id": "02-task",
@@ -9,11 +9,11 @@ window.NARRATION = [
   },
   {
     "id": "03-challenges",
-    "text": "Three challenges shaped the day. First, the guide hides requirements. We collected eighty findings at the desk and fifty-two more during the real installation, from storage classes to undocumented passwords. Second, memory. The images are built for Intel processors only, and on a MacBook with 32 gigabytes the full stack does not fit without tuning. Third, data exchange did not work out of the box. The signing identity was only a placeholder, and the catalogue rejected every offering."
+    "text": "Four challenges shaped the day. First, there is no end-to-end installation guide. The official guide links about forty component READMEs, with two parallel installation paths and no acceptance test at the end. Second, the guide hides requirements. We collected eighty findings at the desk and fifty-two more during the real installation, from storage classes to undocumented passwords. Third, memory. The images are built for Intel processors only, and on a MacBook with 32 gigabytes the full stack does not fit without tuning. Fourth, data exchange did not work out of the box. The signing identity was only a placeholder, and the catalogue rejected every offering."
   },
   {
     "id": "04-local-install",
-    "text": "Our first achievement: the local installation is solved. The fixes and workarounds are written down as one single path of twelve steps, from an empty laptop to onboarded participants. Numbered scripts repeat the installation, and two merge requests are prepared for the Simpl team."
+    "text": "Our first achievement: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Numbered scripts repeat the installation, and two merge requests are prepared for the Simpl team."
   },
   {
     "id": "05-macbook",
@@ -36,7 +36,11 @@ window.NARRATION = [
     "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan found 387 critical findings, and 87 percent of all findings already have a fix. Implement use cases with real data, where the data plane runs at the data source. And the European Health Data Space is the perfect use case: sensitive data stays where it is, and is shared only under a contract."
   },
   {
-    "id": "10-close",
-    "text": "One day, two platforms, one working data space. Simpl-Open runs. Now let us put real data on it. Thank you."
+    "id": "10-simpl-live",
+    "text": "Who installs Simpl-Open next? The data spaces of Simpl-Live. In wave one, six data spaces finished their feasibility studies in 2024, among them the European Health Data Space. Since 2026 they are in the implementation phase. In wave two, five more initiatives, from energy and agriculture to mobility, studied the integration in 2025. Their implementations come next. Each of them starts where we started today: install, onboard, trust, exchange and test."
+  },
+  {
+    "id": "11-close",
+    "text": "One day, two platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];
