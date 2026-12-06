@@ -25,11 +25,11 @@ window.NARRATION = [
   },
   {
     "id": "07-stackit",
-    "text": "Third: the same manifests run on STACKIT. From an empty project to onboarded participants in fifty-three minutes. One hundred and eleven pods, thirty-two public endpoints with trusted certificates, and mutual TLS between all three agents. That makes Simpl-Open multi-cloud: MacBook and STACKIT today, and at the hackathon, OVH as well."
+    "text": "Third: the same manifests run on STACKIT. From an empty project to onboarded participants in fifty-three minutes. One hundred and eleven pods, thirty-two public endpoints with trusted certificates, and mutual TLS between the Authority, the Provider and the Consumer. That makes Simpl-Open multi-cloud, on three platforms: the MacBook, STACKIT and, at the hackathon, OVH."
   },
   {
     "id": "08-tests",
-    "text": "Fourth: we test everything. Our Bruno collection has twelve folders, from logins and onboarding to the full data exchange: publish an offering, find it, agree on a contract, and transfer the data. On STACKIT, all 279 tests passed. On the MacBook as well, in two phases. Since then, the collection has grown to 335 tests, and today the MacBook passes all of them."
+    "text": "Fourth: we test everything. Our Bruno collection has twelve folders, from logins and onboarding to the full data exchange: publish an offering, find it, agree on a contract, and transfer the data. On STACKIT, all 279 tests passed. Since then, the collection has grown to 335 tests, and today the MacBook passes all of them, in two phases."
   },
   {
     "id": "09-outlook",
@@ -41,6 +41,6 @@ window.NARRATION = [
   },
   {
     "id": "11-close",
-    "text": "One day, two platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? The contribution plan is linked on this slide. The guide, the scripts and the tests are public: scan the code. Thank you."
+    "text": "One day, three platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? The contribution plan is linked on this slide. Next comes a fully automated SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];
