@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Rebuild amd64-only Simpl images natively for arm64 and load them into kind (local lab only, never pushed).
+# Rebuild amd64-only Simpl images natively for arm64 and load them into kind (local lab only).
+# Published copies for colleagues: native/push-ghcr.sh → ghcr.io/ma3u/simpl-local/ (native/README.md).
 #   local-lab/native/build.sh [image:tag...]   (default: every image listed in native-images.yaml)
 # Result: docker.io/simpl-local/<name>:<tag>-arm64. Only for images built as eclipse-temurin:<JAVA_VERSION>-jdk-alpine
 # + user 1001 + /app.jar (Dockerfile) or the federated catalogue's layout (catalogue.Dockerfile), checked below;
