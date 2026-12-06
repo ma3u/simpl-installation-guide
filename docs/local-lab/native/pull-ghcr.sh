@@ -9,7 +9,7 @@ REGISTRY=${REGISTRY:-ghcr.io/ma3u}
 KIND_CLUSTER=${KIND_CLUSTER:-simpl}
 [ "$(uname -m)" = arm64 ] || { echo "not Apple Silicon (uname -m = $(uname -m)): the lab uses the official amd64 images" >&2; exit 1; }
 images=()
-for src in $(sed -n "s/^ *'\(code\.europa\.eu[^']*\)',\{0,1\}$/\1/p" native-images.yaml); do
+for src in $(sed -n "s/^ *'\([^' ]*\/[^' ]*\)',\{0,1\}$/\1/p" native-images.yaml); do
   name=${src##*/}; images+=("simpl-local/${name%%:*}:${name##*:}-arm64")
 done
 images+=("simpl-local/keycloak:26.4-optimized")

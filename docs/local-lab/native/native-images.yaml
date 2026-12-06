@@ -1,10 +1,10 @@
-# LAB: start Simpl back ends from native arm64 rebuilds (native/build.sh) instead of the amd64 images,
-# which only run under Rosetta on Apple Silicon. Same jar on the same Temurin build for arm64 (eclipse-temurin:<version>-jdk-alpine).
+# LAB: start Simpl back ends, EJBCA and some front ends from native arm64 rebuilds (native/build.sh) instead of
+# the amd64 images, which only run under Rosetta on Apple Silicon: the official layers on the arm64 build of the same base.
 # For the first container whose image is listed in `native` this
 #   - swaps in docker.io/simpl-local/<name>:<tag>-arm64 (loaded into kind, IfNotPresent)
 #   - sets the command explicitly if the pod has none: otherwise the bank-vaults webhook looks the
 #     entrypoint up in the registry, fails for a local image and silently skips secret injection
-#     (pods with their own command, such as xsfc-service, keep it)
+#     (pods with their own command, such as xsfc-service, keep it; front ends in `nocmd` have no vault and keep their entrypoint)
 # Pods only: the Deployments keep the official image, so Argo CD sees no drift.
 # Pods without a listed image get an empty patch.
 # Switch off: delete the binding, then restart the pods.
@@ -52,7 +52,15 @@ spec:
           'code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/resource-consumption/contract-consumption-adapter-be:1.25.1',
           'code.europa.eu:4567/simpl/simpl-open/security/credential-management/signing/signer/signer-service-be:1.6.0',
           'code.europa.eu:4567/simpl/simpl-open/security/credential-management/vc-issuance-verification/issuer-service/issuer-service-be:1.4.0',
-          'code.europa.eu:4567/simpl/simpl-open/security/credential-management/wallet/wallet-service/wallet-service-be:1.3.0'
+          'code.europa.eu:4567/simpl/simpl-open/security/credential-management/wallet/wallet-service/wallet-service-be:1.3.0',
+          // EJBCA (Keyfactor publishes arm64 only from 9.3.7 on; base rebuilt by native/ejbca-base.Dockerfile)
+          'keyfactor/ejbca-ce:8.2.0.1',
+          // front ends on nginx and Node (the IAA front ends on Docker Hardened Images are not rebuilt yet)
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/catalogue-client-fe:2.10.1',
+          'code.europa.eu:4567/simpl/simpl-open/data/semantics-and-vocabulary/schema-management/schema-manager/schema-manager-fe:1.8.0',
+          'code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-fe:1.17.1',
+          'code.europa.eu:4567/simpl/simpl-open/development/data1/simpl-files:1.4.0',
+          'code.europa.eu:4567/simpl/simpl-open/data/semantics-and-vocabulary/vocabulary-hub/vocabulary-manager/vocabulary-manager-fe:1.4.0'
         ]
     - name: homejar   # images that start with java -jar /home/simpluser/app.jar (all others: java -jar /app.jar)
       expression: >
@@ -64,6 +72,10 @@ spec:
           'edc-connector-adapter-be:1.19.2',
           'contract-consumption-adapter-be:1.25.1'
         ]
+    - name: nocmd   # images that keep their own entrypoint (no vault injection in their pods)
+      expression: >
+        ['schema-manager-fe:1.8.0', 'vocabulary-manager-fe:1.4.0', 'simpl-files:1.4.0', 'sd-tooling-fe:1.17.1',
+         'catalogue-client-fe:2.10.1']
     - name: imgs
       expression: object.spec.containers.map(c, c.image)
     - name: hit
@@ -74,6 +86,11 @@ spec:
       expression: "size(variables.hit) > 0 ? variables.hit[0].substring(variables.hit[0].lastIndexOf('/') + 1) : ''"
     - name: p
       expression: "'/spec/containers/' + string(variables.i)"
+    - name: cmd     # the image's own start command, set explicitly for the vault webhook ([] = leave it alone)
+      expression: >
+        variables.name in variables.nocmd ? [] :
+        variables.name.startsWith('ejbca-ce:') ? ['/opt/keyfactor/bin/start.sh'] :
+        ['java', '-jar', variables.name in variables.homejar ? '/home/simpluser/app.jar' : '/app.jar']
   mutations:
     - patchType: JSONPatch
       jsonPatch:
@@ -82,9 +99,8 @@ spec:
             JSONPatch{op: "replace", path: variables.p + "/image", value: "docker.io/simpl-local/" + variables.name + "-arm64"},
             JSONPatch{op: "add", path: variables.p + "/imagePullPolicy", value: "IfNotPresent"}
           ]
-          + (has(object.spec.containers[variables.i].command) ? [] :
-             [JSONPatch{op: "add", path: variables.p + "/command",
-                        value: ["java", "-jar", variables.name in variables.homejar ? "/home/simpluser/app.jar" : "/app.jar"]}])
+          + (has(object.spec.containers[variables.i].command) || size(variables.cmd) == 0 ? [] :
+             [JSONPatch{op: "add", path: variables.p + "/command", value: variables.cmd}])
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding

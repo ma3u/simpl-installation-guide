@@ -18,6 +18,7 @@ Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon
 | Scheduler reservations | 94 % of node memory requested (pods refused) | 54 % |
 | 19 core Simpl JVMs, amd64 under Rosetta → native arm64 (6 Dec 2026) | 521 / 562 MiB per JVM (users-roles / authentication-provider) | **380 / 411 MiB (−27 %)**, JVM start **2× faster**; details below |
 | Data services (17 more images), Rosetta → native arm64 (6 Dec 2026) | 3,651 MiB free after resuming all data services; data-exchange phase 6 min 46 s | **5,672 MiB free (+2.0 GiB)**; phase **4 min 14 s (−37 %)**; details below |
+| EJBCA and 5 front ends, Rosetta → native arm64 (6 Dec 2026) | EJBCA 994 MiB, `ALLOK` after 151 s | **703 MiB (−29 %), `ALLOK` after 61 s**; tests unchanged; details below |
 
 Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv) vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv), comparison in [memory/compare.tsv](local-lab/memory/compare.tsv).
 
@@ -79,7 +80,24 @@ Both earlier runs failed only at 06/11 "The data offering is published": the SD 
 
 Every data-service pod of the run started from its `simpl-local/…-arm64` image (kubelet `Pulled` events), no crash loops; the only warnings are readiness probes failing during start, as before. The publish step that failed twice on Rosetta now has more than twice the margin to the SD tooling's timeout. One run each.
 
-Not covered: EJBCA (`keyfactor/ejbca-ce`, amd64, WildFly) and the front ends (nginx, ~6 MiB each) still run under Rosetta; Dagster (Python with native wheels) can't be rebased. The lab now runs different image builds than an amd64 cluster such as STACKIT, with the same jars; [scan-images.sh](local-lab/scan-images.sh) keeps scanning the official amd64 images.
+**EJBCA and five front ends native too (6 Dec 2026, 17:37 UTC).** These are not built on Temurin, so [native/rebase.py](local-lab/native/rebase.py) got modes that put the official image's own layers on the arm64 build of the base it was built `FROM`, and stops if any reused layer still holds an x86-64 binary outside the paths allowed per image:
+
+- **EJBCA** (`keyfactor/ejbca-ce:8.2.0.1`): Keyfactor's base (AlmaLinux 8.8 minimal, a jlink'd Java 11) has no arm64 build, so [native/ejbca-base.Dockerfile](local-lab/native/ejbca-base.Dockerfile) rebuilds it from the AlmaLinux 8.8 vault with the same 175 packages at the same versions and the same JDK modules; the WildFly and EJBCA layers go on top unchanged (deleted files and emptied directories in those layers are deleted with `rm` before each). Only WildFly's unused x86-64 native helpers under `modules/system/layers/base/` stay.
+- **nginx front ends** (schema-manager-fe, vocabulary-manager-fe, simpl-files): on the arm64 build of the same `nginx-unprivileged` tag; the layers add only HTML, JavaScript and configuration.
+- **Node front ends** (sd-tooling-fe, catalogue-client-fe): on the arm64 `node:22` image; [native/node-arm64.sh](local-lab/native/node-arm64.sh) adds the arm64 build of every native npm package (sharp, rollup, esbuild, …) at the same version next to the x64 one.
+
+| EJBCA | Rosetta | Native arm64 |
+|---|---|---|
+| Memory, same container started alone (`docker stats`, CA ready) | 994 MiB | **703 MiB (−29 %)** |
+| WildFly boot | 33.8 s | **7.5 s** |
+| Until the health check answers `ALLOK` | 151 s | **61 s** |
+| Memory in the cluster (`kubectl top`) | 1,068 MiB (after 20 h) | 653 MiB (after 11 min) |
+
+In the cluster EJBCA starts with its vault-injected secrets, PostgreSQL and the three CAs (ManagementCA, OnBoardingCA, SimplCA) as before; the four front ends in the UI check load from the arm64 images, vocabulary-manager-fe was checked on its own (HTTP 200). Same two-phase run ([tests/reports/2026-12-06-native-ejbca](tests/reports/2026-12-06-native-ejbca/REPORT.md)): **335/335 tests, 32/32 endpoints**; free memory after resuming the data services **5,884 MiB** (5,672 MiB in the 12:50 run); whole run 574 s (556 s), data-exchange phase 4 min 34 s (4 min 14 s) — within run-to-run noise, with EJBCA restarted 11 min before. The tests' summed response times moved by a few seconds both ways, spread over single requests (largest: +0.9 s on one refusal test). One run.
+
+Not covered: the six governance and IAA front ends (onboarding, users-roles, consent-management, authentication-provider, identity-provider, security-attribute-provider) are built on Docker Hardened Images (`dhi.io`), whose arm64 build needs a Docker login, so they still run under Rosetta (~6 MiB each); Dagster (Python with native wheels) can't be rebased. The lab now runs different image builds than an amd64 cluster such as STACKIT, with the same jars and web assets; [scan-images.sh](local-lab/scan-images.sh) keeps scanning the official amd64 images.
+
+**No more OOM kills of authentication-provider-be (checked 6 Dec 2026, 16:50 UTC).** Under Rosetta, `authority/authentication-provider-be` hit its 1 GiB limit every 1–2 h. The node's kernel log has three such kills on 6 Dec alone, at 05:32, 07:38 and 08:52 UTC, each at 977 MiB resident (`Memory cgroup out of memory: Killed process … (java) … anon-rss:1000632kB`). The native pod has run since the rollout at 09:39 UTC: **7 h 10 min, 0 restarts, 0 OOM events** in its cgroup (`memory.events`), through all five two-phase runs of the day. Its memory is **459 MiB now, with a peak of 601 MiB** (`memory.peak`, 59 % of the limit). That is four times as long as it used to survive, but not yet proof that there is no slow leak; to check again, look at the pod's restarts (`kubectl -n authority get pod`) and run `cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events` in the container.
 
 ## 2. Platform (cluster add-ons)
 
@@ -107,7 +125,7 @@ Not covered: EJBCA (`keyfactor/ejbca-ce`, amd64, WildFly) and the front ends (ng
 | `simpl-single-node-affinity` | [20-single-node-affinity.yaml](local-lab/20-single-node-affinity.yaml) | Removes the OpenBao agent injector's pod anti-affinity | Its 2 replicas can't share one node; scaling to 1 by hand was undone by Argo CD **↑ upstream (L20)** |
 | `simpl-postgres-failsafe` | [23-postgres-failsafe.yaml](local-lab/23-postgres-failsafe.yaml) | Sets Patroni `failsafe_mode: true`, `ttl: 60`, `retry_timeout: 25` on the `postgresql` resource | Patroni demoted the only Postgres 25 times when the API server was slow, and every demotion crashed all back ends **↑ upstream (L33)** |
 | `simpl-keycloak-optimized` | [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml) + [keycloak-optimized/](local-lab/keycloak-optimized/) | Pre-built image (providers baked in, `kc.sh build`), `start --optimized`, explicit command (needed by the vault webhook), no `init-spi` download, DEBUG → INFO | Keycloak rebuilt itself on every start **↑ upstream (L26)** |
-| `simpl-native-images` | [native/native-images.yaml](local-lab/native/native-images.yaml) + [native/build.sh](local-lab/native/build.sh) | For pods whose image is in its list: swaps in `simpl-local/<name>:<tag>-arm64` (`IfNotPresent`) and, if the pod has no command of its own, sets it explicitly (needed by the vault webhook). 19 core workloads, the federated catalogue and 17 data-service images. Pods only, so Argo CD sees no drift; `01-prerequisites.sh` builds and applies it on Apple Silicon only. Off: delete the binding and restart the pods | Simpl images are amd64 only and ran under Rosetta: −27 % memory and 2× faster JVM start natively **↑ upstream (L1)** |
+| `simpl-native-images` | [native/native-images.yaml](local-lab/native/native-images.yaml) + [native/build.sh](local-lab/native/build.sh) | For pods whose image is in its list: swaps in `simpl-local/<name>:<tag>-arm64` (`IfNotPresent`) and, if the pod has no command of its own, sets it explicitly (needed by the vault webhook). 19 core workloads, the federated catalogue, 17 data-service images, EJBCA and 5 front ends (EJBCA gets `/opt/keyfactor/bin/start.sh`, the front ends keep their own entrypoint). Pods only, so Argo CD sees no drift; `01-prerequisites.sh` builds and applies it on Apple Silicon only. Off: delete the binding and restart the pods | Simpl images are amd64 only and ran under Rosetta: −27 % memory and 2× faster JVM start natively **↑ upstream (L1)** |
 
 ## 4. Runtime adjustments (manual, reverted by an Argo CD sync)
 

@@ -1,0 +1,55 @@
+[phases 17:37:08] phase A: data services paused, core up
+[phases 17:37:32] phase A done
+[phases 17:37:32] phase B: holding onboarding-be, Apprise (EJBCA stays up for tier-2 trust)
+[phases 17:37:33] held authority/deployment/onboarding-be (1)
+[phases 17:37:33] held common/deployment/apprise-notification-apprise (1)
+[phases 17:37:54] MemAvailable 12577 MiB
+[phases 17:37:54] resumed authority/deployment/adapter-deployment (1)
+[phases 17:37:54] resumed authority/deployment/simpl-schema-manager-deployment (1)
+[phases 17:37:54] resumed authority/deployment/xsfc-service (1)
+[phases 17:37:54] resumed authority/statefulset/simpl-schema-manager-statefulset (1)
+[phases 17:37:54] resumed authority/statefulset/xsfc-neo4j (1)
+[phases 17:38:56] MemAvailable 11182 MiB
+[phases 17:38:56] resumed provider/deployment/contract-dataprovider (1)
+[phases 17:38:56] resumed provider/deployment/edc-connector-adapter (1)
+[phases 17:38:56] resumed provider/deployment/schema-sync-adapter (1)
+[phases 17:38:56] resumed provider/deployment/sd-creation-wizard-api (1)
+[phases 17:38:57] resumed provider/deployment/sd-validation (1)
+[phases 17:38:57] resumed provider/deployment/simpl-edc-deployment (1)
+[phases 17:38:57] resumed provider/deployment/simpl-signing-service (1)
+[phases 17:38:57] resumed provider/deployment/simpl-stubs (1)
+[phases 17:38:57] resumed provider/deployment/simpl-vc-issuer-service (1)
+[phases 17:38:58] resumed provider/deployment/simpl-wallet-service (1)
+[phases 17:39:40] MemAvailable 8119 MiB
+[phases 17:39:41] resumed consumer/deployment/contract-consumer (1)
+[phases 17:39:41] resumed consumer/deployment/contract-consumption-be (1)
+[phases 17:39:41] resumed consumer/deployment/edc-connector-adapter (1)
+[phases 17:39:41] resumed consumer/deployment/schema-sync-adapter (1)
+[phases 17:39:42] resumed consumer/deployment/sd-validation (1)
+[phases 17:39:42] resumed consumer/deployment/simpl-edc-deployment (1)
+[phases 17:39:42] resumed consumer/deployment/simpl-stubs (1)
+[phases 17:39:43] resumed consumer/deployment/xfsc-advsearch-be (1)
+[phases 17:40:46] MemAvailable 5884 MiB
+[phases 17:40:46] resumed authority/deployment/quality-scoring-service-deployment (1)
+[phases 17:40:57] data-exchange prerequisites
+[phases 17:42:06] phase B done
+[phases 17:42:06] restore: pausing data services, releasing held workloads
+[phases 17:42:11] released common/deployment/apprise-notification-apprise (1)
+[phases 17:42:12] released authority/deployment/onboarding-be (1)
+[phases 17:44:26] restore done (CA 200)
+[phases 17:44:26] MemAvailable 11442 MiB
+[phases 17:44:26] UI check: resuming only the data services' web UIs
+[phases 17:44:27] resumed authority/deployment/schema-manager-ui (1)
+[phases 17:44:27] resumed authority/deployment/simpl-vocabulary-manager-deployment (1)
+[phases 17:44:27] resumed authority/statefulset/simpl-vocabulary-manager-statefulset (1)
+[phases 17:44:27] resumed provider/deployment/catalogue-ui (1)
+[phases 17:44:27] resumed provider/deployment/gateway-oauth2-client (1)
+[phases 17:44:27] resumed provider/deployment/orchestration-platform-gitea (1)
+[phases 17:44:28] resumed provider/deployment/sd-ui (1)
+[phases 17:44:28] resumed provider/deployment/simpl-files (1)
+[phases 17:44:28] resumed provider/deployment/superset (1)
+[phases 17:44:28] resumed provider/statefulset/superset-redis-master (1)
+[phases 17:44:28] resumed consumer/deployment/catalogue-ui (1)
+[phases 17:46:38] endpoint check with the web UIs up: 32/32 reachable
+[phases 17:46:41] UI check done, web UIs paused again
+merged 166 requests, 335/335 tests passed
