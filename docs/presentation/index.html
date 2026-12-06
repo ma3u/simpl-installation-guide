@@ -846,7 +846,10 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   // ---- background music: its own track (audio/music.mp3), independent of the voice. It follows play, pause and
   // slide changes: its position is kept at the deck's running time (the voices of the slides before plus the current
   // one), so jumping to a slide also jumps the music. The note button or M turns it off; the choice is remembered.
-  const music = new Audio('audio/music.mp3'), MUSIC_VOL = .2; music.loop = false; music.preload = 'none';
+  // The track loops seamlessly: at 280.43 s it crossfades into bar 12 (same spot in an 8-bar phrase, 120 BPM), so
+  // from there on the file repeats itself every MUSIC_LOOP seconds. It runs 7 minutes and fades out over its last 4 s;
+  // a longer deck jumps back one loop length before the fade, which lands on identical audio.
+  const music = new Audio('audio/music.mp3?v=loop1'), MUSIC_VOL = .2, MUSIC_SEAM = 280.4337, MUSIC_LOOP = 255.9973; music.loop = false; music.preload = 'none';
   let musicOn = localStorage.getItem('simpl-music') !== 'off', actx = null, gain = null, stopTimer = 0;
   function musicGraph() {   // a gain node, because iPhones ignore audio.volume
     if (actx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -864,7 +867,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       if (!blobbing) { blobbing = true; fetch(music.src).then(r => r.blob()).then(b => { const on = !music.paused; music.src = URL.createObjectURL(b); if (on) music.play().catch(() => {}); }).catch(() => {}); }
       return;
     }
-    const target = Math.min(slideStart(i) + t, music.duration - .2);   // the deck runs about as long as the track
+    let target = slideStart(i) + t; const end = music.duration - 4.5;
+    if (end > MUSIC_SEAM) while (target > end) target -= MUSIC_LOOP;   // past the seam, t and t − loop sound the same
+    target = Math.min(target, music.duration - .2);
     if (Math.abs(music.currentTime - target) > 1.5) music.currentTime = target;
   }
   function musicStart() {
