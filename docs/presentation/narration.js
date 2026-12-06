@@ -17,7 +17,7 @@ window.NARRATION = [
   },
   {
     "id": "05-macbook",
-    "text": "Second: it runs on a MacBook. All four agents live in a local Kubernetes cluster with 28 gigabytes of memory. The Simpl images are built for Intel only, so we rebuilt the nineteen core services natively for Apple silicon: about a quarter less memory per service, and the Java start twice as fast. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. The whole collection now runs on the MacBook: 333 of 335 tests pass. One step of the data exchange, publishing the offering, is still open."
+    "text": "Second: it runs on a MacBook. All four agents live in a local Kubernetes cluster with 28 gigabytes of memory. The Simpl images are built for Intel only, so we rebuilt the core services and the federated catalogue natively for Apple silicon: about a quarter less memory per service, and the Java start twice as fast. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. The whole collection now runs on the MacBook: all 335 tests pass, data exchange included."
   },
   {
     "id": "06-roles",
@@ -29,7 +29,7 @@ window.NARRATION = [
   },
   {
     "id": "08-tests",
-    "text": "Fourth: we test everything. Our Bruno collection has twelve folders, from logins and onboarding to the full data exchange: publish an offering, find it, agree on a contract, and transfer the data. On STACKIT, all 279 tests passed. On the MacBook as well, in two phases. Since then, the collection has grown to 335 tests."
+    "text": "Fourth: we test everything. Our Bruno collection has twelve folders, from logins and onboarding to the full data exchange: publish an offering, find it, agree on a contract, and transfer the data. On STACKIT, all 279 tests passed. On the MacBook as well, in two phases. Since then, the collection has grown to 335 tests, and today the MacBook passes all of them."
   },
   {
     "id": "09-outlook",

@@ -353,6 +353,9 @@ body.idle #hud { opacity: 0; transform: translateY(100%); pointer-events: none; 
 #hud > button:active { transform: scale(.94); }
 #hud button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 #hud button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--night); }
+#music svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+#music.off { opacity: .45; } #music.off svg { position: relative; } #music.off::after { content: ""; position: absolute; width: 26px; height: 2px; background: currentColor; transform: rotate(-45deg); }
+#music { position: relative; }
 #cc { font-weight: 600; letter-spacing: .04em; border-color: var(--line) !important; }
 #hud > #play { width: 44px; min-width: 44px; height: 44px; padding: 0; background: var(--orange); color: var(--night); border: 0; box-shadow: 0 4px 18px #ff8f0055; }
 #hud > #play:hover { background: #ffa22e; }
@@ -403,8 +406,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <p class="eyebrow a">Simpl-Open 4.1 · Hackathon</p>
       <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Three platforms.</span></h1>
       <p class="lead a" style="--d:.35">Installed, onboarded and tested on my MacBook, OVHcloud and STACKIT.</p>
-      <div class="startrow a" style="--d:.55"><button id="startbtn" type="button" aria-labelledby="starttitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
-        <p><b id="starttitle">Play with narration</b><small id="startnote">About five minutes. Space pauses, arrow keys change slides.</small></p></div>
+      <div class="startrow a" style="--d:.55"><button id="startbtn" type="button" aria-label="Play with narration" title="Play with narration"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button></div>
     </div>
     <svg class="a" style="--d:.5" viewBox="0 0 700 700" width="700" height="700" role="img" aria-label="The Simpl logo in the centre, with Governance Authority, Data Provider and Consumer connected by mutual TLS around the Common Components">
       <g class="orbit" fill="#ffcc00">
@@ -414,7 +416,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <circle r="9" fill="#51e7f9"><animateMotion dur="3.2s" repeatCount="indefinite" path="M170 480 L530 480"/></circle>
       <circle r="9" fill="#51e7f9"><animateMotion dur="4s" repeatCount="indefinite" path="M170 480 L350 190"/></circle>
       <circle r="9" fill="#51e7f9"><animateMotion dur="4.6s" repeatCount="indefinite" path="M530 480 L350 190"/></circle>
-      <g class="node"><rect x="235" y="140" width="230" height="92" rx="18"/><text x="350" y="194">Governance Authority</text></g>
+      <g class="node"><rect x="200" y="140" width="300" height="92" rx="18"/><text x="350" y="194">Governance Authority</text></g>
       <g class="node"><rect x="60" y="440" width="220" height="92" rx="18"/><text x="170" y="494">Data Provider</text></g>
       <g class="node"><rect x="420" y="440" width="220" height="92" rx="18"/><text x="530" y="494">Consumer</text></g>
       <circle class="halo" cx="350" cy="340" r="60"/>
@@ -493,9 +495,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="stack">
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="4">4</span></span><p><b>agents on one laptop</b><br>kind on OrbStack, Apple Silicon</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="28">28</span><span style="font-size:48px"> GiB</span></span><p><b>for the whole cluster</b><br>on a MacBook with 32 GB</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>19 core services native arm64, JVM start 2× faster</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>core services and catalogue native arm64, JVM start 2× faster</p></div>
       <div class="row" data-step="4"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
-      <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">333 of 335 tests</b> pass. Open: the publish call times out (503).</p>
+      <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">335 of 335 tests</b> pass, data exchange included.</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test</em><b class="live">live system</b></div>
@@ -507,7 +509,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">MacBook test report 6 Dec</a></p>
 </section>
 
 <!-- 5b -->
@@ -577,7 +579,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="flow" data-step="2"><span>publish</span><i></i><span>find</span><i></i><span>contract</span><i></i><span>transfer</span></div>
       <div class="result" data-step="3"><b><img class="lg" src="img/logo-stackit.svg" alt="STACKIT"></b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
       <div class="result" data-step="4"><b><img class="lg ap" src="img/logo-apple.svg" alt="" aria-hidden="true">MacBook</b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
-      <p class="mute" data-step="5" style="font-size:25px">Since then the Bruno collection has grown to <b class="gold">335 tests</b> with new Consumer checks. Latest local run: 333 of 335.</p>
+      <p class="mute" data-step="5" style="font-size:25px">Since then the Bruno collection has grown to <b class="gold">335 tests</b> with new Consumer checks. Latest MacBook run: 335 of 335.</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Bruno run dashboard · collection SIMPL</em><b class="live">real runs</b></div>
@@ -662,6 +664,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 <div id="hud">
   <button id="play" type="button" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
   <div id="dots"></div>
+  <button id="music" type="button" aria-pressed="true" aria-label="Background music" title="Background music on or off (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V6.2l10-2.2v11.2"/><circle cx="6.5" cy="17.5" r="2.6"/><circle cx="16.5" cy="15.2" r="2.6"/></svg></button>
   <button id="cc" type="button" aria-pressed="false" title="Subtitles on or off (C)">CC</button>
   <button id="full" type="button" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <span id="count"></span>
@@ -675,7 +678,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   const N = window.NARRATION || [];
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, captionsOn = false;
+  let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, durs = {}, captionsOn = false;
 
   // ---- fit the 1920x1080 stage into the window
   let SW = 1920, SH = 1080;   // the stage: 16:9, or upright (860 wide, as tall as the window) on a phone held upright
@@ -730,7 +733,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     return new Promise(res => {
       if (i in hasAudio) return res(hasAudio[i]);
       const a = new Audio(); const done = ok => { hasAudio[i] = ok; res(ok); };
-      a.addEventListener('loadedmetadata', () => done(true), { once: true });
+      a.addEventListener('loadedmetadata', () => { durs[i] = a.duration; done(true); }, { once: true });
       a.addEventListener('error', () => done(false), { once: true });
       setTimeout(() => { if (!(i in hasAudio)) done(false); }, 2500);
       a.preload = 'metadata'; a.src = `audio/${String(i + 1).padStart(2, '0')}.mp3`;
@@ -792,6 +795,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     if (!playing) return;
     const i = cur, total = duration(i);
     const t = audio ? audio.currentTime : elapsed + (now - t0) / 1000, f = Math.min(1, t / total);
+    musicSync(i, t);
     dots.children[i].firstChild.style.transform = `scaleX(${f})`; progress((i + f) / slides.length);
     const marks = (slides[i].dataset.steps || '').split(',').filter(Boolean).map(Number);
     setSteps(slides[i], marks.filter(m => f + .04 >= m).length);
@@ -809,15 +813,51 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8L7.2 6 12 10.2V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>',
   };
   function playButton(state) { const b = $('play'); b.innerHTML = ICON[state]; b.setAttribute('aria-label', state[0].toUpperCase() + state.slice(1)); }
-  function play() { playing = true; document.body.classList.add('playing'); playButton('pause'); playSlide(cur); }
+  function play() { playing = true; document.body.classList.add('playing'); playButton('pause'); playSlide(cur); musicStart(); }
   function pause(done) {
     if (playing && !audio) elapsed += (performance.now() - t0) / 1000;
-    playing = false; document.body.classList.remove('playing'); cancelAnimationFrame(raf); if (audio) audio.pause();
+    playing = false; document.body.classList.remove('playing'); cancelAnimationFrame(raf); if (audio) audio.pause(); musicStop(done ? 2.5 : .5);
     playButton(done ? 'replay' : 'play'); if (done) { caption(''); cur = 0; replay = true; progress(1); wake(8000); }
   }
   let replay = false;
   function toggle() { if (playing) return pause(); if (replay) { replay = false; cur = 0; } play(); }
   function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; if (playing) playSlide(i); else { if (audio) { audio.pause(); audio = null; } show(i); } }
+
+  // ---- background music: its own track (audio/music.mp3), independent of the voice. It follows play, pause and
+  // slide changes: its position is kept at the deck's running time (the voices of the slides before plus the current
+  // one), so jumping to a slide also jumps the music. The note button or M turns it off; the choice is remembered.
+  const music = new Audio('audio/music.mp3'), MUSIC_VOL = .2; music.loop = true; music.preload = 'none';
+  let musicOn = localStorage.getItem('simpl-music') !== 'off', actx = null, gain = null, stopTimer = 0;
+  function musicGraph() {   // a gain node, because iPhones ignore audio.volume
+    if (actx) return; const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try { actx = new AC(); gain = actx.createGain(); gain.gain.value = 0; actx.createMediaElementSource(music).connect(gain).connect(actx.destination); } catch (e) { actx = gain = null; }
+  }
+  function ramp(to, s) {
+    if (!gain) { music.volume = to; return; }
+    const g = gain.gain, n = actx.currentTime; g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(to, n + s);
+  }
+  const slideStart = i => { let s = 0; for (let j = 0; j < i; j++) s += (durs[j] || estimate(j)) + .6; return s; };
+  let blobbing = false;   // a server without byte ranges makes the track unseekable: then load it whole once
+  function musicSync(i, t) {
+    if (!musicOn || music.paused || !(music.duration > 0)) return;
+    if (!(music.seekable.length && music.seekable.end(0) > 0)) {
+      if (!blobbing) { blobbing = true; fetch(music.src).then(r => r.blob()).then(b => { const on = !music.paused; music.src = URL.createObjectURL(b); if (on) music.play().catch(() => {}); }).catch(() => {}); }
+      return;
+    }
+    const target = (slideStart(i) + t) % music.duration;
+    if (Math.abs(music.currentTime - target) > 1.5) music.currentTime = target;
+  }
+  function musicStart() {
+    if (!musicOn || !playing || $('music').hidden) return;
+    clearTimeout(stopTimer); musicGraph(); if (actx && actx.state === 'suspended') actx.resume();
+    slides.forEach((_, j) => probe(j));          // durations of all slides, for the position
+    if (music.paused) { ramp(0, .01); music.play().then(() => ramp(MUSIC_VOL, 1.2)).catch(() => {}); } else ramp(MUSIC_VOL, .6);
+  }
+  function musicStop(s = .5) { ramp(0, s); clearTimeout(stopTimer); stopTimer = setTimeout(() => { if (!playing || !musicOn) music.pause(); }, s * 1000 + 80); }
+  function musicButton() { const b = $('music'); b.setAttribute('aria-pressed', musicOn); b.classList.toggle('off', !musicOn); }
+  $('music').onclick = () => { musicOn = !musicOn; localStorage.setItem('simpl-music', musicOn ? 'on' : 'off'); musicButton(); musicOn ? musicStart() : musicStop(); };
+  music.addEventListener('error', () => { $('music').hidden = true; });
+  musicButton();
 
   $('play').onclick = toggle; $('startbtn').onclick = toggle;
   $('cc').onclick = () => { captionsOn = !captionsOn; $('cc').setAttribute('aria-pressed', captionsOn); document.body.classList.toggle('cc', captionsOn); if (!captionsOn) caption(''); };
@@ -863,12 +903,12 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(cur - 1); e.preventDefault(); }
     else if (e.key === ' ') { if (e.target.tagName !== 'BUTTON') { toggle(); e.preventDefault(); } }
     else if (e.key === 'c' || e.key === 'C') $('cc').click();
+    else if (e.key === 'm' || e.key === 'M') $('music').click();
     else if (e.key === 'f' || e.key === 'F') $('full').click();
   });
 
-  if (matchMedia('(hover: none)').matches) $('startnote').textContent = 'About five minutes. Tap for the controls, swipe to change slides.';
   show(0);
-  probe(0).then(ok => { if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About five minutes.'; } });
+  probe(0).then(ok => { if (!ok) { if (!captionsOn) $('cc').click(); $('startbtn').setAttribute('aria-label', 'Play with captions'); } });
 })();
 </script>
 </body>
