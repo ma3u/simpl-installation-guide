@@ -37,7 +37,6 @@ body.cc #viewport { bottom: 132px; }   /* captions get their own band under the 
 
 #brand { position: absolute; top: 34px; right: 38px; height: 84px; width: auto; z-index: 1; transition: opacity .6s ease; }
 #stage:has(#s1.active) #brand { opacity: 0; }
-.logo { height: 170px; width: auto; align-self: flex-start; }
 /* ---------- slides ---------- */
 .slide { position: absolute; inset: 0; padding: 80px 112px 104px; display: flex; flex-direction: column; gap: 40px;
   opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
@@ -97,6 +96,10 @@ p, li { font-size: 30px; line-height: 1.4; }
 #s1 .cols { grid-template-columns: 1000px 1fr; }
 .orbit { animation: spin 90s linear infinite; transform-origin: 350px 350px; }
 @keyframes spin { to { transform: rotate(360deg); } }
+.heart { transform-box: fill-box; transform-origin: center; animation: breathe 4.5s ease-in-out infinite; }
+.halo { fill: #51e7f9; opacity: .1; transform-box: fill-box; transform-origin: center; animation: halo 4.5s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.07); } }
+@keyframes halo { 50% { transform: scale(1.35); opacity: .04; } }
 .link { stroke: var(--orange); stroke-width: 3; stroke-dasharray: 10 12; animation: dash 1.6s linear infinite; fill: none; }
 @keyframes dash { to { stroke-dashoffset: -44; } }
 .node rect { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
@@ -255,12 +258,11 @@ body.cc #captions { display: flex; }
 <section class="slide active" id="s1" data-steps="">
   <div class="cols">
     <div class="stack">
-      <img class="logo a" src="img/simpl-logo.png" alt="Simpl logo" width="360" height="622">
-      <p class="eyebrow a" style="--d:.08">Simpl-Open 4.1 · Hackathon</p>
+      <p class="eyebrow a">Simpl-Open 4.1 · Hackathon</p>
       <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Two platforms.</span></h1>
       <p class="lead a" style="--d:.35">Installed, onboarded and tested on a MacBook and on the sovereign cloud STACKIT.</p>
     </div>
-    <svg class="a" style="--d:.5" viewBox="0 0 700 700" width="700" height="700" role="img" aria-label="Governance Authority, Data Provider and Consumer connected by mutual TLS around the Common Components">
+    <svg class="a" style="--d:.5" viewBox="0 0 700 700" width="700" height="700" role="img" aria-label="The Simpl logo in the centre, with Governance Authority, Data Provider and Consumer connected by mutual TLS around the Common Components">
       <g class="orbit" fill="#ffcc00">
         <g id="stars"></g>
       </g>
@@ -271,7 +273,9 @@ body.cc #captions { display: flex; }
       <g class="node"><rect x="235" y="140" width="230" height="92" rx="18"/><text x="350" y="182">Governance Authority</text><text class="sub" x="350" y="210">onboarding · CA · catalogue</text></g>
       <g class="node"><rect x="60" y="440" width="220" height="92" rx="18"/><text x="170" y="482">Data Provider</text><text class="sub" x="170" y="510">publishes offerings</text></g>
       <g class="node"><rect x="420" y="440" width="220" height="92" rx="18"/><text x="530" y="482">Consumer</text><text class="sub" x="530" y="510">finds · contracts</text></g>
-      <g class="node"><rect x="250" y="330" width="200" height="64" rx="32" style="fill:#04142f"/><text x="350" y="370" style="font-size:20px">Common Components</text></g>
+      <circle class="halo" cx="350" cy="358" r="64"/>
+      <image class="heart" href="img/simpl-logo.png" x="306" y="282" width="88" height="152"/>
+      <g class="node"><text class="sub" x="350" y="462" style="fill:var(--paper)">Common Components</text></g>
     </svg>
   </div>
 </section>
