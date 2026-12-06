@@ -1,0 +1,42 @@
+window.NARRATION = [
+  {
+    "id": "01-title",
+    "text": "This is our Simpl hackathon day in three minutes. We started with an installation guide. We ended with a complete data space, running in two places: on a MacBook, and on the German sovereign cloud STACKIT."
+  },
+  {
+    "id": "02-task",
+    "text": "The task of the day is easy to say: install Simpl-Open 4.1 and test its installation guide. That means four agents: the Common Components, the Governance Authority, a Data Provider and a Consumer. Then onboard both participants, prove the trust between them, and exchange data from end to end."
+  },
+  {
+    "id": "03-challenges",
+    "text": "Three challenges shaped the day. First, the guide hides requirements. We collected eighty findings at the desk and fifty-two more during the real installation, from storage classes to undocumented passwords. Second, memory. The images are built for Intel processors only, and on a MacBook with 32 gigabytes the full stack does not fit without tuning. Third, data exchange did not work out of the box. The signing identity was only a placeholder, and the catalogue rejected every offering."
+  },
+  {
+    "id": "04-local-install",
+    "text": "Our first achievement: the local installation is solved. The fixes and workarounds are written down as one single path of twelve steps, from an empty laptop to onboarded participants. Numbered scripts repeat the installation, and two merge requests are prepared for the Simpl team."
+  },
+  {
+    "id": "05-macbook",
+    "text": "Second: it runs on a MacBook. All four agents live in a local Kubernetes cluster with 28 gigabytes of memory. Here you see the live system: Argo CD with its applications, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS."
+  },
+  {
+    "id": "06-roles",
+    "text": "The portal shows each user only what their role allows. The tier-2 manager checks the connection with echo and ping. The notary approves the onboarding requests. The attribute manager maintains the identity attributes. At the Provider, the onboarder installs the credential, and the users and roles manager synchronises the attributes. Without the right role, the portal answers: role restricted access."
+  },
+  {
+    "id": "07-stackit",
+    "text": "Third: the same manifests run on STACKIT. From an empty project to onboarded participants in fifty-three minutes. One hundred and eleven pods, thirty-two public endpoints with trusted certificates, and mutual TLS between all three agents. That makes Simpl-Open multi-cloud: laptop, OVH and STACKIT."
+  },
+  {
+    "id": "08-tests",
+    "text": "Fourth: we test everything. Our Bruno collection has twelve folders, from logins and onboarding to the full data exchange: publish an offering, find it, agree on a contract, and transfer the data. On STACKIT, all 279 tests passed. On the MacBook as well, in two phases. Since then, the collection has grown to 335 tests."
+  },
+  {
+    "id": "09-outlook",
+    "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan found 387 critical findings, and 87 percent of all findings already have a fix. Implement use cases with real data, where the data plane runs at the data source. And the European Health Data Space is the perfect use case: sensitive data stays where it is, and is shared only under a contract."
+  },
+  {
+    "id": "10-close",
+    "text": "One day, two platforms, one working data space. Simpl-Open runs. Now let us put real data on it. Thank you."
+  }
+];

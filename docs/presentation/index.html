@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simpl Hackathon Day Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a fixed 1920x1080 stage in Simpl's own navy and magenta, scaled to the window;
+   text left, live-system screenshots right in a browser frame that pans and crossfades. */
+:root {
+  color-scheme: dark;
+  --night: #080d2b;      /* page and stage background */
+  --panel: #121a4b;      /* cards and frames */
+  --line: #2b3683;       /* borders, connectors */
+  --paper: #f4f1e8;      /* main text */
+  --mute: #a6aede;       /* secondary text */
+  --magenta: #ff3aa4;    /* Simpl accent */
+  --gold: #ffd04a;       /* numbers, EU stars */
+  --good: #4fe3a6;       /* passed, connected (semantic, not the accent) */
+  --bad: #ff7a6b;        /* errors (semantic) */
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--night); color: var(--paper); font-family: var(--body); overflow: hidden; }
+#viewport { position: fixed; inset: 0 0 64px 0; overflow: hidden; }
+body.cc #viewport { bottom: 132px; }   /* captions get their own band under the stage */
+#stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; transform-origin: center;
+  background: radial-gradient(1200px 700px at 78% 30%, #17206a 0%, transparent 70%), var(--night); overflow: hidden; }
+#sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+
+/* ---------- slides ---------- */
+.slide { position: absolute; inset: 0; padding: 80px 112px 104px; display: flex; flex-direction: column; gap: 40px;
+  opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s .6s; }
+.slide.active { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.eyebrow { font: 500 26px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--magenta); }
+h1 { font: 800 132px/.98 var(--display); letter-spacing: -.02em; text-wrap: balance; }
+h2 { font: 800 84px/1.02 var(--display); letter-spacing: -.015em; text-wrap: balance; }
+h3 { font: 700 40px/1.1 var(--display); }
+p, li { font-size: 30px; line-height: 1.4; }
+.lead { font-size: 40px; line-height: 1.3; color: var(--mute); max-width: 1100px; }
+.gold { color: var(--gold); } .mag { color: var(--magenta); } .ok { color: var(--good); } .mute { color: var(--mute); }
+.cols { display: grid; grid-template-columns: 760px 1fr; gap: 72px; flex: 1; min-height: 0; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 28px; }
+.num { font: 800 96px/1 var(--display); color: var(--gold); font-variant-numeric: tabular-nums; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; display: flex; gap: 28px; align-items: center; }
+.tile .num { min-width: 250px; }
+.tile p { font-size: 28px; color: var(--mute); } .tile b { color: var(--paper); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 12px; font: 500 24px/1 var(--mono); padding: 14px 20px; border-radius: 999px;
+  border: 1px solid var(--line); background: #0d1440; color: var(--paper); }
+.chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--good); }
+.chip.new { border-color: var(--magenta); } .chip.new i { background: var(--magenta); }
+.row { display: flex; gap: 16px; flex-wrap: wrap; }
+
+/* entrance: plain rule is the finished look */
+.slide.active .a { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0) * 1s); }
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } }
+[data-step] { opacity: 0; transform: translateY(30px) scale(.985); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+[data-step].on { opacity: 1; transform: none; }
+
+/* ---------- browser frame with a reel of live screenshots ---------- */
+.frame { background: #0c1238; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 40px 120px #0009, 0 0 0 1px #ffffff0d inset; display: flex; flex-direction: column; }
+.bar { display: flex; align-items: center; gap: 10px; padding: 16px 20px; background: #161f58; }
+.bar span { width: 14px; height: 14px; border-radius: 50%; background: #3b47a0; }
+.bar em { margin-left: 14px; font: 400 22px/1 var(--mono); color: var(--mute); font-style: normal;
+  background: #0c1238; border-radius: 10px; padding: 10px 16px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live { font: 500 20px/1 var(--mono); color: var(--good); display: flex; align-items: center; gap: 8px; }
+.live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--good); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.reel { position: relative; aspect-ratio: 16 / 10; background: #fff; overflow: hidden; }
+.reel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left;
+  opacity: 0; transition: opacity .9s ease; transform-origin: 30% 20%; }
+.reel img.show { opacity: 1; animation: pan 9s ease-in-out both; }
+.reel img.contain { object-fit: contain; object-position: center; background: #1b1c20; }
+.reel img.tall { height: auto; object-fit: fill; animation: none; }
+.reel img.tall.show { animation: scrolldown 9s ease-in-out both; }
+@keyframes pan { from { transform: scale(1); } to { transform: scale(1.14) translate(-1.5%, -1%); } }
+@keyframes scrolldown { from { transform: translateY(0); } to { transform: translateY(-58%); } }
+.cap { padding: 18px 24px; font: 500 26px/1.2 var(--body); color: var(--paper); background: #161f58; min-height: 68px;
+  display: flex; align-items: center; gap: 14px; }
+.cap::before { content: ""; width: 10px; height: 26px; background: var(--magenta); border-radius: 3px; flex: none; }
+.pips { margin-left: auto; display: flex; gap: 8px; } .pips b { width: 26px; height: 5px; border-radius: 3px; background: #3b47a0; }
+.pips b.on { background: var(--gold); }
+
+/* ---------- slide 1: constellation ---------- */
+#s1 { justify-content: center; }
+#s1 .cols { grid-template-columns: 1000px 1fr; }
+.orbit { animation: spin 90s linear infinite; transform-origin: 350px 350px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.link { stroke: var(--magenta); stroke-width: 3; stroke-dasharray: 10 12; animation: dash 1.6s linear infinite; fill: none; }
+@keyframes dash { to { stroke-dashoffset: -44; } }
+.node rect { fill: var(--panel); stroke: var(--line); stroke-width: 2; }
+.node text { fill: var(--paper); font: 600 24px var(--body); text-anchor: middle; }
+.node .sub { fill: var(--mute); font: 400 18px var(--mono); }
+
+/* ---------- slide 2: pipeline ---------- */
+.statement { font: 700 72px/1.08 var(--display); max-width: 1500px; text-wrap: balance; }
+.agents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.agent { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px; }
+.agent h3 { font-size: 32px; } .agent p { font-size: 24px; color: var(--mute); margin-top: 8px; }
+.pipe { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; margin-top: 8px; }
+.pipe::before { content: ""; position: absolute; left: 6%; right: 6%; top: 27px; height: 4px; background: var(--line); }
+.pipe div { text-align: center; position: relative; }
+.pipe div::before { content: ""; display: block; width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--night); border: 4px solid var(--magenta); position: relative; }
+.pipe div.on::before { background: var(--magenta); box-shadow: 0 0 0 10px #ff3aa426; }
+.pipe b { font: 700 32px/1.1 var(--display); display: block; } .pipe small { font-size: 22px; color: var(--mute); }
+
+/* ---------- slide 3: challenges ---------- */
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; min-height: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+.card .big { font: 800 92px/.9 var(--display); color: var(--magenta); }
+.card ul { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.card li { font-size: 26px; color: var(--mute); padding-left: 26px; position: relative; }
+.card li::before { content: ""; position: absolute; left: 0; top: 14px; width: 12px; height: 3px; background: var(--gold); }
+.viz { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+.viz .num { font-size: 60px; } .viz small { font: 400 22px/1.2 var(--mono); color: var(--mute); }
+.mem { height: 34px; border-radius: 8px; background: #0c1238; border: 1px solid var(--line); overflow: hidden; position: relative; }
+.mem i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--good) 0 55%, var(--gold) 55% 82%, var(--bad) 82%); transform-origin: left; transform: scaleX(.12); transition: transform 2.4s cubic-bezier(.3,.6,.2,1) .4s; }
+.card.on .mem i { transform: scaleX(1); }
+.err { display: flex; gap: 12px; flex-wrap: wrap; } .err .chip { border-color: var(--bad); } .err .chip i { background: var(--bad); }
+
+/* ---------- slide 4: terminal ---------- */
+.term { background: #060a24; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 40px 120px #0009; }
+.term pre { font: 400 25px/1.62 var(--mono); padding: 26px 30px 30px; color: var(--mute); white-space: pre; }
+.term pre span { display: block; overflow: hidden; white-space: nowrap; width: 0; }
+.slide.active .term pre span { animation: type .5s steps(34) both; animation-delay: calc(var(--i) * .55s + .6s); width: 100%; }
+@keyframes type { from { width: 0; } to { width: 100%; } }
+.term .p { color: var(--magenta); } .term .g { color: var(--good); } .term .y { color: var(--gold); }
+
+/* ---------- slide 7: tests ---------- */
+.result { display: grid; grid-template-columns: 250px 1fr auto; align-items: center; gap: 20px; padding: 20px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
+.result b { font: 700 34px/1 var(--display); } .result .num { font-size: 64px; }
+.meter { height: 12px; border-radius: 6px; background: #0c1238; overflow: hidden; } .meter i { display: block; height: 100%; background: var(--good); transform-origin: left; transform: scaleX(0); transition: transform 1.8s ease .3s; }
+.on .meter i, .result.on .meter i { transform: scaleX(1); }
+.flow { display: flex; align-items: center; gap: 0; font: 500 24px/1 var(--mono); color: var(--paper); }
+.flow span { padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: #0d1440; }
+.flow i { flex: 1; height: 3px; min-width: 30px; background: linear-gradient(90deg, var(--magenta) 50%, transparent 50%) 0 0 / 16px 3px; animation: march .8s linear infinite; }
+@keyframes march { to { background-position: 16px 0; } }
+
+/* ---------- slide 8: outlook ---------- */
+.four { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; }
+.four .card { flex-direction: row; gap: 32px; align-items: flex-start; }
+.four .card > div { flex: 1; min-width: 0; }
+.four .big { font-size: 96px; min-width: 90px; }
+.four h3 { font-size: 44px; } .four p { font-size: 27px; color: var(--mute); margin-top: 12px; }
+.four .row { margin-top: 18px; }
+
+/* ---------- sources ---------- */
+.src { position: absolute; left: 112px; right: 112px; bottom: 34px; font: 400 22px/1.3 var(--mono); color: var(--mute); }
+.src a { color: var(--gold); text-decoration: underline; text-decoration-color: #ffd04a66; text-underline-offset: 5px; }
+.src a:hover { text-decoration-color: var(--gold); } .src a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.four .chip, .err .chip { font-size: 20px; padding: 10px 14px; gap: 9px; } .four .flow { font-size: 20px; } .four .flow span { padding: 11px 14px; }
+.four .row { gap: 10px; margin-top: 14px; } .four p { font-size: 25px; margin-top: 8px; } .four h3 { font-size: 40px; }
+a.chip { text-decoration: none; } a.chip:hover { border-color: var(--gold); }
+
+/* ---------- roles ---------- */
+.roles { display: flex; flex-direction: column; gap: 14px; }
+.role { display: grid; grid-template-columns: 96px 1fr; gap: 20px; align-items: center; padding: 16px 22px; border-radius: 16px;
+  background: var(--panel); border: 1px solid var(--line); transition: border-color .4s, background-color .4s, opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1); }
+.role code { font: 500 30px/1 var(--mono); color: var(--gold); }
+.role b { font: 700 28px/1.15 var(--display); display: block; } .role small { font-size: 22px; color: var(--mute); line-height: 1.3; display: block; margin-top: 4px; }
+.role.now { border-color: var(--magenta); background: #1d1458; }
+
+/* ---------- slide 9 ---------- */
+#s9 { justify-content: center; align-items: flex-start; }
+.repo { font: 500 30px/1 var(--mono); color: var(--gold); text-decoration: none; border-bottom: 2px solid #ffd04a55; padding-bottom: 6px; }
+
+/* ---------- controls ---------- */
+#hud { position: fixed; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  background: #060a24; border-top: 1px solid var(--line); font: 500 15px/1 var(--body); }
+#hud button { font: inherit; color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  height: 40px; min-width: 40px; padding: 0 14px; cursor: pointer; }
+#hud button:hover { border-color: var(--magenta); }
+#hud button:focus-visible, #start button:focus-visible, .repo:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+#hud button[aria-pressed="true"] { background: var(--magenta); border-color: var(--magenta); color: #1b0312; }
+#play { min-width: 104px; }
+#dots { display: flex; gap: 6px; flex: 1; align-items: center; min-width: 0; }
+#dots button { flex: 1; min-width: 8px; height: 10px; padding: 0; border-radius: 5px; background: var(--line); border: 0; position: relative; overflow: hidden; }
+#dots button.seen { background: #5a66c4; }
+#dots button i { position: absolute; inset: 0; background: var(--gold); transform-origin: left; transform: scaleX(0); }
+#count { color: var(--mute); font-variant-numeric: tabular-nums; min-width: 52px; text-align: right; }
+#voice { color: var(--mute); white-space: nowrap; }
+#captions { position: fixed; left: 0; right: 0; bottom: 64px; height: 68px; display: none; align-items: center; justify-content: center; text-align: center;
+  background: #060a24; border-top: 1px solid var(--line); padding: 0 20px; font: 500 clamp(14px, 1.45vw, 21px)/1.3 var(--body); color: var(--paper); text-wrap: balance; }
+body.cc #captions { display: flex; }
+#captions:empty::before { content: "Captions appear here while the presentation plays"; color: #5a66c4; }
+#start { position: fixed; inset: 0 0 64px 0; z-index: 2; display: grid; place-items: center; background: #080d2bb3; backdrop-filter: blur(3px); }
+#start[hidden] { display: none; }
+#start div { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 16px; }
+#start button { font: 700 clamp(18px, 2.2vw, 28px)/1 var(--display); color: #1b0312; background: var(--magenta); border: 0; border-radius: 999px;
+  padding: 22px 40px; cursor: pointer; box-shadow: 0 16px 60px #ff3aa466; }
+#start small { color: var(--mute); font-size: 15px; max-width: 46ch; line-height: 1.5; }
+@media (max-width: 640px) { #voice, #count { display: none; } #hud { gap: 8px; padding: 0 8px; } #play { min-width: 76px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  .term pre span { width: 100% !important; }
+}
+</style>
+</head>
+<body class="cc">
+<div id="viewport"><div id="stage">
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- 1 -->
+<section class="slide active" id="s1" data-steps="">
+  <div class="cols">
+    <div class="stack">
+      <p class="eyebrow a">Simpl-Open 4.1 · Hackathon</p>
+      <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Two platforms.</span></h1>
+      <p class="lead a" style="--d:.35">Installed, onboarded and tested on a MacBook and on the sovereign cloud STACKIT.</p>
+    </div>
+    <svg class="a" style="--d:.5" viewBox="0 0 700 700" width="700" height="700" role="img" aria-label="Governance Authority, Data Provider and Consumer connected by mutual TLS around the Common Components">
+      <g class="orbit" fill="#ffd04a">
+        <g id="stars"></g>
+      </g>
+      <path class="link" id="l1" d="M350 190 L170 480"/><path class="link" id="l2" d="M350 190 L530 480"/><path class="link" id="l3" d="M170 480 L530 480"/>
+      <circle r="9" fill="#ffd04a"><animateMotion dur="3.2s" repeatCount="indefinite" path="M170 480 L530 480"/></circle>
+      <circle r="9" fill="#ffd04a"><animateMotion dur="4s" repeatCount="indefinite" path="M170 480 L350 190"/></circle>
+      <circle r="9" fill="#ffd04a"><animateMotion dur="4.6s" repeatCount="indefinite" path="M530 480 L350 190"/></circle>
+      <g class="node"><rect x="235" y="140" width="230" height="92" rx="18"/><text x="350" y="182">Governance Authority</text><text class="sub" x="350" y="210">onboarding · CA · catalogue</text></g>
+      <g class="node"><rect x="60" y="440" width="220" height="92" rx="18"/><text x="170" y="482">Data Provider</text><text class="sub" x="170" y="510">publishes offerings</text></g>
+      <g class="node"><rect x="420" y="440" width="220" height="92" rx="18"/><text x="530" y="482">Consumer</text><text class="sub" x="530" y="510">finds · contracts</text></g>
+      <g class="node"><rect x="250" y="330" width="200" height="64" rx="32" style="fill:#0c1238"/><text x="350" y="370" style="font-size:20px">Common Components</text></g>
+    </svg>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2" data-steps=".3,.52,.62,.72,.82,.9">
+  <p class="eyebrow a">The task of the day</p>
+  <p class="statement a" style="--d:.15">Install Simpl-Open 4.1 and <span class="gold">test its installation guide.</span></p>
+  <div class="agents" data-step="1">
+    <div class="agent"><h3>Common Components</h3><p>OpenBao, Kafka, Postgres, Argo CD apps</p></div>
+    <div class="agent"><h3>Governance Authority</h3><p>Onboarding, CA, schemas, federated catalogue</p></div>
+    <div class="agent"><h3>Data Provider</h3><p>Offerings, EDC connector, consent</p></div>
+    <div class="agent"><h3>Consumer</h3><p>Search, contracts, EDC connector</p></div>
+  </div>
+  <div class="pipe" style="margin-top:auto">
+    <div data-step="2"><b>Install</b><small>four agents</small></div>
+    <div data-step="3"><b>Onboard</b><small>Provider and Consumer</small></div>
+    <div data-step="4"><b>Trust</b><small>mutual TLS, tier 2</small></div>
+    <div data-step="5"><b>Exchange</b><small>publish to transfer</small></div>
+    <div data-step="6"><b>Test</b><small>every step, repeatable</small></div>
+  </div>
+  <p class="src">Sources: <a href="https://simpl-programme.ec.europa.eu/events/hackathon" target="_blank" rel="noopener">Simpl Hackathon event page</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path install guide</a></p>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3" data-steps=".1,.4,.7">
+  <p class="eyebrow a">Three main challenges</p>
+  <h2 class="a" style="--d:.1">What made the day hard</h2>
+  <div class="three">
+    <div class="card" data-step="1"><span class="big">1</span><h3>The guide hides requirements</h3>
+      <ul><li>The default storage class must support ReadWriteMany</li><li>Demo user passwords are documented nowhere</li><li>Sync-order race on a fresh cluster</li></ul>
+      <div class="viz"><span class="num"><span class="count" data-to="80">80</span> + <span class="count" data-to="52">52</span></span><small>findings: desk review + real install</small></div></div>
+    <div class="card" data-step="2"><span class="big">2</span><h3>Memory on a laptop</h3>
+      <ul><li>Images are amd64 only: emulated on Apple Silicon</li><li><span style="font-family:var(--mono)">resourcePreset: low</span> is not honoured everywhere</li><li>Liveness probes kill slow Java services</li></ul>
+      <div class="viz"><div class="mem"><i></i></div><small>32 GB MacBook, 28 GiB for the cluster: full without tuning</small></div></div>
+    <div class="card" data-step="3"><span class="big">3</span><h3>No data exchange out of the box</h3>
+      <ul><li>The signing identity of the VC issuer is a placeholder</li><li>The catalogue ontology rejects every offering</li><li>Tier-2 trust needs the Authority's CA at all times</li></ul>
+      <div class="viz"><div class="err"><span class="chip"><i></i>500 sign</span><span class="chip"><i></i>422 publish</span><span class="chip"><i></i>502 PKIX</span></div><small>each one found, fixed and scripted</small></div></div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/installation-findings.md" target="_blank" rel="noopener">52 findings of the real install</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">data exchange prerequisites</a></p>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4" data-steps=".12,.4,.72">
+  <p class="eyebrow a">Achievement 1</p>
+  <h2 class="a" style="--d:.1">The local installation is <span class="ok">solved</span></h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="12">12</span></span><p><b>steps, one single path</b><br>from an empty laptop to onboarded participants</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="34">34</span></span><p><b>numbered scripts and manifests</b><br>repeat the installation, fixes included</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="2">2</span></span><p><b>merge requests prepared</b><br>guide and optimisation, security scanning</p></div>
+    </div>
+    <div class="term a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>local-lab/ · kind-simpl</em></div>
+<pre><span style="--i:0"><b class="p">$</b> ./01-prerequisites.sh</span><span style="--i:1"><b class="p">$</b> kubectl apply -f 10-common.yaml</span><span style="--i:2"><b class="y">fix</b> 11-fix-openbao-init-pvc.sh   <i class="mute"># RWX storage</i></span><span style="--i:3"><b class="y">fix</b> 13-relax-probes.yaml          <i class="mute"># slow nodes</i></span><span style="--i:4"><b class="y">fix</b> 15-memory-tuning.yaml         <i class="mute"># fit 28 GiB</i></span><span style="--i:5"><b class="p">$</b> kubectl apply -f 20-authority.yaml</span><span style="--i:6"><b class="p">$</b> ./30-deploy-provider.sh</span><span style="--i:7"><b class="p">$</b> ./40-deploy-consumer.sh</span><span style="--i:8"><b class="p">$</b> ./50-onboard.sh all</span><span style="--i:9"><b class="g">credential provider: installed</b></span><span style="--i:10"><b class="g">credential consumer: installed</b></span></pre>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide, 12 steps</a> · <a href="https://github.com/ma3u/simpl-installation-guide/tree/main/docs/local-lab" target="_blank" rel="noopener">scripts and manifests</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">security scanning</a></p>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5" data-steps=".1,.3,.5">
+  <p class="eyebrow a">Achievement 2</p>
+  <h2 class="a" style="--d:.1">It runs on a <span class="gold">MacBook</span></h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="4">4</span></span><p><b>agents on one laptop</b><br>kind on OrbStack, Apple Silicon</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="28">28</span><span style="font-size:48px"> GiB</span></span><p><b>for the whole cluster</b><br>on a MacBook with 32 GB</p></div>
+      <div class="row" data-step="3"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test</em><b class="live">live system</b></div>
+      <div class="reel">
+        <img src="img/local-argocd.jpg" alt="Argo CD of the local lab with its applications" data-cap="Argo CD: the applications of the local lab">
+        <img src="img/local-approved.jpg" alt="Onboarding request list with two approved requests" data-cap="Authority: both onboarding requests approved">
+        <img src="img/local-echo.jpg" alt="Echo page of the Provider showing connected and secured" data-cap="Provider echo: CONNECTED, mTLS SECURED">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
+</section>
+
+<!-- 5b -->
+<section class="slide" id="s5b" data-steps=".12,.27,.4,.52,.66">
+  <p class="eyebrow a">Live system · one portal, a view per role</p>
+  <h2 class="a" style="--d:.1">Each user sees <span class="mag">their own</span> features</h2>
+  <div class="cols">
+    <div class="roles">
+      <div class="role" data-step="1" data-user="ej"><code>e.j</code><div><b>Tier-2 manager</b><small>onboarding templates, echo and ping</small></div></div>
+      <div class="role" data-step="2" data-user="mt"><code>m.t</code><div><b>Notary</b><small>reviews and approves onboarding requests</small></div></div>
+      <div class="role" data-step="3" data-user="mm"><code>m.m</code><div><b>Attribute manager</b><small>identity attributes of the data space</small></div></div>
+      <div class="role" data-step="4" data-user="aw"><code>a.w</code><div><b>Onboarder at the participant</b><small>keypair, credential, echo</small></div></div>
+      <div class="role" data-step="5" data-user="tw"><code>t.w</code><div><b>Users and roles manager</b><small>roles, synchronises the attributes</small></div></div>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test · logged in</em><b class="live">live system</b></div>
+      <div class="reel">
+        <img src="img/role-ej-utilities.jpg" data-user="ej" alt="Participant utilities with Echo and Ping, logged in as e.j" data-cap="e.j: participant utilities with Echo and Ping">
+        <img src="img/local-approved.jpg" data-user="mt" alt="Onboarding request list, logged in as m.t" data-cap="m.t: both onboarding requests, APPROVED">
+        <img src="img/local-attributes.jpg" data-user="mm" alt="Identity attributes list, logged in as m.m" data-cap="m.m: the identity attributes of the data space">
+        <img src="img/local-echo.jpg" data-user="aw" alt="Echo page of the Provider, logged in as a.w" data-cap="a.w at the Provider: echo CONNECTED, mTLS SECURED">
+        <img src="img/role-tw-attributes.jpg" data-user="tw" alt="Attributes list of the Provider with a synchronise button, logged in as t.w" data-cap="t.w at the Provider: attributes, with Synchronise">
+        <img src="img/role-ej-restricted.jpg" data-user="ej" alt="Role Restricted Access page, logged in as e.j" data-cap="e.j without the Notary role: Role Restricted Access">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md#logged-in" target="_blank" rel="noopener">logged-in browser check</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">users and endpoints</a></p>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6" data-steps=".12,.34,.46,.8">
+  <p class="eyebrow a">Achievement 3</p>
+  <h2 class="a" style="--d:.1">It runs on <span class="gold">STACKIT</span></h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="53">53</span><span style="font-size:48px"> min</span></span><p><b>from an empty project</b><br>to onboarded participants</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="111">111</span></span><p><b>pods ready</b><br>on 3 nodes of STACKIT Kubernetes Engine</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="32">32</span></span><p><b>public endpoints</b><br>with Let's Encrypt certificates</p></div>
+      <div class="row" data-step="4"><span class="chip"><i></i>Laptop</span><span class="chip"><i></i>OVH (official)</span><span class="chip new"><i></i>STACKIT (new)</span></div>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>https://…simplhack.runs.onstackit.cloud</em><b class="live">live system</b></div>
+      <div class="reel">
+        <img src="img/stackit-argocd.jpg" alt="Argo CD on STACKIT with the Simpl applications" data-cap="Argo CD on STACKIT: all Simpl applications">
+        <img src="img/stackit-welcome.jpg" alt="Welcome to Simpl onboarding page" data-cap="Authority: the public onboarding page">
+        <img src="img/stackit-approved.jpg" alt="Onboarding request list with two approved requests on STACKIT" data-cap="Authority: Provider and Consumer approved">
+        <img src="img/stackit-echo.jpg" alt="Echo page on STACKIT showing connected and secured" data-cap="Echo: CONNECTED, mTLS SECURED">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/README.md" target="_blank" rel="noopener">Simpl-Open on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/multi-cloud-stackit.md" target="_blank" rel="noopener">multi-cloud plan</a></p>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7" data-steps=".06,.3,.5,.62,.8">
+  <p class="eyebrow a">Achievement 4</p>
+  <h2 class="a" style="--d:.1">Every step is <span class="ok">tested</span></h2>
+  <div class="cols">
+    <div class="stack" style="gap:20px">
+      <div class="row" data-step="1" style="gap:36px; align-items:baseline">
+        <span class="num"><span class="count" data-to="12">12</span></span><span class="mute" style="font-size:26px">folders</span>
+        <span class="num"><span class="count" data-to="165">165</span></span><span class="mute" style="font-size:26px">requests</span>
+      </div>
+      <div class="flow" data-step="2"><span>publish</span><i></i><span>find</span><i></i><span>contract</span><i></i><span>transfer</span></div>
+      <div class="result" data-step="3"><b>STACKIT</b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
+      <div class="result" data-step="4"><b>MacBook</b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
+      <p class="mute" data-step="5" style="font-size:25px">Since then the Bruno collection has grown to <b class="gold">335 tests</b> with new Consumer checks. Latest local run: 333 of 335.</p>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>Bruno run dashboard · collection SIMPL</em><b class="live">real runs</b></div>
+      <div class="reel" style="background:#1b1c20">
+        <img class="contain" src="img/stackit-summary.jpg" alt="Bruno dashboard of the STACKIT run, all passed" data-cap="STACKIT: 138 requests, 279 tests, 0 failed">
+        <img class="contain" src="img/local-A-summary.jpg" alt="Bruno dashboard of the local phase A, all passed" data-cap="MacBook, phase A (core): 169 tests, 0 failed">
+        <img class="contain" src="img/local-B-summary.jpg" alt="Bruno dashboard of the local phase B, all passed" data-cap="MacBook, phase B (data exchange): 125 tests">
+        <img class="tall" src="img/stackit-requests.jpg" alt="List of passed requests of folder 06 data exchange" data-cap="Folder 06: every step of the data exchange passed">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8" data-steps=".1,.24,.5,.72">
+  <p class="eyebrow a">Outlook · suggestions</p>
+  <h2 class="a" style="--d:.1">What comes next</h2>
+  <div class="four">
+    <div class="card" data-step="1"><span class="big">1</span><div><h3>Update to EDC 1.0 + CFM</h3><p>Move the connectors to EDC 1.0 and manage them with the Connector Fabric Manager.</p>
+      <div class="row"><span class="chip"><i style="background:var(--mute)"></i>today: simpl-edc 1.1.3</span><a class="chip" href="https://github.com/eclipse-edc/Connector/releases" target="_blank" rel="noopener"><i style="background:var(--mute)"></i>upstream EDC: 0.18.2</a><span class="chip new"><i></i>EDC 1.0 + CFM</span></div></div></div>
+    <div class="card" data-step="2"><span class="big">2</span><div><h3>Fix the vulnerabilities</h3><p>A few shared library updates clear most of them.</p>
+      <div class="row"><span class="chip" style="border-color:var(--bad)"><i style="background:var(--bad)"></i><span class="count" data-to="387">387</span>&nbsp;critical</span><span class="chip"><i style="background:var(--gold)"></i>5,513 high</span><span class="chip"><i></i>87 % fixable</span></div></div></div>
+    <div class="card" data-step="3"><span class="big">3</span><div><h3>Use cases with real data</h3><p>The data plane runs at the data source, so the data stays with its owner until a contract allows the transfer.</p>
+      <div class="flow" style="margin-top:20px"><span>data plane at source</span><i></i><span>contract</span><i></i><span>consumer</span></div></div></div>
+    <div class="card" data-step="4" style="border-color:var(--magenta)"><span class="big">4</span><div><h3>EHDS is the perfect use case</h3><p>European Health Data Space: sensitive data stays where it is and is shared only under a contract.</p>
+      <div class="row"><span class="chip"><i></i>data holders</span><span class="chip"><i></i>data permits</span><span class="chip"><i></i>secure processing</span></div></div></div>
+  </div>
+  <p class="src">Sources: <a href="https://github.com/eclipse-edc/Connector/releases" target="_blank" rel="noopener">EDC releases</a> · <a href="https://github.com/eclipse-cfm/cfm" target="_blank" rel="noopener">Eclipse CFM</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">vulnerability report</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/versions.md" target="_blank" rel="noopener">versions</a> · <a href="https://eur-lex.europa.eu/eli/reg/2025/327/oj" target="_blank" rel="noopener">EHDS Regulation (EU) 2025/327</a></p>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9" data-steps=".45">
+  <p class="eyebrow a">One day · two platforms · one data space</p>
+  <h1 class="a" style="--d:.15">Simpl-Open <span class="ok">runs.</span><br>Next: <span class="mag">real data.</span></h1>
+  <p class="lead a" style="--d:.35">Guide, scripts, test collection and reports are public.</p>
+  <a class="repo" data-step="1" href="https://github.com/ma3u/simpl-installation-guide" target="_blank" rel="noopener">github.com/ma3u/simpl-installation-guide</a>
+</section>
+
+</div></div>
+
+<div id="captions" aria-live="off"></div>
+<div id="start"><div><button id="startbtn" type="button">▶ Play with narration</button><small id="startnote">About three minutes. Arrow keys change slides, Space pauses.</small></div></div>
+
+<div id="hud">
+  <button id="prev" type="button" aria-label="Previous slide">‹</button>
+  <button id="play" type="button">▶ Play</button>
+  <button id="next" type="button" aria-label="Next slide">›</button>
+  <div id="dots"></div>
+  <span id="voice"></span>
+  <button id="cc" type="button" aria-pressed="true" title="Captions (C)">CC</button>
+  <button id="full" type="button" aria-label="Full screen" title="Full screen (F)">⤢</button>
+  <span id="count"></span>
+</div>
+
+<script src="narration.js"></script>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const N = window.NARRATION || [];
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, captionsOn = true;
+
+  // ---- fit the 1920x1080 stage into the window
+  function fit() {
+    const v = $('viewport').getBoundingClientRect();
+    stage.style.transform = `scale(${Math.min(v.width / 1920, v.height / 1080)})`;
+  }
+  addEventListener('resize', fit); new ResizeObserver(fit).observe($('viewport')); fit();
+
+  // ---- EU stars on the title
+  const stars = $('stars');
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2, x = 350 + 318 * Math.cos(a), y = 350 + 318 * Math.sin(a);
+    const pts = [...Array(10)].map((_, k) => { const r = k % 2 ? 6 : 15, b = -Math.PI / 2 + k * Math.PI / 5; return (x + r * Math.cos(b)).toFixed(1) + ',' + (y + r * Math.sin(b)).toFixed(1); }).join(' ');
+    stars.insertAdjacentHTML('beforeend', `<polygon points="${pts}"/>`);
+  }
+
+  // ---- drifting network in the background (decoration)
+  const sky = $('sky'), ctx = sky.getContext('2d'); sky.width = 1920; sky.height = 1080;
+  const P = [...Array(46)].map(() => ({ x: Math.random() * 1920, y: Math.random() * 1080, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }));
+  function drawSky() {
+    ctx.clearRect(0, 0, 1920, 1080);
+    for (const p of P) { p.x = (p.x + p.vx + 1920) % 1920; p.y = (p.y + p.vy + 1080) % 1080; }
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
+      if (d < 230) { ctx.strokeStyle = `rgba(90,102,196,${(1 - d / 230) * .5})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
+    }
+    ctx.fillStyle = '#8f9bf0'; for (const p of P) { ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, 7); ctx.fill(); }
+    if (!reduce) requestAnimationFrame(drawSky);
+  }
+  drawSky();
+
+  // ---- progress dots
+  const dots = $('dots');
+  slides.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (i + 1)); b.innerHTML = '<i></i>'; b.onclick = () => go(i); dots.append(b); });
+
+  // ---- narration timing: the audio file if there is one, else an estimate from the text
+  const words = i => (N[i] ? N[i].text.split(/\s+/).length : 20);
+  const estimate = i => Math.max(5, words(i) / 2.45 + 1.2);
+  const duration = i => (audio && isFinite(audio.duration) && audio.duration > 0) ? audio.duration + .6 : estimate(i);
+  function sentences(i) {
+    const parts = (N[i] ? N[i].text : '').match(/[^.!?:]+[.!?:]+(\s|$)/g) || [];
+    const total = parts.reduce((n, p) => n + p.length, 0) || 1; let acc = 0;
+    return parts.map(p => { const from = acc / total; acc += p.length; return { from, text: p.trim() }; });
+  }
+  function probe(i) {   // does audio/NN.mp3 exist?
+    return new Promise(res => {
+      if (i in hasAudio) return res(hasAudio[i]);
+      const a = new Audio(); const done = ok => { hasAudio[i] = ok; res(ok); };
+      a.addEventListener('loadedmetadata', () => done(true), { once: true });
+      a.addEventListener('error', () => done(false), { once: true });
+      setTimeout(() => { if (!(i in hasAudio)) done(false); }, 2500);
+      a.preload = 'metadata'; a.src = `audio/${String(i + 1).padStart(2, '0')}.mp3`;
+    });
+  }
+
+  // ---- steps, counters, reels
+  function setSteps(slide, upto) { slide.querySelectorAll('[data-step]').forEach(el => { const on = +el.dataset.step <= upto; if (on && !el.classList.contains('on')) count(el); el.classList.toggle('on', on); }); }
+  function count(root) {
+    root.querySelectorAll('.count').forEach(el => {
+      const to = +el.dataset.to; if (reduce) { el.textContent = to; return; }
+      const start = performance.now(), dur = 1100;
+      (function tick(now) { const k = Math.min(1, (now - start) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); })(start);
+    });
+  }
+  function startReel(slide, total) {
+    clearInterval(reelTimer);
+    const reel = slide.querySelector('.reel'); if (!reel) return;
+    const imgs = [...reel.querySelectorAll('img')], cap = slide.querySelector('.captext'), pips = slide.querySelector('.pips');
+    pips.innerHTML = imgs.map(() => '<b></b>').join('');
+    let k = -1;
+    const show = () => { k = (k + 1) % imgs.length; imgs.forEach((im, j) => im.classList.toggle('show', j === k)); cap.textContent = imgs[k].dataset.cap; slide.querySelectorAll('.role').forEach(r => r.classList.toggle('now', r.dataset.user === imgs[k].dataset.user)); [...pips.children].forEach((b, j) => b.classList.toggle('on', j === k)); };
+    show();
+    reelTimer = setInterval(show, Math.max(2600, (total * 1000 - 600) / imgs.length));
+  }
+
+  // ---- show a slide
+  function show(i) {
+    cur = i; elapsed = 0; t0 = performance.now();
+    slides.forEach((s, j) => s.classList.toggle('active', j === i));
+    [...dots.children].forEach((b, j) => { b.classList.toggle('seen', j < i); b.firstChild.style.transform = j === i ? '' : 'scaleX(0)'; });
+    $('count').textContent = (i + 1) + ' / ' + slides.length;
+    const s = slides[i]; setSteps(s, 0);
+    if (!playing) {   // browsing by hand: everything appears at once, staggered
+      s.querySelectorAll('[data-step]').forEach(el => { el.style.transitionDelay = (.25 + (+el.dataset.step - 1) * .22) + 's'; });
+      void s.offsetWidth; setSteps(s, 99);
+      setTimeout(() => { if (cur === i) s.querySelectorAll('[data-step]').forEach(el => { el.style.transitionDelay = ''; }); }, 2600);
+      startReel(s, 14); caption('');
+    }
+  }
+  function caption(t) { const c = $('captions'); c.textContent = captionsOn ? t : ''; }
+
+  async function playSlide(i) {
+    show(i);
+    slides[i].querySelectorAll('[data-step]').forEach(el => { el.style.transitionDelay = ''; });
+    if (audio) { audio.pause(); audio = null; }
+    const ok = await probe(i); if (cur !== i || !playing) return;
+    $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only (no audio files yet)';
+    if (ok) {
+      audio = new Audio(`audio/${String(i + 1).padStart(2, '0')}.mp3`);
+      try { await audio.play(); } catch (e) { audio = null; }
+    }
+    if (cur !== i || !playing) return;
+    t0 = performance.now(); elapsed = 0;
+    startReel(slides[i], duration(i));
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+  function tick(now) {
+    if (!playing) return;
+    const i = cur, total = duration(i);
+    const t = audio ? audio.currentTime : elapsed + (now - t0) / 1000, f = Math.min(1, t / total);
+    dots.children[i].firstChild.style.transform = `scaleX(${f})`;
+    const marks = (slides[i].dataset.steps || '').split(',').filter(Boolean).map(Number);
+    setSteps(slides[i], marks.filter(m => f + .04 >= m).length);
+    const sen = sentences(i).filter(x => f * 1.02 >= x.from).pop(); caption(sen ? sen.text : '');
+    const ended = audio ? (audio.ended || t >= total) : f >= 1;
+    if (ended) {
+      if (i + 1 < slides.length) return playSlide(i + 1);
+      setSteps(slides[i], 99); return pause(true);
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  function play() { playing = true; $('start').hidden = true; $('play').textContent = '❚❚ Pause'; playSlide(cur); }
+  function pause(done) {
+    if (playing && !audio) elapsed += (performance.now() - t0) / 1000;
+    playing = false; cancelAnimationFrame(raf); if (audio) audio.pause();
+    $('play').textContent = done ? '↺ Replay' : '▶ Play'; if (done) { caption(''); cur = 0; replay = true; }
+  }
+  let replay = false;
+  function toggle() { if (playing) return pause(); if (replay) { replay = false; cur = 0; } play(); }
+  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; $('start').hidden = true; if (playing) playSlide(i); else { if (audio) { audio.pause(); audio = null; } show(i); } }
+
+  $('play').onclick = toggle; $('startbtn').onclick = play;
+  $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
+  $('cc').onclick = () => { captionsOn = !captionsOn; $('cc').setAttribute('aria-pressed', captionsOn); document.body.classList.toggle('cc', captionsOn); if (!captionsOn) caption(''); };
+  $('full').onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} };
+  addEventListener('keydown', e => {
+    if (e.target.closest('a')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { go(cur + 1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { go(cur - 1); e.preventDefault(); }
+    else if (e.key === ' ') { if (e.target.tagName !== 'BUTTON') { toggle(); e.preventDefault(); } }
+    else if (e.key === 'c' || e.key === 'C') $('cc').click();
+    else if (e.key === 'f' || e.key === 'F') $('full').click();
+  });
+
+  show(0);
+  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { $('startbtn').textContent = '▶ Play with captions'; $('startnote').textContent = 'The voice track is not generated yet, so the narration shows as captions. About three minutes. Arrow keys change slides, Space pauses.'; } });
+})();
+</script>
+</body>
+</html>
