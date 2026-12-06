@@ -41,6 +41,6 @@ window.NARRATION = [
   },
   {
     "id": "11-close",
-    "text": "One day, two platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. The guide, the scripts and the tests are public: scan the code. Thank you."
+    "text": "One day, two platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? The contribution plan is linked on this slide. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];
