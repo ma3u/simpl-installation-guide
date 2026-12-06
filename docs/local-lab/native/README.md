@@ -1,6 +1,6 @@
 # Native arm64 images for the local lab (Apple Silicon)
 
-Simpl publishes its images for amd64 only (finding L1), so on an Apple Silicon Mac they run under Rosetta. The images here are the **same official Simpl jars** on the arm64 build of the same Java base image (`eclipse-temurin:21…-jdk-alpine`). They use about 27 % less memory per service and start about twice as fast ([OPTIMIZATIONS.md](../../performance-tuning.md#native-arm64-images-instead-of-rosetta-6-dec-2026)).
+Simpl publishes its images for amd64 only (finding L1), so on an Apple Silicon Mac they run under Rosetta. The images here are the **same official Simpl jars and web assets** on the arm64 build of the same base image (`eclipse-temurin`, and for EJBCA and five front ends their own AlmaLinux, nginx or Node base). They use about 27 % less memory per service and start about twice as fast ([OPTIMIZATIONS.md](../../performance-tuning.md#native-arm64-images-instead-of-rosetta-6-dec-2026)).
 
 You can **pull them ready-made from GitHub's container registry** or build them yourself. Either way the admission policy in [native-images.yaml](native-images.yaml) switches the lab's pods to them.
 
@@ -41,8 +41,15 @@ Published 6 Dec 2026 as public packages under [github.com/ma3u?tab=packages](htt
 | `ghcr.io/ma3u/simpl-local/validation-be:1.21.1-arm64` | `…/validation/validation-be:1.21.1` |
 | `ghcr.io/ma3u/simpl-local/vocabulary-manager-be:1.0.0-arm64` | `…/vocabulary-manager/vocabulary-manager-be:1.0.0` |
 | `ghcr.io/ma3u/simpl-local/wallet-service-be:1.3.0-arm64` | `…/wallet-service/wallet-service-be:1.3.0` |
+| **EJBCA and front ends** (6 Dec 2026, rebuilt with [rebase.py](rebase.py) on their own base) | |
+| `ghcr.io/ma3u/simpl-local/ejbca-ce:8.2.0.1-arm64` | `keyfactor/ejbca-ce:8.2.0.1` (Docker Hub), on [ejbca-base.Dockerfile](ejbca-base.Dockerfile) |
+| `ghcr.io/ma3u/simpl-local/schema-manager-fe:1.8.0-arm64` | `…/schema-manager/schema-manager-fe:1.8.0` (nginx) |
+| `ghcr.io/ma3u/simpl-local/vocabulary-manager-fe:1.4.0-arm64` | `…/vocabulary-manager/vocabulary-manager-fe:1.4.0` (nginx) |
+| `ghcr.io/ma3u/simpl-local/simpl-files:1.4.0-arm64` | `…/development/data1/simpl-files:1.4.0` (nginx) |
+| `ghcr.io/ma3u/simpl-local/sd-tooling-fe:1.17.1-arm64` | `…/resource-description-tooling/sd-tooling-fe:1.17.1` (Node, [node-arm64.sh](node-arm64.sh)) |
+| `ghcr.io/ma3u/simpl-local/catalogue-client-fe:2.10.1-arm64` | `…/catalogue-search/catalogue-client-fe:2.10.1` (Node, [node-arm64.sh](node-arm64.sh)) |
 
-Nothing else is in them: no passwords, certificates or lab state. Each core image only adds the official jar (or the providers) to a stock base image; each data-service image adds the official image's own layers (jar, OpenTelemetry agent, start script) to it.
+Nothing else is in them: no passwords, certificates or lab state. Each core image only adds the official jar (or the providers) to a stock base image; each data-service, EJBCA and front-end image adds the official image's own layers (jar, OpenTelemetry agent, start script, WildFly and EJBCA, web assets) to it; the Node front ends also get the arm64 builds of their native npm packages from the npm registry.
 
 ## Pull them (colleagues)
 
@@ -87,6 +94,12 @@ for img in \
   validation-be:1.21.1-arm64 \
   vocabulary-manager-be:1.0.0-arm64 \
   wallet-service-be:1.3.0-arm64 \
+  ejbca-ce:8.2.0.1-arm64 \
+  schema-manager-fe:1.8.0-arm64 \
+  vocabulary-manager-fe:1.4.0-arm64 \
+  simpl-files:1.4.0-arm64 \
+  sd-tooling-fe:1.17.1-arm64 \
+  catalogue-client-fe:2.10.1-arm64 \
   keycloak:26.4-optimized; do
   docker pull --platform linux/arm64 "ghcr.io/ma3u/simpl-local/$img"
   docker tag "ghcr.io/ma3u/simpl-local/$img" "simpl-local/$img"
@@ -107,7 +120,7 @@ The policies only act when a pod is created. **Pods that are already running kee
 
 Check: `kubectl --context kind-simpl get pods -A -o jsonpath='{range .items[*]}{.spec.containers[*].image}{"\n"}{end}' | grep -c simpl-local/` counts the containers that run a native image.
 
-Note: on a fresh install, [01-prerequisites.sh](../01-prerequisites.sh) still builds the images itself with `build.sh` (on Apple Silicon). Building is equivalent; pulling saves downloading the 27 amd64 originals (0.4 to 0.8 GB each) and the build time. The data-service images matter once you resume the paused data services ([22-pause-data-services.sh](../22-pause-data-services.sh) `resume` or `dataexchange`); until then their pods are scaled to 0.
+Note: on a fresh install, [01-prerequisites.sh](../01-prerequisites.sh) still builds the images itself with `build.sh` (on Apple Silicon). Building is equivalent; pulling saves downloading the 33 amd64 originals (up to 0.8 GB each) and the build time. The data-service images matter once you resume the paused data services ([22-pause-data-services.sh](../22-pause-data-services.sh) `resume` or `dataexchange`); until then their pods are scaled to 0.
 
 ## Build them yourself
 
@@ -117,6 +130,14 @@ local-lab/keycloak-optimized/build.sh     # the optimised Keycloak
 ```
 
 `build.sh` checks each official image's layout first. Temurin 21 on Alpine with `java -jar /app.jar` (or the catalogue's `/fc-service-server.jar`) gets the small fixed [Dockerfile](Dockerfile). Every other image goes to [rebase.py](rebase.py), which rebuilds it on the arm64 build of the same Temurin base (Alpine or Ubuntu, JDK 21 or 25) from the official image's own layers: COPY/ADD layers are reused unchanged, RUN steps run again on arm64, and user, working directory, environment, entrypoint and command are kept. It stops instead of guessing when a step can't be repeated safely (a RUN with build arguments or after USER, deleted files, an unknown base). Compare a rebuild with the original by listing both file systems; the only expected difference is the amd64 loader link `/lib64` on Ubuntu images.
+
+Images that are not built on Temurin get their base from `rebase_args` in `build.sh`; `rebase.py` then puts every layer after that base on its arm64 build unchanged and stops if one of them holds an x86-64 binary outside the paths allowed for that image:
+
+- `--base <image>`: the multi-arch image it was built `FROM` (nginx-unprivileged, node). `rebase.py` checks that its amd64 layers, or its build steps if the tag was rebuilt since, match the image's first ones.
+- `--skip 1 --onto <image>`: for EJBCA, whose AlmaLinux 8.8 / Java 11 base has no arm64 build. [ejbca-base.Dockerfile](ejbca-base.Dockerfile) rebuilds it from the AlmaLinux 8.8 vault with the same 175 packages at the same versions; `build.sh` builds it first.
+- `--post <script>`: run as root after the layers; [node-arm64.sh](node-arm64.sh) adds the arm64 build of every `*-linux-x64` npm package at the same version.
+
+Base tags in `rebase_args` are pinned to what the official image was built on: update them when Simpl bumps an image (`rebase.py` stops if they no longer match).
 
 ## Publish a new version (maintainer)
 
@@ -131,4 +152,4 @@ local-lab/native/push-ghcr.sh
 
 ## Not covered
 
-EJBCA (WildFly, amd64), the front ends (nginx), Dagster (Python with native wheels) and the third-party images that already ship for arm64 are not rebuilt. EJBCA and the front ends still run on the official amd64 images under Rosetta. The image scan ([../scan-images.sh](../scan-images.sh)) checks the official amd64 images, not these copies.
+Not rebuilt: the six governance and IAA front ends (onboarding, users-roles, consent-management, authentication-provider, identity-provider, security-attribute-provider), which are built on Docker Hardened Images (`dhi.io`, the arm64 base needs a Docker login), Dagster (Python with native wheels) and the third-party images that already ship for arm64. These front ends still run on the official amd64 images under Rosetta (~6 MiB each). The image scan ([../scan-images.sh](../scan-images.sh)) checks the official amd64 images, not these copies.
