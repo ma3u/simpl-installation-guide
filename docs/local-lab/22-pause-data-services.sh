@@ -70,7 +70,10 @@ case "$ACTION" in
       k -n "$ns" scale "$obj" --replicas="$saved" >/dev/null
       k -n "$ns" annotate "$obj" "$ANN-" >/dev/null
       echo "resumed $ns/$obj ($saved)"
-    done ;;
+    done
+    # Dagster's code location crash-loops until Gitea has issued GITEA_ADMIN_TOKEN (L42); Gitea is one of the
+    # paused services, so do it here (returns at once if the token is already stored)
+    KCTX=${KCTX:-kind-simpl} "$(dirname "$0")/31-provider-post-deploy.sh" || echo "Gitea token for Dagster not set: rerun ./31-provider-post-deploy.sh" >&2 ;;
   status) targets | column -t ;;
   *) echo "usage: $0 pause|resume|dataexchange|status" >&2; exit 1 ;;
 esac
