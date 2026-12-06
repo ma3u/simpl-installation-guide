@@ -24,7 +24,9 @@ W=$(mktemp -d); PIDS=(); trap 'kill "${PIDS[@]}" 2>/dev/null; rm -rf "$W"' EXIT
 # other cluster), and the script would then silently read or change the wrong catalogue / bucket.
 freeport() { python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])'; }
 pf() { # namespace service remote-port -> sets PORT; fails if the port-forward dies
-  PORT=$(freeport); k -n "$1" port-forward "svc/$2" "$PORT:$3" >/dev/null 2>&1 & PIDS+=($!); disown
+  # kubectl itself in the background, not the function k: $! would be a bash subshell, and killing it on exit
+  # left kubectl running (orphaned port-forwards, one pair per run)
+  PORT=$(freeport); kubectl --context "$KCTX" -n "$1" port-forward "svc/$2" "$PORT:$3" >/dev/null 2>&1 & PIDS+=($!); disown
   for _ in $(seq 30); do kill -0 "${PIDS[${#PIDS[@]}-1]}" 2>/dev/null || { echo "port-forward to $KCTX $1/$2 failed" >&2; exit 1; }
     nc -z 127.0.0.1 "$PORT" 2>/dev/null && return 0; sleep 1; done
   echo "port-forward to $KCTX $1/$2 not ready" >&2; exit 1
