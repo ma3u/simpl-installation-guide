@@ -37,7 +37,8 @@ body { background: var(--night); color: var(--paper); font-family: var(--body); 
 body.idle { cursor: none; }
 #viewport { position: fixed; inset: 0; overflow: hidden; }   /* the stage gets the whole window; the controls lie over it */
 body.cc #viewport { bottom: calc(68px + env(safe-area-inset-bottom)); }   /* subtitles get their own band under the stage */
-#stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; transform-origin: center;
+#stage { --sw: 1920px; --sh: 1080px; width: var(--sw); height: var(--sh); position: absolute; left: 50%; top: 50%;
+  margin: calc(var(--sh) / -2) 0 0 calc(var(--sw) / -2); transform-origin: center;
   background: linear-gradient(to right, transparent 80%, var(--night)), linear-gradient(to bottom, var(--night), transparent 16%),
     radial-gradient(1200px 700px at 78% 30%, #0d3c8a 0%, transparent 70%), var(--night);   /* fades to the page colour at the edges */ overflow: hidden; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
@@ -224,6 +225,70 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--cyan); }
 .qr b { font: 700 25px/1.15 var(--display); margin-top: 6px; } .qr small { font: 400 18px/1.25 var(--mono); color: var(--mute); }
 .who a:focus-visible, .qr:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 
+/* ---------- upright stage: a phone held upright (860 px wide, as tall as the window; set by fit()) ---------- */
+body.portrait .slide { padding: 56px 48px 150px; gap: 28px; }
+body.portrait #brand { top: 20px; right: 8px; height: 56px; }
+body.portrait .eyebrow { font-size: 21px; line-height: 1.3; padding-right: 20px; }
+body.portrait h1 { font-size: 98px; }
+body.portrait h2 { font-size: 64px; }
+body.portrait .lead { font-size: 34px; }
+body.portrait .src { left: 48px; right: 48px; bottom: 40px; font-size: 19px; }
+body.portrait .cols, body.portrait #s1 .cols { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 28px; }
+body.portrait .num { font-size: 70px; }
+/* 1 title */
+body.portrait #s1 .cols > svg { width: 540px; height: 540px; align-self: center; }
+body.portrait .startrow { gap: 24px; margin-top: 4px; } body.portrait #startbtn { width: 108px; height: 108px; }
+body.portrait .startrow b { font-size: 38px; } body.portrait .startrow small { font-size: 23px; }
+/* 2 task */
+body.portrait .statement { font-size: 62px; }
+body.portrait .agents { grid-template-columns: 1fr 1fr; gap: 16px; } body.portrait .agent { padding: 20px 22px; }
+body.portrait .agent h3 { font-size: 29px; } body.portrait .agent p { font-size: 22px; }
+body.portrait .agents { margin-top: auto; } body.portrait .pipe { margin: auto 0 !important; }
+body.portrait .pipe b { font-size: 26px; } body.portrait .pipe small { font-size: 18px; display: block; padding: 0 4px; }
+/* 3 challenges, 9 outlook: one card per row, filling the height */
+body.portrait .four { grid-template-columns: 1fr; gap: 18px; grid-auto-rows: 1fr; }
+body.portrait .four .card { padding: 22px 26px; gap: 22px; align-items: center; }
+body.portrait .four .big { font-size: 72px; min-width: 56px; }
+body.portrait .four h3 { font-size: 34px; } body.portrait .four p { font-size: 23px; }
+body.portrait .ch .card li { font-size: 23px; }
+/* 4, 5, 7 numbers: tiles side by side, the terminal or the live frame below */
+body.portrait .cols > .stack:has(.tile) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+body.portrait #s5 .cols > .stack { grid-template-columns: 1fr 1fr; }
+body.portrait .stack:has(.tile) > .row { grid-column: 1 / -1; gap: 10px; }
+body.portrait .tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px; }
+body.portrait .tile .num { min-width: 0; } body.portrait .tile .num span[style] { font-size: 34px !important; }
+body.portrait .tile p { font-size: 22px; line-height: 1.3; }
+body.portrait .chip { font-size: 20px; padding: 11px 15px; gap: 9px; }
+body.portrait .term pre { font-size: 20px; padding: 20px 22px 24px; }
+body.portrait .bar em { font-size: 19px; } body.portrait .cap { font-size: 23px; min-height: 60px; }
+/* 6 roles */
+body.portrait .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+body.portrait .role { grid-template-columns: 62px 1fr; gap: 12px; padding: 12px 14px; }
+body.portrait .role code { font-size: 24px; } body.portrait .role b { font-size: 22px; } body.portrait .role small { font-size: 18px; }
+/* 8 tests */
+body.portrait #s7 .cols > .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px !important; }
+body.portrait #s7 .stack > .row, body.portrait #s7 .stack > .flow, body.portrait #s7 .stack > p { grid-column: 1 / -1; }
+body.portrait #s7 .stack > .row { gap: 18px !important; }
+body.portrait .result { grid-template-columns: 1fr auto; row-gap: 10px; padding: 16px 20px; }
+body.portrait .result .meter { grid-column: 1 / -1; order: 3; } body.portrait .result .num { font-size: 42px; } body.portrait .result b { font-size: 28px; }
+body.portrait .flow { font-size: 21px; } body.portrait .flow span { padding: 12px 14px; }
+/* 10 Simpl-Live */
+body.portrait .tl { --name: 0px; padding: 16px 22px 20px; }
+body.portrait .tl-head { font-size: 20px; } body.portrait .tl-head span { display: none; } body.portrait .tl-head { grid-template-columns: repeat(5, 1fr); }
+body.portrait .tl-row { display: block; padding-top: 12px; }
+body.portrait .tl-name { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; } body.portrait .tl-name b { font-size: 26px; }
+body.portrait .tl-track { height: 44px; } body.portrait .bar { font-size: 16px; padding: 0 10px; }
+body.portrait .tl-now { left: calc(22px + (100% - 44px) * .586); top: 52px; } body.portrait .tl-now em { top: 2px; font-size: 17px; }
+body.portrait .waves { grid-template-columns: 1fr; gap: 18px; } body.portrait .waves .card { padding: 20px 24px; gap: 12px; }
+body.portrait .waves h3 { font-size: 30px; } body.portrait .waves h3 .mute { font-size: 19px; display: block; margin-top: 6px; }
+body.portrait .waves .chip { font-size: 19px; padding: 9px 13px; }
+body.portrait .takeaway { font-size: 30px; margin-bottom: auto; } body.portrait #s8b .tl { margin-top: auto; }
+/* 11 closing */
+body.portrait .end { grid-template-columns: 1fr; gap: 36px; }
+body.portrait #s9 h1 { font-size: 66px; } body.portrait #s9 .lead { font-size: 38px; }
+body.portrait .me { padding: 26px; gap: 22px; } body.portrait .who { grid-template-columns: 120px 1fr; } body.portrait .who img { width: 120px; height: 120px; }
+body.portrait .qrs { gap: 26px; padding: 0 40px; }
+
 /* ---------- controls ---------- */
 #hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; box-sizing: content-box; height: 64px; display: flex; align-items: center; gap: 12px;
   padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
@@ -233,12 +298,16 @@ body.idle #hud { opacity: 0; transform: translateY(100%); pointer-events: none; 
 #hud button[hidden] { display: none; }
 #progress { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2; height: 3px; pointer-events: none; }
 #progress i { display: block; height: 100%; background: var(--cyan); transform-origin: left; transform: scaleX(0); opacity: .75; }
-#hud button { font: inherit; color: var(--paper); background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
-  height: 40px; min-width: 40px; padding: 0 14px; cursor: pointer; }
-#hud button:hover { border-color: var(--orange); }
-#hud button:focus-visible, #start button:focus-visible, .repo:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
-#hud button[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); color: #061d44; }
-#play { min-width: 104px; }
+#hud button { font: inherit; color: var(--paper); background: transparent; border: 1px solid transparent; border-radius: 999px;
+  height: 40px; min-width: 40px; padding: 0 12px; cursor: pointer; display: inline-grid; place-items: center; transition: background-color .2s, border-color .2s, transform .15s; }
+#hud button svg, #startbtn svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+#hud > button:hover { background: #ffffff14; border-color: var(--line); }
+#hud > button:active { transform: scale(.94); }
+#hud button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+#hud button[aria-pressed="true"] { background: var(--paper); border-color: var(--paper); color: var(--night); }
+#cc { font-weight: 600; letter-spacing: .04em; border-color: var(--line) !important; }
+#hud > #play { width: 44px; min-width: 44px; height: 44px; padding: 0; background: var(--orange); color: var(--night); border: 0; box-shadow: 0 4px 18px #ff8f0055; }
+#hud > #play:hover { background: #ffa22e; }
 #dots { display: flex; gap: 6px; flex: 1; align-items: center; min-width: 0; overflow: hidden; }
 #dots button { flex: 1; min-width: 8px; height: 10px; padding: 0; border-radius: 5px; background: var(--line); border: 0; position: relative; overflow: hidden; }
 #dots button.seen { background: #5d88c9; }
@@ -249,19 +318,25 @@ body.idle #hud { opacity: 0; transform: translateY(100%); pointer-events: none; 
   background: #031027; border-top: 1px solid var(--line); padding: 0 20px; font: 500 clamp(14px, 1.45vw, 21px)/1.3 var(--body); color: var(--paper); text-wrap: balance; }
 body.cc #captions { display: flex; }
 #captions:empty::before { content: "Captions appear here while the presentation plays"; color: #5d88c9; }
-#start { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; background: #061d44b3; backdrop-filter: blur(3px); }
-#start[hidden] { display: none; }
-#start div { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 16px; }
-#start button { font: 700 clamp(18px, 2.2vw, 28px)/1 var(--display); color: #061d44; background: var(--orange); border: 0; border-radius: 999px;
-  padding: 22px 40px; cursor: pointer; box-shadow: 0 16px 60px #ff8f0066; }
-#start small { color: var(--mute); font-size: 15px; max-width: 46ch; line-height: 1.5; }
-@media (max-width: 900px) { #voice { display: none; } #hud { gap: 8px; } #play { min-width: 84px; } }
+/* the play button is part of the title slide (stage pixels, so it scales with the slide) */
+.startrow { display: flex; align-items: center; gap: 32px; margin-top: 14px; transition: opacity .4s ease, visibility 0s; }
+body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+#startbtn { width: 124px; height: 124px; flex: none; border-radius: 50%; border: 0; padding: 0 0 0 7px; cursor: pointer; position: relative;
+  display: grid; place-items: center; color: var(--night); background: radial-gradient(circle at 35% 28%, #ffb04a, var(--orange) 62%);
+  box-shadow: 0 18px 60px #ff8f0066, inset 0 -6px 14px #c96a0055; transition: transform .2s cubic-bezier(.2,.7,.2,1); }
+#startbtn svg { width: 54px; height: 54px; }
+#startbtn::before, #startbtn::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 3px solid var(--cyan); opacity: 0; animation: ring 2.8s ease-out infinite; pointer-events: none; }
+#startbtn::after { animation-delay: 1.4s; }
+@keyframes ring { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.6); opacity: 0; } }
+#startbtn:hover { transform: scale(1.06); } #startbtn:active { transform: scale(.97); }
+#startbtn:focus-visible { outline: 5px solid var(--cyan); outline-offset: 6px; }
+.startrow b { display: block; font: 700 44px/1.1 var(--display); color: var(--paper); }
+.startrow small { display: block; margin-top: 8px; font-size: 26px; line-height: 1.35; color: var(--mute); }
+@media (max-width: 900px) { #voice { display: none; } #hud { gap: 8px; } }
 @media (max-width: 480px) { #count { display: none; } #dots { gap: 3px; } #dots button { min-width: 0; } }
 @media (max-height: 500px) {   /* a phone held sideways: smaller controls */
-  #hud { height: 46px; font-size: 13px; } #hud > button { height: 34px; min-width: 34px; padding: 0 10px; } #hud > #play { min-width: 78px; } #voice { display: none; }
-  #start small { font-size: 13px; } #start button { padding: 16px 30px; }
+  #hud { height: 46px; font-size: 13px; } #hud > button { height: 34px; min-width: 34px; padding: 0 8px; } #hud > #play { width: 36px; min-width: 36px; height: 36px; } #hud button svg { width: 19px; height: 19px; } #voice { display: none; }
 }
-@media (orientation: portrait) and (max-width: 600px) { #startnote::after { content: " Turn your phone sideways for a larger picture."; color: var(--cyan); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
   .term pre span { width: 100% !important; }
@@ -280,6 +355,8 @@ body.cc #captions { display: flex; }
       <p class="eyebrow a">Simpl-Open 4.1 · Hackathon</p>
       <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Two platforms.</span></h1>
       <p class="lead a" style="--d:.35">Installed, onboarded and tested on a MacBook and on the sovereign cloud STACKIT.</p>
+      <div class="startrow a" style="--d:.55"><button id="startbtn" type="button" aria-labelledby="starttitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
+        <p><b id="starttitle">Play with narration</b><small id="startnote">About four and a half minutes. Space pauses, arrow keys change slides.</small></p></div>
     </div>
     <svg class="a" style="--d:.5" viewBox="0 0 700 700" width="700" height="700" role="img" aria-label="The Simpl logo in the centre, with Governance Authority, Data Provider and Consumer connected by mutual TLS around the Common Components">
       <g class="orbit" fill="#ffcc00">
@@ -526,17 +603,16 @@ body.cc #captions { display: flex; }
 </div></div>
 
 <div id="captions" aria-live="off"></div>
-<div id="start"><div><button id="startbtn" type="button">▶ Play with narration</button><small id="startnote">About four and a half minutes. Arrow keys change slides, Space pauses.</small></div></div>
 
 <div id="progress" aria-hidden="true"><i></i></div>
 <div id="hud">
-  <button id="prev" type="button" aria-label="Previous slide">‹</button>
-  <button id="play" type="button">▶ Play</button>
-  <button id="next" type="button" aria-label="Next slide">›</button>
+  <button id="prev" type="button" aria-label="Previous slide" title="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="play" type="button" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
+  <button id="next" type="button" aria-label="Next slide" title="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="dots"></div>
   <span id="voice"></span>
   <button id="cc" type="button" aria-pressed="false" title="Subtitles on or off (C)">CC</button>
-  <button id="full" type="button" aria-label="Full screen" title="Full screen (F)">⤢</button>
+  <button id="full" type="button" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <span id="count"></span>
 </div>
 
@@ -551,9 +627,14 @@ body.cc #captions { display: flex; }
   let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, captionsOn = false;
 
   // ---- fit the 1920x1080 stage into the window
+  let SW = 1920, SH = 1080;   // the stage: 16:9, or upright (860 wide, as tall as the window) on a phone held upright
   function fit() {
     const v = $('viewport').getBoundingClientRect();
-    stage.style.transform = `scale(${Math.min(v.width / 1920, v.height / 1080)})`;
+    const upright = v.width / v.height < .72;
+    document.body.classList.toggle('portrait', upright);
+    SW = upright ? 860 : 1920; SH = upright ? Math.max(1480, Math.min(2100, Math.round(860 * v.height / v.width))) : 1080;
+    stage.style.setProperty('--sw', SW + 'px'); stage.style.setProperty('--sh', SH + 'px');
+    stage.style.transform = `scale(${Math.min(v.width / SW, v.height / SH)})`;
   }
   addEventListener('resize', fit); new ResizeObserver(fit).observe($('viewport')); fit();
 
@@ -569,8 +650,9 @@ body.cc #captions { display: flex; }
   const sky = $('sky'), ctx = sky.getContext('2d'); sky.width = 1920; sky.height = 1080;
   const P = [...Array(46)].map(() => ({ x: Math.random() * 1920, y: Math.random() * 1080, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }));
   function drawSky() {
-    ctx.clearRect(0, 0, 1920, 1080);
-    for (const p of P) { p.x = (p.x + p.vx + 1920) % 1920; p.y = (p.y + p.vy + 1080) % 1080; }
+    if (sky.width !== SW || sky.height !== SH) { sky.width = SW; sky.height = SH; }
+    ctx.clearRect(0, 0, SW, SH);
+    for (const p of P) { p.x = (p.x + p.vx + SW) % SW; p.y = (p.y + p.vy + SH) % SH; }
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
       const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
       if (d < 230) { ctx.strokeStyle = `rgba(81,150,220,${(1 - d / 230) * .5})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
@@ -671,17 +753,23 @@ body.cc #captions { display: flex; }
     }
     raf = requestAnimationFrame(tick);
   }
-  function play() { playing = true; $('start').hidden = true; $('play').textContent = '❚❚ Pause'; playSlide(cur); }
+  const ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.6" height="14" rx="1.3"/><rect x="13.4" y="5" width="4.6" height="14" rx="1.3"/></svg>',
+    replay: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1.8L7.2 6 12 10.2V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>',
+  };
+  function playButton(state) { const b = $('play'); b.innerHTML = ICON[state]; b.setAttribute('aria-label', state[0].toUpperCase() + state.slice(1)); }
+  function play() { playing = true; document.body.classList.add('playing'); playButton('pause'); playSlide(cur); }
   function pause(done) {
     if (playing && !audio) elapsed += (performance.now() - t0) / 1000;
-    playing = false; cancelAnimationFrame(raf); if (audio) audio.pause();
-    $('play').textContent = done ? '↺ Replay' : '▶ Play'; if (done) { caption(''); cur = 0; replay = true; progress(1); wake(8000); }
+    playing = false; document.body.classList.remove('playing'); cancelAnimationFrame(raf); if (audio) audio.pause();
+    playButton(done ? 'replay' : 'play'); if (done) { caption(''); cur = 0; replay = true; progress(1); wake(8000); }
   }
   let replay = false;
   function toggle() { if (playing) return pause(); if (replay) { replay = false; cur = 0; } play(); }
-  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; $('start').hidden = true; if (playing) playSlide(i); else { if (audio) { audio.pause(); audio = null; } show(i); } }
+  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; if (playing) playSlide(i); else { if (audio) { audio.pause(); audio = null; } show(i); } }
 
-  $('play').onclick = toggle; $('startbtn').onclick = play;
+  $('play').onclick = toggle; $('startbtn').onclick = toggle;
   $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
   $('cc').onclick = () => { captionsOn = !captionsOn; $('cc').setAttribute('aria-pressed', captionsOn); document.body.classList.toggle('cc', captionsOn); if (!captionsOn) caption(''); };
   // ---- full screen (where the browser offers it; a phone also turns to landscape if it allows that)
@@ -699,7 +787,7 @@ body.cc #captions { display: flex; }
   function wake(ms) { document.body.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(doze, ms || 2600); }
   function doze() {
     const a = document.activeElement;
-    if (!$('start').hidden || (canHover && hud.matches(':hover')) || (hud.contains(a) && a.matches(':focus-visible'))) return wake();
+    if ((canHover && hud.matches(':hover')) || (hud.contains(a) && a.matches(':focus-visible'))) return wake();
     document.body.classList.add('idle');
   }
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wake(); });
@@ -729,8 +817,9 @@ body.cc #captions { display: flex; }
     else if (e.key === 'f' || e.key === 'F') $('full').click();
   });
 
+  if (matchMedia('(hover: none)').matches) $('startnote').textContent = 'About four and a half minutes. Tap for the controls, swipe to change slides.';
   show(0);
-  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('startbtn').textContent = '▶ Play with captions'; $('startnote').textContent = 'The voice track is not generated yet, so the narration shows as captions. About four and a half minutes. Arrow keys change slides, Space pauses.'; } });
+  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About four and a half minutes.'; } });
 })();
 </script>
 </body>
