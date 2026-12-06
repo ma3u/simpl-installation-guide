@@ -7,7 +7,32 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Simpl Hackathon Day Results</title>
+<title>Simpl-Open 4.1 Hackathon: one data space on three platforms</title>
+<meta name="description" content="How AI helped install, onboard and test Simpl-Open 4.1 on a MacBook, STACKIT and OVHcloud: a single-path guide, 34 scripts and 335 tests. A five-minute narrated deck.">
+<meta name="author" content="Matthias Buchhorn-Roth">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://ma3u.github.io/simpl-installation-guide/">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Simpl-Open installation guide">
+<meta property="og:title" content="Simpl-Open 4.1 Hackathon: one data space on three platforms">
+<meta property="og:description" content="How AI helped install, onboard and test Simpl-Open 4.1 on a MacBook, STACKIT and OVHcloud: a single-path guide, 34 scripts and 335 tests. A five-minute narrated deck.">
+<meta property="og:url" content="https://ma3u.github.io/simpl-installation-guide/">
+<meta property="og:image" content="https://ma3u.github.io/simpl-installation-guide/img/og-card.jpg">
+<meta property="og:image:secure_url" content="https://ma3u.github.io/simpl-installation-guide/img/og-card.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Simpl logo and the line: One day. One data space. Three platforms. With the MacBook, STACKIT and OVHcloud logos.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simpl-Open 4.1 Hackathon: one data space on three platforms">
+<meta name="twitter:description" content="How AI helped install, onboard and test Simpl-Open 4.1 on a MacBook, STACKIT and OVHcloud: a single-path guide, 34 scripts and 335 tests. A five-minute narrated deck.">
+<meta name="twitter:image" content="https://ma3u.github.io/simpl-installation-guide/img/og-card.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "PresentationDigitalDocument", "name": "Simpl-Open 4.1 Hackathon: one data space on three platforms", "description": "How AI helped install, onboard and test Simpl-Open 4.1 on a MacBook, STACKIT and OVHcloud: a single-path guide, 34 scripts and 335 tests. A five-minute narrated deck.", "url": "https://ma3u.github.io/simpl-installation-guide/", "image": "https://ma3u.github.io/simpl-installation-guide/img/og-card.jpg", "inLanguage": "en", "author": {"@type": "Person", "name": "Matthias Buchhorn-Roth", "url": "https://www.linkedin.com/in/mbuchhorn"}, "about": ["Simpl-Open", "data spaces", "Eclipse Dataspace Components", "Kubernetes"], "isBasedOn": "https://github.com/ma3u/simpl-installation-guide"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +86,7 @@ p, li { font-size: 30px; line-height: 1.4; }
 .num { font: 800 96px/1 var(--display); color: var(--cyan); font-variant-numeric: tabular-nums; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; display: flex; gap: 28px; align-items: center; }
 .tile .num { min-width: 250px; }
+#s5 .stack { gap: 14px; } #s5 .tile { padding: 18px 28px; } #s5 .tile .num { font-size: 76px; }
 .tile p { font-size: 28px; color: var(--mute); } .tile b { color: var(--paper); font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 12px; font: 500 24px/1 var(--mono); padding: 14px 20px; border-radius: 999px;
   border: 1px solid var(--line); background: #08224f; color: var(--paper); }
@@ -375,8 +401,8 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   <div class="cols">
     <div class="stack">
       <p class="eyebrow a">Simpl-Open 4.1 · Hackathon</p>
-      <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Two platforms.</span></h1>
-      <p class="lead a" style="--d:.35">Installed, onboarded and tested on a MacBook and on the sovereign cloud STACKIT. At the hackathon: OVHcloud as well.</p>
+      <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Three platforms.</span></h1>
+      <p class="lead a" style="--d:.35">Installed, onboarded and tested on my MacBook, OVHcloud and STACKIT.</p>
       <div class="startrow a" style="--d:.55"><button id="startbtn" type="button" aria-labelledby="starttitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
         <p><b id="starttitle">Play with narration</b><small id="startnote">About five minutes. Space pauses, arrow keys change slides.</small></p></div>
     </div>
@@ -388,9 +414,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <circle r="9" fill="#51e7f9"><animateMotion dur="3.2s" repeatCount="indefinite" path="M170 480 L530 480"/></circle>
       <circle r="9" fill="#51e7f9"><animateMotion dur="4s" repeatCount="indefinite" path="M170 480 L350 190"/></circle>
       <circle r="9" fill="#51e7f9"><animateMotion dur="4.6s" repeatCount="indefinite" path="M530 480 L350 190"/></circle>
-      <g class="node"><rect x="235" y="140" width="230" height="92" rx="18"/><text x="350" y="182">Governance Authority</text><text class="sub" x="350" y="210">onboarding · CA · catalogue</text></g>
-      <g class="node"><rect x="60" y="440" width="220" height="92" rx="18"/><text x="170" y="482">Data Provider</text><text class="sub" x="170" y="510">publishes offerings</text></g>
-      <g class="node"><rect x="420" y="440" width="220" height="92" rx="18"/><text x="530" y="482">Consumer</text><text class="sub" x="530" y="510">finds · contracts</text></g>
+      <g class="node"><rect x="235" y="140" width="230" height="92" rx="18"/><text x="350" y="194">Governance Authority</text></g>
+      <g class="node"><rect x="60" y="440" width="220" height="92" rx="18"/><text x="170" y="494">Data Provider</text></g>
+      <g class="node"><rect x="420" y="440" width="220" height="92" rx="18"/><text x="530" y="494">Consumer</text></g>
       <circle class="halo" cx="350" cy="340" r="60"/>
       <image class="heart" href="img/simpl-logo.png" x="309.5" y="270" width="81" height="140"/>
       <g class="node"><text class="sub" x="350" y="434" style="fill:var(--paper)">Common Components</text></g>
@@ -459,7 +485,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 5 -->
-<section class="slide" id="s5" data-steps=".1,.3,.5">
+<section class="slide" id="s5" data-steps=".08,.16,.27,.55">
   <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
   <p class="eyebrow a">Achievement 2</p>
   <h2 class="a" style="--d:.1">It runs on a <span class="gold">MacBook</span></h2>
@@ -467,7 +493,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="stack">
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="4">4</span></span><p><b>agents on one laptop</b><br>kind on OrbStack, Apple Silicon</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="28">28</span><span style="font-size:48px"> GiB</span></span><p><b>for the whole cluster</b><br>on a MacBook with 32 GB</p></div>
-      <div class="row" data-step="3"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>19 core services native arm64, JVM start 2× faster</p></div>
+      <div class="row" data-step="4"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
+      <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">333 of 335 tests</b> pass. Open: the publish call times out (503).</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test</em><b class="live">live system</b></div>
@@ -479,7 +507,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="3">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
 </section>
 
 <!-- 5b -->
@@ -632,11 +660,8 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 
 <div id="progress" aria-hidden="true"><i></i></div>
 <div id="hud">
-  <button id="prev" type="button" aria-label="Previous slide" title="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button id="play" type="button" aria-label="Play" title="Play or pause (Space)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
-  <button id="next" type="button" aria-label="Next slide" title="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="dots"></div>
-  <span id="voice"></span>
   <button id="cc" type="button" aria-pressed="false" title="Subtitles on or off (C)">CC</button>
   <button id="full" type="button" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <span id="count"></span>
@@ -754,7 +779,6 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     slides[i].querySelectorAll('[data-step]').forEach(el => { el.style.transitionDelay = ''; });
     if (audio) { audio.pause(); audio = null; }
     const ok = await probe(i); if (cur !== i || !playing) return;
-    $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only (no audio files yet)';
     if (ok) {
       audio = new Audio(`audio/${String(i + 1).padStart(2, '0')}.mp3`);
       try { await audio.play(); } catch (e) { audio = null; }
@@ -796,7 +820,6 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; if (playing) playSlide(i); else { if (audio) { audio.pause(); audio = null; } show(i); } }
 
   $('play').onclick = toggle; $('startbtn').onclick = toggle;
-  $('prev').onclick = () => go(cur - 1); $('next').onclick = () => go(cur + 1);
   $('cc').onclick = () => { captionsOn = !captionsOn; $('cc').setAttribute('aria-pressed', captionsOn); document.body.classList.toggle('cc', captionsOn); if (!captionsOn) caption(''); };
   // ---- full screen (where the browser offers it; a phone also turns to landscape if it allows that)
   const root = document.documentElement, fsOn = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -845,7 +868,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 
   if (matchMedia('(hover: none)').matches) $('startnote').textContent = 'About five minutes. Tap for the controls, swipe to change slides.';
   show(0);
-  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About five minutes.'; } });
+  probe(0).then(ok => { if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About five minutes.'; } });
 })();
 </script>
 </body>
