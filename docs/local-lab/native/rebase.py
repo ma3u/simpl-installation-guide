@@ -16,6 +16,13 @@ Temurin mode (default), for Java images whose layout build.sh's fixed Dockerfile
   Stops (exit 2) instead of guessing when a step can't be repeated safely: a RUN with build arguments,
   a RUN after USER, an unknown base or JDK. Files a layer deletes (whiteouts) are deleted with rm before it.
 
+Python mode (automatic when the base is python:<version>-slim-<Debian codename>, the Dagster code locations):
+  the same replay on the arm64 build of that Python tag, from the step after its `CMD ["python3"]`, except that
+  ENV, USER and EXPOSE are repeated in order (the RUN steps need them: uv settings, `dagster --version` as the
+  app user), `COPY /uv /uvx /bin/` takes uv from ghcr.io/astral-sh/uv at the version that built the venv
+  (pyvenv.cfg), and any other copied x86-64 binary stops the rebuild. `uv sync --locked`/`--frozen` installs
+  exactly what the image's uv.lock pins, as arm64 wheels.
+
 Other bases (front ends, EJBCA): every layer after the base is added unchanged, RUN layers included (check
 first that they only copy, chmod or add users), then an optional script fixes what is CPU-specific:
 
@@ -138,42 +145,64 @@ with tempfile.TemporaryDirectory(prefix="simpl-rebase-") as tmp:
                 lines += ["COPY post.sh /tmp/simpl-post.sh", "RUN sh /tmp/simpl-post.sh && rm /tmp/simpl-post.sh"]
         else:
             ends = [i for i, s in enumerate(steps) if 'CMD ["jshell"]' in s or s.startswith('ENTRYPOINT ["/__cacert_entrypoint.sh"]')]
-            if not ends:
-                die("no Temurin base found in the history")
-            start = ends[-1] + 1
+            pyends = [i for i, s in enumerate(steps) if s == 'CMD ["python3"]']
+            python = bool(pyends) and not ends
+            if not ends and not python:
+                die("no Temurin or Python base found in the history")
+            start = (pyends if python else ends)[-1] + 1
 
-            jv = env.get("JAVA_VERSION", "")
-            m = re.fullmatch(r"jdk-(\d[\d.]*)\+(\d+)", jv)
-            if not m:
-                die(f"JAVA_VERSION={jv!r} is not a Temurin JDK")
-            version = f"{m.group(1)}_{m.group(2)}"
-            skip_env = {"JAVA_VERSION"}
-
-            # OS of the official image: os-release from the last layer that has one
-            osrel = ""
+            # OS of the official image: os-release from the last layer that has one; for Python images also
+            # the uv version that built the virtual environment
+            osrel, uv = "", ""
             for lp in layers:
                 with tarfile.open(fileobj=t.extractfile(lp)) as lt:
-                    for cand in ("etc/os-release", "usr/lib/os-release"):
-                        try:
-                            mem = lt.getmember(cand)
-                        except KeyError:
-                            continue
-                        if mem.isfile():
+                    for mem in lt:
+                        if mem.name in ("etc/os-release", "usr/lib/os-release") and mem.isfile():
                             osrel = lt.extractfile(mem).read().decode()
+                        elif python and mem.name.endswith("/pyvenv.cfg") and mem.isfile():
+                            uv = (re.findall(r"^uv = (\S+)", lt.extractfile(mem).read().decode(), re.M) or [uv])[0]
             osid = dict(re.findall(r"^(\w+)=\"?([^\"\n]*)\"?", osrel, re.M))
-            if osid.get("ID") == "alpine":
-                flavour = "alpine"
-            elif osid.get("ID") == "ubuntu" and osid.get("VERSION_CODENAME"):
-                flavour = osid["VERSION_CODENAME"]
+
+            if python:
+                pv = env.get("PYTHON_VERSION", "")
+                if not re.fullmatch(r"\d+\.\d+\.\d+", pv):
+                    die(f"PYTHON_VERSION={pv!r}")
+                if osid.get("ID") != "debian" or not osid.get("VERSION_CODENAME"):
+                    die(f"unknown OS {osid.get('ID')!r} under Python")
+                if not any(re.search(r"install -y --no-install-recommends\s+ca-certificates\s+netbase\s+tzdata", x)
+                           for x in steps[:start]):
+                    die("Python base is not a slim image")
+                base = f"public.ecr.aws/docker/library/python:{pv}-slim-{osid['VERSION_CODENAME']}"
+                skip_env = {"PYTHON_VERSION", "PYTHON_SHA256", "GPG_KEY"}
+                check_elf = True   # copied files must not carry x86-64 binaries (uv is replaced below)
             else:
-                die(f"unknown OS {osid.get('ID')!r}")
-            base = f"eclipse-temurin:{version}-jdk-{flavour}"
+                jv = env.get("JAVA_VERSION", "")
+                m = re.fullmatch(r"jdk-(\d[\d.]*)\+(\d+)", jv)
+                if not m:
+                    die(f"JAVA_VERSION={jv!r} is not a Temurin JDK")
+                version = f"{m.group(1)}_{m.group(2)}"
+                skip_env = {"JAVA_VERSION"}
+                if osid.get("ID") == "alpine":
+                    flavour = "alpine"
+                elif osid.get("ID") == "ubuntu" and osid.get("VERSION_CODENAME"):
+                    flavour = osid["VERSION_CODENAME"]
+                else:
+                    die(f"unknown OS {osid.get('ID')!r}")
+                base = f"eclipse-temurin:{version}-jdk-{flavour}"
 
             lines = [f"FROM --platform=linux/arm64 {base}"]
             user_set = False
             for i in range(start, len(steps)):
                 s = steps[i]
-                if s.startswith(("COPY ", "ADD ")):
+                if python and re.fullmatch(r"COPY (--from=\S+ )?/uv /uvx /bin/", s):
+                    if not uv:
+                        die("uv copied in, but no pyvenv.cfg says which version")
+                    lines += [f"# {s}", f"COPY --from=ghcr.io/astral-sh/uv:{uv} /uv /uvx /bin/"]
+                elif python and s.startswith(("ENV ", "USER ")):
+                    lines.append(s)
+                elif python and s.startswith("EXPOSE "):   # history prints EXPOSE [4000/tcp] or map[4000/tcp:{}]
+                    lines.append("EXPOSE " + " ".join(re.findall(r"\d+/\w+", s)))
+                elif s.startswith(("COPY ", "ADD ")):
                     if i in layer_of:
                         add_layer(i, lines)
                 elif s.startswith("RUN ") or s.startswith("/bin/sh -c "):
@@ -181,7 +210,7 @@ with tempfile.TemporaryDirectory(prefix="simpl-rebase-") as tmp:
                     if cmd.startswith("|"):
                         die(f"RUN with build arguments: {cmd[:60]!r}")
                     cmd = cmd.removeprefix("/bin/sh -c ").strip()
-                    if user_set:
+                    if user_set and not python:
                         die(f"RUN after USER: {cmd[:60]!r}")
                     lines.append(f"RUN {cmd}")
                 elif s.startswith("WORKDIR "):

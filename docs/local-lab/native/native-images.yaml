@@ -4,7 +4,8 @@
 #   - swaps in docker.io/simpl-local/<name>:<tag>-arm64 (loaded into kind, IfNotPresent)
 #   - sets the command explicitly if the pod has none: otherwise the bank-vaults webhook looks the
 #     entrypoint up in the registry, fails for a local image and silently skips secret injection
-#     (pods with their own command, such as xsfc-service, keep it; front ends in `nocmd` have no vault and keep their entrypoint)
+#     (pods with their own command, such as xsfc-service, keep it; front ends in `nocmd` have no vault and keep their entrypoint;
+#     Dagster code locations in `argcmd` are started by their args, whose first word becomes the command)
 # Pods only: the Deployments keep the official image, so Argo CD sees no drift.
 # Pods without a listed image get an empty patch.
 # Switch off: delete the binding, then restart the pods.
@@ -68,7 +69,13 @@ spec:
           'code.europa.eu:4567/simpl/simpl-open/governance/participant-management/user-roles/user-roles/users-roles-fe:3.0.4',
           'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-fe:3.0.5',
           'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/identity-provider-federation/identity-provider/identity-provider-fe:3.0.8',
-          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/security-attribute-provider-federation/security-attributes-provider/security-attribute-provider-fe:3.0.2'
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/security-attribute-provider-federation/security-attributes-provider/security-attribute-provider-fe:3.0.2',
+          // Dagster (provider orchestration platform, paused by default): Dagster's own image (webserver, daemon;
+          // native/dagster.Dockerfile) and Simpl's three code locations (Python, native/rebase.py)
+          'docker.io/dagster/dagster-celery-k8s:1.12.8',
+          'code.europa.eu:4567/simpl/simpl-open/data/supporting-data-services/data-orchestration/orchestration-platform/template-code-location-utils:0.5.2',
+          'code.europa.eu:4567/simpl/simpl-open/data/supporting-data-services/data-orchestration/dagster-workflow-template:0.1.0',
+          'code.europa.eu:4567/simpl/simpl-open/data/supporting-data-services/data-orchestration/semaphoreui-deployer-service/semaphoreui-deployer-service-chart:0.2.3'
         ]
     - name: homejar   # images that start with java -jar /home/simpluser/app.jar (all others: java -jar /app.jar)
       expression: >
@@ -86,6 +93,11 @@ spec:
          'catalogue-client-fe:2.10.1',
          'consent-management-fe:1.0.2', 'onboarding-fe:3.0.5', 'users-roles-fe:3.0.4',
          'authentication-provider-fe:3.0.5', 'identity-provider-fe:3.0.8', 'security-attribute-provider-fe:3.0.2']
+    - name: argcmd  # Python images without an entrypoint whose pods start them with args only (the Dagster code
+                    # locations; webserver and daemon pods have their own command): args[0] becomes the command
+      expression: >
+        ['dagster-celery-k8s:1.12.8', 'template-code-location-utils:0.5.2', 'dagster-workflow-template:0.1.0',
+         'semaphoreui-deployer-service-chart:0.2.3']
     - name: imgs
       expression: object.spec.containers.map(c, c.image)
     - name: hit
@@ -98,7 +110,7 @@ spec:
       expression: "'/spec/containers/' + string(variables.i)"
     - name: cmd     # the image's own start command, set explicitly for the vault webhook ([] = leave it alone)
       expression: >
-        variables.name in variables.nocmd ? [] :
+        variables.name in variables.nocmd || variables.name in variables.argcmd ? [] :
         variables.name.startsWith('ejbca-ce:') ? ['/opt/keyfactor/bin/start.sh'] :
         ['java', '-jar', variables.name in variables.homejar ? '/home/simpluser/app.jar' : '/app.jar']
   mutations:
@@ -111,6 +123,10 @@ spec:
           ]
           + (has(object.spec.containers[variables.i].command) || size(variables.cmd) == 0 ? [] :
              [JSONPatch{op: "add", path: variables.p + "/command", value: variables.cmd}])
+          + (!(variables.name in variables.argcmd) || has(object.spec.containers[variables.i].command) ||
+             !has(object.spec.containers[variables.i].args) ? [] :
+             [JSONPatch{op: "add", path: variables.p + "/command", value: [object.spec.containers[variables.i].args[0]]},
+              JSONPatch{op: "remove", path: variables.p + "/args/0"}])
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding

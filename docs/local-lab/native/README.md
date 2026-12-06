@@ -1,6 +1,6 @@
 # Native arm64 images for the local lab (Apple Silicon)
 
-Simpl publishes its images for amd64 only (finding L1), so on an Apple Silicon Mac they run under Rosetta. The images here are the **same official Simpl jars and web assets** on the arm64 build of the same base image (`eclipse-temurin`, and for EJBCA and eleven front ends their own AlmaLinux, nginx or Node base). They use about 27 % less memory per service and start about twice as fast ([OPTIMIZATIONS.md](../../performance-tuning.md#native-arm64-images-instead-of-rosetta-6-dec-2026)).
+Simpl publishes its images for amd64 only (finding L1), so on an Apple Silicon Mac they run under Rosetta. The images here are the **same official Simpl jars and web assets** on the arm64 build of the same base image (`eclipse-temurin`, and for EJBCA, eleven front ends and Dagster their own AlmaLinux, nginx, Node or Python base). They use about 27 % less memory per service and start about twice as fast ([OPTIMIZATIONS.md](../../performance-tuning.md#native-arm64-images-instead-of-rosetta-6-dec-2026)).
 
 You can **pull them ready-made from GitHub's container registry** or build them yourself. Either way the admission policy in [native-images.yaml](native-images.yaml) switches the lab's pods to them.
 
@@ -54,8 +54,13 @@ Published 6 Dec 2026 as public packages under [github.com/ma3u?tab=packages](htt
 | `ghcr.io/ma3u/simpl-local/authentication-provider-fe:3.0.5-arm64` | `…/authentication-provider/authentication-provider-fe:3.0.5` (Docker Hardened Image nginx) |
 | `ghcr.io/ma3u/simpl-local/identity-provider-fe:3.0.8-arm64` | `…/identity-provider/identity-provider-fe:3.0.8` (Docker Hardened Image nginx) |
 | `ghcr.io/ma3u/simpl-local/security-attribute-provider-fe:3.0.2-arm64` | `…/security-attributes-provider/security-attribute-provider-fe:3.0.2` (Docker Hardened Image nginx) |
+| **Dagster** (6 Dec 2026; provider orchestration platform) | |
+| `ghcr.io/ma3u/simpl-local/dagster-celery-k8s:1.12.8-arm64` | `dagster/dagster-celery-k8s:1.12.8` (Docker Hub; webserver and daemon), [dagster.Dockerfile](dagster.Dockerfile) |
+| `ghcr.io/ma3u/simpl-local/template-code-location-utils:0.5.2-arm64` | `…/orchestration-platform/template-code-location-utils:0.5.2` (Python, [rebase.py](rebase.py)) |
+| `ghcr.io/ma3u/simpl-local/dagster-workflow-template:0.1.0-arm64` | `…/data-orchestration/dagster-workflow-template:0.1.0` (Python, [rebase.py](rebase.py)) |
+| `ghcr.io/ma3u/simpl-local/semaphoreui-deployer-service-chart:0.2.3-arm64` | `…/semaphoreui-deployer-service/semaphoreui-deployer-service-chart:0.2.3` (Python, [rebase.py](rebase.py)) |
 
-Nothing else is in them: no passwords, certificates or lab state. Each core image only adds the official jar (or the providers) to a stock base image; each data-service, EJBCA and front-end image adds the official image's own layers (jar, OpenTelemetry agent, start script, WildFly and EJBCA, web assets) to it; the Node front ends also get the arm64 builds of their native npm packages from the npm registry.
+Nothing else is in them: no passwords, certificates or lab state. Each core image only adds the official jar (or the providers) to a stock base image; each data-service, EJBCA and front-end image adds the official image's own layers (jar, OpenTelemetry agent, start script, WildFly and EJBCA, web assets) to it; the Node front ends also get the arm64 builds of their native npm packages from the npm registry, and the Dagster images the arm64 wheels of the exact Python package versions the official images have, from PyPI.
 
 ## Pull them (colleagues)
 
@@ -132,7 +137,7 @@ The policies only act when a pod is created. **Pods that are already running kee
 
 Check: `kubectl --context kind-simpl get pods -A -o jsonpath='{range .items[*]}{.spec.containers[*].image}{"\n"}{end}' | grep -c simpl-local/` counts the containers that run a native image.
 
-Note: on a fresh install, [01-prerequisites.sh](../01-prerequisites.sh) still builds the images itself with `build.sh` (on Apple Silicon). Building is equivalent; pulling saves downloading the 39 amd64 originals (up to 0.8 GB each) and the build time. The data-service images matter once you resume the paused data services ([22-pause-data-services.sh](../22-pause-data-services.sh) `resume` or `dataexchange`); until then their pods are scaled to 0.
+Note: on a fresh install, [01-prerequisites.sh](../01-prerequisites.sh) still builds the images itself with `build.sh` (on Apple Silicon). Building is equivalent; pulling saves downloading the 43 amd64 originals (up to 0.8 GB each) and the build time. The data-service images matter once you resume the paused data services ([22-pause-data-services.sh](../22-pause-data-services.sh) `resume` or `dataexchange`); until then their pods are scaled to 0.
 
 ## Build them yourself
 
@@ -151,6 +156,12 @@ Images that are not built on Temurin get their base from `rebase_args` in `build
   - The six governance and IAA front ends (`--skip 5`): built on the Docker Hardened Image `dhi.io/nginx:1.31.10-alpine3.24`, whose tag was rebuilt since with another layer layout, so `--base` can't match it. Their own layers (web app, nginx template) go on the arm64 build of the same tag: same nginx 1.31.10, Alpine 3.24 and user 65532. Pulling it needs `docker login dhi.io` (a Docker account; the image is in DHI's free catalogue). In the pods only the nginx container switches; the init containers that copy the web app out of the image keep the official one.
 - `--post <script>`: run as root after the layers; [node-arm64.sh](node-arm64.sh) adds the arm64 build of every `*-linux-x64` npm package at the same version.
 
+Dagster (Dagster publishes arm64 images only from 1.13.23 on; the chart pins 1.12.8):
+
+- Simpl's three code locations are Python images built with uv. `rebase.py` recognises their `python:<version>-slim-<Debian codename>` base and replays their build like a Temurin image: project files (`pyproject.toml`, `uv.lock`, `src/`, `workspace.yaml`) reused unchanged, `apt-get install` (same pinned versions) and `uv sync --locked`/`--frozen` run again on arm64, so uv installs exactly what the image's `uv.lock` pins. ENV, USER and EXPOSE are repeated in order (the RUN steps need them), uv itself comes from `ghcr.io/astral-sh/uv` at the version that built the venv, and any other copied x86-64 binary stops the rebuild. Compared with the originals: same package list (`uv pip freeze`), same owners and modes under `/app`, same user, Python and Dagster version, command and port.
+- Dagster's own image (`dagster/dagster-celery-k8s`, webserver and daemon) installs unpinned packages, so [dagster.Dockerfile](dagster.Dockerfile) installs the versions `uv pip freeze` lists in the official image (182 packages for 1.12.8) on the arm64 build of the same Python base; `build.sh` checks that the result lists exactly the same.
+- The code-location pods start the image with `args` only. The policy moves the first word into `command` (`argcmd` in [native-images.yaml](native-images.yaml)), so the vault webhook doesn't need the registry to find the entrypoint.
+
 Base tags in `rebase_args` are pinned to what the official image was built on: update them when Simpl bumps an image (`rebase.py` stops if they no longer match).
 
 ## Publish a new version (maintainer)
@@ -166,4 +177,4 @@ local-lab/native/push-ghcr.sh
 
 ## Not covered
 
-Not rebuilt: Dagster (Python with native wheels), the front ends' init containers (they only copy files and exit) and the third-party images that already ship for arm64. The image scan ([../scan-images.sh](../scan-images.sh)) checks the official amd64 images, not these copies.
+Not rebuilt: the front ends' init containers (they only copy files and exit; Dagster's init containers, busybox, postgres and vault-env, already run on arm64) and the third-party images that already ship for arm64. The image scan ([../scan-images.sh](../scan-images.sh)) checks the official amd64 images, not these copies.
