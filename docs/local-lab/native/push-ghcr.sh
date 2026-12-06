@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Maintainer only: publishes the lab's native arm64 images (built by build.sh and ../keycloak-optimized/build.sh)
+# to ghcr.io/ma3u/simpl-local/, so colleagues can pull them with pull-ghcr.sh. See README.md in this folder.
+# Needs: docker login ghcr.io with a token that has write:packages, for example
+#   gh auth token | docker login ghcr.io -u <your GitHub user> --password-stdin
+# New packages start private: switch each to public once in its package settings on GitHub.
+#   native/push-ghcr.sh                      # every local simpl-local/* image
+#   native/push-ghcr.sh simpl-local/users-roles-be:3.0.4-arm64
+set -euo pipefail
+REGISTRY=${REGISTRY:-ghcr.io/ma3u}
+SRC_URL=https://github.com/ma3u/simpl-installation-guide
+[ $# -gt 0 ] || set -- $(docker images --format '{{.Repository}}:{{.Tag}}' | grep '^simpl-local/' | sort)
+for img in "$@"; do
+  arch=$(docker image inspect -f '{{.Architecture}}' "$img")
+  [ "$arch" = arm64 ] || { echo "skip $img: architecture $arch, not arm64" >&2; continue; }
+  case $img in
+    simpl-local/keycloak:*) desc="Keycloak with the Simpl providers baked in (kc.sh build), for start --optimized. Local Simpl-Open lab, arm64." ;;
+    *) desc="Official Simpl-Open jar of ${img#simpl-local/} rebased onto the arm64 Temurin image. Local lab on Apple Silicon only." ;;
+  esac
+  dst="$REGISTRY/$img"
+  # the source label links the package to the repository on GitHub
+  printf 'FROM %s\n' "$img" | docker build -q --platform linux/arm64 \
+    --label "org.opencontainers.image.source=$SRC_URL" \
+    --label "org.opencontainers.image.description=$desc" -t "$dst" - >/dev/null
+  docker push -q "$dst"
+  echo "pushed $dst"
+done
