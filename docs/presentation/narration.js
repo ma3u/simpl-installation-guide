@@ -13,11 +13,11 @@ window.NARRATION = [
   },
   {
     "id": "04-local-install",
-    "text": "Our first achievement: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Numbered scripts repeat the installation, and two merge requests are prepared for the Simpl team. And we optimised it for the Mac: Keycloak starts in under five seconds instead of forty-six, Kafka needs a third of its memory, and the Simpl services run natively on Apple silicon instead of Intel emulation, with about a quarter less memory."
+    "text": "Our first achievement, for every developer: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Thirty-four numbered scripts repeat the installation, fixes included. One command runs all 335 tests, in two phases, so a small laptop manages them too. And the stack got lighter on any laptop: Keycloak starts in under five seconds instead of forty-six, Kafka needs a third of its memory, and the pods reserve half of the memory instead of nearly all of it. Two merge requests are prepared for the Simpl team."
   },
   {
     "id": "05-macbook",
-    "text": "Second: it runs on a MacBook. All four agents live in a local Kubernetes cluster with 28 gigabytes of memory. The Simpl images are built for Intel only, so we rebuilt the core services and the federated catalogue natively for Apple silicon: about a quarter less memory per service, and the Java start twice as fast. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. The whole collection now runs on the MacBook: all 335 tests pass, data exchange included."
+    "text": "Second, on the Mac: it runs on a MacBook. All four agents live in one Kubernetes cluster on OrbStack, with 28 gigabytes of the MacBook's 32. The Simpl images are built for Intel only, so on Apple silicon they ran in emulation. We rebuilt the core services and the federated catalogue natively: a quarter less memory per service, Java starts twice as fast, and twice as much memory is left after the full test run. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. On the MacBook, all 335 tests pass, data exchange included."
   },
   {
     "id": "06-roles",

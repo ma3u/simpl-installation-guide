@@ -86,7 +86,7 @@ p, li { font-size: 30px; line-height: 1.4; }
 .num { font: 800 96px/1 var(--display); color: var(--cyan); font-variant-numeric: tabular-nums; }
 .tile { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; display: flex; gap: 28px; align-items: center; }
 .tile .num { min-width: 250px; }
-#s5 .stack { gap: 14px; } #s5 .tile { padding: 18px 28px; } #s5 .tile .num { font-size: 76px; }
+#s4 .stack { gap: 14px; } #s4 .tile { padding: 16px 28px; } #s4 .tile .num { font-size: 72px; } #s5 .stack { gap: 14px; } #s5 .tile { padding: 18px 28px; } #s5 .tile .num { font-size: 76px; }
 .tile p { font-size: 28px; color: var(--mute); } .tile b { color: var(--paper); font-weight: 600; }
 .chip { display: inline-flex; align-items: center; gap: 12px; font: 500 24px/1 var(--mono); padding: 14px 20px; border-radius: 999px;
   border: 1px solid var(--line); background: #08224f; color: var(--paper); }
@@ -176,7 +176,7 @@ body.portrait .plat:not(.sm) { grid-column: 1 / -1; }
 body.portrait .plat img { height: 38px; } body.portrait .plat b { font-size: 18px; } body.portrait .plat small { font-size: 15px; }
 body.portrait .plat.sm img { height: 28px; } body.portrait .plat.sm b { font-size: 16px; }
 .tgt { position: absolute; top: 44px; right: 150px; display: inline-flex; align-items: center; gap: 14px; padding: 12px 22px 12px 18px; border: 1px solid var(--line); border-radius: 999px; background: #0b2d68cc; z-index: 1; }
-.tgt img { height: 30px; width: auto; display: block; } .tgt b { font: 600 24px/1 var(--mono); color: var(--paper); }
+.tgt img { height: 30px; width: auto; display: block; } .tgt svg { width: 30px; height: 30px; display: block; fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; } body.portrait .tgt svg { width: 22px; height: 22px; } .tgt b { font: 600 24px/1 var(--mono); color: var(--paper); }
 .result b { display: flex; align-items: center; gap: 14px; } .result b .lg { height: 34px; width: auto; display: block; } .result b .lg.ap { height: 38px; }
 body.portrait .tgt { top: 26px; right: 76px; padding: 8px 16px 8px 12px; gap: 10px; } body.portrait .tgt img { height: 22px; } body.portrait .tgt b { font-size: 17px; }
 body.portrait .result b .lg { height: 28px; } body.portrait .result b .lg.ap { height: 30px; }
@@ -189,10 +189,13 @@ body.portrait .result b .lg { height: 28px; } body.portrait .result b .lg.ap { h
 .slide.active .term pre span { animation: type .5s steps(34) both; animation-delay: calc(var(--i) * .55s + .6s); width: 100%; }
 @keyframes type { from { width: 0; } to { width: 100%; } }
 .rcol { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
-#s4 .term pre { font-size: 21px; line-height: 1.5; padding: 18px 26px 20px; }
+#s4 .term pre { font-size: 18px; line-height: 1.4; padding: 14px 24px 16px; } #s4 .opt { gap: 6px; padding: 16px 26px; } #s4 .rcol { gap: 16px; }
 .opt { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 26px; display: grid; gap: 8px; }
 .opt h3 { font: 600 20px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
 .opt div { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; font-size: 22px; color: var(--mute); }
+.opt h3.pt { margin: 8px 0 0; padding-top: 10px; border-top: 1px solid var(--line); } .opt .tg { display: inline-flex; align-items: center; gap: 12px; } .opt .tg img { height: 22px; width: auto; display: block; } .opt .tg img[src*="apple"] { height: 24px; } .opt b.nx { color: var(--orange); }
+body.portrait .opt .tg img { height: 16px; } body.portrait .opt .tg img[src*="apple"] { height: 18px; } body.portrait .opt h3.pt { margin-top: 4px; padding-top: 6px; }
+.il { height: 1em; width: auto; display: inline-block; vertical-align: -.12em; margin-right: .4em; }
 .opt b { font: 600 23px/1.2 var(--mono); color: var(--cyan); white-space: nowrap; } .opt em { font-style: normal; color: var(--good); margin-left: 8px; }
 body.portrait .opt { padding: 14px 18px; } body.portrait .opt div { font-size: 17px; } body.portrait .opt b { font-size: 17px; } body.portrait .opt h3 { font-size: 16px; }
 body.portrait #s4 .term pre { font-size: 15px; }
@@ -311,7 +314,7 @@ body.portrait .four h3 { font-size: 34px; } body.portrait .four p { font-size: 2
 body.portrait .ch .card li { font-size: 23px; }
 /* 4, 5, 7 numbers: tiles side by side, the terminal or the live frame below */
 body.portrait .cols > .stack:has(.tile) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-body.portrait #s5 .cols > .stack { grid-template-columns: 1fr 1fr; }
+body.portrait #s4 .cols > .stack, body.portrait #s5 .cols > .stack { grid-template-columns: 1fr 1fr; }
 body.portrait .stack:has(.tile) > .row { grid-column: 1 / -1; gap: 10px; }
 body.portrait .tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px; }
 body.portrait .tile .num { min-width: 0; } body.portrait .tile .num span[style] { font-size: 34px !important; }
@@ -469,7 +472,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="row"><span class="chip"><i style="background:var(--cyan)"></i><span class="count" data-to="80">80</span>&nbsp;desk-review findings</span><span class="chip"><i style="background:var(--cyan)"></i><span class="count" data-to="52">52</span>&nbsp;install findings</span></div></div></div>
     <div class="card" data-step="3"><span class="big">3</span><div><h3>Memory on a laptop</h3>
       <ul><li>Images are amd64 only: emulated on Apple Silicon</li><li>Liveness probes kill slow Java services</li></ul>
-      <div class="mem"><i></i></div><small>32 GB MacBook, 28 GiB for the cluster: full without tuning</small></div></div>
+      <div class="mem"><i></i></div><small><img class="il" src="img/logo-apple.svg" alt="">32 GB MacBook, 28 GiB for the cluster: full without tuning</small></div></div>
     <div class="card" data-step="4"><span class="big">4</span><div><h3>No data exchange out of the box</h3>
       <ul><li>The signing identity of the VC issuer is a placeholder</li><li>The catalogue ontology rejects every offering</li></ul>
       <div class="row err"><span class="chip"><i></i>500 sign</span><span class="chip"><i></i>422 publish</span><span class="chip"><i></i>502 PKIX</span></div></div></div>
@@ -478,44 +481,49 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 4 -->
-<section class="slide" id="s4" data-steps=".1,.24,.4,.66">
-  <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
-  <p class="eyebrow a">Achievement 1</p>
+<section class="slide" id="s4" data-steps=".12,.33,.44,.58,.9">
+  <span class="tgt a" style="--d:.2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><b>Any laptop</b></span>
+  <p class="eyebrow a">Achievement 1 · for every developer</p>
   <h2 class="a" style="--d:.1">The local installation is <span class="ok">solved</span></h2>
   <div class="cols">
     <div class="stack">
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="12">12</span></span><p><b>steps, one single path</b><br>from an empty laptop to onboarded participants</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="34">34</span></span><p><b>numbered scripts and manifests</b><br>repeat the installation, fixes included</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="2">2</span></span><p><b>merge requests prepared</b><br>guide and optimisation, security scanning</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="335">335</span></span><p><b>tests in one command</b><br>in two phases, so a small laptop runs them too</p></div>
+      <div class="tile" data-step="5"><span class="num"><span class="count" data-to="2">2</span></span><p><b>merge requests prepared</b><br>guide and tuning, security scanning</p></div>
     </div>
     <div class="rcol">
     <div class="term a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>local-lab/ · kind-simpl</em></div>
-<pre><span style="--i:0"><b class="p">$</b> ./01-prerequisites.sh</span><span style="--i:1"><b class="p">$</b> kubectl apply -f 10-common.yaml</span><span style="--i:2"><b class="y">fix</b> 11-fix-openbao-init-pvc.sh   <i class="mute"># RWX storage</i></span><span style="--i:3"><b class="y">fix</b> 13-relax-probes.yaml          <i class="mute"># slow nodes</i></span><span style="--i:4"><b class="y">fix</b> 15-memory-tuning.yaml         <i class="mute"># fit 28 GiB</i></span><span style="--i:5"><b class="y">fix</b> native/native-images.yaml     <i class="mute"># arm64, no Rosetta</i></span><span style="--i:6"><b class="p">$</b> kubectl apply -f 20-authority.yaml</span><span style="--i:7"><b class="p">$</b> ./30-deploy-provider.sh</span><span style="--i:8"><b class="p">$</b> ./40-deploy-consumer.sh</span><span style="--i:9"><b class="p">$</b> ./50-onboard.sh all</span><span style="--i:10"><b class="g">credential provider: installed</b></span><span style="--i:11"><b class="g">credential consumer: installed</b></span></pre>
+<pre><span style="--i:0"><b class="p">$</b> ./01-prerequisites.sh</span><span style="--i:1"><b class="p">$</b> kubectl apply -f 10-common.yaml</span><span style="--i:2"><b class="y">fix</b> 11-fix-openbao-init-pvc.sh   <i class="mute"># RWX storage</i></span><span style="--i:3"><b class="y">fix</b> 13-relax-probes.yaml          <i class="mute"># slow nodes</i></span><span style="--i:4"><b class="y">fix</b> 15-memory-tuning.yaml         <i class="mute"># fit a laptop</i></span><span style="--i:5"><b class="p">$</b> kubectl apply -f 20-authority.yaml</span><span style="--i:6"><b class="p">$</b> ./30-deploy-provider.sh</span><span style="--i:7"><b class="p">$</b> ./40-deploy-consumer.sh</span><span style="--i:8"><b class="p">$</b> ./50-onboard.sh all</span><span style="--i:9"><b class="g">credentials provider, consumer: installed</b></span><span style="--i:10"><b class="p">$</b> PHASES=1 tests/run-all.sh</span><span style="--i:11"><b class="g">335 of 335 tests passed</b></span></pre>
     </div>
     <div class="opt" data-step="4">
-      <h3>Mac optimisations</h3>
-      <div><span>Simpl JVMs native arm64, not Rosetta</span><b>521 → 380 MiB <em>−27 %</em></b></div>
-      <div><span>JVM start, native arm64</span><b>2× faster</b></div>
+      <h3>Lighter on every laptop</h3>
       <div><span>Keycloak start</span><b>45.8 → 4.6 s</b></div>
       <div><span>Kafka memory</span><b>2.48 → 0.88 GiB</b></div>
+      <div><span>EJBCA heap, maximum</span><b>15.7 → 1.5 GiB</b></div>
       <div><span>Memory reserved by pods</span><b>94 → 54 %</b></div>
+      <div><span>Same components in total</span><b>≈ −3 GiB</b></div>
+      <h3 class="pt">Per target</h3>
+      <div><span class="tg"><img src="img/logo-apple.svg" alt="Mac:">native arm64 images</span><b>−27 % memory</b></div>
+      <div><span class="tg"><img src="img/logo-stackit.svg" alt="STACKIT:">same manifests, public certificates</span><b>53 min</b></div>
+      <div><span class="tg"><img src="img/logo-ovhcloud.svg" alt="OVHcloud:">organisers' cloud</span><b class="nx">at the hackathon</b></div>
     </div>
     </div>
   </div>
-  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide, 12 steps</a> · <a href="https://github.com/ma3u/simpl-installation-guide/tree/main/docs/local-lab" target="_blank" rel="noopener">scripts and manifests</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">security scanning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">Mac optimisations, measured</a></p>
+  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide, 12 steps</a> · <a href="https://github.com/ma3u/simpl-installation-guide/tree/main/docs/local-lab" target="_blank" rel="noopener">scripts and manifests</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">optimisations, measured</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">security scanning</a></p>
 </section>
 
 <!-- 5 -->
-<section class="slide" id="s5" data-steps=".08,.16,.27,.55">
+<section class="slide" id="s5" data-steps=".06,.25,.55,.68">
   <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
-  <p class="eyebrow a">Achievement 2</p>
+  <p class="eyebrow a">Achievement 2 · on the Mac</p>
   <h2 class="a" style="--d:.1">It runs on a <span class="gold">MacBook</span></h2>
   <div class="cols">
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="4">4</span></span><p><b>agents on one laptop</b><br>kind on OrbStack, Apple Silicon</p></div>
-      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="28">28</span><span style="font-size:48px"> GiB</span></span><p><b>for the whole cluster</b><br>on a MacBook with 32 GB</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>core services and catalogue native arm64, JVM start 2× faster</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="4">4</span></span><p><b>agents on one MacBook</b><br>kind on OrbStack, 28 GiB of its 32 GB</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>Simpl images rebuilt for Apple silicon (arm64), no Intel emulation</p></div>
+      <div class="tile" data-step="3"><span class="num">2×</span><p><b>faster Java start</b><br>and twice the memory left after the full test run: 1.7 → 3.7 GiB</p></div>
       <div class="row" data-step="4"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
       <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">335 of 335 tests</b> pass, data exchange included.</p>
     </div>
@@ -529,7 +537,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">MacBook test report 6 Dec</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">native arm64, measured</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">MacBook test report 6 Dec</a></p>
 </section>
 
 <!-- 5b -->
@@ -563,6 +571,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 
 <!-- 6 -->
 <section class="slide" id="s6" data-steps=".12,.34,.46,.8">
+  <span class="tgt a" style="--d:.2"><img src="img/logo-stackit.svg" alt="STACKIT"></span>
   <p class="eyebrow a">Achievement 3</p>
   <h2 class="a" style="--d:.1">It runs on <span class="gold">STACKIT</span></h2>
   <div class="cols">
