@@ -1,6 +1,6 @@
 # Native arm64 images for the local lab (Apple Silicon)
 
-Simpl publishes its images for amd64 only (finding L1), so on an Apple Silicon Mac they run under Rosetta. The images here are the **same official Simpl jars** on the arm64 build of the same Java base image (`eclipse-temurin:21…-jdk-alpine`). They use about 27 % less memory per service and start about twice as fast ([OPTIMIZATIONS.md](../OPTIMIZATIONS.md#native-arm64-images-instead-of-rosetta-6-dec-2026)).
+Simpl publishes its images for amd64 only (finding L1), so on an Apple Silicon Mac they run under Rosetta. The images here are the **same official Simpl jars** on the arm64 build of the same Java base image (`eclipse-temurin:21…-jdk-alpine`). They use about 27 % less memory per service and start about twice as fast ([OPTIMIZATIONS.md](../../performance-tuning.md#native-arm64-images-instead-of-rosetta-6-dec-2026)).
 
 You can **pull them ready-made from GitHub's container registry** or build them yourself. Either way the admission policy in [native-images.yaml](native-images.yaml) switches the lab's pods to them.
 

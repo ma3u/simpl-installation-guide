@@ -12,8 +12,12 @@
 #                    MemAvailable in the node is ≥ MINKB (else Argo CD and the Redpanda console are held too);
 #                    33-data-exchange-prereqs.sh                       → folders 01 (tokens), 06, 10, 11
 #   Restore:         data services paused, held workloads back, all pods ready, CA endpoint 200
+#   UI check:        only the data services' web UIs resumed (schema manager UI, vocabulary manager, catalogue
+#                    UIs, SD UI, files, OAuth client, Gitea, Superset; not part of the data-exchange set, so
+#                    paused in phase B too), endpoint check, paused again. Skipped if MemAvailable < MINKB.
 #
-# Writes <R>/local-A.*, local-B.* (json, xml, html, log) and the merged <R>/local.json + local.meta + local.log
+# Writes <R>/local-A.*, local-B.* (json, xml, html, log), local-ui-endpoints.tsv (endpoint check with the web
+# UIs up) and the merged <R>/local.json + local.meta + local.log
 # (B's copy of 01-Tokens dropped). Restores the lab also when interrupted.
 #
 #   tests/local-phases.sh <report dir> <Bruno collection>
@@ -25,6 +29,8 @@ MINKB=${MINKB:-1572864}                 # 1.5 GiB MemAvailable before each group
 HOLD=simpl-lab/phase-replicas            # annotation for workloads held at 0 during phase B
 PAUSED=simpl-lab/paused-replicas         # annotation of 22-pause-data-services.sh
 DX=$(sed -n "s/^DX='\(.*\)'$/\1/p" "$PAUSE")
+# the data services' web UIs behind the ingresses check-endpoints.sh tests (with their backend and stores)
+UI='^(authority (schema-manager-ui|simpl-vocabulary-manager-(deployment|statefulset))|provider (catalogue-ui|sd-ui|simpl-files|gateway-oauth2-client|orchestration-platform-gitea|superset|superset-redis-master)|consumer catalogue-ui)$'
 k() { kubectl --context kind-simpl "$@"; }
 log() { echo "[phases $(date -u +%T)] $*"; }
 memkb() { docker --context orbstack exec simpl-control-plane awk '/MemAvailable/{print $2}' /proc/meminfo 2>/dev/null || echo 0; }
@@ -60,10 +66,11 @@ memok() { # enough MemAvailable? if not, hold Argo CD and the Redpanda console o
   sleep 30; m=$(memkb); log "MemAvailable $((m/1024)) MiB"
   [ "$m" -ge "$MINKB" ]
 }
-resume() { # ns [extra regex]: resume paused workloads of ns that are in the data-exchange set (or match extra)
+resume() { # ns [extra regex] [set]: resume paused workloads of ns in the set (default: data exchange) or matching extra
+  local set=${3:-$DX}
   k -n "$1" get deploy,sts -o json | jq -r --arg a "$PAUSED" '.items[] | select(.metadata.annotations[$a]) |
     "\(.kind|ascii_downcase)/\(.metadata.name) \(.metadata.annotations[$a])"' | while read -r obj r; do
-    echo "$1 ${obj#*/}" | grep -Eq "$DX" || { [ -n "${2:-}" ] && echo "${obj#*/}" | grep -Eq "$2"; } || continue
+    echo "$1 ${obj#*/}" | grep -Eq "$set" || { [ -n "${2:-}" ] && echo "${obj#*/}" | grep -Eq "$2"; } || continue
     k -n "$1" scale "$obj" --replicas="$r" >/dev/null; k -n "$1" annotate "$obj" "$PAUSED-" >/dev/null; log "resumed $1/$obj ($r)"
   done
 }
@@ -84,7 +91,7 @@ restore() {
   log "restore done (CA $(curl -s -o /dev/null -w '%{http_code}' https://authority.be.authority.simpl.test/ca/OnBoardingCA))"
 }
 
-rm -f "$R"/local.{json,xml,html,log,meta,skipped} "$R"/local-[AB].*
+rm -f "$R"/local.{json,xml,html,log,meta,skipped} "$R"/local-[AB].* "$R"/local-{B,ui}-endpoints.tsv
 started=$(date -u +%FT%TZ); s=$(date +%s)
 
 # Phase A -----------------------------------------------------------------------------------------------
@@ -122,6 +129,21 @@ else
   printf '%s\n' 06-Data-exchange 10-Catalogue-and-contract-negative 11-Consent-and-quality > "$R/local.skipped"
 fi
 restore
+
+# UI check ----------------------------------------------------------------------------------------------
+if memok; then
+  trap '"$PAUSE" pause >/dev/null 2>&1; release' EXIT INT TERM
+  log "UI check: resuming only the data services' web UIs"
+  for ns in authority provider consumer; do resume "$ns" "" "$UI"; done
+  ready 600 || log "web UIs not all ready, checking anyway"
+  TARGET=local "$ROOT/stackit/check-endpoints.sh" > "$R/local-ui-endpoints.tsv" 2>/dev/null
+  log "endpoint check with the web UIs up: $(awk -F'\t' '$4!~/^(50[234]|000)$/' "$R/local-ui-endpoints.tsv" | wc -l | tr -d ' ')/$(wc -l < "$R/local-ui-endpoints.tsv" | tr -d ' ') reachable"
+  "$PAUSE" pause >/dev/null 2>&1; release   # release: memok may have held Argo CD
+  trap - EXIT INT TERM
+  log "UI check done, web UIs paused again"
+else
+  log "UI check skipped: not enough memory"
+fi
 
 # Merge -------------------------------------------------------------------------------------------------
 python3 -I - "$R" <<'EOF'

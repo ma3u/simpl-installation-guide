@@ -7,7 +7,7 @@ authority	https://authority.fe.authority.simpl.test/participant-utility	127.0.0.
 authority	https://authority.fe.authority.simpl.test/sap	127.0.0.1	200	cert-ok
 authority	https://authority.fe.authority.simpl.test/users-roles	127.0.0.1	200	cert-ok
 authority	https://quality-scoring-service.authority.simpl.test/v1	127.0.0.1	404	cert-ok
-authority	https://schema-manager-fe.authority.simpl.test/	127.0.0.1	503	cert-ok
+authority	https://schema-manager-fe.authority.simpl.test/	127.0.0.1	504	cert-ok
 authority	https://vocabulary-manager.authority.simpl.test/v1	127.0.0.1	503	cert-ok
 common	kafka-bootstrap.common.simpl.test	127.0.0.1	passthrough	tls-ok
 common	kafka0.common.simpl.test	127.0.0.1	passthrough	tls-ok
