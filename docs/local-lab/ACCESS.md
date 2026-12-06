@@ -164,7 +164,20 @@ docker run --rm --entrypoint tar -v "$V":/var:ro -v ~/simpl-lab-backup:/backup "
 docker start simpl-control-plane
 ```
 
-The archive holds passwords and keys (Keycloak, OpenBao and its unseal keys): keep it as private as the lab itself. Restoring means unpacking it over the same two directories while the node is stopped; that hasn't been tested yet.
+The archive holds passwords and keys (Keycloak, OpenBao and its unseal keys): keep it as private as the lab itself.
+
+**Restore** into the same node container (stopped), replacing both directories:
+
+```bash
+docker stop simpl-control-plane
+V=$(docker inspect simpl-control-plane -f '{{range .Mounts}}{{if eq .Destination "/var"}}{{.Name}}{{end}}{{end}}')
+IMG=$(docker inspect simpl-control-plane -f '{{.Config.Image}}')
+docker run --rm --entrypoint sh -v "$V":/var -v ~/simpl-lab-backup:/backup:ro "$IMG" -c \
+  'rm -rf /var/lib/etcd /var/local-path-provisioner && tar xzpf /backup/simpl-lab-<date>.tgz -C /var'
+docker start simpl-control-plane
+```
+
+Tested 6 Dec 2026 (data services paused): backup 42 s, 168 MB; restore 16 s. A ConfigMap and a Postgres table created after the backup were gone after the restore, and databases, onboarding requests, Keycloak users, participants, workloads and secrets matched the state before. All pods were ready 8½ minutes after the start, OpenBao unsealed itself and the CA answered 200; the two-phase test run right after passed 335/335 tests and 32/32 endpoints ([tests/reports/2026-12-06-restore](../tests/reports/2026-12-06-restore/REPORT.md)).
 
 ## Not available
 
