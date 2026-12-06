@@ -22,7 +22,7 @@ spec:
   failurePolicy: Ignore
   reinvocationPolicy: Never
   variables:
-    - name: native   # images rebuilt by native/build.sh (core back ends, gateways, tier-2 proxy, federated catalogue)
+    - name: native   # images rebuilt by native/build.sh (core back ends, gateways, tier-2 proxy, federated catalogue, data services)
       expression: >
         [
           'code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be:1.1.2',
@@ -34,7 +34,35 @@ spec:
           'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/security-attribute-provider-federation/security-attributes-provider/security-attributes-provider-be:3.0.5',
           'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-1-gateway:3.0.5',
           'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-gateway:3.0.7',
-          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy:1.7.2'
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy:1.7.2',
+          // data services (paused by default; native/rebase.py rebuilds them from their own layers)
+          'code.europa.eu:4567/simpl/simpl-open/cross-cutting/samples/contract-billing-stubs:2.9.0',
+          'code.europa.eu:4567/simpl/simpl-open/data/data-governance/data-quality-rules:1.0.0',
+          'code.europa.eu:4567/simpl/simpl-open/data/semantics-and-vocabulary/schema-management/schema-manager/schema-manager-be:1.0.2',
+          'code.europa.eu:4567/simpl/simpl-open/data/semantics-and-vocabulary/schema-management/schema-manager/schema-sync-adapter-be:1.8.1',
+          'code.europa.eu:4567/simpl/simpl-open/data/semantics-and-vocabulary/vocabulary-hub/vocabulary-manager/vocabulary-manager-be:1.0.0',
+          'code.europa.eu:4567/simpl/simpl-open/data/supporting-data-services/data-orchestration/orchestration-platform/gateway-oauth2-client-be:0.1.2',
+          'code.europa.eu:4567/simpl/simpl-open/governance/contract-management/contract-lifecycle-management/contract-manager/contract-manager-be:3.7.1',
+          'code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be:1.31.0',
+          'code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/validation/validation-be:1.21.1',
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/catalogue-client-be:1.27.0',
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/query-mapper-adapter-be:1.1.26',
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/connector/connector-be:1.1.3',
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/connector/edc-connector-adapter-be:1.19.2',
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/resource-consumption/contract-consumption-adapter-be:1.25.1',
+          'code.europa.eu:4567/simpl/simpl-open/security/credential-management/signing/signer/signer-service-be:1.6.0',
+          'code.europa.eu:4567/simpl/simpl-open/security/credential-management/vc-issuance-verification/issuer-service/issuer-service-be:1.4.0',
+          'code.europa.eu:4567/simpl/simpl-open/security/credential-management/wallet/wallet-service/wallet-service-be:1.3.0'
+        ]
+    - name: homejar   # images that start with java -jar /home/simpluser/app.jar (all others: java -jar /app.jar)
+      expression: >
+        [
+          'schema-sync-adapter-be:1.8.1',
+          'sd-tooling-be:1.31.0',
+          'validation-be:1.21.1',
+          'catalogue-client-be:1.27.0',
+          'edc-connector-adapter-be:1.19.2',
+          'contract-consumption-adapter-be:1.25.1'
         ]
     - name: imgs
       expression: object.spec.containers.map(c, c.image)
@@ -55,7 +83,8 @@ spec:
             JSONPatch{op: "add", path: variables.p + "/imagePullPolicy", value: "IfNotPresent"}
           ]
           + (has(object.spec.containers[variables.i].command) ? [] :
-             [JSONPatch{op: "add", path: variables.p + "/command", value: ["java", "-jar", "/app.jar"]}])
+             [JSONPatch{op: "add", path: variables.p + "/command",
+                        value: ["java", "-jar", variables.name in variables.homejar ? "/home/simpluser/app.jar" : "/app.jar"]}])
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding

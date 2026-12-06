@@ -23,8 +23,26 @@ Published 6 Dec 2026 as public packages under [github.com/ma3u?tab=packages](htt
 | `ghcr.io/ma3u/simpl-local/tier-2-proxy:1.7.2-arm64` | `…/gateway/tier-2-proxy:1.7.2` |
 | `ghcr.io/ma3u/simpl-local/users-roles-be:3.0.4-arm64` | `…/users-roles-be:3.0.4` |
 | `ghcr.io/ma3u/simpl-local/keycloak:26.4-optimized` | `quay.io/keycloak/keycloak:26.4` with the two Simpl providers baked in ([../keycloak-optimized/](../keycloak-optimized/Dockerfile), policy [18-keycloak-optimized.yaml](../18-keycloak-optimized.yaml)) |
+| **Data services** (6 Dec 2026, rebuilt with [rebase.py](rebase.py)) | |
+| `ghcr.io/ma3u/simpl-local/catalogue-client-be:1.27.0-arm64` | `…/catalogue-search/catalogue-client-be:1.27.0` |
+| `ghcr.io/ma3u/simpl-local/connector-be:1.1.3-arm64` | `…/connector/connector-be:1.1.3` |
+| `ghcr.io/ma3u/simpl-local/contract-billing-stubs:2.9.0-arm64` | `…/samples/contract-billing-stubs:2.9.0` |
+| `ghcr.io/ma3u/simpl-local/contract-consumption-adapter-be:1.25.1-arm64` | `…/resource-consumption/contract-consumption-adapter-be:1.25.1` |
+| `ghcr.io/ma3u/simpl-local/contract-manager-be:3.7.1-arm64` | `…/contract-manager/contract-manager-be:3.7.1` |
+| `ghcr.io/ma3u/simpl-local/data-quality-rules:1.0.0-arm64` | `…/data-governance/data-quality-rules:1.0.0` |
+| `ghcr.io/ma3u/simpl-local/edc-connector-adapter-be:1.19.2-arm64` | `…/connector/edc-connector-adapter-be:1.19.2` |
+| `ghcr.io/ma3u/simpl-local/gateway-oauth2-client-be:0.1.2-arm64` | `…/orchestration-platform/gateway-oauth2-client-be:0.1.2` |
+| `ghcr.io/ma3u/simpl-local/issuer-service-be:1.4.0-arm64` | `…/issuer-service/issuer-service-be:1.4.0` |
+| `ghcr.io/ma3u/simpl-local/query-mapper-adapter-be:1.1.26-arm64` | `…/catalogue-search/query-mapper-adapter-be:1.1.26` |
+| `ghcr.io/ma3u/simpl-local/schema-manager-be:1.0.2-arm64` | `…/schema-manager/schema-manager-be:1.0.2` |
+| `ghcr.io/ma3u/simpl-local/schema-sync-adapter-be:1.8.1-arm64` | `…/schema-manager/schema-sync-adapter-be:1.8.1` |
+| `ghcr.io/ma3u/simpl-local/sd-tooling-be:1.31.0-arm64` | `…/resource-description-tooling/sd-tooling-be:1.31.0` |
+| `ghcr.io/ma3u/simpl-local/signer-service-be:1.6.0-arm64` | `…/signer/signer-service-be:1.6.0` |
+| `ghcr.io/ma3u/simpl-local/validation-be:1.21.1-arm64` | `…/validation/validation-be:1.21.1` |
+| `ghcr.io/ma3u/simpl-local/vocabulary-manager-be:1.0.0-arm64` | `…/vocabulary-manager/vocabulary-manager-be:1.0.0` |
+| `ghcr.io/ma3u/simpl-local/wallet-service-be:1.3.0-arm64` | `…/wallet-service/wallet-service-be:1.3.0` |
 
-Nothing else is in them: no passwords, certificates or lab state. Each image only adds the official jar (or the providers) to a stock base image.
+Nothing else is in them: no passwords, certificates or lab state. Each core image only adds the official jar (or the providers) to a stock base image; each data-service image adds the official image's own layers (jar, OpenTelemetry agent, start script) to it.
 
 ## Pull them (colleagues)
 
@@ -52,6 +70,23 @@ for img in \
   tier-2-gateway:3.0.7-arm64 \
   tier-2-proxy:1.7.2-arm64 \
   users-roles-be:3.0.4-arm64 \
+  catalogue-client-be:1.27.0-arm64 \
+  connector-be:1.1.3-arm64 \
+  contract-billing-stubs:2.9.0-arm64 \
+  contract-consumption-adapter-be:1.25.1-arm64 \
+  contract-manager-be:3.7.1-arm64 \
+  data-quality-rules:1.0.0-arm64 \
+  edc-connector-adapter-be:1.19.2-arm64 \
+  gateway-oauth2-client-be:0.1.2-arm64 \
+  issuer-service-be:1.4.0-arm64 \
+  query-mapper-adapter-be:1.1.26-arm64 \
+  schema-manager-be:1.0.2-arm64 \
+  schema-sync-adapter-be:1.8.1-arm64 \
+  sd-tooling-be:1.31.0-arm64 \
+  signer-service-be:1.6.0-arm64 \
+  validation-be:1.21.1-arm64 \
+  vocabulary-manager-be:1.0.0-arm64 \
+  wallet-service-be:1.3.0-arm64 \
   keycloak:26.4-optimized; do
   docker pull --platform linux/arm64 "ghcr.io/ma3u/simpl-local/$img"
   docker tag "ghcr.io/ma3u/simpl-local/$img" "simpl-local/$img"
@@ -72,7 +107,7 @@ The policies only act when a pod is created. **Pods that are already running kee
 
 Check: `kubectl --context kind-simpl get pods -A -o jsonpath='{range .items[*]}{.spec.containers[*].image}{"\n"}{end}' | grep -c simpl-local/` counts the containers that run a native image.
 
-Note: on a fresh install, [01-prerequisites.sh](../01-prerequisites.sh) still builds the images itself with `build.sh` (on Apple Silicon). Building is equivalent; pulling saves downloading the ten amd64 originals (about 0.5 GB each) and the build time.
+Note: on a fresh install, [01-prerequisites.sh](../01-prerequisites.sh) still builds the images itself with `build.sh` (on Apple Silicon). Building is equivalent; pulling saves downloading the 27 amd64 originals (0.4 to 0.8 GB each) and the build time. The data-service images matter once you resume the paused data services ([22-pause-data-services.sh](../22-pause-data-services.sh) `resume` or `dataexchange`); until then their pods are scaled to 0.
 
 ## Build them yourself
 
@@ -81,7 +116,7 @@ local-lab/native/build.sh                 # every image in native-images.yaml; s
 local-lab/keycloak-optimized/build.sh     # the optimised Keycloak
 ```
 
-`build.sh` checks each official image's layout first (Temurin 21 on Alpine, `java -jar /app.jar` or the catalogue's `/fc-service-server.jar`) and skips the ones that don't match.
+`build.sh` checks each official image's layout first. Temurin 21 on Alpine with `java -jar /app.jar` (or the catalogue's `/fc-service-server.jar`) gets the small fixed [Dockerfile](Dockerfile). Every other image goes to [rebase.py](rebase.py), which rebuilds it on the arm64 build of the same Temurin base (Alpine or Ubuntu, JDK 21 or 25) from the official image's own layers: COPY/ADD layers are reused unchanged, RUN steps run again on arm64, and user, working directory, environment, entrypoint and command are kept. It stops instead of guessing when a step can't be repeated safely (a RUN with build arguments or after USER, deleted files, an unknown base). Compare a rebuild with the original by listing both file systems; the only expected difference is the amd64 loader link `/lib64` on Ubuntu images.
 
 ## Publish a new version (maintainer)
 
@@ -96,4 +131,4 @@ local-lab/native/push-ghcr.sh
 
 ## Not covered
 
-EJBCA (WildFly, amd64), the front ends (nginx), Dagster (Python with native wheels) and the paused data services without a known layout still run on the official amd64 images under Rosetta. The image scan ([../scan-images.sh](../scan-images.sh)) checks the official amd64 images, not these copies.
+EJBCA (WildFly, amd64), the front ends (nginx), Dagster (Python with native wheels) and the third-party images that already ship for arm64 are not rebuilt. EJBCA and the front ends still run on the official amd64 images under Rosetta. The image scan ([../scan-images.sh](../scan-images.sh)) checks the official amd64 images, not these copies.
