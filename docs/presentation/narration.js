@@ -1,7 +1,7 @@
 window.NARRATION = [
   {
     "id": "01-title",
-    "text": "This is our Simpl hackathon day in under five minutes. We started with an installation guide. We ended with a complete data space, running in two places: on a MacBook, and on the German sovereign cloud STACKIT."
+    "text": "This is our Simpl hackathon day in five minutes. We started with an installation guide. We ended with a complete data space, running in two places: on a MacBook, and on the German sovereign cloud STACKIT. At the hackathon, we deploy the components to OVH as well."
   },
   {
     "id": "02-task",
@@ -25,7 +25,7 @@ window.NARRATION = [
   },
   {
     "id": "07-stackit",
-    "text": "Third: the same manifests run on STACKIT. From an empty project to onboarded participants in fifty-three minutes. One hundred and eleven pods, thirty-two public endpoints with trusted certificates, and mutual TLS between all three agents. That makes Simpl-Open multi-cloud: laptop, OVH and STACKIT."
+    "text": "Third: the same manifests run on STACKIT. From an empty project to onboarded participants in fifty-three minutes. One hundred and eleven pods, thirty-two public endpoints with trusted certificates, and mutual TLS between all three agents. That makes Simpl-Open multi-cloud: MacBook and STACKIT today, and at the hackathon, OVH as well."
   },
   {
     "id": "08-tests",
@@ -41,6 +41,6 @@ window.NARRATION = [
   },
   {
     "id": "11-close",
-    "text": "One day, two platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. The guide, the scripts and the tests are public: scan the code. Thank you."
+    "text": "One day, two platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? The contribution plan is linked on this slide. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];

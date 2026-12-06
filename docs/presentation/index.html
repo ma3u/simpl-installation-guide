@@ -139,6 +139,16 @@ p, li { font-size: 30px; line-height: 1.4; }
 .mem { height: 34px; border-radius: 8px; background: #04142f; border: 1px solid var(--line); overflow: hidden; position: relative; }
 .mem i { position: absolute; inset: 0; background: linear-gradient(90deg, var(--good) 0 55%, var(--star) 55% 82%, var(--bad) 82%); transform-origin: left; transform: scaleX(.12); transition: transform 2.4s cubic-bezier(.3,.6,.2,1) .4s; }
 .card.on .mem i { transform: scaleX(1); }
+.plat { display: flex; gap: 16px; }
+.plat > div { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 14px 14px; border: 1px solid var(--line); border-radius: 18px; background: #0b2d6899; }
+.plat img { height: 44px; width: 100%; object-fit: contain; display: block; }
+.plat b { font: 600 22px/1.1 var(--mono); color: var(--paper); } .plat small { font: 500 19px/1.1 var(--mono); color: var(--good); }
+.plat img[src*="apple"] { height: 50px; } .plat.sm img[src*="apple"] { height: 36px; } body.portrait .plat img[src*="apple"] { height: 44px; } body.portrait .plat.sm img[src*="apple"] { height: 32px; }
+.plat .next { border-color: var(--orange); } .plat .next small { color: var(--orange); }
+.plat.sm { margin-top: 4px; gap: 12px; } .plat.sm > div { padding: 12px 12px; } .plat.sm img { height: 32px; } .plat.sm b { font-size: 18px; } .plat.sm small { display: none; }
+body.portrait .plat:not(.sm) { grid-column: 1 / -1; }
+body.portrait .plat img { height: 38px; } body.portrait .plat b { font-size: 18px; } body.portrait .plat small { font-size: 15px; }
+body.portrait .plat.sm img { height: 28px; } body.portrait .plat.sm b { font-size: 16px; }
 .err { display: flex; gap: 12px; flex-wrap: wrap; } .err .chip { border-color: var(--bad); } .err .chip i { background: var(--bad); }
 
 /* ---------- slide 4: terminal ---------- */
@@ -361,9 +371,10 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="stack">
       <p class="eyebrow a">Simpl-Open 4.1 · Hackathon</p>
       <h1 class="a" style="--d:.15">One day.<br>One data space.<br><span class="mag">Two platforms.</span></h1>
-      <p class="lead a" style="--d:.35">Installed, onboarded and tested on a MacBook and on the sovereign cloud STACKIT.</p>
+      <p class="lead a" style="--d:.35">Installed, onboarded and tested on a MacBook and on the sovereign cloud STACKIT. At the hackathon: OVHcloud as well.</p>
+      <div class="plat sm a" style="--d:.45"><div><img src="img/logo-apple.svg" alt="Apple logo"><b>MacBook</b><small></small></div><div><img src="img/logo-stackit.svg" alt="STACKIT logo"><b>STACKIT</b><small></small></div><div class="next"><img src="img/logo-ovhcloud.svg" alt="OVHcloud logo"><b>OVHcloud</b><small></small></div></div>
       <div class="startrow a" style="--d:.55"><button id="startbtn" type="button" aria-labelledby="starttitle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.53.85l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg></button>
-        <p><b id="starttitle">Play with narration</b><small id="startnote">About four and a half minutes. Space pauses, arrow keys change slides.</small></p></div>
+        <p><b id="starttitle">Play with narration</b><small id="startnote">About five minutes. Space pauses, arrow keys change slides.</small></p></div>
     </div>
     <svg class="a" style="--d:.5" viewBox="0 0 700 700" width="700" height="700" role="img" aria-label="The Simpl logo in the centre, with Governance Authority, Data Provider and Consumer connected by mutual TLS around the Common Components">
       <g class="orbit" fill="#ffcc00">
@@ -502,7 +513,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="53">53</span><span style="font-size:48px"> min</span></span><p><b>from an empty project</b><br>to onboarded participants</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="111">111</span></span><p><b>pods ready</b><br>on 3 nodes of STACKIT Kubernetes Engine</p></div>
       <div class="tile" data-step="3"><span class="num"><span class="count" data-to="32">32</span></span><p><b>public endpoints</b><br>with Let's Encrypt certificates</p></div>
-      <div class="row" data-step="4"><span class="chip"><i></i>Laptop</span><span class="chip"><i></i>OVH (official)</span><span class="chip new"><i></i>STACKIT (new)</span></div>
+      <div class="plat" data-step="4"><div><img src="img/logo-apple.svg" alt="Apple logo"><b>MacBook</b><small>done</small></div><div><img src="img/logo-stackit.svg" alt="STACKIT logo"><b>STACKIT</b><small>done</small></div><div class="next"><img src="img/logo-ovhcloud.svg" alt="OVHcloud logo"><b>OVHcloud</b><small>at the hackathon</small></div></div>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>https://…simplhack.runs.onstackit.cloud</em><b class="live">live system</b></div>
@@ -587,7 +598,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 10 -->
-<section class="slide" id="s9" data-steps=".2,.54,.73">
+<section class="slide" id="s9" data-steps=".2,.43,.54,.78">
   <div class="end">
     <div class="stack">
       <p class="eyebrow a">One day · two platforms · one data space</p>
@@ -596,7 +607,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <p class="lead" data-step="2">Simpl-Open <span class="ok">runs.</span> Next: <span class="mag">real data.</span></p>
       <a class="ask" data-step="3" href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank" rel="noopener"><small>One question</small><b>How do we contribute these results as a Simpl community contribution?</b><span>Contribution plan: issues, community fork, merge requests →</span></a>
     </div>
-    <div class="me" data-step="3">
+    <div class="me" data-step="4">
       <div class="who"><img src="img/matthias.jpg" alt="Portrait of Matthias Buchhorn-Roth" width="460" height="460">
         <div><b>Matthias Buchhorn-Roth</b><small>AI and Cloud Software Engineer</small>
           <a href="https://www.linkedin.com/in/mbuchhorn" target="_blank" rel="noopener">linkedin.com/in/mbuchhorn</a></div></div>
@@ -825,9 +836,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     else if (e.key === 'f' || e.key === 'F') $('full').click();
   });
 
-  if (matchMedia('(hover: none)').matches) $('startnote').textContent = 'About four and a half minutes. Tap for the controls, swipe to change slides.';
+  if (matchMedia('(hover: none)').matches) $('startnote').textContent = 'About five minutes. Tap for the controls, swipe to change slides.';
   show(0);
-  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About four and a half minutes.'; } });
+  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About five minutes.'; } });
 })();
 </script>
 </body>
