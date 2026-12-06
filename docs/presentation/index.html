@@ -173,8 +173,9 @@ p, li { font-size: 30px; line-height: 1.4; }
 .err .chip.good { border-color: var(--good); } .err .chip.good i { background: var(--good); }
 
 /* ---------- sources ---------- */
-.src { position: absolute; left: 112px; right: 112px; bottom: 34px; font: 400 22px/1.3 var(--mono); color: var(--mute); }
-.src a { color: var(--cyan); text-decoration: underline; text-decoration-color: #51e7f966; text-underline-offset: 5px; }
+.src { position: absolute; left: 112px; right: 112px; bottom: 30px; font: 400 16px/1.35 var(--mono); color: var(--mute); }
+.src[data-step]:not(.on) { pointer-events: none; }
+.src a { color: var(--cyan); text-decoration: underline; text-decoration-color: #51e7f966; text-underline-offset: 4px; }
 .src a:hover { text-decoration-color: var(--cyan); } .src a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
 .four .chip, .err .chip { font-size: 20px; padding: 10px 14px; gap: 9px; } .four .flow { font-size: 20px; } .four .flow span { padding: 11px 14px; }
 .four .row { gap: 10px; margin-top: 14px; } .four p { font-size: 25px; margin-top: 8px; } .four h3 { font-size: 40px; }
@@ -214,6 +215,12 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--cyan); }
 #s9 { justify-content: center; }
 .end { display: grid; grid-template-columns: 1fr 640px; gap: 72px; align-items: center; }
 #s9 h1 { font-size: 86px; line-height: 1.04; } #s9 .lead { font-size: 44px; color: var(--paper); font-family: var(--display); font-weight: 700; }
+.ask { display: block; text-decoration: none; margin-top: 8px; padding: 22px 28px; border: 1px solid var(--orange); border-left-width: 8px; border-radius: 18px; background: #0b2d68aa; color: var(--paper); max-width: 940px; }
+.ask small { display: block; font: 600 20px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
+.ask b { display: block; margin-top: 10px; font: 700 36px/1.2 var(--display); }
+.ask span { display: block; margin-top: 10px; font: 400 21px/1.3 var(--mono); color: var(--cyan); }
+.ask:hover, .ask:focus-visible { background: #0d3c8a; outline: none; } .ask:focus-visible { box-shadow: 0 0 0 3px var(--cyan); }
+body.portrait .ask { padding: 18px 22px; max-width: none; } body.portrait .ask small { font-size: 17px; } body.portrait .ask b { font-size: 30px; } body.portrait .ask span { font-size: 18px; }
 .me { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
 .who { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
 .who img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--cyan); display: block; }
@@ -232,7 +239,7 @@ body.portrait .eyebrow { font-size: 21px; line-height: 1.3; padding-right: 20px;
 body.portrait h1 { font-size: 98px; }
 body.portrait h2 { font-size: 64px; }
 body.portrait .lead { font-size: 34px; }
-body.portrait .src { left: 48px; right: 48px; bottom: 40px; font-size: 19px; }
+body.portrait .src { left: 48px; right: 48px; bottom: 40px; font-size: 14px; }
 body.portrait .cols, body.portrait #s1 .cols { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 28px; }
 body.portrait .num { font-size: 70px; }
 /* 1 title */
@@ -393,7 +400,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div data-step="5"><b>Exchange</b><small>publish to transfer</small></div>
     <div data-step="6"><b>Test</b><small>every step, repeatable</small></div>
   </div>
-  <p class="src">Sources: <a href="https://simpl-programme.ec.europa.eu/events/hackathon" target="_blank" rel="noopener">Simpl Hackathon event page</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path install guide</a></p>
+  <p class="src" data-step="6">Sources: <a href="https://simpl-programme.ec.europa.eu/events/hackathon" target="_blank" rel="noopener">Simpl Hackathon event page</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path install guide</a></p>
 </section>
 
 <!-- 3 -->
@@ -414,7 +421,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <ul><li>The signing identity of the VC issuer is a placeholder</li><li>The catalogue ontology rejects every offering</li></ul>
       <div class="row err"><span class="chip"><i></i>500 sign</span><span class="chip"><i></i>422 publish</span><span class="chip"><i></i>502 PKIX</span></div></div></div>
   </div>
-  <p class="src">Sources: <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide" target="_blank" rel="noopener">official installation guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">our single-path guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/installation-findings.md" target="_blank" rel="noopener">52 findings of the real install</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">data exchange prerequisites</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide" target="_blank" rel="noopener">official installation guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">our single-path guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/installation-findings.md" target="_blank" rel="noopener">52 findings of the real install</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">data exchange prerequisites</a></p>
 </section>
 
 <!-- 4 -->
@@ -432,7 +439,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 <pre><span style="--i:0"><b class="p">$</b> ./01-prerequisites.sh</span><span style="--i:1"><b class="p">$</b> kubectl apply -f 10-common.yaml</span><span style="--i:2"><b class="y">fix</b> 11-fix-openbao-init-pvc.sh   <i class="mute"># RWX storage</i></span><span style="--i:3"><b class="y">fix</b> 13-relax-probes.yaml          <i class="mute"># slow nodes</i></span><span style="--i:4"><b class="y">fix</b> 15-memory-tuning.yaml         <i class="mute"># fit 28 GiB</i></span><span style="--i:5"><b class="p">$</b> kubectl apply -f 20-authority.yaml</span><span style="--i:6"><b class="p">$</b> ./30-deploy-provider.sh</span><span style="--i:7"><b class="p">$</b> ./40-deploy-consumer.sh</span><span style="--i:8"><b class="p">$</b> ./50-onboard.sh all</span><span style="--i:9"><b class="g">credential provider: installed</b></span><span style="--i:10"><b class="g">credential consumer: installed</b></span></pre>
     </div>
   </div>
-  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide, 12 steps</a> · <a href="https://github.com/ma3u/simpl-installation-guide/tree/main/docs/local-lab" target="_blank" rel="noopener">scripts and manifests</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">security scanning</a></p>
+  <p class="src" data-step="3">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide, 12 steps</a> · <a href="https://github.com/ma3u/simpl-installation-guide/tree/main/docs/local-lab" target="_blank" rel="noopener">scripts and manifests</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">security scanning</a></p>
 </section>
 
 <!-- 5 -->
@@ -455,7 +462,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
+  <p class="src" data-step="3">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a></p>
 </section>
 
 <!-- 5b -->
@@ -483,7 +490,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md#logged-in" target="_blank" rel="noopener">logged-in browser check</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">users and endpoints</a></p>
+  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md#logged-in" target="_blank" rel="noopener">logged-in browser check</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">users and endpoints</a></p>
 </section>
 
 <!-- 6 -->
@@ -508,7 +515,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/README.md" target="_blank" rel="noopener">Simpl-Open on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/multi-cloud-stackit.md" target="_blank" rel="noopener">multi-cloud plan</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/README.md" target="_blank" rel="noopener">Simpl-Open on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/multi-cloud-stackit.md" target="_blank" rel="noopener">multi-cloud plan</a></p>
 </section>
 
 <!-- 7 -->
@@ -537,7 +544,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
+  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
 </section>
 
 <!-- 8 -->
@@ -554,7 +561,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="card" data-step="4" style="border-color:var(--orange)"><span class="big">4</span><div><h3>EHDS is the perfect use case</h3><p>European Health Data Space: sensitive data stays where it is and is shared only under a contract.</p>
       <div class="row"><span class="chip"><i></i>data holders</span><span class="chip"><i></i>data permits</span><span class="chip"><i></i>secure processing</span></div></div></div>
   </div>
-  <p class="src">Sources: <a href="https://github.com/eclipse-edc/Connector/releases" target="_blank" rel="noopener">EDC releases</a> · <a href="https://github.com/eclipse-cfm/cfm" target="_blank" rel="noopener">Eclipse CFM</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">vulnerability report</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/versions.md" target="_blank" rel="noopener">versions</a> · <a href="https://eur-lex.europa.eu/eli/reg/2025/327/oj" target="_blank" rel="noopener">EHDS Regulation (EU) 2025/327</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/eclipse-edc/Connector/releases" target="_blank" rel="noopener">EDC releases</a> · <a href="https://github.com/eclipse-cfm/cfm" target="_blank" rel="noopener">Eclipse CFM</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">vulnerability report</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/versions.md" target="_blank" rel="noopener">versions</a> · <a href="https://eur-lex.europa.eu/eli/reg/2025/327/oj" target="_blank" rel="noopener">EHDS Regulation (EU) 2025/327</a></p>
 </section>
 
 <!-- 9 -->
@@ -576,7 +583,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="row"><span class="chip">CEEDS · energy</span><span class="chip">CEADS · agriculture</span><span class="chip">EMDS · mobility</span><span class="chip">GDDS · Green Deal</span><span class="chip">EuroCloud · public sector cloud</span></div></div>
   </div>
   <p class="takeaway" data-step="5">Each of them starts where we started: <b>install</b>, <b>onboard</b>, <b>trust</b>, <b>exchange</b>, <b>test</b>.</p>
-  <p class="src">Sources: <a href="https://simpl-programme.ec.europa.eu/programme/simpl-live" target="_blank" rel="noopener">Simpl-Live roadmap</a> · <a href="https://simpl-programme.ec.europa.eu/programme/simpl-live/wave-1" target="_blank" rel="noopener">wave 1</a> · <a href="https://simpl-programme.ec.europa.eu/programme/simpl-live/wave-2" target="_blank" rel="noopener">wave 2</a> · <a href="https://simpl-programme.ec.europa.eu/system/files/2025-06/Simpl-Live-Feasibility-Study-Report-%28Consolidated%29_Simpl_20250328_V1.2%28A%29.pdf" target="_blank" rel="noopener">wave-1 consolidated report (PDF)</a> · <a href="https://simpl-programme.ec.europa.eu/system/files/2026-06/Feasibility%20Studies%20-%20High-level%20conclusions_final.pdf" target="_blank" rel="noopener">wave-2 conclusions (PDF)</a> · <a href="https://simpl-programme.ec.europa.eu/system/files/2026-08/Simpl_Live_Implementation_Phase_Visual.pdf" target="_blank" rel="noopener">implementation phase (PDF)</a></p>
+  <p class="src" data-step="5">Sources: <a href="https://simpl-programme.ec.europa.eu/programme/simpl-live" target="_blank" rel="noopener">Simpl-Live roadmap</a> · <a href="https://simpl-programme.ec.europa.eu/programme/simpl-live/wave-1" target="_blank" rel="noopener">wave 1</a> · <a href="https://simpl-programme.ec.europa.eu/programme/simpl-live/wave-2" target="_blank" rel="noopener">wave 2</a> · <a href="https://simpl-programme.ec.europa.eu/system/files/2025-06/Simpl-Live-Feasibility-Study-Report-%28Consolidated%29_Simpl_20250328_V1.2%28A%29.pdf" target="_blank" rel="noopener">wave-1 consolidated report (PDF)</a> · <a href="https://simpl-programme.ec.europa.eu/system/files/2026-06/Feasibility%20Studies%20-%20High-level%20conclusions_final.pdf" target="_blank" rel="noopener">wave-2 conclusions (PDF)</a> · <a href="https://simpl-programme.ec.europa.eu/system/files/2026-08/Simpl_Live_Implementation_Phase_Visual.pdf" target="_blank" rel="noopener">implementation phase (PDF)</a></p>
 </section>
 
 <!-- 10 -->
@@ -587,6 +594,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <h1 class="a" style="--d:.15">AI <span class="mag">accelerates</span> the installation and <span class="ok">raises the quality</span> of data space participants.</h1>
       <div class="row" data-step="1"><span class="chip"><i></i>132 findings</span><span class="chip"><i></i>12-step guide</span><span class="chip"><i></i>34 scripts</span><span class="chip"><i></i>335 tests</span></div>
       <p class="lead" data-step="2">Simpl-Open <span class="ok">runs.</span> Next: <span class="mag">real data.</span></p>
+      <a class="ask" data-step="3" href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank" rel="noopener"><small>One question</small><b>How do we contribute these results as a Simpl community contribution?</b><span>Contribution plan: issues, community fork, merge requests →</span></a>
     </div>
     <div class="me" data-step="3">
       <div class="who"><img src="img/matthias.jpg" alt="Portrait of Matthias Buchhorn-Roth" width="460" height="460">
