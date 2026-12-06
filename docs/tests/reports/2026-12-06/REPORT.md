@@ -6,11 +6,11 @@ All tests of the Bruno collection **SIMPL** (167 requests incl. poll rounds, 335
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-06T11:09:33Z | 554 s | 167/167 ✅ | 335/335 ✅ | **64/64** ✅ | 50/50 ✅ | 221/221 ✅ | 32/32 ✅ / 23/32 ⏸ | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-06T12:11:52Z | 708 s | 167/167 ✅ | 335/335 ✅ | **64/64** ✅ | 50/50 ✅ | 221/221 ✅ | 32/32 ✅ / 32/32 ✅ (UIs up) | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 
 **Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).
 
-**Local endpoints:** the endpoint check runs after the Bruno run, when the lab is back in its default state with the data services paused. Their web UIs (schema and vocabulary manager, catalogue UIs, SD wizard, files, Gitea, OAuth client, Superset) then answer 503: ⏸, not a failure. Their APIs are tested in folders 06, 10 and 11 while they are up.
+**Local endpoints:** checked twice. After the Bruno run the data services' web UIs (schema and vocabulary manager, catalogue UIs, SD UI, files, Gitea, OAuth client, Superset) are resumed on their own and every endpoint must answer (column "web UIs up", the number in the summary). Then the lab is back in its default state with the data services paused, and those UIs answer 503: ⏸, not a failure (column "after restore").
 
 **Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and onboarding-be and Apprise held at 0 (EJBCA stays up: tier-2 mTLS between the participants needs it). Results merged; the lab is restored afterwards. Log: [local-phases.log](local-phases.log).
 
@@ -45,40 +45,40 @@ Every host of every Ingress, called from this Mac: DNS answer, certificate verif
 
 ### Local lab (kind on OrbStack, `simpl.test`)
 
-| Namespace | URL | IP | HTTP | Certificate |
-|---|---|---|---|---|
-| argocd | https://argocd.simpl.test/ | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://authority.be.authority.simpl.test/ | 127.0.0.1 | 401 ✅ | cert-ok ✅ |
-| authority | https://authority.fe.authority.simpl.test/ | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://authority.fe.authority.simpl.test/identity-provider | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://authority.fe.authority.simpl.test/onboarding | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://authority.fe.authority.simpl.test/participant-utility | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://authority.fe.authority.simpl.test/sap | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://authority.fe.authority.simpl.test/users-roles | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| authority | https://quality-scoring-service.authority.simpl.test/v1 | 127.0.0.1 | 404 ✅ | cert-ok ✅ |
-| authority | https://schema-manager-fe.authority.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| authority | https://vocabulary-manager.authority.simpl.test/v1 | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| common | kafka-bootstrap.common.simpl.test | 127.0.0.1 | passthrough ✅ | tls-ok ✅ |
-| common | kafka0.common.simpl.test | 127.0.0.1 | passthrough ✅ | tls-ok ✅ |
-| common | https://mailpit.common.simpl.test/ | 127.0.0.1 | 401 ✅ | cert-ok ✅ |
-| common | https://redpanda.common.simpl.test/ | 127.0.0.1 | 401 ✅ | cert-ok ✅ |
-| common | https://secrets.common.simpl.test/ | 127.0.0.1 | 307 ✅ | cert-ok ✅ |
-| consumer | https://catalogue-ui.consumer.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| consumer | https://participant.be.consumer.simpl.test/ | 127.0.0.1 | 401 ✅ | cert-ok ✅ |
-| consumer | https://participant.fe.consumer.simpl.test/ | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| consumer | https://participant.fe.consumer.simpl.test/participant-utility | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| consumer | https://participant.fe.consumer.simpl.test/users-roles | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| provider | https://catalogue-ui.provider.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| provider | https://files.provider.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| provider | https://gitea.provider.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| provider | https://participant-oauth-client.provider.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| provider | https://participant.be.provider.simpl.test/ | 127.0.0.1 | 401 ✅ | cert-ok ✅ |
-| provider | https://participant.fe.provider.simpl.test/ | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| provider | https://participant.fe.provider.simpl.test/consent-management | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| provider | https://participant.fe.provider.simpl.test/participant-utility | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| provider | https://participant.fe.provider.simpl.test/users-roles | 127.0.0.1 | 200 ✅ | cert-ok ✅ |
-| provider | https://sd-ui.provider.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
-| provider | https://superset.provider.simpl.test/ | 127.0.0.1 | 503 ⏸ | cert-ok ✅ |
+| Namespace | URL | IP | HTTP, web UIs up | HTTP, after restore | Certificate |
+|---|---|---|---|---|---|
+| argocd | https://argocd.simpl.test/ | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://authority.be.authority.simpl.test/ | 127.0.0.1 | 401 ✅ | 401 ✅ | cert-ok ✅ |
+| authority | https://authority.fe.authority.simpl.test/ | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://authority.fe.authority.simpl.test/identity-provider | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://authority.fe.authority.simpl.test/onboarding | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://authority.fe.authority.simpl.test/participant-utility | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://authority.fe.authority.simpl.test/sap | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://authority.fe.authority.simpl.test/users-roles | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| authority | https://quality-scoring-service.authority.simpl.test/v1 | 127.0.0.1 | 404 ✅ | 404 ✅ | cert-ok ✅ |
+| authority | https://schema-manager-fe.authority.simpl.test/ | 127.0.0.1 | 200 ✅ | 504 ⏸ | cert-ok ✅ |
+| authority | https://vocabulary-manager.authority.simpl.test/v1 | 127.0.0.1 | 500 ✅ | 503 ⏸ | cert-ok ✅ |
+| common | kafka-bootstrap.common.simpl.test | 127.0.0.1 | passthrough ✅ | passthrough ✅ | tls-ok ✅ |
+| common | kafka0.common.simpl.test | 127.0.0.1 | passthrough ✅ | passthrough ✅ | tls-ok ✅ |
+| common | https://mailpit.common.simpl.test/ | 127.0.0.1 | 401 ✅ | 401 ✅ | cert-ok ✅ |
+| common | https://redpanda.common.simpl.test/ | 127.0.0.1 | 401 ✅ | 401 ✅ | cert-ok ✅ |
+| common | https://secrets.common.simpl.test/ | 127.0.0.1 | 307 ✅ | 307 ✅ | cert-ok ✅ |
+| consumer | https://catalogue-ui.consumer.simpl.test/ | 127.0.0.1 | 302 ✅ | 503 ⏸ | cert-ok ✅ |
+| consumer | https://participant.be.consumer.simpl.test/ | 127.0.0.1 | 401 ✅ | 401 ✅ | cert-ok ✅ |
+| consumer | https://participant.fe.consumer.simpl.test/ | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| consumer | https://participant.fe.consumer.simpl.test/participant-utility | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| consumer | https://participant.fe.consumer.simpl.test/users-roles | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| provider | https://catalogue-ui.provider.simpl.test/ | 127.0.0.1 | 302 ✅ | 503 ⏸ | cert-ok ✅ |
+| provider | https://files.provider.simpl.test/ | 127.0.0.1 | 403 ✅ | 503 ⏸ | cert-ok ✅ |
+| provider | https://gitea.provider.simpl.test/ | 127.0.0.1 | 200 ✅ | 503 ⏸ | cert-ok ✅ |
+| provider | https://participant-oauth-client.provider.simpl.test/ | 127.0.0.1 | 302 ✅ | 503 ⏸ | cert-ok ✅ |
+| provider | https://participant.be.provider.simpl.test/ | 127.0.0.1 | 401 ✅ | 401 ✅ | cert-ok ✅ |
+| provider | https://participant.fe.provider.simpl.test/ | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| provider | https://participant.fe.provider.simpl.test/consent-management | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| provider | https://participant.fe.provider.simpl.test/participant-utility | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| provider | https://participant.fe.provider.simpl.test/users-roles | 127.0.0.1 | 200 ✅ | 200 ✅ | cert-ok ✅ |
+| provider | https://sd-ui.provider.simpl.test/ | 127.0.0.1 | 302 ✅ | 503 ⏸ | cert-ok ✅ |
+| provider | https://superset.provider.simpl.test/ | 127.0.0.1 | 302 ✅ | 503 ⏸ | cert-ok ✅ |
 
 ## Cluster state at test time
 
@@ -87,7 +87,7 @@ Every host of every Ingress, called from this Mac: DNS answer, certificate verif
 ```text
 # nodes
 NAME                  STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
-simpl-control-plane   Ready    control-plane   5d21h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+simpl-control-plane   Ready    control-plane   5d23h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5

@@ -76,6 +76,12 @@ def redact(paths):
             sys.exit(f"secret still present in {p}")
 
 
+def eps_b(t):
+    """Endpoint check of a two-phase run with the data services' web UIs up, if there was one."""
+    f = R / f"{t}-ui-endpoints.tsv"
+    return [l.split("\t") for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+
+
 def load(t):
     d = json.loads((R / f"{t}.json").read_text())[0]
     meta = (R / f"{t}.meta").read_text().split("\t") if (R / f"{t}.meta").exists() else [t, "?", "?"]
@@ -260,9 +266,10 @@ def main():
         core = [sum(v[i] for k, v in c.items() if k[:2] < "06") for i in range(4)]
         dx = c.get("06-Data-exchange", [0, 0, 0, 0])
         ext = [sum(v[i] for k, v in c.items() if k[:2] > "06") for i in range(4)]
-        cert = sum(e[4].strip() in ("cert-ok", "tls-ok") for e in eps)
-        down = [e for e in eps if e[3].strip() in ("503", "000", "502", "504")]
-        up = len(eps) - len(down)
+        sum_eps = eps_b(t) or eps   # two-phase run: count the check with the web UIs up
+        cert = sum(e[4].strip() in ("cert-ok", "tls-ok") for e in sum_eps)
+        down = [e for e in sum_eps if e[3].strip() in ("503", "000", "502", "504")]
+        up = len(sum_eps) - len(down)
         ep_paused = bool(down) and all(paused_host(t, e[1].strip()) for e in down)
         lo = t == "local" and not phased(t)
         if (R / f"{t}-A.json").exists():   # PHASES=1: one Bruno report per phase
@@ -281,7 +288,8 @@ def main():
                  f"{s['passedRequests']}/{s['totalRequests']} {mark(s['passedRequests'], s['totalRequests'], lo)} | "
                  f"{s['passedTests']}/{s['totalTests']} {mark(s['passedTests'], s['totalTests'], lo)} | "
                  f"**{core[3]}/{core[2]}** {mark(core[3], core[2])} | {dx_cell} | {ext_cell} | "
-                 f"{cert}/{len(eps)} {mark(cert, len(eps))} / {up}/{len(eps)} {mark(up, len(eps), lo or ep_paused)} | "
+                 f"{cert}/{len(sum_eps)} {mark(cert, len(sum_eps))} / {up}/{len(sum_eps)} "
+                 f"{mark(up, len(sum_eps), lo or ep_paused)}{' (UIs up)' if eps_b(t) else ''} | "
                  f"{links} |")
     shots = []
     for t in targets:
@@ -297,7 +305,13 @@ def main():
         L += ["", " ".join(f'<img src="{p}" alt="{a}" width="400">' for p, a in shots)]
     L += ["", "**Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on "
           "purpose (local lab, memory)."]
-    if any(paused_host("local", e[1].strip()) and e[3].strip() == "503" for e in data.get("local", (0, 0, []))[2]):
+    if eps_b("local"):
+        L += ["", "**Local endpoints:** checked twice. After the Bruno run the data services' web UIs (schema and "
+              "vocabulary manager, catalogue UIs, SD UI, files, Gitea, OAuth client, Superset) are resumed on their own "
+              "and every endpoint must answer (column \"web UIs up\", the number in the summary). Then the lab is back "
+              "in its default state with the data services paused, and those UIs answer 503: ⏸, not a failure "
+              "(column \"after restore\")."]
+    elif any(paused_host("local", e[1].strip()) and e[3].strip() == "503" for e in data.get("local", (0, 0, []))[2]):
         L += ["", "**Local endpoints:** the endpoint check runs after the Bruno run, when the lab is back in its "
               "default state with the data services paused. Their web UIs (schema and vocabulary manager, catalogue UIs, SD wizard, "
               "files, Gitea, OAuth client, Superset) then answer 503: ⏸, not a failure. Their APIs are tested in "
@@ -369,13 +383,21 @@ def main():
           "Ingress path. 401/302/307 are logins or redirects (the service is up); 503 means no ready backend.", ""]
     for t in targets:
         eps = data[t][2]
-        L += [f"### {NAMES[t]}", "", "| Namespace | URL | IP | HTTP | Certificate |", "|---|---|---|---|---|"]
+        b = {e[1].strip(): e[3].strip() for e in eps_b(t)}
+        def http(code, paused_ok):
+            down = code in ("502", "503", "504", "000")
+            return code + " " + (("⏸" if paused_ok else "❌") if down else "✅")
+        if b:
+            L += [f"### {NAMES[t]}", "", "| Namespace | URL | IP | HTTP, web UIs up | HTTP, after restore | Certificate |",
+                  "|---|---|---|---|---|---|"]
+        else:
+            L += [f"### {NAMES[t]}", "", "| Namespace | URL | IP | HTTP | Certificate |", "|---|---|---|---|---|"]
         for e in eps:
             x = [v.strip() for v in e[:5]]
-            down = x[3] in ("502", "503", "504", "000")
-            x[3] += " " + (("⏸" if paused_host(t, x[1]) else "❌") if down else "✅")
-            x[4] += " " + ("✅" if x[4] in ("cert-ok", "tls-ok") else "❌")
-            L.append("| " + " | ".join(x) + " |")
+            after = http(x[3], paused_host(t, x[1]))
+            cert = x[4] + " " + ("✅" if x[4] in ("cert-ok", "tls-ok") else "❌")
+            cols = [x[0], x[1], x[2]] + ([http(b[x[1]], False) if x[1] in b else "–"] if b else []) + [after, cert]
+            L.append("| " + " | ".join(cols) + " |")
         L.append("")
     L += ["## Cluster state at test time", ""]
     for t in targets:
