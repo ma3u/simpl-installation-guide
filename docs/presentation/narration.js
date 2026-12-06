@@ -1,7 +1,7 @@
 window.NARRATION = [
   {
     "id": "01-title",
-    "text": "This is our Simpl hackathon day in five minutes. We started with an installation guide. We ended with a complete data space, running in two places: on a MacBook, and on the German sovereign cloud STACKIT. At the hackathon, we deploy the components to OVH as well."
+    "text": "This is our Simpl hackathon day in five minutes. We started with an installation guide. We ended with a complete data space on three platforms: my MacBook, the German sovereign cloud STACKIT, and OVH at the hackathon."
   },
   {
     "id": "02-task",
