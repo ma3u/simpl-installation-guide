@@ -17,7 +17,7 @@ window.NARRATION = [
   },
   {
     "id": "05-macbook",
-    "text": "Second, on the Mac: it runs on a MacBook. All four agents live in one Kubernetes cluster on OrbStack, with 28 gigabytes of the MacBook's 32. The Simpl images are built for Intel only, so on Apple silicon they ran in emulation. We rebuilt the core services and the federated catalogue natively: a quarter less memory per service, Java starts twice as fast, and twice as much memory is left after the full test run. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. On the MacBook, all 335 tests pass, data exchange included."
+    "text": "Second, on the Mac: it runs on a MacBook. All four agents live in one Kubernetes cluster on OrbStack, with 28 gigabytes of the MacBook's 32. The Simpl images are built for Intel only, so on Apple silicon they ran in emulation. We rebuilt all Simpl Java services natively, the core and the data services: a quarter less memory per service, Java starts twice as fast, the data exchange runs a third faster, and three times as much memory is left after the full test run. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. On the MacBook, all 335 tests pass, data exchange included."
   },
   {
     "id": "06-roles",
