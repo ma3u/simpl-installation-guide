@@ -2,8 +2,9 @@
 # which only run under Rosetta on Apple Silicon. Same jar on the same Temurin build for arm64 (eclipse-temurin:<version>-jdk-alpine).
 # For the first container whose image is listed in `native` this
 #   - swaps in docker.io/simpl-local/<name>:<tag>-arm64 (loaded into kind, IfNotPresent)
-#   - sets the command explicitly: for images without one, the bank-vaults webhook looks the
+#   - sets the command explicitly if the pod has none: otherwise the bank-vaults webhook looks the
 #     entrypoint up in the registry, fails for a local image and silently skips secret injection
+#     (pods with their own command, such as xsfc-service, keep it)
 # Pods only: the Deployments keep the official image, so Argo CD sees no drift.
 # Pods without a listed image get an empty patch.
 # Switch off: delete the binding, then restart the pods.
@@ -21,9 +22,10 @@ spec:
   failurePolicy: Ignore
   reinvocationPolicy: Never
   variables:
-    - name: native   # images rebuilt by native/build.sh (core back ends, gateways, tier-2 proxy)
+    - name: native   # images rebuilt by native/build.sh (core back ends, gateways, tier-2 proxy, federated catalogue)
       expression: >
         [
+          'code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be:1.1.2',
           'code.europa.eu:4567/simpl/simpl-open/governance/consent-management/consent-management/consent-management-service/consent-management-be:3.0.2',
           'code.europa.eu:4567/simpl/simpl-open/governance/participant-management/onboarding/onboarding/onboarding-be:3.0.4',
           'code.europa.eu:4567/simpl/simpl-open/governance/participant-management/user-roles/user-roles/users-roles-be:3.0.4',
@@ -50,9 +52,10 @@ spec:
         expression: >
           variables.i < 0 ? [] : [
             JSONPatch{op: "replace", path: variables.p + "/image", value: "docker.io/simpl-local/" + variables.name + "-arm64"},
-            JSONPatch{op: "add", path: variables.p + "/imagePullPolicy", value: "IfNotPresent"},
-            JSONPatch{op: "add", path: variables.p + "/command", value: ["java", "-jar", "/app.jar"]}
+            JSONPatch{op: "add", path: variables.p + "/imagePullPolicy", value: "IfNotPresent"}
           ]
+          + (has(object.spec.containers[variables.i].command) ? [] :
+             [JSONPatch{op: "add", path: variables.p + "/command", value: ["java", "-jar", "/app.jar"]}])
 ---
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicyBinding

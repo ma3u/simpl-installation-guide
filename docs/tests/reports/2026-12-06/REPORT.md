@@ -1,18 +1,18 @@
 # Test report 2026-12-06
 
-All tests of the Bruno collection **SIMPL** (111 requests incl. poll rounds, 225 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
+All tests of the Bruno collection **SIMPL** (167 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
 
 ## Summary
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-06T10:07:17Z | 27 s | 111/111 ✅ | 225/225 ✅ | **64/64** ✅ | – skipped locally | 161/161 ✅ (10, 11 skipped) | 32/32 ✅ / 23/32 ⏸ | [HTML](local.html) · [JUnit](local.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-06T11:09:33Z | 554 s | 167/167 ✅ | 335/335 ✅ | **64/64** ✅ | 50/50 ✅ | 221/221 ✅ | 32/32 ✅ / 23/32 ⏸ | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 
 **Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).
 
 **Local endpoints:** the endpoint check runs after the Bruno run, when the lab is back in its default state with the data services paused. Their web UIs (schema and vocabulary manager, catalogue UIs, SD wizard, files, Gitea, OAuth client, Superset) then answer 503: ⏸, not a failure. Their APIs are tested in folders 06, 10 and 11 while they are up.
 
-**Local lab:** folders 06, 10, 11 are **skipped** (`LOCAL_SKIP` in `run-all.sh`): their data services stay paused because the laptop VM can't run them next to the IAA core. They run on STACKIT. `LOCAL_SKIP= tests/run-all.sh` runs them anyway.
+**Local lab in two phases** (`PHASES=1`, [`tests/local-phases.sh`](../../local-phases.sh)), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and onboarding-be and Apprise held at 0 (EJBCA stays up: tier-2 mTLS between the participants needs it). Results merged; the lab is restored afterwards. Log: [local-phases.log](local-phases.log).
 
 **Reading it:** folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run `local-lab/33-data-exchange-prereqs.sh` once per install). In the local lab its data services are paused on purpose (see [Failures](#failures-and-causes)). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.
 
@@ -26,9 +26,12 @@ All tests of the Bruno collection **SIMPL** (111 requests incl. poll rounds, 225
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ |
+| 06-Data-exchange | 25/25 ✅ | 50/50 ✅ |
 | 07-Users-and-roles | 28/28 ✅ | 50/50 ✅ |
 | 08-Identity-attributes | 30/30 ✅ | 60/60 ✅ |
 | 09-Credentials | 23/23 ✅ | 51/51 ✅ |
+| 10-Catalogue-and-contract-negative | 19/19 ✅ | 35/35 ✅ |
+| 11-Consent-and-quality | 12/12 ✅ | 25/25 ✅ |
 
 ## Failures and causes
 
@@ -84,7 +87,7 @@ Every host of every Ingress, called from this Mac: DNS answer, certificate verif
 ```text
 # nodes
 NAME                  STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
-simpl-control-plane   Ready    control-plane   5d20h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+simpl-control-plane   Ready    control-plane   5d21h   v1.37.0   192.168.97.2   <none>        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
 
 # pods per namespace (ready / running / all)
 argocd                   5 /   5 /   5
