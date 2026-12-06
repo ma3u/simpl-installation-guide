@@ -16,6 +16,7 @@ Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon
 | Node memory (whole kind node, 30 Nov 23:2x) | 20.2 GiB | 19.9 GiB, *but now with all Provider services up, several of which were crash-looping at baseline* |
 | EJBCA heap | **15.7 GiB maximum** (sized from the node) | capped by a 1.5 GiB limit |
 | Scheduler reservations | 94 % of node memory requested (pods refused) | 54 % |
+| 19 core Simpl JVMs, amd64 under Rosetta → native arm64 (6 Dec 2026) | 521 / 562 MiB per JVM (users-roles / authentication-provider) | **380 / 411 MiB (−27 %)**, JVM start **2× faster**; details below |
 
 Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv) vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv), comparison in [memory/compare.tsv](local-lab/memory/compare.tsv).
 
@@ -30,6 +31,23 @@ Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory
 | Memory taken by resuming the data services per group (Authority / Provider / Consumer), two-phase run before vs after (`local-phases.log`) | 1,729 / 4,659 / 2,180 MiB | 1,721 / 4,233 / 2,637 MiB | +23 MiB in total |
 
 Why: the core services run with a 256 MiB maximum heap and the Serial collector (`jcmd VM.flags`), which already shrinks the heap after a full GC; each process uses ~520 MiB, more than half of it outside the heap (metaspace, code cache, threads), which the heap-free ratio doesn't touch. None of the 22 core JVMs loads an OpenTelemetry agent; only six data-service images bundle one (`simpl-stubs`, contracts, signing, VC issuer, wallet with the Elastic agent; one with the upstream agent). The flags stay: they do no harm, and the agent's exports (no collector in the lab, every call 404) stop. The headroom that lets the two-phase run's data phase fit came from giving the OrbStack VM 28 GiB instead of 26 GiB.
+
+### Native arm64 images instead of Rosetta (6 Dec 2026)
+
+Every Simpl image is published for amd64 only **(L1)**, so on Apple Silicon all Simpl services ran as x86_64 under Rosetta: 42 processes with 10.5 GiB of the 21 GiB in use, while the third-party images (Keycloak, Postgres, Kafka, OpenBao, Neo4j, Redis) were already arm64. The Simpl back ends are a Spring Boot jar on `eclipse-temurin:21.0.13…-jdk-alpine` with user 1001 and `java -jar /app.jar`, and a jar doesn't depend on the CPU. [native/build.sh](local-lab/native/build.sh) copies `/app.jar` onto the same Temurin build for arm64 (it checks the layout first and skips other images), loads the result into kind as `simpl-local/<name>:<tag>-arm64`, and the admission policy `simpl-native-images` starts the pods from it (section 3). Nothing is pushed to a registry.
+
+Spike first, same image pair on two participants (Consumer on Rosetta, Provider native), measured with fresh pods on both sides ([memory/native-spike.tsv](local-lab/memory/native-spike.tsv)):
+
+| Measurement | Rosetta (amd64) | Native (arm64) | Difference |
+|---|---|---|---|
+| Memory after ~15 min, users-roles-be / authentication-provider-be | 521 / 562 MiB | 380 / 411 MiB | **−27 %** |
+| JVM start (`process running for`), users-roles-be / authentication-provider-be | 25.1 / 49.2 s | 11.0 / 26.2 s | **−56 % / −47 %** |
+| Bruno 07-Users-and-roles, sum of 9 comparable requests (median of 3 warm runs) | 782 ms | 556 ms | **−29 %** (mostly logins: a.w 296 → 161 ms) |
+| Pod created → ready | 126 s | 126 s | none: set by the probe timing, not the JVM |
+
+Rolled out to all 19 core workloads (IAA back ends, tier-1/tier-2 gateways, tier-2 proxies of the three participants, 9 images): every pod ready on `aarch64`, OpenBao secrets injected, CA 200, core Bruno run **111/111 requests, 225/225 tests** ([tests/reports/2026-12-06](tests/reports/2026-12-06/REPORT.md)). The 19 JVMs dropped from **8,622 MiB to 5,531 MiB** and the node's available memory rose from 8.7 to 11.8 GiB ([memory/native-rss-before.tsv](local-lab/memory/native-rss-before.tsv), [memory/native-rss-after.tsv](local-lab/memory/native-rss-after.tsv)). Part of that −3.1 GiB is only because the pods were freshly started (the old ones had run 13 h); the like-for-like saving from the spike is ~140 MiB per JVM, **≈ 2.5 GiB for the 19**.
+
+Not covered yet: EJBCA (`keyfactor/ejbca-ce`, amd64, WildFly), the front ends (nginx, ~6 MiB each), the paused data services (EDC, catalogue, contracts and others; `build.sh` can rebuild the ones with the same layout once folder 06 is verified with them), and Dagster (Python with native wheels, can't be rebased). The lab now runs different image builds than an amd64 cluster such as STACKIT, with the same jar; [scan-images.sh](local-lab/scan-images.sh) keeps scanning the official amd64 images.
 
 ## 2. Platform (cluster add-ons)
 
@@ -57,6 +75,7 @@ Why: the core services run with a 256 MiB maximum heap and the Serial collector 
 | `simpl-single-node-affinity` | [20-single-node-affinity.yaml](local-lab/20-single-node-affinity.yaml) | Removes the OpenBao agent injector's pod anti-affinity | Its 2 replicas can't share one node; scaling to 1 by hand was undone by Argo CD **↑ upstream (L20)** |
 | `simpl-postgres-failsafe` | [23-postgres-failsafe.yaml](local-lab/23-postgres-failsafe.yaml) | Sets Patroni `failsafe_mode: true`, `ttl: 60`, `retry_timeout: 25` on the `postgresql` resource | Patroni demoted the only Postgres 25 times when the API server was slow, and every demotion crashed all back ends **↑ upstream (L33)** |
 | `simpl-keycloak-optimized` | [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml) + [keycloak-optimized/](local-lab/keycloak-optimized/) | Pre-built image (providers baked in, `kc.sh build`), `start --optimized`, explicit command (needed by the vault webhook), no `init-spi` download, DEBUG → INFO | Keycloak rebuilt itself on every start **↑ upstream (L26)** |
+| `simpl-native-images` | [native/native-images.yaml](local-lab/native/native-images.yaml) + [native/build.sh](local-lab/native/build.sh) | For pods whose image is in its list: swaps in `simpl-local/<name>:<tag>-arm64` (`IfNotPresent`) and sets the command explicitly (needed by the vault webhook). Pods only, so Argo CD sees no drift; `01-prerequisites.sh` builds and applies it on Apple Silicon only. Off: delete the binding and restart the pods | Simpl images are amd64 only and ran under Rosetta: −27 % memory and 2× faster JVM start natively **↑ upstream (L1)** |
 
 ## 4. Runtime adjustments (manual, reverted by an Argo CD sync)
 

@@ -1,0 +1,68 @@
+# LAB: start Simpl back ends from native arm64 rebuilds (native/build.sh) instead of the amd64 images,
+# which only run under Rosetta on Apple Silicon. Same jar on the same Temurin build for arm64 (eclipse-temurin:<version>-jdk-alpine).
+# For the first container whose image is listed in `native` this
+#   - swaps in docker.io/simpl-local/<name>:<tag>-arm64 (loaded into kind, IfNotPresent)
+#   - sets the command explicitly: for images without one, the bank-vaults webhook looks the
+#     entrypoint up in the registry, fails for a local image and silently skips secret injection
+# Pods only: the Deployments keep the official image, so Argo CD sees no drift.
+# Pods without a listed image get an empty patch.
+# Switch off: delete the binding, then restart the pods.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-native-images
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  failurePolicy: Ignore
+  reinvocationPolicy: Never
+  variables:
+    - name: native   # images rebuilt by native/build.sh (core back ends, gateways, tier-2 proxy)
+      expression: >
+        [
+          'code.europa.eu:4567/simpl/simpl-open/governance/consent-management/consent-management/consent-management-service/consent-management-be:3.0.2',
+          'code.europa.eu:4567/simpl/simpl-open/governance/participant-management/onboarding/onboarding/onboarding-be:3.0.4',
+          'code.europa.eu:4567/simpl/simpl-open/governance/participant-management/user-roles/user-roles/users-roles-be:3.0.4',
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-be:3.0.7',
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/identity-provider-federation/identity-provider/identity-provider-be:3.0.5',
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/security-attribute-provider-federation/security-attributes-provider/security-attributes-provider-be:3.0.5',
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-1-gateway:3.0.5',
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-gateway:3.0.7',
+          'code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy:1.7.2'
+        ]
+    - name: imgs
+      expression: object.spec.containers.map(c, c.image)
+    - name: hit
+      expression: variables.imgs.filter(i, i in variables.native)
+    - name: i
+      expression: "size(variables.hit) > 0 ? variables.imgs.indexOf(variables.hit[0]) : -1"
+    - name: name
+      expression: "size(variables.hit) > 0 ? variables.hit[0].substring(variables.hit[0].lastIndexOf('/') + 1) : ''"
+    - name: p
+      expression: "'/spec/containers/' + string(variables.i)"
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          variables.i < 0 ? [] : [
+            JSONPatch{op: "replace", path: variables.p + "/image", value: "docker.io/simpl-local/" + variables.name + "-arm64"},
+            JSONPatch{op: "add", path: variables.p + "/imagePullPolicy", value: "IfNotPresent"},
+            JSONPatch{op: "add", path: variables.p + "/command", value: ["java", "-jar", "/app.jar"]}
+          ]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-native-images
+spec:
+  policyName: simpl-native-images
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [authority, provider, consumer]
