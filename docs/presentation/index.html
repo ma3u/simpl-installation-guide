@@ -241,7 +241,7 @@ body.cc #captions { display: flex; }
 }
 </style>
 </head>
-<body class="cc">
+<body>
 <div id="viewport"><div id="stage">
 <canvas id="sky" aria-hidden="true"></canvas>
 
@@ -504,7 +504,7 @@ body.cc #captions { display: flex; }
   <button id="next" type="button" aria-label="Next slide">›</button>
   <div id="dots"></div>
   <span id="voice"></span>
-  <button id="cc" type="button" aria-pressed="true" title="Captions (C)">CC</button>
+  <button id="cc" type="button" aria-pressed="false" title="Subtitles on or off (C)">CC</button>
   <button id="full" type="button" aria-label="Full screen" title="Full screen (F)">⤢</button>
   <span id="count"></span>
 </div>
@@ -517,7 +517,7 @@ body.cc #captions { display: flex; }
   const N = window.NARRATION || [];
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, captionsOn = true;
+  let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, captionsOn = false;
 
   // ---- fit the 1920x1080 stage into the window
   function fit() {
@@ -663,7 +663,7 @@ body.cc #captions { display: flex; }
   });
 
   show(0);
-  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { $('startbtn').textContent = '▶ Play with captions'; $('startnote').textContent = 'The voice track is not generated yet, so the narration shows as captions. About four and a half minutes. Arrow keys change slides, Space pauses.'; } });
+  probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('startbtn').textContent = '▶ Play with captions'; $('startnote').textContent = 'The voice track is not generated yet, so the narration shows as captions. About four and a half minutes. Arrow keys change slides, Space pauses.'; } });
 })();
 </script>
 </body>
