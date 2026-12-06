@@ -13,7 +13,7 @@ window.NARRATION = [
   },
   {
     "id": "04-local-install",
-    "text": "Our first achievement: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Numbered scripts repeat the installation, and two merge requests are prepared for the Simpl team."
+    "text": "Our first achievement: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Numbered scripts repeat the installation, and two merge requests are prepared for the Simpl team. And we optimised it for the Mac: Keycloak starts in under five seconds instead of forty-six, Kafka needs a third of its memory, and the Simpl services run natively on Apple silicon instead of Intel emulation, with about a quarter less memory."
   },
   {
     "id": "05-macbook",
