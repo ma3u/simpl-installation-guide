@@ -26,6 +26,16 @@ Details of 1 and 2: [single-path guide](https://github.com/ma3u/simpl-installati
 6. **Follow the review.** Simpl acknowledges, evaluates, approves, declines or postpones, and answers in the merge request or issue. Reply to review comments there.
 7. **Strategic cooperation** (contribution 4): hand over at the hackathon on 9 Dec in Brussels, or open the request through the process.
 
+## Next: a fully automated SDLC
+
+Simpl aims to answer a contribution within 3 working days. That works when every change arrives already checked, so the reviewers only judge design and risk:
+
+- **Pre-commit hooks** run the same checks locally as CI: lint, shellcheck, secret scan, schema checks.
+- **CI/CD pipelines** deploy every change to the three target environments (MacBook lab, STACKIT, OVH) and run the Bruno collection (335 tests) and the image scan before a merge.
+- **A pull request gets a human answer within 3 days**, with the mechanical checks and an AI review done before.
+
+Status: planned, starts after the hackathon on 9 Dec 2026.
+
 ## Not decided
 
 - Whether the Simpl team wants the local evaluation profile (kind, local CA) inside the installation guide or next to it.

@@ -268,6 +268,8 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--cyan); }
 .ask small { display: block; font: 600 20px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--orange); }
 .ask b { display: block; margin-top: 10px; font: 700 36px/1.2 var(--display); }
 .ask span { display: block; margin-top: 10px; font: 400 21px/1.3 var(--mono); color: var(--cyan); }
+.ask span.nx { font: 400 22px/1.35 var(--body); color: var(--paper); }
+body.portrait .ask span.nx { font-size: 19px; }
 .ask:hover, .ask:focus-visible { background: #0d3c8a; outline: none; } .ask:focus-visible { box-shadow: 0 0 0 3px var(--cyan); }
 body.portrait .ask { padding: 18px 22px; max-width: none; } body.portrait .ask small { font-size: 17px; } body.portrait .ask b { font-size: 30px; } body.portrait .ask span { font-size: 18px; }
 .me { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
@@ -596,21 +598,21 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       </div>
       <div class="flow" data-step="2"><span>publish</span><i></i><span>find</span><i></i><span>contract</span><i></i><span>transfer</span></div>
       <div class="result" data-step="3"><b><img class="lg" src="img/logo-stackit.svg" alt="STACKIT"></b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
-      <div class="result" data-step="4"><b><img class="lg ap" src="img/logo-apple.svg" alt="" aria-hidden="true">MacBook</b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
-      <p class="mute" data-step="5" style="font-size:25px">Since then the Bruno collection has grown to <b class="gold">335 tests</b> with new Consumer checks. Latest MacBook run: 335 of 335.</p>
+      <div class="result" data-step="4"><b><img class="lg ap" src="img/logo-apple.svg" alt="" aria-hidden="true">MacBook</b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="335">335</span>/335</span></div>
+      <p class="mute" data-step="5" style="font-size:25px">STACKIT ran the collection of 5 Dec. Since then it has grown to <b class="gold">335 tests</b> with new Consumer checks; the MacBook passes all of them, data exchange included.</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Bruno run dashboard · collection SIMPL</em><b class="live">real runs</b></div>
       <div class="reel" style="background:#1b1c20">
-        <img class="contain" src="img/stackit-summary.jpg" alt="Bruno dashboard of the STACKIT run, all passed" data-cap="STACKIT: 138 requests, 279 tests, 0 failed">
-        <img class="contain" src="img/local-A-summary.jpg" alt="Bruno dashboard of the local phase A, all passed" data-cap="MacBook, phase A (core): 169 tests, 0 failed">
-        <img class="contain" src="img/local-B-summary.jpg" alt="Bruno dashboard of the local phase B, all passed" data-cap="MacBook, phase B (data exchange): 125 tests">
+        <img class="contain" src="img/stackit-summary.jpg" alt="Bruno dashboard of the STACKIT run, all passed" data-cap="STACKIT, 5 Dec: 138 requests, 279 tests, 0 failed">
+        <img class="contain" src="img/local-A-summary.jpg" alt="Bruno dashboard of the local phase A, all passed" data-cap="MacBook, 6 Dec, phase A (core): 225 tests, 0 failed">
+        <img class="contain" src="img/local-B-summary.jpg" alt="Bruno dashboard of the local phase B, all passed" data-cap="MacBook, 6 Dec, phase B (data exchange): 125 tests, 0 failed">
         <img class="tall" src="img/stackit-requests.jpg" alt="List of passed requests of folder 06 data exchange" data-cap="Folder 06: every step of the data exchange passed">
       </div>
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
+  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">6 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
 </section>
 
 <!-- 8 -->
@@ -653,14 +655,14 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 10 -->
-<section class="slide" id="s9" data-steps=".2,.43,.54,.78">
+<section class="slide" id="s9" data-steps=".12,.25,.34,.86">
   <div class="end">
     <div class="stack">
-      <p class="eyebrow a">One day · two platforms · one data space</p>
+      <p class="eyebrow a">One day · three platforms · one data space</p>
       <h1 class="a" style="--d:.15">AI <span class="mag">accelerates</span> the installation and <span class="ok">raises the quality</span> of data space participants.</h1>
       <div class="row" data-step="1"><span class="chip"><i></i>132 findings</span><span class="chip"><i></i>12-step guide</span><span class="chip"><i></i>34 scripts</span><span class="chip"><i></i>335 tests</span></div>
       <p class="lead" data-step="2">Simpl-Open <span class="ok">runs.</span> Next: <span class="mag">real data.</span></p>
-      <a class="ask" data-step="3" href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank" rel="noopener"><small>One question</small><b>How do we contribute these results as a Simpl community contribution?</b><span>Contribution plan: issues, community fork, merge requests →</span></a>
+      <a class="ask" data-step="3" href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank" rel="noopener"><small>One question</small><b>How do we contribute these results as a Simpl community contribution?</b><span class="nx">Next: a fully automated SDLC. Pre-commit hooks and CI/CD to MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within 3 days.</span><span>Contribution plan: issues, community fork, merge requests →</span></a>
     </div>
     <div class="me" data-step="4">
       <div class="who"><img src="img/matthias.jpg" alt="Portrait of Matthias Buchhorn-Roth" width="460" height="460">
