@@ -1,12 +1,12 @@
 # Test report 2026-12-06
 
-All tests of the Bruno collection **SIMPL** (167 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
+All tests of the Bruno collection **SIMPL** (166 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and [`tests/run-all.sh`](../../run-all.sh). Secrets are redacted in all files of this folder.
 
 ## Summary
 
 | Target | Started (UTC) | Duration | Requests passed | Tests passed | Core 00–05 | Data exchange 06 | Management & negative 07–11 | Endpoints (valid cert / reachable) | Bruno report |
 |---|---|---|---|---|---|---|---|---|---|
-| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-06T12:11:52Z | 708 s | 167/167 ✅ | 335/335 ✅ | **64/64** ✅ | 50/50 ✅ | 221/221 ✅ | 32/32 ✅ / 32/32 ✅ (UIs up) | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
+| Local lab (kind on OrbStack, `simpl.test`) | 2026-12-06T12:50:30Z | 556 s | 166/166 ✅ | 335/335 ✅ | **64/64** ✅ | 50/50 ✅ | 221/221 ✅ | 32/32 ✅ / 32/32 ✅ (UIs up) | [A HTML](local-A.html) · [A JUnit](local-A.xml) · [B HTML](local-B.html) · [B JUnit](local-B.xml) · [log](local.log) |
 
 **Legend:** ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).
 
@@ -26,7 +26,7 @@ All tests of the Bruno collection **SIMPL** (167 requests incl. poll rounds, 335
 | 03-Applicant | 2/2 ✅ | 4/4 ✅ |
 | 04-Trust | 6/6 ✅ | 14/14 ✅ |
 | 05-Refusals | 6/6 ✅ | 6/6 ✅ |
-| 06-Data-exchange | 25/25 ✅ | 50/50 ✅ |
+| 06-Data-exchange | 24/24 ✅ | 50/50 ✅ |
 | 07-Users-and-roles | 28/28 ✅ | 50/50 ✅ |
 | 08-Identity-attributes | 30/30 ✅ | 60/60 ✅ |
 | 09-Credentials | 23/23 ✅ | 51/51 ✅ |

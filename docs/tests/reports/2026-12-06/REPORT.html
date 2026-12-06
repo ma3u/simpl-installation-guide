@@ -11,10 +11,10 @@ td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#576
 tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
 tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <h1 id="test-report-2026-12-06">Test report 2026-12-06</h1>
-<p>All tests of the Bruno collection <strong>SIMPL</strong> (167 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
+<p>All tests of the Bruno collection <strong>SIMPL</strong> (166 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
 <h2 id="summary">Summary</h2>
 <table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Management &amp; negative 07–11</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
-<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-06T12:11:52Z</td><td class="">708 s</td><td class="ok">167/167 ✅</td><td class="ok">335/335 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">50/50 ✅</td><td class="ok">221/221 ✅</td><td class="ok">32/32 ✅ / 32/32 ✅ (UIs up)</td><td class=""><a href="local-A.html">A HTML</a> · <a href="local-A.xml">A JUnit</a> · <a href="local-B.html">B HTML</a> · <a href="local-B.xml">B JUnit</a> · <a href="local.log">log</a></td></tr>
+<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-06T12:50:30Z</td><td class="">556 s</td><td class="ok">166/166 ✅</td><td class="ok">335/335 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">50/50 ✅</td><td class="ok">221/221 ✅</td><td class="ok">32/32 ✅ / 32/32 ✅ (UIs up)</td><td class=""><a href="local-A.html">A HTML</a> · <a href="local-A.xml">A JUnit</a> · <a href="local-B.html">B HTML</a> · <a href="local-B.xml">B JUnit</a> · <a href="local.log">log</a></td></tr>
 </tbody></table>
 <p><strong>Legend:</strong> ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).</p>
 <p><strong>Local endpoints:</strong> checked twice. After the Bruno run the data services' web UIs (schema and vocabulary manager, catalogue UIs, SD UI, files, Gitea, OAuth client, Superset) are resumed on their own and every endpoint must answer (column "web UIs up", the number in the summary). Then the lab is back in its default state with the data services paused, and those UIs answer 503: ⏸, not a failure (column "after restore").</p>
@@ -28,7 +28,7 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class=""><td class="">03-Applicant</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td></tr>
 <tr class=""><td class="">04-Trust</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td></tr>
 <tr class=""><td class="">05-Refusals</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td></tr>
-<tr class=""><td class="">06-Data-exchange</td><td class="ok">25/25 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">06-Data-exchange</td><td class="ok">24/24 ✅</td><td class="ok">50/50 ✅</td></tr>
 <tr class=""><td class="">07-Users-and-roles</td><td class="ok">28/28 ✅</td><td class="ok">50/50 ✅</td></tr>
 <tr class=""><td class="">08-Identity-attributes</td><td class="ok">30/30 ✅</td><td class="ok">60/60 ✅</td></tr>
 <tr class=""><td class="">09-Credentials</td><td class="ok">23/23 ✅</td><td class="ok">51/51 ✅</td></tr>

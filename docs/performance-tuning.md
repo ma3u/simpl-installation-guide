@@ -17,6 +17,7 @@ Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon
 | EJBCA heap | **15.7 GiB maximum** (sized from the node) | capped by a 1.5 GiB limit |
 | Scheduler reservations | 94 % of node memory requested (pods refused) | 54 % |
 | 19 core Simpl JVMs, amd64 under Rosetta → native arm64 (6 Dec 2026) | 521 / 562 MiB per JVM (users-roles / authentication-provider) | **380 / 411 MiB (−27 %)**, JVM start **2× faster**; details below |
+| Data services (17 more images), Rosetta → native arm64 (6 Dec 2026) | 3,651 MiB free after resuming all data services; data-exchange phase 6 min 46 s | **5,672 MiB free (+2.0 GiB)**; phase **4 min 14 s (−37 %)**; details below |
 
 Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv) vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv), comparison in [memory/compare.tsv](local-lab/memory/compare.tsv).
 
@@ -34,7 +35,7 @@ Why: the core services run with a 256 MiB maximum heap and the Serial collector 
 
 ### Native arm64 images instead of Rosetta (6 Dec 2026)
 
-Every Simpl image is published for amd64 only **(L1)**, so on Apple Silicon all Simpl services ran as x86_64 under Rosetta: 42 processes with 10.5 GiB of the 21 GiB in use, while the third-party images (Keycloak, Postgres, Kafka, OpenBao, Neo4j, Redis) were already arm64. The Simpl back ends are a Spring Boot jar on `eclipse-temurin:21.0.13…-jdk-alpine` with user 1001 and `java -jar /app.jar`, and a jar doesn't depend on the CPU. [native/build.sh](local-lab/native/build.sh) copies `/app.jar` onto the same Temurin build for arm64 (it checks the layout first and skips other images), loads the result into kind as `simpl-local/<name>:<tag>-arm64`, and the admission policy `simpl-native-images` starts the pods from it (section 3). Since 6 Dec 2026 the same images (and the optimised Keycloak) are also public on ghcr.io, so colleagues can pull them instead of building: [native/README.md](local-lab/native/README.md).
+Every Simpl image is published for amd64 only **(L1)**, so on Apple Silicon all Simpl services ran as x86_64 under Rosetta: 42 processes with 10.5 GiB of the 21 GiB in use, while the third-party images (Keycloak, Postgres, Kafka, OpenBao, Neo4j, Redis) were already arm64. The Simpl back ends are a Spring Boot jar on `eclipse-temurin:21.0.13…-jdk-alpine` with user 1001 and `java -jar /app.jar`, and a jar doesn't depend on the CPU. [native/build.sh](local-lab/native/build.sh) copies `/app.jar` onto the same Temurin build for arm64 (it checks the layout first and skips other images), loads the result into kind as `simpl-local/<name>:<tag>-arm64`, and the admission policy `simpl-native-images` starts the pods from it (section 3). Images with another layout (the data services: jars under `/home/simpluser` or with their own names, OpenTelemetry agents, `/__cacert_entrypoint.sh`, JDK 25, Ubuntu bases) go to [native/rebase.py](local-lab/native/rebase.py), which rebuilds the official image on the arm64 build of the same Temurin base from its own layers. Since 6 Dec 2026 the same images (and the optimised Keycloak) are also public on ghcr.io, so colleagues can pull them instead of building: [native/README.md](local-lab/native/README.md).
 
 Spike first, same image pair on two participants (Consumer on Rosetta, Provider native), measured with fresh pods on both sides ([memory/native-spike.tsv](local-lab/memory/native-spike.tsv)):
 
@@ -47,7 +48,7 @@ Spike first, same image pair on two participants (Consumer on Rosetta, Provider 
 
 Rolled out to all 19 core workloads (IAA back ends, tier-1/tier-2 gateways, tier-2 proxies of the three participants, 9 images): every pod ready on `aarch64`, OpenBao secrets injected, CA 200, core Bruno run **111/111 requests, 225/225 tests** (10:07 UTC; [tests/reports/2026-12-06](tests/reports/2026-12-06/REPORT.md) now holds the later full run below). The 19 JVMs dropped from **8,622 MiB to 5,531 MiB** and the node's available memory rose from 8.7 to 11.8 GiB ([memory/native-rss-before.tsv](local-lab/memory/native-rss-before.tsv), [memory/native-rss-after.tsv](local-lab/memory/native-rss-after.tsv)). Part of that −3.1 GiB is only because the pods were freshly started (the old ones had run 13 h); the like-for-like saving from the spike is ~140 MiB per JVM, **≈ 2.5 GiB for the 19**.
 
-**Two-phase run with data exchange, same measurement points** (`MemAvailable` that [tests/local-phases.sh](tests/local-phases.sh) logs before resuming each group of data services; the data services themselves still on Rosetta):
+**Two-phase run with data exchange, same measurement points** (`MemAvailable` that [tests/local-phases.sh](tests/local-phases.sh) logs before resuming each group of data services; the data services themselves still on Rosetta; for the data services natively see below):
 
 | Point in the run | 5 Dec 22:04 (Rosetta) | 6 Dec 10:34 (19 core JVMs native) | 6 Dec 11:09 (+ native federated catalogue) |
 |---|---|---|---|
@@ -62,7 +63,23 @@ Rolled out to all 19 core workloads (IAA back ends, tier-1/tier-2 gateways, tier
 
 Both earlier runs failed only at 06/11 "The data offering is published": the SD tooling gave up on the federated catalogue (`timeout executing POST …/fc/self-descriptions`, 503 after 17.8 s) although the offering arrived. The catalogue (`catalogue-be`) has its own layout (`/fc-service-server.jar`, user `dockerUser`, `/files`), rebuilt by [native/catalogue.Dockerfile](local-lab/native/catalogue.Dockerfile); its pod keeps its own command (`source /vault/secrets/config.txt && java -jar …`). Natively the publish answered **200 after 15.6 s** and the whole collection passed, **167/167 requests, 335/335 tests** ([tests/reports/2026-12-06](tests/reports/2026-12-06/REPORT.md)). One run, and the margin is small: a slower moment may still hit the timeout. The catalogue's first start still fails once because it is now ready before the schema manager (L43); Kubernetes restarts it.
 
-Not covered yet: EJBCA (`keyfactor/ejbca-ce`, amd64, WildFly), the front ends (nginx, ~6 MiB each), the other paused data services (EDC, contracts, SD tooling and others; `build.sh` rebuilds the ones with a known layout), and Dagster (Python with native wheels, can't be rebased). The lab now runs different image builds than an amd64 cluster such as STACKIT, with the same jar; [scan-images.sh](local-lab/scan-images.sh) keeps scanning the official amd64 images.
+**Data services native too (6 Dec 2026, 12:50 UTC).** The 17 data-service images (EDC connector and adapter, contracts, SD tooling and validation, catalogue client and query mapper, signer, VC issuer, wallet, schema and vocabulary managers, data quality, stubs, orchestration gateway) don't fit `build.sh`'s fixed Dockerfile. [native/rebase.py](local-lab/native/rebase.py) rebuilds each on the arm64 Temurin base it was built on (Alpine or Ubuntu 26.04, JDK 21 or 25) from the official image's own layers; `build.sh` hands every image it can't rebuild itself to it. Checked by listing both file systems: 8 of 17 identical, the others differ only in `/lib64` (the amd64 loader link, Ubuntu bases) and, for gateway-oauth2-client, in the group of `/app.jar`, as with the core images. All 17 are in the `simpl-native-images` list; pods that start with `java -jar /home/simpluser/app.jar` get that command, the others bring their own. Same two-phase run as above, before and after (`local-phases.log`, [tests/reports/2026-12-06](tests/reports/2026-12-06/REPORT.md)):
+
+| Point in the run | 6 Dec 12:11 (core native, data services Rosetta) | 6 Dec 12:50 (data services native too) |
+|---|---|---|
+| Start of phase B | 12,525 MiB free | 12,592 MiB |
+| After the Authority's data services | 10,761 MiB | 10,947 MiB |
+| After the Provider's | 6,774 MiB | 8,085 MiB |
+| After the Consumer's | **3,651 MiB** | **5,672 MiB (+2.0 GiB)** |
+| Phase B (resume, wait for ready, data-exchange requests) | 6 min 46 s | **4 min 14 s** |
+| Phase B requests, summed response time | 67.9 s (61 requests) | **40.9 s** (60; one poll round fewer) |
+| 06/11 "The data offering is published" (SD tooling gives up at 17.8 s) | 13.7 s | **8.1 s** |
+| Whole run (incl. restore and UI check) | 708 s | **556 s** |
+| Result | 335/335 tests, 32/32 endpoints | **335/335 tests, 32/32 endpoints** |
+
+Every data-service pod of the run started from its `simpl-local/…-arm64` image (kubelet `Pulled` events), no crash loops; the only warnings are readiness probes failing during start, as before. The publish step that failed twice on Rosetta now has more than twice the margin to the SD tooling's timeout. One run each.
+
+Not covered: EJBCA (`keyfactor/ejbca-ce`, amd64, WildFly) and the front ends (nginx, ~6 MiB each) still run under Rosetta; Dagster (Python with native wheels) can't be rebased. The lab now runs different image builds than an amd64 cluster such as STACKIT, with the same jars; [scan-images.sh](local-lab/scan-images.sh) keeps scanning the official amd64 images.
 
 ## 2. Platform (cluster add-ons)
 
@@ -90,7 +107,7 @@ Not covered yet: EJBCA (`keyfactor/ejbca-ce`, amd64, WildFly), the front ends (n
 | `simpl-single-node-affinity` | [20-single-node-affinity.yaml](local-lab/20-single-node-affinity.yaml) | Removes the OpenBao agent injector's pod anti-affinity | Its 2 replicas can't share one node; scaling to 1 by hand was undone by Argo CD **↑ upstream (L20)** |
 | `simpl-postgres-failsafe` | [23-postgres-failsafe.yaml](local-lab/23-postgres-failsafe.yaml) | Sets Patroni `failsafe_mode: true`, `ttl: 60`, `retry_timeout: 25` on the `postgresql` resource | Patroni demoted the only Postgres 25 times when the API server was slow, and every demotion crashed all back ends **↑ upstream (L33)** |
 | `simpl-keycloak-optimized` | [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml) + [keycloak-optimized/](local-lab/keycloak-optimized/) | Pre-built image (providers baked in, `kc.sh build`), `start --optimized`, explicit command (needed by the vault webhook), no `init-spi` download, DEBUG → INFO | Keycloak rebuilt itself on every start **↑ upstream (L26)** |
-| `simpl-native-images` | [native/native-images.yaml](local-lab/native/native-images.yaml) + [native/build.sh](local-lab/native/build.sh) | For pods whose image is in its list: swaps in `simpl-local/<name>:<tag>-arm64` (`IfNotPresent`) and, if the pod has no command of its own, sets it explicitly (needed by the vault webhook). 19 core workloads and the federated catalogue. Pods only, so Argo CD sees no drift; `01-prerequisites.sh` builds and applies it on Apple Silicon only. Off: delete the binding and restart the pods | Simpl images are amd64 only and ran under Rosetta: −27 % memory and 2× faster JVM start natively **↑ upstream (L1)** |
+| `simpl-native-images` | [native/native-images.yaml](local-lab/native/native-images.yaml) + [native/build.sh](local-lab/native/build.sh) | For pods whose image is in its list: swaps in `simpl-local/<name>:<tag>-arm64` (`IfNotPresent`) and, if the pod has no command of its own, sets it explicitly (needed by the vault webhook). 19 core workloads, the federated catalogue and 17 data-service images. Pods only, so Argo CD sees no drift; `01-prerequisites.sh` builds and applies it on Apple Silicon only. Off: delete the binding and restart the pods | Simpl images are amd64 only and ran under Rosetta: −27 % memory and 2× faster JVM start natively **↑ upstream (L1)** |
 
 ## 4. Runtime adjustments (manual, reverted by an Argo CD sync)
 
