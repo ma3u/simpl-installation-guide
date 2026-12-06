@@ -130,11 +130,47 @@ Participants: Provider `01a22ec7-7c17-74f1-b30a-47654ee2f677` ("Local Data Provi
 
 **Paused to save memory:** the data-exchange services (EDC, contract, catalogue UI, SD wizard, Authority schema/vocabulary/catalogue) are scaled to 0 with [22-pause-data-services.sh](22-pause-data-services.sh). Bring them back with `./22-pause-data-services.sh resume` (needs ~8 GiB free; see FINDINGS L34).
 
+## Stop, start and back up the lab
+
+The whole cluster is one Docker container, `simpl-control-plane`, and everything it stores is on one Docker volume mounted at its `/var` (about 61 GB): Kubernetes' own state (etcd) and the 23 persistent volumes. These hold Postgres with 31 databases (Keycloak of all three participants, EJBCA, every Simpl back end, EDC, contracts, wallet, Gitea, Dagster, Superset), OpenBao's secrets, Kafka, the catalogue's Neo4j, the schema and vocabulary stores, Redis, Gitea, the S3 files and Mailpit. So the lab, onboarded participants included, survives a stop and start; it did on 5 Dec 2026.
+
+| Keeps the lab | Deletes the lab |
+|---|---|
+| Quitting OrbStack, rebooting the Mac, `docker stop simpl-control-plane` | `kind delete cluster --name simpl`, deleting the node's Docker volume, resetting OrbStack |
+| Pausing and resuming data services (`22-pause-data-services.sh`) | Deleting a namespace, PVC or Argo CD app: every volume has reclaim policy `Delete`, its data goes with it |
+
+**Stop and start:**
+
+```bash
+docker stop simpl-control-plane
+docker start simpl-control-plane
+```
+
+After a start, give it 10–15 minutes:
+
+- OpenBao starts sealed. The CronJob `watch-openbao-replicas` checks every 4 minutes and unseals it with the keys stored in the cluster; until then pods that need secrets wait.
+- EJBCA needs a few minutes. Until `curl https://authority.be.authority.simpl.test/ca/OnBoardingCA` answers 200, tier-2 calls fail and the participants' authentication providers get 401 (FINDINGS L43).
+- Known snags after a restart: logins stuck on the SIMPL spinner → restart `authority/authentication-provider-be` once OpenBao answers; the VC issuer identity can be gone → rerun `./33-data-exchange-prereqs.sh` before the data-exchange tests; a back end killed during its start-up migration keeps a Liquibase lock (FINDINGS L30).
+
+**Back up the state** (about 2 GB: etcd and the persistent volumes; the 58 GB of images can be pulled again). Stop the node first, so etcd and Postgres aren't written while they are copied:
+
+```bash
+docker stop simpl-control-plane
+V=$(docker inspect simpl-control-plane -f '{{range .Mounts}}{{if eq .Destination "/var"}}{{.Name}}{{end}}{{end}}')
+IMG=$(docker inspect simpl-control-plane -f '{{.Config.Image}}')
+mkdir -p ~/simpl-lab-backup
+docker run --rm --entrypoint tar -v "$V":/var:ro -v ~/simpl-lab-backup:/backup "$IMG" \
+  czf /backup/simpl-lab-$(date +%F).tgz -C /var lib/etcd local-path-provisioner
+docker start simpl-control-plane
+```
+
+The archive holds passwords and keys (Keycloak, OpenBao and its unseal keys): keep it as private as the lab itself. Restoring means unpacking it over the same two directories while the node is stopped; that hasn't been tested yet.
+
 ## Not available
 
 | What | Why |
 |---|---|
 | Kibana, Elasticsearch, Logstash, APM (`*.common.simpl.test`) | Monitoring (ELK) disabled to save memory (`monitoring.enabled: false`) |
 | pgAdmin | Disabled (`pg_admin.enabled: false`); use the PostgreSQL port-forward |
-| Gitea, Dagster, Superset, Argo Workflows (provider) | Orchestration and infrastructure stacks not part of this deployment |
+| Argo Workflows (provider) | Infrastructure stack not part of this deployment (Gitea, Dagster and Superset do run when the data services are resumed) |
 | EJBCA admin UI | Needs the SuperAdmin client certificate; its one-time enrolment password was only printed at the first start and is lost (finding L27) |
