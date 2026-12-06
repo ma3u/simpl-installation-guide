@@ -37,7 +37,8 @@ body { background: var(--night); color: var(--paper); font-family: var(--body); 
 body.idle { cursor: none; }
 #viewport { position: fixed; inset: 0; overflow: hidden; }   /* the stage gets the whole window; the controls lie over it */
 body.cc #viewport { bottom: calc(68px + env(safe-area-inset-bottom)); }   /* subtitles get their own band under the stage */
-#stage { width: 1920px; height: 1080px; position: absolute; left: 50%; top: 50%; margin: -540px 0 0 -960px; transform-origin: center;
+#stage { --sw: 1920px; --sh: 1080px; width: var(--sw); height: var(--sh); position: absolute; left: 50%; top: 50%;
+  margin: calc(var(--sh) / -2) 0 0 calc(var(--sw) / -2); transform-origin: center;
   background: linear-gradient(to right, transparent 80%, var(--night)), linear-gradient(to bottom, var(--night), transparent 16%),
     radial-gradient(1200px 700px at 78% 30%, #0d3c8a 0%, transparent 70%), var(--night);   /* fades to the page colour at the edges */ overflow: hidden; }
 #sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
@@ -224,6 +225,70 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--cyan); }
 .qr b { font: 700 25px/1.15 var(--display); margin-top: 6px; } .qr small { font: 400 18px/1.25 var(--mono); color: var(--mute); }
 .who a:focus-visible, .qr:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
 
+/* ---------- upright stage: a phone held upright (860 px wide, as tall as the window; set by fit()) ---------- */
+body.portrait .slide { padding: 56px 48px 150px; gap: 28px; }
+body.portrait #brand { top: 20px; right: 8px; height: 56px; }
+body.portrait .eyebrow { font-size: 21px; line-height: 1.3; padding-right: 20px; }
+body.portrait h1 { font-size: 98px; }
+body.portrait h2 { font-size: 64px; }
+body.portrait .lead { font-size: 34px; }
+body.portrait .src { left: 48px; right: 48px; bottom: 40px; font-size: 19px; }
+body.portrait .cols, body.portrait #s1 .cols { display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 28px; }
+body.portrait .num { font-size: 70px; }
+/* 1 title */
+body.portrait #s1 .cols > svg { width: 540px; height: 540px; align-self: center; }
+body.portrait .startrow { gap: 24px; margin-top: 4px; } body.portrait #startbtn { width: 108px; height: 108px; }
+body.portrait .startrow b { font-size: 38px; } body.portrait .startrow small { font-size: 23px; }
+/* 2 task */
+body.portrait .statement { font-size: 62px; }
+body.portrait .agents { grid-template-columns: 1fr 1fr; gap: 16px; } body.portrait .agent { padding: 20px 22px; }
+body.portrait .agent h3 { font-size: 29px; } body.portrait .agent p { font-size: 22px; }
+body.portrait .agents { margin-top: auto; } body.portrait .pipe { margin: auto 0 !important; }
+body.portrait .pipe b { font-size: 26px; } body.portrait .pipe small { font-size: 18px; display: block; padding: 0 4px; }
+/* 3 challenges, 9 outlook: one card per row, filling the height */
+body.portrait .four { grid-template-columns: 1fr; gap: 18px; grid-auto-rows: 1fr; }
+body.portrait .four .card { padding: 22px 26px; gap: 22px; align-items: center; }
+body.portrait .four .big { font-size: 72px; min-width: 56px; }
+body.portrait .four h3 { font-size: 34px; } body.portrait .four p { font-size: 23px; }
+body.portrait .ch .card li { font-size: 23px; }
+/* 4, 5, 7 numbers: tiles side by side, the terminal or the live frame below */
+body.portrait .cols > .stack:has(.tile) { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+body.portrait #s5 .cols > .stack { grid-template-columns: 1fr 1fr; }
+body.portrait .stack:has(.tile) > .row { grid-column: 1 / -1; gap: 10px; }
+body.portrait .tile { flex-direction: column; align-items: flex-start; gap: 10px; padding: 20px 22px; }
+body.portrait .tile .num { min-width: 0; } body.portrait .tile .num span[style] { font-size: 34px !important; }
+body.portrait .tile p { font-size: 22px; line-height: 1.3; }
+body.portrait .chip { font-size: 20px; padding: 11px 15px; gap: 9px; }
+body.portrait .term pre { font-size: 20px; padding: 20px 22px 24px; }
+body.portrait .bar em { font-size: 19px; } body.portrait .cap { font-size: 23px; min-height: 60px; }
+/* 6 roles */
+body.portrait .roles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+body.portrait .role { grid-template-columns: 62px 1fr; gap: 12px; padding: 12px 14px; }
+body.portrait .role code { font-size: 24px; } body.portrait .role b { font-size: 22px; } body.portrait .role small { font-size: 18px; }
+/* 8 tests */
+body.portrait #s7 .cols > .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 16px !important; }
+body.portrait #s7 .stack > .row, body.portrait #s7 .stack > .flow, body.portrait #s7 .stack > p { grid-column: 1 / -1; }
+body.portrait #s7 .stack > .row { gap: 18px !important; }
+body.portrait .result { grid-template-columns: 1fr auto; row-gap: 10px; padding: 16px 20px; }
+body.portrait .result .meter { grid-column: 1 / -1; order: 3; } body.portrait .result .num { font-size: 42px; } body.portrait .result b { font-size: 28px; }
+body.portrait .flow { font-size: 21px; } body.portrait .flow span { padding: 12px 14px; }
+/* 10 Simpl-Live */
+body.portrait .tl { --name: 0px; padding: 16px 22px 20px; }
+body.portrait .tl-head { font-size: 20px; } body.portrait .tl-head span { display: none; } body.portrait .tl-head { grid-template-columns: repeat(5, 1fr); }
+body.portrait .tl-row { display: block; padding-top: 12px; }
+body.portrait .tl-name { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; } body.portrait .tl-name b { font-size: 26px; }
+body.portrait .tl-track { height: 44px; } body.portrait .bar { font-size: 16px; padding: 0 10px; }
+body.portrait .tl-now { left: calc(22px + (100% - 44px) * .586); top: 52px; } body.portrait .tl-now em { top: 2px; font-size: 17px; }
+body.portrait .waves { grid-template-columns: 1fr; gap: 18px; } body.portrait .waves .card { padding: 20px 24px; gap: 12px; }
+body.portrait .waves h3 { font-size: 30px; } body.portrait .waves h3 .mute { font-size: 19px; display: block; margin-top: 6px; }
+body.portrait .waves .chip { font-size: 19px; padding: 9px 13px; }
+body.portrait .takeaway { font-size: 30px; margin-bottom: auto; } body.portrait #s8b .tl { margin-top: auto; }
+/* 11 closing */
+body.portrait .end { grid-template-columns: 1fr; gap: 36px; }
+body.portrait #s9 h1 { font-size: 66px; } body.portrait #s9 .lead { font-size: 38px; }
+body.portrait .me { padding: 26px; gap: 22px; } body.portrait .who { grid-template-columns: 120px 1fr; } body.portrait .who img { width: 120px; height: 120px; }
+body.portrait .qrs { gap: 26px; padding: 0 40px; }
+
 /* ---------- controls ---------- */
 #hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3; box-sizing: content-box; height: 64px; display: flex; align-items: center; gap: 12px;
   padding: 0 max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
@@ -272,7 +337,6 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 @media (max-height: 500px) {   /* a phone held sideways: smaller controls */
   #hud { height: 46px; font-size: 13px; } #hud > button { height: 34px; min-width: 34px; padding: 0 8px; } #hud > #play { width: 36px; min-width: 36px; height: 36px; } #hud button svg { width: 19px; height: 19px; } #voice { display: none; }
 }
-@media (orientation: portrait) and (max-width: 600px) { #startnote::after { content: " Turn your phone sideways for a larger picture."; color: var(--cyan); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
   .term pre span { width: 100% !important; }
@@ -563,9 +627,14 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   let cur = 0, playing = false, t0 = 0, elapsed = 0, raf = 0, reelTimer = 0, audio = null, hasAudio = {}, captionsOn = false;
 
   // ---- fit the 1920x1080 stage into the window
+  let SW = 1920, SH = 1080;   // the stage: 16:9, or upright (860 wide, as tall as the window) on a phone held upright
   function fit() {
     const v = $('viewport').getBoundingClientRect();
-    stage.style.transform = `scale(${Math.min(v.width / 1920, v.height / 1080)})`;
+    const upright = v.width / v.height < .72;
+    document.body.classList.toggle('portrait', upright);
+    SW = upright ? 860 : 1920; SH = upright ? Math.max(1480, Math.min(2100, Math.round(860 * v.height / v.width))) : 1080;
+    stage.style.setProperty('--sw', SW + 'px'); stage.style.setProperty('--sh', SH + 'px');
+    stage.style.transform = `scale(${Math.min(v.width / SW, v.height / SH)})`;
   }
   addEventListener('resize', fit); new ResizeObserver(fit).observe($('viewport')); fit();
 
@@ -581,8 +650,9 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   const sky = $('sky'), ctx = sky.getContext('2d'); sky.width = 1920; sky.height = 1080;
   const P = [...Array(46)].map(() => ({ x: Math.random() * 1920, y: Math.random() * 1080, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 }));
   function drawSky() {
-    ctx.clearRect(0, 0, 1920, 1080);
-    for (const p of P) { p.x = (p.x + p.vx + 1920) % 1920; p.y = (p.y + p.vy + 1080) % 1080; }
+    if (sky.width !== SW || sky.height !== SH) { sky.width = SW; sky.height = SH; }
+    ctx.clearRect(0, 0, SW, SH);
+    for (const p of P) { p.x = (p.x + p.vx + SW) % SW; p.y = (p.y + p.vy + SH) % SH; }
     for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
       const d = Math.hypot(P[i].x - P[j].x, P[i].y - P[j].y);
       if (d < 230) { ctx.strokeStyle = `rgba(81,150,220,${(1 - d / 230) * .5})`; ctx.beginPath(); ctx.moveTo(P[i].x, P[i].y); ctx.lineTo(P[j].x, P[j].y); ctx.stroke(); }
@@ -747,6 +817,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     else if (e.key === 'f' || e.key === 'F') $('full').click();
   });
 
+  if (matchMedia('(hover: none)').matches) $('startnote').textContent = 'About four and a half minutes. Tap for the controls, swipe to change slides.';
   show(0);
   probe(0).then(ok => { $('voice').textContent = ok ? 'narration: ElevenLabs' : 'narration: captions only'; if (!ok) { if (!captionsOn) $('cc').click(); $('starttitle').textContent = 'Play with captions'; $('startnote').textContent = 'No voice track yet: the narration shows as subtitles. About four and a half minutes.'; } });
 })();
