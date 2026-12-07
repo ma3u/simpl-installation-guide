@@ -7,7 +7,7 @@ Every Simpl-Open release consists of about 80 container images: Simpl's own serv
 | Image list | [`security/images-4.1.txt`](../security/images-4.1.txt): all images of Common Components 4.1.1, Governance Authority 4.1.3 and Data Provider 4.1.4 as deployed, plus the orchestration platform's images from its charts (they were paused when the list was taken). Refresh it with [`security/list-images.sh`](../security/list-images.sh) after a deployment. |
 | Scanner | [`security/scan-images.sh`](../security/scan-images.sh): Trivy, `linux/amd64`, OS packages and Java/Node/Python/Go libraries, HIGH and CRITICAL; optional CycloneDX SBOM per image |
 | CI | [`security/trivy-images.gitlab-ci.yml`](../security/trivy-images.gitlab-ci.yml): runs nightly (schedule) and on merge requests that change `security/`; **fails on CRITICAL findings that have a fix**; keeps JSON, SBOMs and summary for 30 days |
-| Results | [`security/vulnerability-report.md`](security/vulnerability-report.md): 692 CRITICAL / 12,409 HIGH in 81 images (43 Simpl, 38 third-party), 69 % fixable, plus how far each component is behind its current release. The orchestration platform (Gitea, Dagster, Superset, Semaphore) is included. |
+| Results | [`security/vulnerability-report.md`](security/vulnerability-report.md): 700 CRITICAL / 13,147 HIGH in 81 images (one scan, 7 Dec 2026) (43 Simpl, 38 third-party), 69 % fixable, plus how far each component is behind its current release. The orchestration platform (Gitea, Dagster, Superset, Semaphore) is included. |
 
 ## Run it locally
 

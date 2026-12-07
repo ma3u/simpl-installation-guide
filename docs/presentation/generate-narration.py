@@ -34,7 +34,7 @@ PRONOUNCE = {
     "Simpl": "Simple", "code.europa.eu": "code dot europa dot E-U", "EU Login": "E-U Login", "STACKIT": "Stack it", "EDC 1.0": "E-D-C one point oh", "EDC": "E-D-C", "READMEs": "read-me files",
     "mutual TLS": "mutual T-L-S", "Argo CD": "Argo C-D", "OVH": "O-V-H", "tier-2": "tier two",
     "279": "two hundred and seventy-nine", "335": "three hundred and thirty-five", "387": "three hundred and eighty-seven",
-    "87 percent": "eighty-seven percent", "692": "six hundred and ninety-two", "81 images": "eighty-one images", "69 percent": "sixty-nine percent", "40 percent": "forty percent", "28 gigabytes": "twenty-eight gigabytes", "32 gigabytes": "thirty-two gigabytes",
+    "87 percent": "eighty-seven percent", "700 critical": "seven hundred critical", "81 images": "eighty-one images", "69 percent": "sixty-nine percent", "40 percent": "forty percent", "28 gigabytes": "twenty-eight gigabytes", "32 gigabytes": "thirty-two gigabytes",
     "2024": "twenty twenty-four", "2025": "twenty twenty-five", "2026": "twenty twenty-six",
 }
 RULES = [(re.compile(r"(?<![\w-])" + re.escape(k) + r"(?![\w])"), v)
