@@ -1,3 +1,4 @@
+adorsys/keycloak-config-cli:6.5.1-26
 alpine/kubectl
 alpine:3.18
 alpine:3.23
@@ -32,7 +33,6 @@ code.europa.eu:4567/simpl/simpl-open/governance/participant-management/user-role
 code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be:1.31.0
 code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-fe:1.17.1
 code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/validation/validation-be:1.21.1
-code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be:1.1.1
 code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be:1.1.2
 code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/catalogue-client-be:1.27.0
 code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/catalogue-client-fe:2.10.1
