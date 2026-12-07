@@ -6,7 +6,9 @@
 #   eclipse-temurin:<JAVA_VERSION>-jdk-alpine + user 1001 + /app.jar  -> Dockerfile
 #   the federated catalogue's layout                                    -> catalogue.Dockerfile
 #   any other Temurin-based layout (the data services)                   -> rebase.py (copies the image's own layers)
+#   Simpl's Dagster code locations (Python, uv)                          -> rebase.py (same, on the arm64 Python base)
 #   EJBCA, nginx and Node front ends                                     -> rebase.py with the base named in rebase_args
+#   Dagster's own image (webserver, daemon)                              -> dagster.Dockerfile
 set -euo pipefail
 cd "$(dirname "$0")"
 [ $# -gt 0 ] || set -- $(sed -n "s/^ *'\([^' ]*\/[^' ]*\)',\{0,1\}$/\1/p" native-images.yaml)
@@ -34,8 +36,30 @@ rebase_args() {
   esac
 }
 
+# Dagster's image: its packages installed again for arm64 at the versions the amd64 image has (pip freeze)
+dagster_build() {   # <official image> <target>
+  local tmp env uv codename
+  tmp=$(mktemp -d); trap 'rm -rf "$tmp"' RETURN
+  env=$(docker image inspect "$1" -f '{{range .Config.Env}}{{println .}}{{end}}')
+  docker run --rm --platform linux/amd64 --entrypoint python "$1" -m uv pip freeze 2>/dev/null >"$tmp/requirements.txt"
+  uv=$(docker run --rm --platform linux/amd64 --entrypoint python "$1" -m uv --version | awk '{print $2}')
+  codename=$(docker run --rm --platform linux/amd64 --entrypoint sh "$1" -c '. /etc/os-release; echo $VERSION_CODENAME')
+  docker build -q --platform linux/arm64 -f dagster.Dockerfile -t "$2" --build-arg SRC="$1" --build-arg UV="$uv" \
+    --build-arg BASE="public.ecr.aws/docker/library/python:$(echo "$env" | sed -n 's/^PYTHON_VERSION=//p')-slim-$codename" \
+    "$tmp" >/dev/null
+  # same packages and versions as the official image, or the build doesn't count
+  docker run --rm --entrypoint python "$2" -m uv pip freeze 2>/dev/null | diff -q "$tmp/requirements.txt" - >/dev/null
+}
+
 for src in "$@"; do
   docker pull -q --platform linux/amd64 "$src" >/dev/null
+  name=${src##*/}; dst="docker.io/simpl-local/${name%%:*}:${name##*:}-arm64"
+  if [[ $name == dagster-celery-k8s:* ]]; then
+    dagster_build "$src" "$dst" || { echo "skip $src (packages differ from the official image)" >&2; continue; }
+    kind load docker-image "$dst" --name simpl >/dev/null
+    echo "$src -> $dst (dagster.Dockerfile)"
+    continue
+  fi
   java=$(docker image inspect "$src" -f '{{range .Config.Env}}{{println .}}{{end}}' | sed -n 's/^JAVA_VERSION=//p')
   ep=$(docker image inspect "$src" -f '{{json .Config.Entrypoint}}')
   alpine=$(docker history --no-trunc --format '{{.CreatedBy}}' "$src" | grep -c 'alpine-minirootfs' || true)
@@ -44,7 +68,6 @@ for src in "$@"; do
     '["java","-jar","/fc-service-server.jar"]') df=catalogue.Dockerfile ;;
     *) df= ;;
   esac
-  name=${src##*/}; dst="docker.io/simpl-local/${name%%:*}:${name##*:}-arm64"
   args=$(rebase_args "$src")
   if [ -n "$args" ]; then
     # shellcheck disable=SC2086   # args is a list of options

@@ -16,6 +16,9 @@ for img in "$@"; do
   case $img in
     simpl-local/keycloak:*) desc="Keycloak with the Simpl providers baked in (kc.sh build), for start --optimized. Local Simpl-Open lab, arm64." ;;
     simpl-local/ejbca-ce:*) desc="Official EJBCA CE ${img##*:} layers (Keyfactor) on an arm64 rebuild of its AlmaLinux 8.8 / Java 11 base. Local Simpl-Open lab on Apple Silicon only." ;;
+    simpl-local/dagster-celery-k8s:*) desc="Dagster ${img##*:} (dagster/dagster-celery-k8s, webserver and daemon): the official image's exact package versions installed on the arm64 build of its Python base. Local Simpl-Open lab on Apple Silicon only." ;;
+    simpl-local/template-code-location-utils:*|simpl-local/dagster-workflow-template:*|simpl-local/semaphoreui-deployer-service-chart:*)
+      desc="Official Simpl-Open Dagster code location ${img#simpl-local/}: its own files and build steps, uv.lock installed again on the arm64 build of its Python base. Local lab on Apple Silicon only." ;;
     simpl-local/*-fe:*|simpl-local/simpl-files:*) desc="Official Simpl-Open front end ${img#simpl-local/} on the arm64 build of its nginx or Node base. Local lab on Apple Silicon only." ;;
     *) desc="Official Simpl-Open jar of ${img#simpl-local/} rebased onto the arm64 Temurin image. Local lab on Apple Silicon only." ;;
   esac
