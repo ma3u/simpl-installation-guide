@@ -274,6 +274,10 @@ a.chip { text-decoration: none; } a.chip:hover { border-color: var(--cyan); }
 .ask span.nx { font: 400 22px/1.35 var(--body); color: var(--paper); }
 body.portrait .ask span.nx { font-size: 19px; }
 .ask:hover, .ask:focus-visible { background: #0d3c8a; outline: none; } .ask:focus-visible { box-shadow: 0 0 0 3px var(--cyan); }
+.ask span.ans { font: 600 24px/1.35 var(--body); color: var(--paper); } .ask span.ans code { font: 500 21px/1 var(--mono); color: var(--cyan); }
+body.portrait .ask span.ans { font-size: 20px; }
+.ask a { color: inherit; text-decoration: underline; text-decoration-color: #51e7f966; text-underline-offset: 5px; } .ask span.ans a { color: var(--cyan); }
+.ask a:hover { text-decoration-color: var(--cyan); } .ask a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
 body.portrait .ask { padding: 18px 22px; max-width: none; } body.portrait .ask small { font-size: 17px; } body.portrait .ask b { font-size: 30px; } body.portrait .ask span { font-size: 18px; }
 .me { background: var(--panel); border: 1px solid var(--line); border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 28px; }
 .who { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
@@ -664,14 +668,14 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 10 -->
-<section class="slide" id="s9" data-steps=".12,.25,.34,.86">
+<section class="slide" id="s9" data-steps=".095,.2,.27,.89">
   <div class="end">
     <div class="stack">
       <p class="eyebrow a">One day · three platforms · one data space</p>
       <h1 class="a" style="--d:.15">AI <span class="mag">accelerates</span> the installation and <span class="ok">raises the quality</span> of data space participants.</h1>
       <div class="row" data-step="1"><span class="chip"><i></i>132 findings</span><span class="chip"><i></i>12-step guide</span><span class="chip"><i></i>34 scripts</span><span class="chip"><i></i>335 tests</span></div>
       <p class="lead" data-step="2">Simpl-Open <span class="ok">runs.</span> Next: <span class="mag">real data.</span></p>
-      <a class="ask" data-step="3" href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank" rel="noopener"><small>One question</small><b>How do we contribute these results as a Simpl community contribution?</b><span class="nx">Next: a fully automated SDLC. Pre-commit hooks and CI/CD to MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within 3 days.</span><span>Contribution plan: issues, community fork, merge requests →</span></a>
+      <div class="ask" data-step="3"><small>One question</small><b>How do we contribute these results as a Simpl community contribution?</b><span class="ans">Through the <a href="https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork" target="_blank" rel="noopener">Simpl-Open Community Fork</a>: EU Login, access request, merge requests to upstream <code>develop</code>.</span><span class="nx">Next: a fully automated SDLC. Pre-commit hooks and CI/CD to MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within 3 days.</span><span><a href="https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork" target="_blank" rel="noopener">code.europa.eu/simpl/simpl-contributions/<wbr>simpl-open-community-fork →</a></span><span><a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank" rel="noopener">Contribution plan: issues, community fork, merge requests →</a></span></div>
     </div>
     <div class="me" data-step="4">
       <div class="who"><img src="img/matthias.jpg" alt="Portrait of Matthias Buchhorn-Roth" width="460" height="460">

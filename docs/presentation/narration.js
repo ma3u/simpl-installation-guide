@@ -41,6 +41,6 @@ window.NARRATION = [
   },
   {
     "id": "11-close",
-    "text": "One day, three platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? The contribution plan is linked on this slide. Next comes a fully automated SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. The guide, the scripts and the tests are public: scan the code. Thank you."
+    "text": "One day, three platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? Through the Simpl-Open Community Fork on code.europa.eu: sign in with EU Login, request access, and open merge requests against the upstream develop branch. The contribution plan is linked on this slide. Next comes a fully automated SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];
