@@ -33,7 +33,7 @@ window.NARRATION = [
   },
   {
     "id": "09-outlook",
-    "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 692 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Implement use cases with real data, where the data plane runs at the data source. And the European Health Data Space is the perfect use case: sensitive data stays where it is, and is shared only under a contract."
+    "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 700 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Implement use cases with real data, where the data plane runs at the data source. And the European Health Data Space is the perfect use case: sensitive data stays where it is, and is shared only under a contract."
   },
   {
     "id": "10-simpl-live",

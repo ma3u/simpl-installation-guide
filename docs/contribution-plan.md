@@ -10,7 +10,7 @@ What we have from the hackathon prep (Simpl-Open 4.1, installed end to end on a 
 | # | Contribution | Kind in the process | Where it goes |
 |---|---|---|---|
 | 1 | **Single-path guide, local evaluation profile and installation fixes**: error fixes in the existing guide, an ordered 12-step guide, tuning measurements, tested versions | Code contribution (documentation repository), merge request | `installation-guide`, via the community fork |
-| 2 | **Vulnerability scanning for all release images**: image list, Trivy scan, CI job, report (692 critical findings in 81 images, 69 % with a fix) | Code contribution, merge request | `installation-guide`, via the community fork |
+| 2 | **Vulnerability scanning for all release images**: image list, Trivy scan, CI job, report (700 critical findings in 81 images, 69 % with a fix) | Code contribution, merge request | `installation-guide`, via the community fork |
 | 3 | **Findings of the real installation** (80 desk-review findings, 52 from the installation) | Issues | Documentation issue tracker |
 | 4 | **Data-exchange fixes and the end-to-end test collection** (publish, find, contract, transfer): to be agreed first | Strategic cooperation | Contact the Simpl team |
 
