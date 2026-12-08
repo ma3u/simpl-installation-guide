@@ -1,4 +1,4 @@
-# Post-quantum roadmap for Simpl-Open (8 Dec 2026)
+# Post-quantum roadmap for Simpl-Open (8 Dec 2026, pulled forward after the December alerts)
 
 Starting point: [CBOM.md](CBOM.md) (what we use, and the readiness scorecard) and the [JDK 25 experiment](PQC-TIER2-JDK25.md) (hybrid key exchange between participants proven in the lab). Deadlines behind the dates: EU roadmap (start by end of 2026, high-risk by end of 2030), BSI TR-02102-1 (classical-only key agreement until end of 2031), NIST IR 8547 (RSA and ECC deprecated after 2030, disallowed after 2035).
 
@@ -7,6 +7,24 @@ The order follows risk and cost:
 2. Close "harvest now, decrypt later" where it is cheap (key exchange).
 3. Make algorithms replaceable (crypto agility).
 4. Switch signatures and certificates.
+
+## Update 8 Dec 2026: the risk is high now
+
+Since the NSA's call for "immediate actions" (2 Dec 2026) and the classical cryptanalytic finding that OpenAI and Anthropic reported on 5 Dec (one widely used public-key system, not named), the dates below are pulled forward. The NSA asks for an inventory of every curve other than P-384 and P-521, and of EdDSA: that is Simpl's P-256 trust chain, X25519 key exchange and Ed25519 VC keys ([CBOM.md](CBOM.md#short-answers)).
+
+| What | Before | Now |
+|---|---|---|
+| Inventory and gate (A1 to A5) | end of Jan 2027 | **done** 8 Dec 2026 |
+| Hybrid key exchange between participants (B1: JDK 25 for all Simpl Java images) | lab, end of Jan 2027 | lab **now**, upstream merge request in Dec 2026; recommend it for every production deployment |
+| Re-issue SimplCA and OnBoardingCA on P-384 with lifetimes before 2035 (C2) | 2027 | **Q1 2027** |
+| Configurable signature algorithms (C1) | 2027 | **start now**: it is the precondition for moving off P-256 quickly |
+| Kafka over TLS (B2) | end of Jan 2027 | unchanged; unencrypted today, independent of quantum |
+
+**Contingency if the 5 Dec finding is disclosed as 256-bit elliptic curves** (P-256, X25519, Ed25519; this is speculation today, not confirmed):
+1. Key exchange: force hybrid only where JDK 25 runs (tier-2 `jdk.tls.namedGroups=X25519MLKEM768`), and pin the ingress groups (B5).
+2. Trust chain: re-issue SimplCA, OnBoardingCA and all participant certificates on P-384 at once (C2 becomes an emergency change; it needs C1 in the authentication provider, whose key pair is fixed to P-256 today).
+3. Tokens and proofs: ES256 proofs and P-256 DID keys move to ES384; Ed25519 VC and transit keys to ML-DSA (OpenBao 2.7) or P-384.
+4. Re-run the CBOM and the gate (`tests/run-all.sh`); the allowlist entries for P-256, X25519 and Ed25519 get a target date in days, not years.
 
 **Where** says who can do it: *lab* (this repository), or *upstream* (a merge request or issue for the Simpl team).
 
@@ -18,8 +36,8 @@ Goal: every lab test run and every Simpl release produces a fresh CBOM, a diff, 
 
 | # | Step | Where | Effort | Done when |
 |---|---|---|---|---|
-| A1 ✅ | **Live collector** [`cbom-collect.py`](cbom-collect.py): <ul><li>reads all TLS Secrets (key type and size, signature, expiry);</li><li>probes every ingress host and tier-2 load balancer with each key-exchange group (`openssl s_client -groups`);</li><li>reads the Keycloak JWKS, PostgreSQL `pg_settings`, Kafka listeners and the OpenBao listener;</li><li>reads the JDK, OpenSSL and Go versions per image.</li></ul> It writes `cbom-facts.json`; [`cbom.py`](cbom.py) builds the CBOM from it. Keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence. | lab | M (2–3 days) | done: 262 components from the live lab (the hand-made CBOM had 90), new: Keycloak's advertised algorithms and the Kafka passthrough endpoints. Still missing until all SBOMs are cached (A2): Tink, EU DSS, EDC and EJBCA's OpenSSL 1.1.1k |
-| A2 ✅ | **Crypto libraries from the SBOMs** ([`cbom-sboms.sh`](cbom-sboms.sh), Trivy, cached per image; first full scan of the 96 lab images still running on 8 Dec 2026). The Trivy scan ([security scanning](https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md)) already writes a CycloneDX SBOM per image. Take bcprov, nimbus-jose-jwt, Tink, OpenSSL and JDK versions from there, for all 81 images, including STACKIT's amd64 images. | lab | S | library entries for all 81 images, not only the running ones |
+| A1 ✅ | **Live collector** [`cbom-collect.py`](cbom-collect.py): <ul><li>reads all TLS Secrets (key type and size, signature, expiry);</li><li>probes every ingress host and tier-2 load balancer with each key-exchange group (`openssl s_client -groups`);</li><li>reads the Keycloak JWKS, PostgreSQL `pg_settings`, Kafka listeners and the OpenBao listener;</li><li>reads the JDK, OpenSSL and Go versions per image.</li></ul> It writes `cbom-facts.json`; [`cbom.py`](cbom.py) builds the CBOM from it. Keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence. | lab | M (2–3 days) | done: 262 components from the live lab (the hand-made CBOM had 90), new: Keycloak's advertised algorithms and the Kafka passthrough endpoints. With all SBOMs (A2): 474 components, including Tink, EU DSS and EJBCA's OpenSSL 1.1.1k |
+| A2 ✅ | **Crypto libraries from the SBOMs** ([`cbom-sboms.sh`](cbom-sboms.sh), Trivy, cached per image; 94 of 96 lab images scanned on 8 Dec 2026, 205 crypto libraries in the CBOM). The Trivy scan ([security scanning](https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md)) already writes a CycloneDX SBOM per image. Take bcprov, nimbus-jose-jwt, Tink, OpenSSL and JDK versions from there, for all 81 images, including STACKIT's amd64 images. | lab | S | library entries for all 81 images, not only the running ones |
 | A3 ✅ | **Handshake evidence** ([`cbom-tls-groups.sh`](cbom-tls-groups.sh)). Turn the packet capture of the JDK 25 experiment into a script: `tshark` on the node while the Bruno trust folder runs, counting key-exchange groups per client → server. | lab | S | `tls-groups.tsv` in each test report |
 | A4 ✅ | **Into the test run** (`CBOM=0` switches it off; diff by [`cbom-diff.py`](cbom-diff.py)). `tests/run-all.sh` writes `cbom.cdx.json`, `cbom-diff.md` and `tls-groups.tsv` to `tests/reports/<date>/`. | lab | S | CBOM next to every test report |
 | A5 ✅ | **CI gate**, like the Trivy gate: [`cbom-gate.py`](cbom-gate.py) fails when a quantum-vulnerable or unencrypted asset (algorithm, CA, key, classical-only TLS endpoint, plaintext listener) is not in [`cbom-allowlist.yaml`](cbom-allowlist.yaml), or when an entry is past its target date. Each entry carries an owner, a target date and its roadmap step. Runs in every test report, as a GitHub Actions workflow on the mirror (baseline and newest report, weekly) and as a GitLab include for upstream ([`cbom-gate.gitlab-ci.yml`](cbom-gate.gitlab-ci.yml)). | lab, then upstream | S | done 8 Dec 2026: 64 assets in 21 entries, PASS; a new RSA key, CA or classical endpoint without an entry fails (tested) |
@@ -73,6 +91,7 @@ Goal: every lab test run and every Simpl release produces a fresh CBOM, a diff, 
 | ✅ 8 Dec 2026 | CBOM generated from the live lab (A1 to A4) | `tests/reports/<date>/cbom.cdx.json` |
 | end of Jan 2027 | Lab fully hybrid between Java services (B1); Kafka encrypted (B2); quick fixes B3 to B5 | `tls-groups.tsv`: 100 % hybrid inside the lab except PostgreSQL |
 | Q1 2027 | Upstream merge requests for B1 to B6 and the CBOM CI gate (A5, ready in the lab) | merge requests on code.europa.eu |
-| 2027 | Crypto agility C1, CA re-issue C2, EJBCA 9.6 C3, ingress replacement C4 | lab test with composite certificates |
+| Q1 2027 | CA re-issue on P-384 (C2), crypto agility started (C1) | new SimplCA and OnBoardingCA in the CBOM, valid before 2035 |
+| 2027 | Crypto agility done (C1), EJBCA 9.6 C3, ingress replacement C4 | lab test with composite certificates |
 | 2030 | Post-quantum signatures D1 to D4 for high-risk use cases (health data under EHDS) | CBOM: no quantum-vulnerable signature in the data-space trust chain |
 | 2035 | No classical public-key cryptography left | CBOM gate with an empty allowlist |
