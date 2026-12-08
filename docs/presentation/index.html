@@ -493,7 +493,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="stack">
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="12">12</span></span><p><b>steps, one single path</b><br>from an empty laptop to onboarded participants</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="34">34</span></span><p><b>numbered scripts and manifests</b><br>repeat the installation, fixes included</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="335">335</span></span><p><b>tests in one command</b><br>in two phases, so a small laptop runs them too</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="335">335</span></span><p><b>tests in one command</b><br>in one pass, or in two phases on a smaller laptop</p></div>
       <div class="tile" data-step="5"><span class="num"><span class="count" data-to="2">2</span></span><p><b>merge requests prepared</b><br>guide and tuning, security scanning</p></div>
     </div>
     <div class="rcol">
@@ -504,6 +504,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     <div class="opt" data-step="4">
       <h3>Lighter on every laptop</h3>
       <div><span>Keycloak start</span><b>45.8 → 4.6 s</b></div>
+      <div><span>Full test, all services at once</span><b>623 → 231 s</b></div>
       <div><span>Kafka memory</span><b>2.48 → 0.88 GiB</b></div>
       <div><span>EJBCA heap, maximum</span><b>15.7 → 1.5 GiB</b></div>
       <div><span>Memory reserved by pods</span><b>94 → 54 %</b></div>
@@ -519,7 +520,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 5 -->
-<section class="slide" id="s5" data-steps=".06,.39,.61,.72">
+<section class="slide" id="s5" data-steps=".055,.35,.55,.65">
   <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
   <p class="eyebrow a">Achievement 2 · on the Mac</p>
   <h2 class="a" style="--d:.1">It runs on a <span class="gold">MacBook</span></h2>
@@ -529,7 +530,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="27">27</span><span style="font-size:48px"> %</span></span><p><b>less memory per service</b><br>all Simpl Java services and EJBCA rebuilt for Apple silicon; the CA is ready in 61&nbsp;s, not 151&nbsp;s</p></div>
       <div class="tile" data-step="3"><span class="num">3×</span><p><b>memory free during the data exchange</b><br>1.7 → 5.7 GiB, and it takes 40 % less time</p></div>
       <div class="row" data-step="4"><span class="chip"><i></i>onboarding APPROVED</span><span class="chip"><i></i>echo CONNECTED</span><span class="chip"><i></i>mTLS SECURED</span></div>
-      <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">335 of 335 tests</b> pass, data exchange included.</p>
+      <p class="mute" data-step="4" style="font-size:24px">MacBook: <b class="gold">335 of 335 tests</b> in <b class="gold">231 s</b>, data exchange included.</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test</em><b class="live">live system</b></div>
@@ -541,7 +542,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">native arm64, measured</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">MacBook test report 6 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06-native-ejbca/REPORT.md" target="_blank" rel="noopener">run with native EJBCA</a></p>
+  <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">native arm64, measured</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-08/REPORT.md" target="_blank" rel="noopener">MacBook test report 8 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06-native-ejbca/REPORT.md" target="_blank" rel="noopener">run with native EJBCA</a></p>
 </section>
 
 <!-- 5b -->

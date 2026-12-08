@@ -146,7 +146,7 @@ docker stop simpl-control-plane
 docker start simpl-control-plane
 ```
 
-After a start, give it 10–15 minutes:
+After a start, give it 10–15 minutes (8 Dec 2026, all images native, data services running: every pod ready and the CA at 200 after 15 min 25 s; [OPTIMIZATIONS.md](../performance-tuning.md#full-restart-and-one-pass-test-all-images-native-8-dec-2026)):
 
 - OpenBao starts sealed. The CronJob `watch-openbao-replicas` checks every 4 minutes and unseals it with the keys stored in the cluster; until then pods that need secrets wait.
 - EJBCA needs a few minutes. Until `curl https://authority.be.authority.simpl.test/ca/OnBoardingCA` answers 200, tier-2 calls fail and the participants' authentication providers get 401 (FINDINGS L43).
