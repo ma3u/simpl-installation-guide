@@ -165,7 +165,7 @@ The CBOM is measured from the running lab, not written by hand (roadmap A1 to A4
 | 4. CycloneDX 1.6 CBOM and readiness numbers; keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence | [`cbom.py`](cbom.py) `cbom-facts.json -o cbom.cdx.json --summary cbom-summary.md` | `cbom.cdx.json`, `cbom-summary.md` |
 | 5. What changed since the last CBOM (readiness numbers, assets added, removed, changed) | [`cbom-diff.py`](cbom-diff.py) `old new -o cbom-diff.md` | `cbom-diff.md` |
 | 6. Gate: every quantum-vulnerable or unencrypted asset needs an entry in [`cbom-allowlist.yaml`](cbom-allowlist.yaml) with owner, target date and roadmap step; unlisted assets and overdue entries fail | [`cbom-gate.py`](cbom-gate.py) `cbom.cdx.json -o cbom-gate.md` (exit 1 on fail); CI: [`cbom-gate.gitlab-ci.yml`](cbom-gate.gitlab-ci.yml) | `cbom-gate.md` |
-| 7. Charts: stat tiles, vulnerable assets by category, deadlines, CA lifetimes, trend over runs, handshakes | [`cbom-dashboard.py`](cbom-dashboard.py) `cbom.cdx.json --gate cbom-gate.json --tls tls-groups.tsv --history '<earlier CBOMs>'` | `cbom-*.svg`, `cbom-dashboard.html` |
+| 7. Charts: stat tiles, vulnerable assets by category, deadlines, CA lifetimes, trend over runs, handshakes | [`cbom-dashboard.py`](cbom-dashboard.py) `cbom.cdx.json --gate cbom-gate.json --tls tls-groups.tsv --history '<earlier CBOMs>'`; `--tls-compare 'JDK 21=<a.tsv>' 'JDK 25=<b.tsv>'` compares handshake captures of two runs | `cbom-*.svg`, `cbom-dashboard.html` |
 
 By hand, from the repository root:
 
