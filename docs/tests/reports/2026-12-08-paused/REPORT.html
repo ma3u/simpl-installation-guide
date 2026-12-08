@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Simpl-Open test report 2026-12-08-paused</title><style>body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1180px;margin:32px auto;
+padding:0 24px;color:#1f2328}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:2em}
+table{border-collapse:collapse;margin:1em 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid #d1d9e0;padding:6px 10px;vertical-align:top}th{background:#f6f8fa}
+code{background:#eff1f3;padding:.15em .35em;border-radius:5px;font-size:85%}
+pre{background:#f6f8fa;padding:14px;border-radius:6px;overflow:auto;font-size:12.5px}pre code{background:none;padding:0}
+img{border:1px solid #d1d9e0;border-radius:6px;margin:4px}a{color:#0969da}
+td.ok{background:#dafbe1;color:#116329}td.bad{background:#ffebe9;color:#a40e26;font-weight:600}
+td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#57606a}
+tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
+tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
+<h1 id="test-report-2026-12-08-paused">Test report 2026-12-08-paused</h1>
+<p>All tests of the Bruno collection <strong>SIMPL</strong> (167 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
+<h2 id="summary">Summary</h2>
+<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Management &amp; negative 07–11</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
+<tr class=""><td class="">Local lab (kind on OrbStack, <code>simpl.test</code>)</td><td class="">2026-12-08T08:47:48Z</td><td class="">757 s</td><td class="ok">167/167 ✅</td><td class="ok">335/335 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">50/50 ✅</td><td class="ok">221/221 ✅</td><td class="ok">32/32 ✅ / 32/32 ✅ (UIs up)</td><td class=""><a href="local-A.html">A HTML</a> · <a href="local-A.xml">A JUnit</a> · <a href="local-B.html">B HTML</a> · <a href="local-B.xml">B JUnit</a> · <a href="local.log">log</a></td></tr>
+</tbody></table>
+<p><strong>Legend:</strong> ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).</p>
+<p><strong>Local endpoints:</strong> checked twice. After the Bruno run the data services' web UIs (schema and vocabulary manager, catalogue UIs, SD UI, files, Gitea, OAuth client, Superset) are resumed on their own and every endpoint must answer (column "web UIs up", the number in the summary). Then the lab is back in its default state with the data services paused, and those UIs answer 503: ⏸, not a failure (column "after restore").</p>
+<p><strong>Local lab in two phases</strong> (<code>PHASES=1</code>, <a href="../../local-phases.sh"><code>tests/local-phases.sh</code></a>), because the laptop VM can't run the IAA core and the data services at once: phase A: folders 00–05 and 07–09 with the data services paused; phase B: folders 01, 06, 10, 11 with the data services up and onboarding-be and Apprise held at 0 (EJBCA stays up: tier-2 mTLS between the participants needs it). Results merged; the lab is restored afterwards. Log: <a href="local-phases.log">local-phases.log</a>.</p>
+<p><strong>Reading it:</strong> folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run <code>local-lab/33-data-exchange-prereqs.sh</code> once per install). In the local lab its data services are paused on purpose (see <a href="#failures-and-causes">Failures</a>). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.</p>
+<h2 id="results-per-folder">Results per folder</h2>
+<table><thead><tr><th>Folder</th><th>local: requests</th><th>local: tests</th></tr></thead><tbody>
+<tr class=""><td class="">00-Preflight</td><td class="ok">5/5 ✅</td><td class="ok">9/9 ✅</td></tr>
+<tr class=""><td class="">01-Tokens</td><td class="ok">5/5 ✅</td><td class="ok">15/15 ✅</td></tr>
+<tr class=""><td class="">02-Governance-Authority</td><td class="ok">6/6 ✅</td><td class="ok">16/16 ✅</td></tr>
+<tr class=""><td class="">03-Applicant</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td></tr>
+<tr class=""><td class="">04-Trust</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td></tr>
+<tr class=""><td class="">05-Refusals</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td></tr>
+<tr class=""><td class="">06-Data-exchange</td><td class="ok">25/25 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">07-Users-and-roles</td><td class="ok">28/28 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">08-Identity-attributes</td><td class="ok">30/30 ✅</td><td class="ok">60/60 ✅</td></tr>
+<tr class=""><td class="">09-Credentials</td><td class="ok">23/23 ✅</td><td class="ok">51/51 ✅</td></tr>
+<tr class=""><td class="">10-Catalogue-and-contract-negative</td><td class="ok">19/19 ✅</td><td class="ok">35/35 ✅</td></tr>
+<tr class=""><td class="">11-Consent-and-quality</td><td class="ok">12/12 ✅</td><td class="ok">25/25 ✅</td></tr>
+</tbody></table>
+<h2 id="failures-and-causes">Failures and causes</h2>
+<h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
+<p>✅ None.</p>
+<h2 id="endpoints">Endpoints</h2>
+<p>Every host of every Ingress, called from this Mac: DNS answer, certificate verified by curl against the system trust store (Let's Encrypt on STACKIT, the lab CA in the keychain locally), HTTP status of the Ingress path. 401/302/307 are logins or redirects (the service is up); 503 means no ready backend.</p>
+<h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
+<table><thead><tr><th>Namespace</th><th>URL</th><th>IP</th><th>HTTP, web UIs up</th><th>HTTP, after restore</th><th>Certificate</th></tr></thead><tbody>
+<tr class=""><td class="">argocd</td><td class="">https://argocd.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.be.authority.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/identity-provider</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/onboarding</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/participant-utility</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/sap</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simpl.test/users-roles</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://quality-scoring-service.authority.simpl.test/v1</td><td class="">127.0.0.1</td><td class="ok">404 ✅</td><td class="ok">404 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://schema-manager-fe.authority.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="paused">504 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://vocabulary-manager.authority.simpl.test/v1</td><td class="">127.0.0.1</td><td class="ok">500 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka-bootstrap.common.simpl.test</td><td class="">127.0.0.1</td><td class="ok">passthrough ✅</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka0.common.simpl.test</td><td class="">127.0.0.1</td><td class="ok">passthrough ✅</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://mailpit.common.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://redpanda.common.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://secrets.common.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">307 ✅</td><td class="ok">307 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://catalogue-ui.consumer.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">302 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.be.consumer.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simpl.test/participant-utility</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simpl.test/users-roles</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://catalogue-ui.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">302 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://files.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">403 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://gitea.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant-oauth-client.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">302 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.be.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">401 ✅</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/consent-management</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/participant-utility</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simpl.test/users-roles</td><td class="">127.0.0.1</td><td class="ok">200 ✅</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://sd-ui.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">302 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://superset.provider.simpl.test/</td><td class="">127.0.0.1</td><td class="ok">302 ✅</td><td class="paused">503 ⏸</td><td class="ok">cert-ok ✅</td></tr>
+</tbody></table>
+<h2 id="cluster-state-at-test-time">Cluster state at test time</h2>
+<h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
+<pre><code># nodes
+NAME                  STATUS   ROLES           AGE     VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                                CONTAINER-RUNTIME
+simpl-control-plane   Ready    control-plane   7d19h   v1.37.0   192.168.97.2   &lt;none&gt;        Debian GNU/Linux 13 (trixie)   7.2.12-orbstack-00394-gbecdd6130068 (arm64)   containerd://2.3.4
+
+# pods per namespace (ready / running / all)
+argocd                   5 /   5 /   5
+authority               17 /  17 /  17
+cert-manager             4 /   4 /   4
+common                  12 /  12 /  14
+common-vswh              2 /   2 /   2
+consumer                11 /  11 /  13
+ingress-nginx            1 /   1 /   1
+kube-system             10 /  10 /  10
+local-path-storage       1 /   1 /   1
+metallb-system           2 /   2 /   2
+nfs-server               1 /   1 /   1
+provider                12 /  12 /  18
+s3                       1 /   1 /   2
+
+# pods not ready
+
+# paused data services (local-lab/22-pause-data-services.sh)
+provider   deployment/asset-orchestrator                          0  1
+provider   deployment/catalogue-ui                                0  1
+provider   deployment/contract-dataprovider                       0  1
+provider   deployment/dagster-application-template-code-location  0  1
+provider   deployment/dagster-daemon                              0  1
+provider   deployment/dagster-semaphore-ui                        0  1
+provider   deployment/dagster-template-code-location              0  1
+provider   deployment/dagster-webserver                           0  2
+provider   deployment/edc-connector-adapter                       0  1
+provider   deployment/gateway-oauth2-client                       0  1
+provider   deployment/orchestration-platform-gitea                0  1
+provider   deployment/schema-sync-adapter                         0  1
+provider   deployment/sd-creation-wizard-api                      0  1
+provider   deployment/sd-ui                                       0  1
+provider   deployment/sd-validation                               0  1
+provider   deployment/simpl-edc-deployment                        0  1
+provider   deployment/simpl-files                                 0  1
+provider   deployment/simpl-signing-service                       0  1
+provider   deployment/simpl-stubs                                 0  1
+provider   deployment/simpl-vc-issuer-service                     0  1
+provider   deployment/simpl-wallet-service                        0  1
+provider   deployment/superset                                    0  1
+provider   deployment/superset-worker                             0
+provider   deployment/xfsc-advsearch-be                           0  1
+provider   statefulset/orchestration-platform-gitea-act-runner    0  1
+provider   statefulset/superset-redis-master                      0  1
+consumer   deployment/catalogue-ui                                0  1
+consumer   deployment/contract-consumer                           0  1
+consumer   deployment/contract-consumption-be                     0  1
+consumer   deployment/edc-connector-adapter                       0  1
+consumer   deployment/schema-sync-adapter                         0  1
+consumer   deployment/sd-validation                               0  1
+consumer   deployment/simpl-edc-deployment                        0  1
+consumer   deployment/simpl-signing-service                       0  1
+consumer   deployment/simpl-stubs                                 0  1
+consumer   deployment/simpl-vc-issuer-service                     0  1
+consumer   deployment/simpl-wallet-service                        0  1
+consumer   deployment/xfsc-advsearch-be                           0  1
+authority  deployment/adapter-deployment                          0  1
+authority  deployment/quality-scoring-service-deployment          0  1
+authority  deployment/schema-manager-ui                           0  1
+authority  deployment/simpl-schema-manager-deployment             0  1
+authority  deployment/simpl-vocabulary-manager-deployment         0  1
+authority  deployment/vocabulary-manager-ui                       0  1
+authority  deployment/xsfc-service                                0  1
+authority  statefulset/simpl-schema-manager-statefulset           0  1
+authority  statefulset/simpl-vocabulary-manager-statefulset       0  1
+authority  statefulset/xsfc-neo4j                                 0  1</code></pre>
+<h2 id="run-it-again">Run it again</h2>
+<pre><code>tests/run-all.sh                    # both targets, writes tests/reports/&lt;date&gt;/
+TARGETS=stackit tests/run-all.sh    # one target
+OFFICIAL=1 tests/run-all.sh         # plus the official Simpl IAA smoke suite on STACKIT</code></pre>
+<p>Or in Bruno: open the collection <strong>SIMPL</strong>, pick the environment <strong>simpl-local</strong> or <strong>simpl-stackit</strong>, Runner → Run. <code>--exclude-tags dataexchange</code> gives the green core run.</p>
+</body></html>

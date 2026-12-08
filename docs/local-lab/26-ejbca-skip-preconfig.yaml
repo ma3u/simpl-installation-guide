@@ -1,0 +1,60 @@
+# LAB: skip EJBCA's preconfig init container when the bootstrap already ran (finding L54).
+#
+# The init container `ejbca-init` (ejbca-preconfig 1.0.3, amd64 only) starts a complete second EJBCA (WildFly) on
+# every pod start, waits until it is deployed, and only then checks whether the bootstrap was already done
+# ("ejbca already bootstrapped", exit 0). After the first install that is always the case. On 8 Dec 2026 this took
+# 7 min 11 s under Rosetta on a busy node, while the real EJBCA container afterwards started in 18 s.
+# The bootstrap's last step creates the Secret `ejbca-rest-api-secret` (keystore and truststore for the REST API), so
+# its presence means the bootstrap finished. This policy makes the init container check for it first and exit at once;
+# without the Secret (fresh install) it runs the original ./entrypoint.sh unchanged.
+# If vault-env already wraps the command, the wrapper is kept. Pods only: Argo CD sees no drift.
+# Switch off: delete the binding, then restart the EJBCA pod.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-ejbca-skip-preconfig
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  matchConditions:
+    - name: has-ejbca-preconfig
+      expression: >
+        has(object.spec.initContainers) &&
+        object.spec.initContainers.exists(c, c.name == 'ejbca-init' && c.image.contains('ejbca-preconfig'))
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  variables:
+    - name: i
+      expression: "object.spec.initContainers.map(c, c.name).indexOf('ejbca-init')"
+    - name: cmd
+      expression: "has(object.spec.initContainers[variables.i].command) ? object.spec.initContainers[variables.i].command : []"
+    - name: script
+      expression: >
+        'if kubectl -n "$NAMESPACE" get secret ejbca-rest-api-secret >/dev/null 2>&1; then ' +
+        'echo "lab: ejbca-rest-api-secret present, bootstrap already done, preconfig skipped"; exit 0; fi; ' +
+        'exec ./entrypoint.sh'
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          variables.cmd.exists(x, x == 'bash') ? [] :
+          [JSONPatch{op: "add", path: "/spec/initContainers/" + string(variables.i) + "/command",
+                     value: (size(variables.cmd) > 0 && variables.cmd[0] == '/vault/vault-env' ? ['/vault/vault-env'] : [])
+                            + ['bash', '-c', variables.script]}]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-ejbca-skip-preconfig
+spec:
+  policyName: simpl-ejbca-skip-preconfig
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [authority]

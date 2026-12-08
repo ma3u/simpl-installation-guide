@@ -20,9 +20,26 @@ Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon
 | Data services (17 more images), Rosetta → native arm64 (6 Dec 2026) | 3,651 MiB free after resuming all data services; data-exchange phase 6 min 46 s | **5,672 MiB free (+2.0 GiB)**; phase **4 min 14 s (−37 %)**; details below |
 | EJBCA and 5 front ends, Rosetta → native arm64 (6 Dec 2026) | EJBCA 994 MiB, `ALLOK` after 151 s | **703 MiB (−29 %), `ALLOK` after 61 s**; tests unchanged; details below |
 | Dagster (webserver, daemon, 3 code locations), Rosetta → native arm64 (6 Dec 2026) | 2,193 MiB, 1,292m CPU idle | **1,599 MiB (−27 %), 468m CPU**; all code locations load; details below |
-| Full restart and full test, everything native (8 Dec 2026) | data services paused, back ends OOM-killed when resumed; test in two phases, 623 s, 333/335 | **all 139 pods up at once, 0 OOM kills; test in one pass, 231 s, 335/335**; details below |
+| OpenBao unsealed after a restart (8 Dec 2026, upstream CronJob vs [25-openbao-fast-unseal.yaml](local-lab/25-openbao-fast-unseal.yaml)) | 163 s (CronJob every 4 min) | **25 s** |
+| EJBCA init container on every start (8 Dec 2026, upstream preconfig vs [26-ejbca-skip-preconfig.yaml](local-lab/26-ejbca-skip-preconfig.yaml)) | 7 min 11 s (boots a second EJBCA under Rosetta) | **11 s** |
+| Restart until all pods ready, data services paused (8 Dec 2026) | 596 s (Rosetta, 5 Dec), 510 s (native, 6 Dec) | **390 s**, CA at 200 after 210 s; details below |
 
 Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv) vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv), comparison in [memory/compare.tsv](local-lab/memory/compare.tsv).
+
+**Compared with upstream (8 Dec 2026).** Several rows above compare one step of the work with the step before (for example Rosetta with our tuning against native with our tuning). Against the untouched upstream install of 30 Nov 2026 (official charts and images, amd64 under Rosetta, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv)) and today's lab (all changes, native arm64), measured the same way (`kubectl top`, same components, [memory/upstream-vs-now-2026-12-08.tsv](local-lab/memory/upstream-vs-now-2026-12-08.tsv)):
+
+| What | Upstream | Now | Difference |
+|---|---|---|---|
+| Same 77 components, memory in total | 18.6 GiB | 14.2 GiB | **−24 %** |
+| 9 Simpl Java services (IAA back ends and gateways) | 4,572 MiB | 2,931 MiB | **−36 %** |
+| Kafka broker | 1,639 MiB | 616 MiB | −62 % |
+| Keycloak start | 45.8 s | 4.6 s | −90 % |
+| OpenBao unsealed after a restart | up to 4 min (163 s) | 25 s | −85 % |
+| EJBCA init container on every start | 7 min 11 s | 11 s | −97 % |
+| Memory requested by the pods | 94 % of the node (pods refused) | 54 % | |
+| Full Bruno run on the laptop | not possible (pods refused, EJBCA sized up to 15.7 GiB heap) | 335/335 tests, two phases | |
+
+The upstream baseline had some services crash-looping (they use less memory then; EJBCA, for example, showed 124 MiB), so the real saving is probably a bit larger. One measurement each.
 
 **What didn't help as much as expected:** most Simpl Spring services already had a 1 GiB limit, so the JVM default heap was only 256 MiB. Capping metaspace and code cache, C1-only JIT and 2 visible CPUs saved only ~10 % per service. A heap of 50 % of the limit made things **worse** (OOM kills with the OpenTelemetry agent) and was reverted. Pods created while it was active kept it until they were recreated: 21 Provider pods, one of them OOM-killed 10 times. **After changing an admission policy, recreate every pod that was created with the old version.**
 
@@ -116,26 +133,29 @@ Not covered: the front ends' init containers (copy the web app and exit) keep th
 
 **No more OOM kills of authentication-provider-be (checked 6 Dec 2026, 16:50 UTC).** Under Rosetta, `authority/authentication-provider-be` hit its 1 GiB limit every 1–2 h. The node's kernel log has three such kills on 6 Dec alone, at 05:32, 07:38 and 08:52 UTC, each at 977 MiB resident (`Memory cgroup out of memory: Killed process … (java) … anon-rss:1000632kB`). The native pod has run since the rollout at 09:39 UTC: **7 h 10 min, 0 restarts, 0 OOM events** in its cgroup (`memory.events`), through all five two-phase runs of the day. Its memory is **459 MiB now, with a peak of 601 MiB** (`memory.peak`, 59 % of the limit). That is four times as long as it used to survive, but not yet proof that there is no slow leak; to check again, look at the pod's restarts (`kubectl -n authority get pod`) and run `cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events` in the container.
 
-### Full restart and one-pass test, all images native (8 Dec 2026)
+### Full restart and test, all images native (8 Dec 2026)
 
-All 153 containers run arm64: Simpl's 76 from the `simpl-local/…-arm64` builds, the other 77 from 46 multi-arch images (checked with `crictl inspecti`). The node had been stopped with every data service running, so `docker start simpl-control-plane` (06:12:42 UTC) brought up the core and the data services together. Then `33-data-exchange-prereqs.sh` (16 s, everything still in place) and `LOCAL_SKIP= tests/run-all.sh`, which runs folders 00–11 in **one pass** without pausing anything ([tests/reports/2026-12-08](tests/reports/2026-12-08/REPORT.md)).
+All 153 containers run arm64: Simpl's 76 from the `simpl-local/…-arm64` builds, the other 77 from 46 multi-arch images (checked with `crictl inspecti`).
 
-| | Rosetta (5 Dec 2026) | Native arm64 (8 Dec 2026) |
-|---|---|---|
-| Start until every pod ready and `/ca/OnBoardingCA` 200 | 596 s, data services paused | 925 s, **all 139 pods incl. data services** |
-| Full test | two phases (pause, resume, pause), 623 s, 333/335 | **one pass, 231 s (Bruno 217 s), 168/168 requests, 335/335 tests, 32/32 endpoints** |
-| Start and test together | ≈ 20.3 min | ≈ 19.5 min |
-| Node memory with all services up | not possible: resuming pushed the node to ~24 GiB and OOM-killed the IAA back ends and EJBCA | 25.6 GiB after the start, 26.1 GiB during the test (peak 26.7 GiB, at least 1.35 GiB free), **0 OOM kills** |
+**Why the start was slow.** The timeline of a restart (`docker stop`/`start simpl-control-plane`, readiness per pod) showed two upstream delays, both now fixed in the lab:
 
-Memory during the start (node, `/proc/meminfo`): 11.0 GiB used after 76 s, 19.7 GiB after 5 min, 23.2 GiB after 10 min, 25.6 GiB when ready. The OpenBao unseal CronJob (every 4 min) and EJBCA set the pace: the CA answered 500 until about 14 min.
+- OpenBao starts sealed and the CronJob `watch-openbao-replicas` unseals it only every 4 minutes (finding L53). Unsealed after **163 s**; meanwhile every pod with `vault:` secrets crashed and went into Kubernetes' growing restart backoff. [25-openbao-fast-unseal.yaml](local-lab/25-openbao-fast-unseal.yaml) checks `/v1/sys/seal-status` every 5 s and runs the same unseal steps: unsealed after **25–41 s**. (A first version called the `bao` CLI every 3 s and cost ~0.3 CPU on the busy node; the HTTP check costs next to nothing.)
+- EJBCA's init container boots a complete second EJBCA under Rosetta on every start, only to find "already bootstrapped" (finding L54): **7 min 11 s**, while the real EJBCA then started in 18 s. [26-ejbca-skip-preconfig.yaml](local-lab/26-ejbca-skip-preconfig.yaml) checks for the Secret the bootstrap creates last and exits at once: **11–18 s**.
+- The kubelet's crash-loop backoff is capped at 20 s ([kind-simpl.yaml](local-lab/kind-simpl.yaml); existing node: `/var/lib/kubelet/config.yaml`), so pods retry soon after their dependencies answer. Its effect alone was not measured.
 
-The start alone is not faster, because it now starts everything; the gain is that the core and the data services fit side by side in the 28 GiB VM, so the test no longer has to pause and resume them and runs **2.7× faster** than under Rosetta (2.4–2.5× faster than the native two-phase runs of 6 Dec, 556–586 s). The margin is small: 1.35 GiB free at the tightest moment. One measurement. `PHASES=1` stays the safe choice when the data services are paused.
+**Restart with the data services paused** (the lab's default; 08:30:40 UTC, all three changes): **all 90 pods ready after 390 s**, OpenBao unsealed after 25 s, EJBCA's init 11 s, the CA answered 200 after 210 s; node 15.4 GiB used. Earlier restarts in the same state took 596 s (Rosetta, 5 Dec) and 510 s (native, 6 Dec, restore test); upstream was never measured, because on a laptop it never reached a state with all pods ready.
+
+**Full test after it** (`REPORT_DIR=tests/reports/2026-12-08-paused PHASES=1 tests/run-all.sh`, [report](tests/reports/2026-12-08-paused/REPORT.md)): **167/167 requests, 335/335 tests, 32/32 endpoints** in 757 s (phases A and B 463 s, restore 148 s, UI endpoint check 145 s; a read-only browser check of another session overlapped phase A). Node at most 22.1 GiB, at least 5.3 GiB free, load at most 23. The browser check of all 17 frontends afterwards, with the data-service back ends up: **17/17** ([checklist with screenshots](tests/reports/2026-12-08-e2e-all/CHECKLIST.md)).
+
+**Everything at once is possible, but not stable.** In the morning the node had been stopped with every data service running; after the start all 139 pods were ready after 925 s, and `LOCAL_SKIP= tests/run-all.sh` passed all folders in one pass: 168/168 requests, 335/335 tests, 32/32 endpoints in **231 s** ([report](tests/reports/2026-12-08/REPORT.md)), node at 26.1 GiB with at least 1.35 GiB free. The second restart in that state (with the OpenBao watcher and the backoff cap) needed 1,022 s: the VM swapped (~27 MB/s read back), load 85–250 on 10 CPUs, the API server was killed once (07:46 UTC) and the bank-vaults webhook timed out once (07:57, so one EJBCA pod started without its secrets, L25). 28 GiB is the limit for all services; the two-phase run stays the default.
 
 ## 2. Platform (cluster add-ons)
 
 | Change | File | Why |
 |---|---|---|
 | Single-node kind, 250 pods, **leader election off** | [kind-simpl.yaml](local-lab/kind-simpl.yaml) | Controller-manager and scheduler lost leader election under load and restarted in a loop |
+| Crash-loop backoff capped at 20 s (`crashLoopBackOff.maxContainerRestartPeriod`, Kubernetes ≥ 1.35) | [kind-simpl.yaml](local-lab/kind-simpl.yaml) | After a restart the back ends crash until OpenBao, Keycloak and Postgres answer; the default backoff (up to 5 min) kept them waiting long after that |
+| OpenBao unsealed within seconds (Deployment `openbao-fast-unseal`) | [25-openbao-fast-unseal.yaml](local-lab/25-openbao-fast-unseal.yaml) | Simpl unseals only by a CronJob every 4 min: 163 s → 25 s after a restart **↑ upstream (L53)** |
 | MetalLB (L2 only, FRR off) | [01-prerequisites.sh](local-lab/01-prerequisites.sh) | LoadBalancer IPs for ingress and the tier-2 gateways; the FRR/BGP part crash-looped and isn't needed |
 | ingress-nginx with `--enable-ssl-passthrough` | 01-prerequisites.sh | Kafka external listeners are passthrough ingresses **↑ upstream (L29)** |
 | metrics-server | 01-prerequisites.sh | IAA charts create 12 HPAs **↑ upstream (L24)** |
@@ -158,6 +178,7 @@ The start alone is not faster, because it now starts everything; the gain is tha
 | `simpl-postgres-failsafe` | [23-postgres-failsafe.yaml](local-lab/23-postgres-failsafe.yaml) | Sets Patroni `failsafe_mode: true`, `ttl: 60`, `retry_timeout: 25` on the `postgresql` resource | Patroni demoted the only Postgres 25 times when the API server was slow, and every demotion crashed all back ends **↑ upstream (L33)** |
 | `simpl-keycloak-optimized` | [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml) + [keycloak-optimized/](local-lab/keycloak-optimized/) | Pre-built image (providers baked in, `kc.sh build`), `start --optimized`, explicit command (needed by the vault webhook), no `init-spi` download, DEBUG → INFO | Keycloak rebuilt itself on every start **↑ upstream (L26)** |
 | `simpl-native-images` | [native/native-images.yaml](local-lab/native/native-images.yaml) + [native/build.sh](local-lab/native/build.sh) | For pods whose image is in its list: swaps in `simpl-local/<name>:<tag>-arm64` (`IfNotPresent`) and, if the pod has no command of its own, sets it explicitly (needed by the vault webhook). 19 core workloads, the federated catalogue, 17 data-service images, EJBCA, 11 front ends and 4 Dagster images (EJBCA gets `/opt/keyfactor/bin/start.sh`, the front ends keep their own entrypoint, the Dagster code locations get the first word of their args). Pods only, so Argo CD sees no drift; `01-prerequisites.sh` builds and applies it on Apple Silicon only. Off: delete the binding and restart the pods | Simpl images are amd64 only and ran under Rosetta: −27 % memory and 2× faster JVM start natively **↑ upstream (L1)** |
+| `simpl-ejbca-skip-preconfig` | [26-ejbca-skip-preconfig.yaml](local-lab/26-ejbca-skip-preconfig.yaml) | EJBCA's init container `ejbca-init` first checks for the Secret `ejbca-rest-api-secret` (created last by the bootstrap) and exits if it exists; otherwise it runs the original entrypoint. Keeps the vault-env wrapper. Pods only, so Argo CD sees no drift | The init container booted a complete second EJBCA under Rosetta on every start: 7 min 11 s → 11 s **↑ upstream (L54)** |
 
 ## 4. Runtime adjustments (manual, reverted by an Argo CD sync)
 

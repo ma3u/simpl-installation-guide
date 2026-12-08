@@ -1,0 +1,56 @@
+# Unseals OpenBao within seconds after a restart of the node (lab only, finding L53).
+#
+# OpenBao starts sealed. Simpl's own CronJob `watch-openbao-replicas` checks only every 4 minutes and then starts the
+# whole `openbao-init` job; on 8 Dec 2026 OpenBao was unsealed 2 min 43 s after `docker start simpl-control-plane`,
+# and every pod with `vault:` secrets crashed until then and landed in Kubernetes' growing restart backoff.
+# This Deployment does the same unseal steps as the job's `3-unseal-leader` container (same image, same keys from the
+# Secret `secrets-unseal-keys`, same address), but checks every 5 s with a plain HTTP request (the bao CLI costs ~0.3 CPU per
+# call on a busy node, so it only runs when OpenBao is sealed). Simpl's CronJob stays as it is: when it runs,
+# OpenBao is already unsealed and it does nothing. Prints no keys.
+#
+#   kubectl --context kind-simpl apply -f 25-openbao-fast-unseal.yaml
+#   kubectl --context kind-simpl -n common logs deploy/openbao-fast-unseal
+# Remove: kubectl --context kind-simpl -n common delete deploy openbao-fast-unseal
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openbao-fast-unseal
+  namespace: common
+  labels: {app: openbao-fast-unseal, simpl-lab/purpose: fast-unseal}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: openbao-fast-unseal}}
+  template:
+    metadata:
+      labels: {app: openbao-fast-unseal}
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 1
+      containers:
+        - name: unseal
+          image: quay.io/openbao/openbao:2.6.2
+          env:
+            - {name: VAULT_ADDR, value: "http://openbao-common-0.openbao-common-internal:8200"}
+            - {name: VAULT_SKIP_VERIFY, value: "true"}
+          envFrom:
+            - secretRef: {name: secrets-unseal-keys}
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "$(date -u +%T) watching $VAULT_ADDR/v1/sys/seal-status every 5 s"
+              while true; do
+                # cheap HTTP check (busybox wget); the bao CLI only runs when OpenBao is actually sealed
+                if wget -qO- -T 3 "$VAULT_ADDR/v1/sys/seal-status" 2>/dev/null | grep -q '"sealed":true'; then
+                  echo "$(date -u +%T) sealed, unsealing"
+                  for k in "$key1" "$key2" "$key3"; do bao operator unseal "$k" >/dev/null 2>&1; done
+                  wget -qO- -T 3 "$VAULT_ADDR/v1/sys/seal-status" 2>/dev/null | grep -q '"sealed":false' \
+                    && echo "$(date -u +%T) unsealed" || echo "$(date -u +%T) still sealed"
+                fi
+                sleep 5
+              done
+          resources:
+            requests: {cpu: 5m, memory: 16Mi}
+            limits: {memory: 64Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}

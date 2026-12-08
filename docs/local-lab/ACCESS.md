@@ -146,9 +146,9 @@ docker stop simpl-control-plane
 docker start simpl-control-plane
 ```
 
-After a start, give it 10–15 minutes (8 Dec 2026, all images native, data services running: every pod ready and the CA at 200 after 15 min 25 s; [OPTIMIZATIONS.md](../performance-tuning.md#full-restart-and-one-pass-test-all-images-native-8-dec-2026)):
+After a start, give it about 7 minutes (8 Dec 2026, all images native, data services paused, with [25-openbao-fast-unseal.yaml](25-openbao-fast-unseal.yaml) and [26-ejbca-skip-preconfig.yaml](26-ejbca-skip-preconfig.yaml): every pod ready after 390 s, the CA at 200 after 210 s; with the data services running it takes 15–17 min and the node swaps; [OPTIMIZATIONS.md](../performance-tuning.md#full-restart-and-test-all-images-native-8-dec-2026)):
 
-- OpenBao starts sealed. The CronJob `watch-openbao-replicas` checks every 4 minutes and unseals it with the keys stored in the cluster; until then pods that need secrets wait.
+- OpenBao starts sealed. Simpl's CronJob `watch-openbao-replicas` only checks every 4 minutes; the lab's `openbao-fast-unseal` Deployment unseals it within seconds with the keys stored in the cluster (L53). Until then pods that need secrets wait.
 - EJBCA needs a few minutes. Until `curl https://authority.be.authority.simpl.test/ca/OnBoardingCA` answers 200, tier-2 calls fail and the participants' authentication providers get 401 (FINDINGS L43).
 - Known snags after a restart: logins stuck on the SIMPL spinner → restart `authority/authentication-provider-be` once OpenBao answers; the VC issuer identity can be gone → rerun `./33-data-exchange-prereqs.sh` before the data-exchange tests; a back end killed during its start-up migration keeps a Liquibase lock (FINDINGS L30).
 
