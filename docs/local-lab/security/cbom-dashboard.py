@@ -3,7 +3,7 @@
 tooltips and table views.
 
     local-lab/security/cbom-dashboard.py cbom.cdx.json [-d out-dir] [--gate cbom-gate.json]
-        [--tls tls-groups.tsv] [--history 'tests/reports/*/cbom.cdx.json' ...]
+        [--tls tls-groups.tsv] [--tls-compare 'LABEL=tls-groups.tsv' ...] [--history 'tests/reports/*/cbom.cdx.json' ...]
 
 Writes to out-dir (default: next to the CBOM):
     cbom-kpi.svg          stat tiles: crypto assets, quantum-vulnerable, hybrid key exchange, post-quantum certificates, gate
@@ -26,6 +26,8 @@ ap.add_argument("cbom")
 ap.add_argument("-d", "--out-dir", default=None)
 ap.add_argument("--gate", default=None, help="JSON from cbom-gate.py --json")
 ap.add_argument("--tls", default=None, help="tls-groups.tsv from cbom-tls-groups.sh")
+ap.add_argument("--tls-compare", nargs="*", default=[], metavar="LABEL=TSV",
+                help="handshake captures to compare side by side, e.g. 'JDK 21=a/tls-groups.tsv' 'JDK 25=b/tls-groups.tsv'")
 ap.add_argument("--history", nargs="*", default=[], help="globs of earlier CBOMs for the trend")
 ap.add_argument("--title", default="Simpl-Open CBOM: post-quantum readiness")
 ap.add_argument("--cbom-link", default="cbom.cdx.json", help="link to the CBOM in the HTML page")
@@ -307,18 +309,45 @@ if len(runs) >= 2:
                        table(["Run", "TLS endpoints hybrid", "PQ certificates", "Quantum-vulnerable assets"],
                              [(f["timestamp"][:16].replace("T", " "), f"{f['ep_h']} of {f['ep_n']}", f"{f['certs_pq']} of {f['certs']}", f["vulnerable"]) for f in runs]))
 
-# ---------------------------------------------------------------- 6. handshakes (tall segmented bar)
-if TLS:
-    n = TLS["hybrid"] + TLS["classical"]; x0, x1 = 16, W - 16; y = 20; bh = 28
-    wh = (x1 - x0) * TLS["hybrid"] / n; gapw = 2
-    body = (f'<rect x="{x0}" y="{y}" width="{wh - gapw:.1f}" height="{bh}" rx="4" class="good" data-tip="Hybrid ML-KEM: {TLS["hybrid"]} of {n}"><title>Hybrid ML-KEM: {TLS["hybrid"]} of {n}</title></rect>'
-            f'<rect x="{x0 + wh:.1f}" y="{y}" width="{x1 - x0 - wh:.1f}" height="{bh}" rx="4" class="crit" data-tip="Classical only: {TLS["classical"]} of {n}"><title>Classical only: {TLS["classical"]} of {n}</title></rect>')
-    body += f'<text x="{x0 + 8}" y="{y + 19}" font-size="12" fill="#ffffff" font-weight="600">{pct(TLS["hybrid"], n)} %</text>'
-    body += f'<rect x="16" y="{y + bh + 14}" width="10" height="10" rx="2" class="good"/>' + text(30, y + bh + 23, f"✓ hybrid X25519MLKEM768 ({TLS['hybrid']})", "t2", 11)
-    body += f'<rect x="260" y="{y + bh + 14}" width="10" height="10" rx="2" class="crit"/>' + text(274, y + bh + 23, f"✗ classical only ({TLS['classical']})", "t2", 11)
-    charts["handshakes"] = ("TLS handshakes during the test run", "Key exchange of every handshake on port 443 (cbom-tls-groups.sh)",
-                            svg(y + bh + 36, body, f"Segmented bar: {TLS['hybrid']} hybrid, {TLS['classical']} classical handshakes"),
-                            table(["Client", "Server", "Group", "Handshakes"], TLS["rows"]))
+# ---------------------------------------------------------------- 6. handshakes (100 % bars per run and scope)
+def tls_counts(path):
+    rows = [l.split("\t") for l in Path(path).read_text().splitlines()[1:] if l.strip()]
+    def cnt(rs): return (sum(int(r[3]) for r in rs if "MLKEM" in r[2]), sum(int(r[3]) for r in rs if "MLKEM" not in r[2]))
+    return {"all": cnt(rows), "tier2": cnt([r for r in rows if "tier2-gateway" in r[1] or "tier-2-gateway" in r[1]]),
+            "classical": [r for r in rows if "MLKEM" not in r[2]]}
+
+
+RUNS = [(lbl, tls_counts(pth)) for lbl, pth in (x.split("=", 1) for x in a.tls_compare) if Path(pth).exists()]
+if not RUNS and TLS:
+    RUNS = [("This run", tls_counts(a.tls))]
+if RUNS:
+    x0, x1 = 196, W - 56; bh = 22; y = 16; body = ""; trows = []
+    for scope, head in (("all", "All TLS handshakes"), ("tier2", "Between participants (tier-2 mTLS)")):
+        body += text(16, y + 12, head, "t1", 12, weight=600); y += 22
+        for lbl, c in RUNS:
+            hy, cl = c[scope]; n = hy + cl
+            if not n: continue
+            wh = (x1 - x0) * hy / n; p = pct(hy, n)
+            body += text(16, y + 15, lbl, "t2", 12)
+            if hy:
+                tip = f"{lbl}, {head.lower()}: {hy} of {n} hybrid ML-KEM"
+                body += f'<rect x="{x0}" y="{y}" width="{max(wh - (2 if cl else 0), 1):.1f}" height="{bh}" rx="4" class="good" data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>'
+            if cl:
+                tip = f"{lbl}, {head.lower()}: {cl} of {n} classical only"
+                body += f'<rect x="{x0 + wh:.1f}" y="{y}" width="{x1 - x0 - wh:.1f}" height="{bh}" rx="4" class="crit" data-tip="{esc(tip)}"><title>{esc(tip)}</title></rect>'
+            body += f'<text x="{x0 + 8}" y="{y + 15}" font-size="12" fill="#ffffff" font-weight="600">{p} %</text>'
+            body += text(x1 + 6, y + 15, f"{hy}/{n}", "t2", 11)
+            trows.append((lbl, head, f"{hy} of {n}", f"{p} %"))
+            y += bh + 8
+        y += 6
+    body += f'<rect x="16" y="{y + 2}" width="10" height="10" rx="2" class="good"/>' + text(30, y + 11, "✓ hybrid X25519MLKEM768", "t2", 11)
+    body += f'<rect x="220" y="{y + 2}" width="10" height="10" rx="2" class="crit"/>' + text(234, y + 11, "✗ classical only (X25519)", "t2", 11)
+    sub = ("Key exchange of every handshake on port 443 during the full test run (cbom-tls-groups.sh)" if len(RUNS) == 1 else
+           "Same full test run, tier-2 gateways, proxies and authentication providers on " + " vs ".join(l for l, _ in RUNS) + " (cbom-tls-groups.sh)")
+    tb = table(["Run", "Handshakes", "Hybrid", "Share"], trows)
+    tb += "<p>Classical handshakes in the last run:</p>" + table(["Client", "Server", "Group", "Handshakes"], RUNS[-1][1]["classical"])
+    charts["handshakes"] = ("TLS handshakes during the test run", sub,
+                            svg(y + 22, body, "Bars per run: " + "; ".join(f"{r[0]} {r[1].lower()} {r[3]} hybrid" for r in trows)), tb)
 
 # ---------------------------------------------------------------- write SVGs and the HTML page
 names = {"kpi": "cbom-kpi.svg", "vulnerable": "cbom-vulnerable.svg", "deadlines": "cbom-deadlines.svg", "cas": "cbom-ca-lifetimes.svg",
