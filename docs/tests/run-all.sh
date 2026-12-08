@@ -5,11 +5,17 @@
 #   tests/reports/<UTC date>/<target>-endpoints.tsv       every public endpoint: DNS, certificate, HTTP status
 #   tests/reports/<UTC date>/<target>-cluster.txt         nodes and pod readiness at test time
 #
+#   tests/reports/<UTC date>/cbom.cdx.json|cbom-summary.md   local lab only: CycloneDX CBOM measured after the run
+#   tests/reports/<UTC date>/cbom-diff.md                 what changed against the last report folder with a CBOM
+#   tests/reports/<UTC date>/tls-groups.tsv               key exchange of every TLS handshake during the Bruno run
+#                                                         (local-lab/security/CBOM.md, "Regenerate it")
+#
 #   tests/reports/<UTC date>/official-stackit/            only with OFFICIAL=1: the Simpl test team's own IAA suite
 #                                                         (read-only smoke selection, STACKIT only; tests/official/README.md)
 #
 #   tests/run-all.sh                    # local lab only (STACKIT was torn down on 5 Dec 2026)
 #   TARGETS="local stackit" tests/run-all.sh   # both, once STACKIT is rebuilt (stackit/README.md)
+#   CBOM=0 tests/run-all.sh             # without the CBOM, its diff and the handshake capture (~2 min less)
 #   OFFICIAL=1 tests/run-all.sh         # plus the official simpl-iaa-test-automation smoke run (~1.5 min, Java 21 + Maven)
 #   REPORT_DIR=tests/reports/2026-12-08-b tests/run-all.sh   # own folder instead of tests/reports/<UTC date>
 #
@@ -28,6 +34,8 @@ BRUNO=${BRUNO:-$HOME/Documents/bruno/SIMPL}
 TARGETS=${TARGETS:-local}   # STACKIT torn down on 5 Dec 2026; TARGETS="local stackit" after a rebuild
 OFFICIAL=${OFFICIAL:-0}
 PHASES=${PHASES:-0}
+CBOM=${CBOM:-1}   # local lab: CBOM + diff + TLS handshake capture (local-lab/security/)
+SEC=$ROOT/local-lab/security
 LOCAL_SKIP=${LOCAL_SKIP-"06 10 11"}   # local lab: folders needing the paused data services; LOCAL_SKIP= runs all
 export STACKIT_PROJECT_ID=${STACKIT_PROJECT_ID:-$(stackit config list -o json 2>/dev/null | jq -r '.project_id // empty')}
 R=${REPORT_DIR:-$ROOT/tests/reports/$(date -u +%Y-%m-%d)}; mkdir -p "$R"; R=$(cd "$R" && pwd)   # REPORT_DIR: own folder, e.g. a second run on the same day
@@ -64,9 +72,12 @@ for t in $TARGETS; do
       if [[ $f =~ $skip_re ]]; then echo "$f" >> "$R/$t.skipped"; else paths+=("$f"); fi
     done < <(cd "$BRUNO" && ls -d [0-9][0-9]-*/ | tr -d /)
   fi
+  # Local lab: capture the key exchange of every TLS handshake on :443 while Bruno runs (tshark in the kind node).
+  cap=(); if [ "$t" = local ] && [ "$CBOM" = 1 ] && docker image inspect nicolaka/netshoot >/dev/null 2>&1; then
+    cap=("$SEC/cbom-tls-groups.sh" "$R/tls-groups.tsv"); fi
   ( cd "$BRUNO" || exit 1
     s=$(date +%s); started=$(date -u +%FT%TZ)
-    bru run ${paths[@]+"${paths[@]}"} --env "simpl-$t" --reporter-json "$R/$t.json" --reporter-junit "$R/$t.xml" --reporter-html "$R/$t.html" > "$R/$t.log" 2>&1
+    ${cap[@]+"${cap[@]}"} bru run ${paths[@]+"${paths[@]}"} --env "simpl-$t" --reporter-json "$R/$t.json" --reporter-junit "$R/$t.xml" --reporter-html "$R/$t.html" > "$R/$t.log" 2>&1
     printf '%s\t%s\t%s\n' "$t" "$started" "$(( $(date +%s) - s ))" > "$R/$t.meta" ) &
 done
 # Official IAA suite: only refusal checks, nothing is written, so it can run next to Bruno. Configured for STACKIT only.
@@ -83,5 +94,16 @@ fi
 wait
 
 for t in $TARGETS; do TARGET=$t ./stackit/check-endpoints.sh > "$R/$t-endpoints.tsv" 2>/dev/null; done
+
+# CBOM of the local lab as it is after the run, and what changed since the last report folder that has one.
+if [ "$CBOM" = 1 ] && [[ " $TARGETS " == *" local "* ]]; then
+  sb=(); [ -d "$HOME/.cache/simpl-cbom/sbom" ] && sb=(--sbom-dir "$HOME/.cache/simpl-cbom/sbom")   # from cbom-sboms.sh
+  { "$SEC/cbom-collect.py" -o "$R/cbom-facts.json" ${sb[@]+"${sb[@]}"} &&
+    "$SEC/cbom.py" "$R/cbom-facts.json" -o "$R/cbom.cdx.json" --summary "$R/cbom-summary.md"; } > "$R/cbom.log" 2>&1
+  prev=$(ls -d "$ROOT"/tests/reports/*/cbom.cdx.json 2>/dev/null | grep -v "^$R/" | sort | tail -1)
+  [ -z "$prev" ] && prev=$SEC/cbom.cdx.json   # the committed baseline
+  [ -f "$R/cbom.cdx.json" ] && "$SEC/cbom-diff.py" "$prev" "$R/cbom.cdx.json" -o "$R/cbom-diff.md" >> "$R/cbom.log" 2>&1
+  perl -pi -e "s#\Q$ROOT/\E##g" "$R/cbom.log" "$R/local.log"   # repository-relative paths only
+fi
 
 python3 tests/report.py "$R" "$BRUNO/.env"

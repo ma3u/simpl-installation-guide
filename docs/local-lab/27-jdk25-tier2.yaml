@@ -1,0 +1,53 @@
+# LAB EXPERIMENT: run the tier-2 gateway, tier-2 proxy and (provider, consumer) authentication provider on Temurin 25.0.5
+# instead of 21, so the mTLS between participants negotiates the hybrid post-quantum key exchange X25519MLKEM768 (JEP 527, on by default since 25.0.5).
+# Same official Simpl jars, only the Java base differs: native/Dockerfile with BASE=eclipse-temurin:25.0.5_8-jdk-alpine-3.24,
+# tagged docker.io/simpl-local/<name>:<tag>-arm64-jdk25 and loaded into kind (security/PQC-TIER2-JDK25.md).
+# Runs after simpl-native-images (reinvoked) and swaps its -arm64 image for the -jdk25 one. Pods only, no Argo CD drift.
+# The authentication provider is the mTLS client of the tier-2 gateways; the authority's copy is left on JDK 21 on purpose.
+# Switch off: kubectl delete -f 27-jdk25-tier2.yaml, then restart the tier2-gateway, tier2-proxy and authentication-provider-be pods.
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicy
+metadata:
+  name: simpl-jdk25-tier2
+spec:
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  failurePolicy: Ignore
+  reinvocationPolicy: IfNeeded
+  variables:
+    - name: swap
+      expression: >
+        {'docker.io/simpl-local/tier-2-gateway:3.0.7-arm64': 'docker.io/simpl-local/tier-2-gateway:3.0.7-arm64-jdk25',
+         'docker.io/simpl-local/tier-2-proxy:1.7.2-arm64': 'docker.io/simpl-local/tier-2-proxy:1.7.2-arm64-jdk25',
+         'docker.io/simpl-local/authentication-provider-be:3.0.7-arm64': 'docker.io/simpl-local/authentication-provider-be:3.0.7-arm64-jdk25'}
+    - name: imgs   # the authority's authentication provider stays on JDK 21
+      expression: >
+        object.spec.containers.map(c, c.image).map(x,
+          request.namespace == 'authority' && x.contains('authentication-provider-be') ? '' : x)
+    - name: i
+      expression: "variables.imgs.exists(x, x in variables.swap) ? variables.imgs.indexOf(variables.imgs.filter(x, x in variables.swap)[0]) : -1"
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >
+          variables.i < 0 ? [] : [
+            JSONPatch{op: "replace", path: "/spec/containers/" + string(variables.i) + "/image",
+                      value: variables.swap[object.spec.containers[variables.i].image]}
+          ]
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingAdmissionPolicyBinding
+metadata:
+  name: simpl-jdk25-tier2
+spec:
+  policyName: simpl-jdk25-tier2
+  matchResources:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: In
+          values: [authority, provider, consumer]

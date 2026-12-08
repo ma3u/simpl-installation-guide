@@ -6,10 +6,11 @@
 > | [Single-path installation guide](./docs/single-path-guide.md) | 12 tested steps from an empty cluster to onboarded Provider and Consumer (Simpl-Open 4.1) |
 > | [Local lab profile](./docs/local-lab/) | kind, private domain `simpl.test`, trusted local CA, scripted onboarding |
 > | [Multi-cloud: Simpl-Open on STACKIT](./docs/stackit/README.md) | all four agents on STACKIT SKE (German sovereign cloud) in 53 minutes, scripted, with timings and screenshots |
-> | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 52 findings, test levels, measurements, tested versions |
+> | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 56 findings, test levels, measurements, tested versions |
 > | [Test report 5 Dec 2026](./docs/tests/reports/2026-12-05/REPORT.md) · [Bruno collection](./docs/tests/bruno/) | all Bruno tests and an endpoint check on the local lab and STACKIT: STACKIT 113/113 tests incl. data exchange (publish → search → contract → S3 transfer) |
 > | [STACKIT endpoints and logins](./docs/stackit/ACCESS.md) · [Browser check](./docs/stackit/BROWSER-CHECK.md) | every public URL with a screenshot, portal roles, log scan, passwords from the CLI |
 > | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
+> | [Cryptography (CBOM) and post-quantum readiness](./docs/local-lab/security/CBOM.md) · [Roadmap](./docs/local-lab/security/PQC-ROADMAP.md) · [JDK 25 experiment](./docs/local-lab/security/PQC-TIER2-JDK25.md) | which algorithms Simpl uses (CycloneDX CBOM), how ready it is for post-quantum cryptography, hybrid ML-KEM between participants proven with JDK 25 |
 > | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) · [#3 STACKIT multi-cloud](https://github.com/ma3u/simpl-installation-guide/pull/3) |
 
 # Installation Guide
@@ -134,10 +135,11 @@ In case of :
 > | [docs/single-path-guide.md](./docs/single-path-guide.md) | All four agents + onboarding, step by step, tested end to end on Simpl-Open 4.1 |
 > | [docs/local-lab/](./docs/local-lab/) | Local profile: kind, private domain `simpl.test`, browser-trusted local CA, admission policies instead of chart changes, scripted onboarding |
 > | [docs/multi-cloud-stackit.md](./docs/multi-cloud-stackit.md) | Multi-cloud: every prerequisite mapped to STACKIT (German sovereign cloud) managed services |
-> | [docs/installation-findings.md](./docs/installation-findings.md) | 52 hands-on findings with evidence |
+> | [docs/installation-findings.md](./docs/installation-findings.md) | 56 hands-on findings with evidence |
 > | [docs/performance-tuning.md](./docs/performance-tuning.md) | Sizing and tuning with measurements |
 > | [docs/testing.md](./docs/testing.md) | How to verify an installation: levels 1–4, official data-exchange test flows |
 > | [docs/versions.md](./docs/versions.md) | Which chart versions and 4.1 patches were tested |
+> | [docs/local-lab/security/CBOM.md](./docs/local-lab/security/CBOM.md) | Cryptography inventory (CBOM), post-quantum readiness and [roadmap](./docs/local-lab/security/PQC-ROADMAP.md) |
 
 ### Simpl-Open Individual Component Installation
 

@@ -8,6 +8,8 @@
 
 **STACKIT was torn down on 5 Dec 2026** after the run above. `tests/run-all.sh` now tests the local lab only; after rebuilding STACKIT (`stackit/README.md`), run `TARGETS="local stackit" tests/run-all.sh`.
 
+**Cryptography (CBOM), local lab:** every local run also writes a CycloneDX 1.6 CBOM measured from the live lab after the Bruno run (`cbom.cdx.json`, `cbom-summary.md`), what changed since the last report folder with a CBOM (`cbom-diff.md`), and the key exchange of every TLS handshake on port 443 during the Bruno run (`tls-groups.tsv`, hybrid ML-KEM or classical). The report shows the readiness numbers in its own section. Adds about two minutes; `CBOM=0` switches it off. How it works: [CBOM.md](local-lab/security/CBOM.md#regenerate-it).
+
 **Optional, the Simpl test team's own suite:** `OFFICIAL=1 TARGETS="local stackit" tests/run-all.sh` also runs the read-only smoke selection of [simpl-iaa-test-automation](https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation) against STACKIT. It covers 50 refusal checks on the IAA endpoints (5 Dec 2026: 50/50) and takes about 70 s, in parallel with Bruno. The results go into the same report. Setup, scope and how it compares with Bruno: [official/README.md](tests/official/README.md).
 
 How to check that the installation works, from "pods are up" to "data moved from Provider to Consumer". Levels 1–3 pass today (1 Dec 2026). Level 4 passes on STACKIT and, since 5 Dec 2026, in the local lab with the two-phase run (`PHASES=1 tests/run-all.sh`), which resumes the paused data-exchange services only for folders 06, 10 and 11.

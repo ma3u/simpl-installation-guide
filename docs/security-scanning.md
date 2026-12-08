@@ -35,3 +35,14 @@ Then create a pipeline schedule (CI/CD → Schedules, e.g. daily). Until the bas
 3. **Outdated third-party components:** Neo4j 5.14 and EJBCA 8.2 (both Dec 2023), busybox 1.28 (2018), Alpine 3.18 (EOL), unpinned `curlimages/curl` and `alpine/kubectl`.
 
 Details and CVE IDs are in the [report](security/vulnerability-report.md).
+
+## Cryptography (CBOM) and post-quantum readiness
+
+The vulnerability scan answers "which known bugs"; the cryptography bill of materials answers "which algorithms, keys and protocols, and are they safe against a quantum computer".
+
+| | |
+|---|---|
+| Report | [local-lab/security/CBOM.md](local-lab/security/CBOM.md): what Simpl-Open 4.1 uses (RSA-2048, ECDSA P-256, Ed25519, X25519), readiness scorecard, deadlines (EU, BSI, NIST, NSA) |
+| CBOM | [local-lab/security/cbom.cdx.json](local-lab/security/cbom.cdx.json) (CycloneDX 1.6, schema-valid), built by [cbom.py](local-lab/security/cbom.py); evidence per component in [cbom-app-inventory.md](local-lab/security/cbom-app-inventory.md) |
+| Experiment | [local-lab/security/PQC-TIER2-JDK25.md](local-lab/security/PQC-TIER2-JDK25.md): the same Simpl jars on JDK 25.0.5 make the mTLS between participants use hybrid X25519MLKEM768 |
+| Roadmap | [local-lab/security/PQC-ROADMAP.md](local-lab/security/PQC-ROADMAP.md): CBOM automation and quick fixes first, then crypto agility (2027), post-quantum signatures (by 2030) |

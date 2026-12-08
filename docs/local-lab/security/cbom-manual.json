@@ -1,0 +1,17 @@
+[
+ {"ref": "key-participant", "name": "Participant private key (authentication provider)", "kind": "private-key", "algorithm": "ECDSA-P256", "size": 256,
+  "secured_by": "AES-256-GCM", "note": "stored AES-256-GCM encrypted in the authentication-provider database (32-byte key in Secret authenticationprovider-db-cipher-secret)",
+  "evidence": "cbom-app-inventory.md section 2: application config and key length", "checked": "2026-12-08"},
+ {"ref": "key-did", "name": "did:web verification key (JsonWebKey2020)", "kind": "public-key", "algorithm": "ECDSA-P256", "size": 256,
+  "note": "DID documents of the participants", "evidence": "cbom-app-inventory.md section 2", "checked": "2026-12-08"},
+ {"ref": "key-proof-jwt", "name": "Ephemeral proof JWTs bound to the mTLS certificate", "kind": "signature", "algorithm": "ECDSA-P256", "size": 256,
+  "note": "ES256, certificate bound by SHA-256 hash", "evidence": "cbom-app-inventory.md section 2", "checked": "2026-12-08"},
+ {"ref": "key-transit", "name": "OpenBao transit key gaia-x-key1", "kind": "private-key", "algorithm": "Ed25519", "size": 256,
+  "note": "transit/simpl; reading key types needs an OpenBao token, so not collected", "evidence": "cbom-app-inventory.md section 3.3", "checked": "2026-12-08"},
+ {"ref": "key-vc-issuer", "name": "VC issuer did:key (paused data services)", "kind": "private-key", "algorithm": "Ed25519", "size": 256,
+  "note": "signs verifiable credentials; created by 32-vc-issuer-test-identity.sh", "evidence": "local-install/32-vc-issuer-test-identity.sh", "checked": "2026-12-08"},
+ {"ref": "key-tier2proxy-ca", "name": "tier2-proxy interception CA", "kind": "certificate-key", "algorithm": "ECDSA-P521", "size": 521,
+  "note": "outbound proxy of each participant, valid to 3026", "evidence": "cbom-app-inventory.md section 2", "checked": "2026-12-08"},
+ {"ref": "key-argocd", "name": "Argo CD server.secretkey and admin password", "kind": "secret-key", "algorithm": "HMAC-SHA256", "size": 256,
+  "note": "session JWTs HS256; admin password bcrypt", "evidence": "cbom-app-inventory.md section 5", "checked": "2026-12-08"}
+]
