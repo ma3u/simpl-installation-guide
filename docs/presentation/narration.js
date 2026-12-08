@@ -13,11 +13,11 @@ window.NARRATION = [
   },
   {
     "id": "04-local-install",
-    "text": "Our first achievement, for every developer: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Thirty-four numbered scripts repeat the installation, fixes included. One command runs all 335 tests, in two phases, so a small laptop manages them too. And the stack got lighter on any laptop: Keycloak starts in under five seconds instead of forty-six, Kafka needs a third of its memory, and the pods reserve half of the memory instead of nearly all of it. Two merge requests are prepared for the Simpl team."
+    "text": "Our first achievement, for every developer: the local installation is solved. The missing end-to-end guide now exists: one single path of twelve steps, from an empty laptop to onboarded participants. Thirty-four numbered scripts repeat the installation, fixes included. One command runs all 335 tests: in one pass, or in two phases on a smaller laptop. And the stack got lighter on any laptop: Keycloak starts in under five seconds instead of forty-six, Kafka needs a third of its memory, and the pods reserve half of the memory instead of nearly all of it. Two merge requests are prepared for the Simpl team."
   },
   {
     "id": "05-macbook",
-    "text": "Second, on the Mac: it runs on a MacBook. All four agents live in one Kubernetes cluster on OrbStack, with 28 gigabytes of the MacBook's 32. The Simpl images are built for Intel only, so on Apple silicon they ran in emulation. We rebuilt all Simpl Java services natively, and the certificate authority too: a quarter less memory per service, Java starts twice as fast, the certificate authority is ready in one minute instead of two and a half, and the data exchange takes 40 percent less time, with three times as much memory free. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. On the MacBook, all 335 tests pass, data exchange included."
+    "text": "Second, on the Mac: it runs on a MacBook. All four agents live in one Kubernetes cluster on OrbStack, with 28 gigabytes of the MacBook's 32. The Simpl images are built for Intel only, so on Apple silicon they ran in emulation. We rebuilt all Simpl Java services natively, and the certificate authority too: a quarter less memory per service, Java starts twice as fast, the certificate authority is ready in one minute instead of two and a half, and the data exchange takes 40 percent less time, with three times as much memory free. Here you see the live system: Argo CD, both onboarding requests approved, and the Provider's echo page, connected and secured with mutual TLS. On the MacBook, all 335 tests pass, data exchange included, and now in one pass with every service running: under four minutes instead of ten."
   },
   {
     "id": "06-roles",
@@ -33,7 +33,7 @@ window.NARRATION = [
   },
   {
     "id": "09-outlook",
-    "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 700 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Implement use cases with real data, where the data plane runs at the data source. And the European Health Data Space is the perfect use case: sensitive data stays where it is, and is shared only under a contract."
+    "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 700 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Automate the SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. And use cases with real data, with the European Health Data Space first: the data plane runs at the data source, so sensitive data stays with its holder and is shared only under a contract."
   },
   {
     "id": "10-simpl-live",
@@ -41,6 +41,6 @@ window.NARRATION = [
   },
   {
     "id": "11-close",
-    "text": "One day, three platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? Through the Simpl-Open Community Fork on code.europa.eu: sign in with EU Login, request access, and open merge requests against the upstream develop branch. The contribution plan is linked on this slide. Next comes a fully automated SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. The guide, the scripts and the tests are public: scan the code. Thank you."
+    "text": "One day, three platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? Through the Simpl-Open Community Fork on code.europa.eu: sign in with EU Login, request access, and open merge requests against the upstream develop branch. The contribution plan is linked on this slide. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];

@@ -20,6 +20,7 @@ Every change made to get Simpl-Open 4.1 running on a laptop (kind, Apple Silicon
 | Data services (17 more images), Rosetta → native arm64 (6 Dec 2026) | 3,651 MiB free after resuming all data services; data-exchange phase 6 min 46 s | **5,672 MiB free (+2.0 GiB)**; phase **4 min 14 s (−37 %)**; details below |
 | EJBCA and 5 front ends, Rosetta → native arm64 (6 Dec 2026) | EJBCA 994 MiB, `ALLOK` after 151 s | **703 MiB (−29 %), `ALLOK` after 61 s**; tests unchanged; details below |
 | Dagster (webserver, daemon, 3 code locations), Rosetta → native arm64 (6 Dec 2026) | 2,193 MiB, 1,292m CPU idle | **1,599 MiB (−27 %), 468m CPU**; all code locations load; details below |
+| Full restart and full test, everything native (8 Dec 2026) | data services paused, back ends OOM-killed when resumed; test in two phases, 623 s, 333/335 | **all 139 pods up at once, 0 OOM kills; test in one pass, 231 s, 335/335**; details below |
 
 Measurements: `kubectl top` per pod, [memory/baseline-pods.tsv](local-lab/memory/baseline-pods.tsv) vs [memory/after-pods.tsv](local-lab/memory/after-pods.tsv), comparison in [memory/compare.tsv](local-lab/memory/compare.tsv).
 
@@ -114,6 +115,21 @@ One measurement each. Memory is the firmer number; the CPU figures also depend o
 Not covered: the front ends' init containers (copy the web app and exit) keep the official images; Dagster's init containers already run on arm64. The lab now runs different image builds than an amd64 cluster such as STACKIT, with the same jars and web assets; [scan-images.sh](local-lab/scan-images.sh) keeps scanning the official amd64 images.
 
 **No more OOM kills of authentication-provider-be (checked 6 Dec 2026, 16:50 UTC).** Under Rosetta, `authority/authentication-provider-be` hit its 1 GiB limit every 1–2 h. The node's kernel log has three such kills on 6 Dec alone, at 05:32, 07:38 and 08:52 UTC, each at 977 MiB resident (`Memory cgroup out of memory: Killed process … (java) … anon-rss:1000632kB`). The native pod has run since the rollout at 09:39 UTC: **7 h 10 min, 0 restarts, 0 OOM events** in its cgroup (`memory.events`), through all five two-phase runs of the day. Its memory is **459 MiB now, with a peak of 601 MiB** (`memory.peak`, 59 % of the limit). That is four times as long as it used to survive, but not yet proof that there is no slow leak; to check again, look at the pod's restarts (`kubectl -n authority get pod`) and run `cat /sys/fs/cgroup/memory.peak /sys/fs/cgroup/memory.events` in the container.
+
+### Full restart and one-pass test, all images native (8 Dec 2026)
+
+All 153 containers run arm64: Simpl's 76 from the `simpl-local/…-arm64` builds, the other 77 from 46 multi-arch images (checked with `crictl inspecti`). The node had been stopped with every data service running, so `docker start simpl-control-plane` (06:12:42 UTC) brought up the core and the data services together. Then `33-data-exchange-prereqs.sh` (16 s, everything still in place) and `LOCAL_SKIP= tests/run-all.sh`, which runs folders 00–11 in **one pass** without pausing anything ([tests/reports/2026-12-08](tests/reports/2026-12-08/REPORT.md)).
+
+| | Rosetta (5 Dec 2026) | Native arm64 (8 Dec 2026) |
+|---|---|---|
+| Start until every pod ready and `/ca/OnBoardingCA` 200 | 596 s, data services paused | 925 s, **all 139 pods incl. data services** |
+| Full test | two phases (pause, resume, pause), 623 s, 333/335 | **one pass, 231 s (Bruno 217 s), 168/168 requests, 335/335 tests, 32/32 endpoints** |
+| Start and test together | ≈ 20.3 min | ≈ 19.5 min |
+| Node memory with all services up | not possible: resuming pushed the node to ~24 GiB and OOM-killed the IAA back ends and EJBCA | 25.6 GiB after the start, 26.1 GiB during the test (peak 26.7 GiB, at least 1.35 GiB free), **0 OOM kills** |
+
+Memory during the start (node, `/proc/meminfo`): 11.0 GiB used after 76 s, 19.7 GiB after 5 min, 23.2 GiB after 10 min, 25.6 GiB when ready. The OpenBao unseal CronJob (every 4 min) and EJBCA set the pace: the CA answered 500 until about 14 min.
+
+The start alone is not faster, because it now starts everything; the gain is that the core and the data services fit side by side in the 28 GiB VM, so the test no longer has to pause and resume them and runs **2.7× faster** than under Rosetta (2.4–2.5× faster than the native two-phase runs of 6 Dec, 556–586 s). The margin is small: 1.35 GiB free at the tightest moment. One measurement. `PHASES=1` stays the safe choice when the data services are paused.
 
 ## 2. Platform (cluster add-ons)
 
