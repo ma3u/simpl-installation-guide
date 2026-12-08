@@ -769,7 +769,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       const a = new Audio(); const done = ok => { hasAudio[i] = ok; res(ok); };
       a.addEventListener('loadedmetadata', () => { durs[i] = a.duration; done(true); }, { once: true });
       a.addEventListener('error', () => done(false), { once: true });
-      setTimeout(() => { if (!(i in hasAudio)) done(false); }, 2500);
+      setTimeout(() => res(i in hasAudio ? hasAudio[i] : false), 2500);   // iPhones often skip preload: unknown, not missing
       a.preload = 'metadata'; a.src = `audio/${String(i + 1).padStart(2, '0')}.mp3`;
     });
   }
@@ -811,16 +811,20 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   function progress(v) { $('progress').firstChild.style.transform = `scaleX(${v})`; }
   function caption(t) { const c = $('captions'); c.textContent = captionsOn ? t : ''; }
 
+  // One element plays the voice of every slide. iPhones let a page start sound only inside a tap, and only on the
+  // element that tap started; once started that way, the same element may play the next slide's file on its own.
+  // So play() runs synchronously here (still inside the Play tap), never after an await, and never on a new element.
+  const voice = new Audio(); voice.preload = 'auto'; let voiceSeq = 0;
   async function playSlide(i) {
     show(i);
     slides[i].querySelectorAll('[data-step]').forEach(el => { el.style.transitionDelay = ''; });
-    if (audio) { audio.pause(); audio = null; }
-    const ok = await probe(i); if (cur !== i || !playing) return;
-    if (ok) {
-      audio = new Audio(`audio/${String(i + 1).padStart(2, '0')}.mp3`);
-      try { await audio.play(); } catch (e) { audio = null; }
-    }
-    if (cur !== i || !playing) return;
+    const seq = ++voiceSeq; audio = null; voice.pause();
+    let started = null;
+    if (hasAudio[i] !== false) { voice.src = `audio/${String(i + 1).padStart(2, '0')}.mp3`; started = voice.play(); }
+    let ok = false;
+    if (started) { try { await started; ok = true; } catch (e) {} }
+    if (seq !== voiceSeq || cur !== i || !playing) return;
+    if (ok) { audio = voice; hasAudio[i] = true; if (voice.duration > 0) durs[i] = voice.duration; }
     t0 = performance.now(); elapsed = 0;
     startReel(slides[i], duration(i));
     cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
@@ -850,12 +854,12 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   function play() { playing = true; document.body.classList.add('playing'); playButton('pause'); playSlide(cur); musicStart(); }
   function pause(done) {
     if (playing && !audio) elapsed += (performance.now() - t0) / 1000;
-    playing = false; document.body.classList.remove('playing'); cancelAnimationFrame(raf); if (audio) audio.pause(); musicStop(done ? 2.5 : .5);
+    playing = false; document.body.classList.remove('playing'); cancelAnimationFrame(raf); voice.pause(); musicStop(done ? 2.5 : .5);
     playButton(done ? 'replay' : 'play'); if (done) { caption(''); cur = 0; replay = true; progress(1); wake(8000); }
   }
   let replay = false;
   function toggle() { if (playing) return pause(); if (replay) { replay = false; cur = 0; } play(); }
-  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; if (playing) playSlide(i); else { if (audio) { audio.pause(); audio = null; } show(i); } }
+  function go(i) { i = Math.max(0, Math.min(slides.length - 1, i)); replay = false; if (playing) playSlide(i); else { voice.pause(); audio = null; show(i); } }
 
   // ---- background music: its own track (audio/music.mp3), independent of the voice. It follows play, pause and
   // slide changes: its position is kept at the deck's running time (the voices of the slides before plus the current
