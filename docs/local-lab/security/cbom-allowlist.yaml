@@ -1,0 +1,188 @@
+# CBOM allowlist for the gate (cbom-gate.py, roadmap A5 in PQC-ROADMAP.md).
+#
+# Every quantum-vulnerable or unencrypted asset in the CBOM needs an entry here. A new one without an entry fails the
+# gate; so does an entry past its target date. The aim is an empty list by 2035 (NIST IR 8547), with the
+# key exchange done by 2031 (BSI) and high-risk use cases (health data under EHDS) by 2030 (EU roadmap).
+#
+# Fields: id, class (algorithm | ca | key | tls | plaintext), match (globs on the bom-ref; on the subject for ca),
+#         owner (who has to act: a role, not a person), target (YYYY-MM-DD), roadmap (step in PQC-ROADMAP.md), reason.
+# Owners: "lab" = this local install; "Simpl upstream: <area>" = a merge request on code.europa.eu;
+#         "third party: <project>" = we wait for, or replace, the component.
+
+# ---------------------------------------------------------------- quick fixes (phase 0, end of January 2027)
+- id: 3des
+  class: algorithm
+  match: [alg-3des]
+  owner: "Simpl upstream: PostgreSQL chart (lab first)"
+  target: 2027-01-31
+  roadmap: B3
+  reason: PostgreSQL ssl_ciphers still allows 3DES (HIGH:MEDIUM:+3DES). Weak today, not only against quantum computers.
+
+- id: keycloak-rsa1_5
+  class: algorithm
+  match: [alg-rsa1_5]
+  owner: "Simpl upstream: IAA realm imports (lab first)"
+  target: 2027-01-31
+  roadmap: B4
+  reason: All realms advertise RSA1_5 key transport (and PKCE plain). Legacy options, remove from the realm import.
+
+- id: kafka-plaintext
+  class: plaintext
+  match: [proto-kafka-*-intplain]
+  owner: "Simpl upstream: chart values for all Kafka clients"
+  target: 2027-01-31
+  roadmap: B2
+  reason: Simpl services use SASL/PLAIN without TLS on 9092, so credentials and messages are unencrypted.
+
+- id: tier2-mtls-jdk21
+  class: tls
+  match: [proto-tls-*-tier2-gateway-*]
+  owner: "Simpl upstream: IAA base images (JDK 25.0.5+)"
+  target: 2027-01-31
+  roadmap: B1
+  reason: Stock tier-2 gateways run on JDK 21 and offer X25519 only. Stale while the lab runs the JDK 25 experiment
+    (27-jdk25-tier2.yaml), which makes them hybrid.
+
+# ---------------------------------------------------------------- phase 1 (2027): transport, CA lifetimes, runtimes
+- id: postgres-tls
+  class: tls
+  match: [proto-tls-postgres]
+  owner: "Simpl upstream: PostgreSQL image (spilo with OpenSSL >= 3.5)"
+  target: 2027-12-31
+  roadmap: C5
+  reason: OpenSSL 3.0.2 in the spilo image has no ML-KEM; the last classical-only TLS in the core.
+
+- id: kafka-tls
+  class: tls
+  match: [proto-tls-passthrough, proto-kafka-*-inttls, proto-kafka-*-outside]
+  owner: "third party: Strimzi Kafka on JDK 25 (or the JDK 21 backport of JEP 527)"
+  target: 2027-12-31
+  roadmap: C6
+  reason: The Kafka broker runs on JDK 21, so its TLS listeners (and the passthrough hosts kafka0, kafka-bootstrap) offer
+    classical key exchange only.
+
+- id: redis-plaintext
+  class: plaintext
+  match: [proto-redis-*]
+  owner: "Simpl upstream: chart values (Redis TLS); third party: Argo CD"
+  target: 2027-12-31
+  roadmap: C (to add)
+  reason: Redis inside the cluster without TLS. Cluster-internal, but cached sessions and tokens pass in clear text.
+
+- id: openbao-listener
+  class: plaintext
+  match: [proto-openbao-listener]
+  owner: lab
+  target: 2027-12-31
+  roadmap: B7
+  reason: The internal OpenBao listener has TLS disabled; all 43 clients use the ingress (hybrid), so only in-cluster
+    callers that bypass it are exposed. Enable listener TLS or restrict the service.
+
+- id: data-space-root-and-onboarding-ca
+  class: ca
+  match: ["CN=SimplCA", "CN=OnBoardingCA"]
+  owner: "Simpl upstream: data-space PKI (authority), operators"
+  target: 2027-12-31
+  roadmap: C2
+  reason: P-256 CAs valid to 2056 and 2041, past NIST's 2035 cut-off. Re-issue with lifetimes ending before 2035 (P-384
+    as stopgap), then move to composite ML-DSA (D1).
+
+- id: ejbca-management-ca
+  class: ca
+  match: ["*CN=ManagementCA*"]
+  owner: "Simpl upstream: EJBCA deployment"
+  target: 2027-12-31
+  roadmap: C3
+  reason: EJBCA CE 8.2 quickstart ManagementCA (RSA-3072, to 2036). Replaced with the EJBCA 9.6+ upgrade.
+
+# ---------------------------------------------------------------- phase 2 (by end of 2030): signatures, high-risk first
+- id: classical-signatures-rsa
+  class: algorithm
+  match: [alg-rsa-2048, alg-rsa-3072, alg-rsa-4096, alg-rs256, alg-rsa-oaep, alg-sig-sha256withrsaencryption, alg-sig-sha512withrsaencryption]
+  owner: "Simpl upstream: IAA (Keycloak, tier-1 gateway), platform"
+  target: 2030-12-31
+  roadmap: D2, D5
+  reason: Keycloak tokens (RS256, RSA-OAEP), ingress host certificates and Kubernetes use RSA. ML-DSA in Keycloak is
+    planned for Keycloak 27; the tier-1 gateway must accept it (C1).
+
+- id: classical-signatures-ecc
+  class: algorithm
+  match: [alg-ecdsa-p256, alg-ecdsa-p384, alg-ecdsa-p521, alg-ed25519, alg-sig-ecdsa-with-sha256, alg-sig-ecdsa-with-sha384]
+  owner: "Simpl upstream: IAA (authentication provider, onboarding), VC services"
+  target: 2030-12-31
+  roadmap: D1, D3, D4
+  reason: The data-space trust chain, participant keys, DID documents, proof JWTs (ES256) and VC signatures (Ed25519).
+
+- id: participant-and-did-keys
+  class: key
+  match: [key-participant, key-did, key-proof-jwt, key-tier2proxy-ca]
+  owner: "Simpl upstream: IAA (authentication provider, tier-2 proxy)"
+  target: 2030-12-31
+  roadmap: C1, D1, D3
+  reason: P-256 participant key pair, did:web key and ES256 proofs; P-521 tier-2 proxy CA key.
+
+- id: vc-and-transit-keys
+  class: key
+  match: [key-transit, key-vc-issuer]
+  owner: "Simpl upstream: VC issuer, signer (OpenBao transit)"
+  target: 2030-12-31
+  roadmap: D3, D4
+  reason: Ed25519 transit key gaia-x-key1 and VC issuer key. OpenBao 2.7 supports ML-DSA in transit.
+
+- id: keycloak-realm-keys
+  class: key
+  match: [key-keycloak-*-rs256, key-keycloak-*-rsa-oaep]
+  owner: "Simpl upstream: IAA (Keycloak)"
+  target: 2030-12-31
+  roadmap: D2
+  reason: Realm signing and encryption keys (RSA-2048) in all Keycloak instances.
+
+- id: lab-root-ca
+  class: ca
+  match: ["CN=Simpl-Open Local Root CA*"]
+  owner: lab
+  target: 2030-12-31
+  roadmap: D1
+  reason: Lab-only root for *.simpl.test (P-256, to 2036). Re-issue alongside the data-space CAs.
+
+- id: component-cas
+  class: ca
+  match: ["CN=clients-ca v0,O=io.strimzi", "CN=cluster-ca v0,O=io.strimzi", "CN=spilo.example.org", "CN=cert-manager-webhook-ca", "CN=cert,O=metallb"]
+  owner: "third party: Strimzi, spilo, cert-manager, MetalLB"
+  target: 2030-12-31
+  roadmap: D5
+  reason: Self-managed CAs of third-party components, renewed by the operators; follow their post-quantum releases.
+
+# ---------------------------------------------------------------- phase 3 (2031 to 2035): what stays longest
+- id: classical-key-exchange
+  class: algorithm
+  match: [alg-kex-x25519, alg-kex-secp256r1, alg-kex-secp384r1]
+  owner: "Simpl upstream: platform (ingress, JDK, OpenSSL)"
+  target: 2031-12-31
+  roadmap: Phase 3
+  reason: Classical groups stay offered as fallback next to X25519MLKEM768. BSI wants classical-only key exchange off by
+    end of 2031.
+
+- id: kubernetes-pki
+  class: ca
+  match: ["CN=kubernetes", "CN=etcd-ca", "CN=front-proxy-ca", "CN=svc-cat-ca"]
+  owner: "third party: Kubernetes, cloud providers"
+  target: 2035-12-31
+  roadmap: D5
+  reason: kubeadm CAs (RSA-2048). Not Simpl-specific; follows the Kubernetes roadmap.
+
+- id: kubernetes-service-account-key
+  class: key
+  match: [key-kubernetes-sa]
+  owner: "third party: Kubernetes, cloud providers"
+  target: 2035-12-31
+  roadmap: D5
+  reason: Service-account tokens are RS256.
+
+- id: corporate-inspection-ca
+  class: ca
+  match: ["corporate TLS-inspection CA (name redacted)"]
+  owner: "lab (laptop IT, not Simpl)"
+  target: 2035-12-31
+  roadmap: "-"
+  reason: The laptop's TLS-inspection CA, trusted by cert-manager so image pulls work behind the proxy. Not part of Simpl.

@@ -98,6 +98,7 @@ The CBOM is measured from the running lab, not written by hand (roadmap A1 to A4
 | 3. Facts from the live lab: every ingress host and tier-2 load balancer probed with each group, certificates from Secrets, EJBCA and the Kubernetes PKI, Keycloak keys and advertised algorithms, PostgreSQL, Kafka, OpenBao, Redis, JDK/OpenSSL version per running image | [`cbom-collect.py`](cbom-collect.py) (read-only; needs OpenSSL ≥ 3.5 as probe client) | `cbom-facts.json` |
 | 4. CycloneDX 1.6 CBOM and readiness numbers; keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence | [`cbom.py`](cbom.py) `cbom-facts.json -o cbom.cdx.json --summary cbom-summary.md` | `cbom.cdx.json`, `cbom-summary.md` |
 | 5. What changed since the last CBOM (readiness numbers, assets added, removed, changed) | [`cbom-diff.py`](cbom-diff.py) `old new -o cbom-diff.md` | `cbom-diff.md` |
+| 6. Gate: every quantum-vulnerable or unencrypted asset needs an entry in [`cbom-allowlist.yaml`](cbom-allowlist.yaml) with owner, target date and roadmap step; unlisted assets and overdue entries fail | [`cbom-gate.py`](cbom-gate.py) `cbom.cdx.json -o cbom-gate.md` (exit 1 on fail); CI: [`cbom-gate.gitlab-ci.yml`](cbom-gate.gitlab-ci.yml) | `cbom-gate.md` |
 
 By hand, from the repository root:
 
@@ -105,6 +106,7 @@ By hand, from the repository root:
 local-lab/security/cbom-collect.py -o /tmp/cbom-facts.json --sbom-dir ~/.cache/simpl-cbom/sbom
 local-lab/security/cbom.py /tmp/cbom-facts.json -o /tmp/cbom.cdx.json --summary /tmp/cbom-summary.md
 local-lab/security/cbom-diff.py local-lab/security/cbom.cdx.json /tmp/cbom.cdx.json
+local-lab/security/cbom-gate.py /tmp/cbom.cdx.json
 ```
 
 No secret values are read. The laptop's corporate TLS-inspection CA (Secret `cert-manager/corporate-ca`) is kept with key type, size and validity only; its name is redacted (`CBOM_REDACT_SECRETS`).

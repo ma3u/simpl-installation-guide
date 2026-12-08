@@ -51,6 +51,8 @@ Measured after the Bruno run by `local-lab/security/cbom-collect.py` and built i
 
 **Change since the last CBOM** (`local-lab/security/cbom.cdx.json` (2026-12-08T12:00:00Z, 90 components)): 235 added, 63 removed, 18 changed.
 
+**CBOM gate** ([cbom-allowlist.yaml](../../../local-lab/security/cbom-allowlist.yaml)): ✅ PASS, 0 not in the allowlist; 0 entries past their target date. Details: [cbom-gate.md](cbom-gate.md).
+
 **TLS handshakes during the Bruno run:** 261 of 278 hybrid ML-KEM; tier-2 mTLS between participants 19 of 22. Classical ones:
 
 | Client | Server | Group | Handshakes |
@@ -66,7 +68,7 @@ Measured after the Bruno run by `local-lab/security/cbom-collect.py` and built i
 | host (via node bridge) | ingress-nginx/ingress-nginx | X25519 | 4 |
 | provider/users-roles-be | ingress-nginx/ingress-nginx-controller (LB) | X25519 | 1 |
 
-Files: [cbom.cdx.json](cbom.cdx.json) · [cbom-summary.md](cbom-summary.md) · [cbom-diff.md](cbom-diff.md) · [tls-groups.tsv](tls-groups.tsv) · [cbom-facts.json](cbom-facts.json)
+Files: [cbom.cdx.json](cbom.cdx.json) · [cbom-summary.md](cbom-summary.md) · [cbom-diff.md](cbom-diff.md) · [cbom-gate.md](cbom-gate.md) · [tls-groups.tsv](tls-groups.tsv) · [cbom-facts.json](cbom-facts.json)
 
 ## Failures and causes
 

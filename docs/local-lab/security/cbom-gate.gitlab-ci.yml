@@ -1,0 +1,29 @@
+# GitLab CI job: CBOM gate (roadmap A5 in PQC-ROADMAP.md), the cryptography counterpart of the Trivy gate.
+# Include it from the project's .gitlab-ci.yml:
+#   include:
+#     - local: security/cbom-gate.gitlab-ci.yml
+# Fails when the CBOM holds a quantum-vulnerable or unencrypted asset (new RSA/ECC key, CA, algorithm, classical-only
+# TLS endpoint, plaintext listener) that cbom-allowlist.yaml does not cover, or when an allowlist entry is past its
+# target date. Runs on merge requests that change the CBOM or the allowlist, and on a schedule so target dates bite.
+# The CBOM itself comes from cbom-collect.py + cbom.py against a running deployment (CBOM.md, "Regenerate it").
+
+cbom-gate:
+  stage: test
+  image: python:3.13-alpine
+  variables:
+    CBOM_FILE: security/cbom.cdx.json
+    CBOM_ALLOWLIST: security/cbom-allowlist.yaml
+  script:
+    - python3 security/cbom-gate.py "$CBOM_FILE" --allowlist "$CBOM_ALLOWLIST" -o cbom-gate.md
+  after_script:
+    - cat cbom-gate.md || true
+  artifacts:
+    when: always
+    expire_in: 30 days
+    paths: [cbom-gate.md]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      changes: [security/cbom*, security/cbom-allowlist.yaml]
+    - when: manual
+      allow_failure: true

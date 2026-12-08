@@ -262,12 +262,18 @@ def cbom():
         L += ["| Measure | Value |", "|---|---|"] + rows + [""]
     else:
         L += ["❌ No CBOM: see [cbom.log](cbom.log).", ""]
-    files = [f"[{n}]({n})" for n in ("cbom.cdx.json", "cbom-summary.md", "cbom-diff.md", "tls-groups.tsv", "cbom-facts.json")
+    files = [f"[{n}]({n})" for n in ("cbom.cdx.json", "cbom-summary.md", "cbom-diff.md", "cbom-gate.md", "tls-groups.tsv", "cbom-facts.json")
              if (R / n).exists()]
     if (R / "cbom-diff.md").exists():
         head = next((l for l in (R / "cbom-diff.md").read_text().splitlines() if l.startswith("## Components")), "")
         old = next((l for l in (R / "cbom-diff.md").read_text().splitlines() if l.startswith("Old:")), "")
         L += [f"**Change since the last CBOM** ({old.removeprefix('Old: ').strip()}): {head.removeprefix('## Components: ')}.", ""]
+    if (R / "cbom-gate.md").exists():
+        g = (R / "cbom-gate.md").read_text().splitlines()
+        verdict = g[0].removeprefix("# CBOM gate: ").strip()
+        facts = "; ".join(l.removeprefix("- ").replace(" ❌", "") for l in g if l.startswith("- ") and ("not in the allowlist" in l or "past their" in l))
+        L += [f"**CBOM gate** ([cbom-allowlist.yaml](../../../local-lab/security/cbom-allowlist.yaml)): "
+              f"{'✅ PASS' if verdict == 'PASS' else '❌ FAIL'}, {facts}. Details: [cbom-gate.md](cbom-gate.md).", ""]
     if (R / "tls-groups.tsv").exists():
         rows = [l.split("\t") for l in (R / "tls-groups.tsv").read_text().splitlines()[1:] if l.strip()]
         tot = sum(int(r[3]) for r in rows); hyb = sum(int(r[3]) for r in rows if "MLKEM" in r[2])
