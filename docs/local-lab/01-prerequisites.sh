@@ -62,6 +62,8 @@ k apply -f 20-single-node-affinity.yaml   # lab only: OpenBao injector replicas 
 k apply -f 15-memory-tuning.yaml        # lab only: limits/heap for the big JVMs (Kafka, EJBCA, Keycloak, Neo4j)
 k apply -f 23-postgres-failsafe.yaml    # lab only: Patroni failsafe mode, so a slow API server doesn't restart Postgres
 k apply -f 24-fix-kubectl-job-role.yaml # chart bug: ClusterRole name the Consumer secret-sync hook is bound to
+k apply -f 25-openbao-fast-unseal.yaml  # lab only: unseal OpenBao within 5 s of a restart (waits for the unseal-key Secret)
+k apply -f 26-ejbca-skip-preconfig.yaml # lab only: skip EJBCA's second boot in its init container once bootstrapped
 keycloak-optimized/build.sh             # pre-built Keycloak image (start --optimized) ...
 k apply -f 18-keycloak-optimized.yaml   # ... and the policy that switches the IAA Keycloaks to it
 if [ "$(uname -m)" = arm64 ]; then     # Apple Silicon: Simpl publishes amd64 images only (Rosetta)

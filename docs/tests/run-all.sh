@@ -11,6 +11,7 @@
 #   tests/run-all.sh                    # local lab only (STACKIT was torn down on 5 Dec 2026)
 #   TARGETS="local stackit" tests/run-all.sh   # both, once STACKIT is rebuilt (stackit/README.md)
 #   OFFICIAL=1 tests/run-all.sh         # plus the official simpl-iaa-test-automation smoke run (~1.5 min, Java 21 + Maven)
+#   REPORT_DIR=tests/reports/2026-12-08-b tests/run-all.sh   # own folder instead of tests/reports/<UTC date>
 #
 # Local lab: folders 06, 10 and 11 are skipped by default (their data services stay paused: the laptop VM
 # can't run them next to the IAA core; on 5 Dec 2026 even phase B below ran out of memory).
@@ -29,7 +30,7 @@ OFFICIAL=${OFFICIAL:-0}
 PHASES=${PHASES:-0}
 LOCAL_SKIP=${LOCAL_SKIP-"06 10 11"}   # local lab: folders needing the paused data services; LOCAL_SKIP= runs all
 export STACKIT_PROJECT_ID=${STACKIT_PROJECT_ID:-$(stackit config list -o json 2>/dev/null | jq -r '.project_id // empty')}
-R=$ROOT/tests/reports/$(date -u +%Y-%m-%d); mkdir -p "$R"
+R=${REPORT_DIR:-$ROOT/tests/reports/$(date -u +%Y-%m-%d)}; mkdir -p "$R"; R=$(cd "$R" && pwd)   # REPORT_DIR: own folder, e.g. a second run on the same day
 "$BRUNO/tools/sync-secrets.sh" >/dev/null
 
 kc() { # target args…

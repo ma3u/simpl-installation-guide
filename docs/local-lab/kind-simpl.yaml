@@ -1,5 +1,8 @@
 # kind cluster for a local Simpl-Open install (single node, room for ~250 pods)
 # Leader election is off: on a single, busy node it only causes controller restarts.
+# Crash-loop backoff capped at 20 s (default 5 min): after a restart the Simpl back ends crash until OpenBao,
+# Keycloak and Postgres answer, and the growing backoff kept them waiting long after that (8 Dec 2026). Existing
+# node: set crashLoopBackOff.maxContainerRestartPeriod in /var/lib/kubelet/config.yaml, `systemctl restart kubelet`.
 kind: Cluster
 apiVersion: kind.x-k8s.io/v1alpha4
 name: simpl
@@ -9,6 +12,8 @@ nodes:
       - |
         kind: KubeletConfiguration
         maxPods: 250
+        crashLoopBackOff:
+          maxContainerRestartPeriod: 20s
       - |
         kind: ClusterConfiguration
         controllerManager:
