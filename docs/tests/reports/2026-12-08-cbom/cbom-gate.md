@@ -33,7 +33,7 @@ These match nothing in this CBOM: the asset is gone (or the lab runs an experime
 | kafka-tls | tls | third party: Strimzi Kafka on JDK 25 (or the JDK 21 backport of JEP 527) | 2027-12-31 | C6 | 3 |
 | redis-plaintext | plaintext | Simpl upstream: chart values (Redis TLS); third party: Argo CD | 2027-12-31 | C (to add) | 4 |
 | openbao-listener | plaintext | lab | 2027-12-31 | B7 | 1 |
-| data-space-root-and-onboarding-ca | ca | Simpl upstream: data-space PKI (authority), operators | 2027-12-31 | C2 | 2 |
+| data-space-root-and-onboarding-ca | ca | Simpl upstream: data-space PKI (authority), operators | 2027-03-31 | C2 (pulled forward after the NSA advisory of 2 Dec 2026) | 2 |
 | ejbca-management-ca | ca | Simpl upstream: EJBCA deployment | 2027-12-31 | C3 | 1 |
 | classical-signatures-rsa | algorithm | Simpl upstream: IAA (Keycloak, tier-1 gateway), platform | 2030-12-31 | D2, D5 | 7 |
 | classical-signatures-ecc | algorithm | Simpl upstream: IAA (authentication provider, onboarding), VC services | 2030-12-31 | D1, D3, D4 | 6 |

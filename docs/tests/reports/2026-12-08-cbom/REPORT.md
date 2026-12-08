@@ -34,6 +34,10 @@ All tests of the Bruno collection **SIMPL** (111 requests incl. poll rounds, 225
 
 Measured after the Bruno run by `local-lab/security/cbom-collect.py` and built into a CycloneDX 1.6 CBOM by `cbom.py`; what the numbers mean: [`CBOM.md`](../../../local-lab/security/CBOM.md).
 
+![CBOM stat tiles](cbom-kpi.svg)
+
+Charts: [dashboard](cbom-dashboard.html) (open locally for tooltips and tables) · [vulnerable](cbom-vulnerable.svg) · [deadlines](cbom-deadlines.svg) · [ca-lifetimes](cbom-ca-lifetimes.svg) · [handshakes](cbom-handshakes.svg)
+
 | Measure | Value |
 |---|---|
 | TLS endpoints offering hybrid ML-KEM | 23 of 25 |
