@@ -1,5 +1,5 @@
 {
- "collected": "2026-12-08T11:33:13Z",
+ "collected": "2026-12-08T16:25:25Z",
  "context": "kind-simpl",
  "probe_client": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)",
  "endpoints": [
@@ -3006,7 +3006,7 @@
    {
     "version": "TLSv1.3",
     "cipher": "TLS_AES_256_GCM_SHA384",
-    "count": 116
+    "count": 114
    }
   ],
   "role_password_hashes": {
@@ -4390,6 +4390,26 @@
    ]
   },
   {
+   "image": "code.europa.eu:4567/simpl/simpl-open/data/supporting-data-services/data-orchestration/orchestration-platform/template-code-location-utils:0.5.2",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.10.1-3+deb12u1",
+     "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.0.20-1~deb12u2",
+     "purl": "pkg:deb/debian/libssl3@3.0.20-1~deb12u2?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "openssl",
+     "version": "3.0.20-1~deb12u2",
+     "purl": "pkg:deb/debian/openssl@3.0.20-1~deb12u2?arch=amd64&distro=debian-12.15"
+    }
+   ]
+  },
+  {
    "image": "code.europa.eu:4567/simpl/simpl-open/data/supporting-data-services/data-orchestration/semaphoreui-deployer-service/semaphoreui-deployer-service-chart:0.2.3",
    "libraries": [
     {
@@ -4421,6 +4441,2565 @@
      "name": "libssl3",
      "version": "3.5.7-r0",
      "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=3.23.5"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/development/iaa/ejbca-preconfig:1.0.3",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "9.21",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@9.21"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.6.16-6.el8_7",
+     "purl": "pkg:rpm/alma/gnutls@3.6.16-6.el8_7?arch=x86_64&distro=alma-8.8"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.8.5-7.el8_6",
+     "purl": "pkg:rpm/alma/libgcrypt@1.8.5-7.el8_6?arch=x86_64&distro=alma-8.8"
+    },
+    {
+     "name": "nss",
+     "version": "3.90.0-3.el8_8",
+     "purl": "pkg:rpm/alma/nss@3.90.0-3.el8_8?arch=x86_64&distro=alma-8.8"
+    },
+    {
+     "name": "openssl-libs",
+     "version": "1:1.1.1k-9.el8_7",
+     "purl": "pkg:rpm/alma/openssl-libs@1.1.1k-9.el8_7?arch=x86_64&distro=alma-8.8&epoch=1"
+    },
+    {
+     "name": "org.bitbucket.b_c:jose4j",
+     "version": "0.7.11",
+     "purl": "pkg:maven/org.bitbucket.b_c/jose4j@0.7.11"
+    },
+    {
+     "name": "org.bouncycastle:bcmail-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcmail-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcpg-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcpg-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.75"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.75"
+    },
+    {
+     "name": "org.bouncycastle:bctls-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bctls-jdk18on@1.75"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.75"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.24.6",
+     "purl": "pkg:golang/stdlib@v1.24.6"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/consent-management/consent-management/consent-management-service/consent-management-be:3.0.2",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/consent-management/consent-management/consent-management-service/consent-management-fe:1.0.2",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=3.24"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=3.24"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/contract-management/contract-lifecycle-management/contract-manager/contract-manager-be:3.7.1",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-jcs",
+     "version": "1.1.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-jcs@1.1.1"
+    },
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.7.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.7.0"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdf-api",
+     "version": "1.0.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdf-api@1.0.0"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdf-n-quads",
+     "version": "1.0.2",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdf-n-quads@1.0.2"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdfc",
+     "version": "2.0.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdfc@2.0.0"
+    },
+    {
+     "name": "com.danubetech:data-integrity-java",
+     "version": "1.24.0",
+     "purl": "pkg:maven/com.danubetech/data-integrity-java@1.24.0"
+    },
+    {
+     "name": "com.danubetech:key-formats-java",
+     "version": "1.32.0",
+     "purl": "pkg:maven/com.danubetech/key-formats-java@1.32.0"
+    },
+    {
+     "name": "com.danubetech:verifiable-credentials-java",
+     "version": "1.29.0",
+     "purl": "pkg:maven/com.danubetech/verifiable-credentials-java@1.29.0"
+    },
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bitbucket.b_c:jose4j",
+     "version": "0.9.6",
+     "purl": "pkg:maven/org.bitbucket.b_c/jose4j@0.9.6"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/participant-management/onboarding/onboarding/onboarding-be:3.0.4",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/participant-management/onboarding/onboarding/onboarding-fe:3.0.5",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=3.24"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=3.24"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/participant-management/user-roles/user-roles/users-roles-be:3.0.4",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/participant-management/user-roles/user-roles/users-roles-fe:3.0.4",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=3.24"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=3.24"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be:1.31.0",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.4.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.4.1"
+    },
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-fe:1.17.1",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.10.1-3+deb12u1",
+     "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "libssl-dev",
+     "version": "3.0.22-1~deb12u1",
+     "purl": "pkg:deb/debian/libssl-dev@3.0.22-1~deb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.0.22-1~deb12u1",
+     "purl": "pkg:deb/debian/libssl3@3.0.22-1~deb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "openssl",
+     "version": "3.0.22-1~deb12u1",
+     "purl": "pkg:deb/debian/openssl@3.0.22-1~deb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.23.12",
+     "purl": "pkg:golang/stdlib@v1.23.12"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/governance/resource-management/metadata-description/validation/validation-be:1.21.1",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.4.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.4.1"
+    },
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/resource-catalogue/federated-catalogue/catalogue-be:1.1.2",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.3.2",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.3.2"
+    },
+    {
+     "name": "com.danubetech:key-formats-java",
+     "version": "1.15.0",
+     "purl": "pkg:maven/com.danubetech/key-formats-java@1.15.0"
+    },
+    {
+     "name": "com.danubetech:verifiable-credentials-java",
+     "version": "1.9.0",
+     "purl": "pkg:maven/com.danubetech/verifiable-credentials-java@1.9.0"
+    },
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9.1",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9.1"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "info.weboftrust:ld-signatures-java",
+     "version": "1.11.0",
+     "purl": "pkg:maven/info.weboftrust/ld-signatures-java@1.11.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/catalogue-client-be:1.27.0",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.4.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.4.1"
+    },
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/catalogue-client-fe:2.10.1",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.10.1-3+deb12u1",
+     "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "libssl-dev",
+     "version": "3.0.22-1~deb12u1",
+     "purl": "pkg:deb/debian/libssl-dev@3.0.22-1~deb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.0.22-1~deb12u1",
+     "purl": "pkg:deb/debian/libssl3@3.0.22-1~deb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "openssl",
+     "version": "3.0.22-1~deb12u1",
+     "purl": "pkg:deb/debian/openssl@3.0.22-1~deb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.23.12",
+     "purl": "pkg:golang/stdlib@v1.23.12"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-discovery/search-engine/catalogue-search/query-mapper-adapter-be:1.1.26",
+   "libraries": [
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/connector/connector-be:1.1.3",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.4.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.4.1"
+    },
+    {
+     "name": "com.google.crypto.tink:tink",
+     "version": "1.15.0",
+     "purl": "pkg:maven/com.google.crypto.tink/tink@1.15.0"
+    },
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9.1",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9.1"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/connector/edc-connector-adapter-be:1.19.2",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1.1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.7",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.7",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.7",
+     "purl": "pkg:golang/stdlib@v1.26.7"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/integration/resource-sharing/resource-sharing-runtime/resource-consumption/contract-consumption-adapter-be:1.25.1",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1.1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.7",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.7",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.3",
+     "purl": "pkg:golang/stdlib@v1.27.3"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-be:3.0.7",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-fe:3.0.5",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=3.24"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=3.24"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/identity-provider-federation/identity-provider/identity-provider-be:3.0.5",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/identity-provider-federation/identity-provider/identity-provider-fe:3.0.8",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=3.24"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=3.24"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/security-attribute-provider-federation/security-attributes-provider/security-attribute-provider-fe:3.0.2",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r3?arch=x86_64&distro=3.24"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r3",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r3?arch=x86_64&distro=3.24"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/security-attribute-provider-federation/security-attributes-provider/security-attributes-provider-be:3.0.5",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-1-gateway:3.0.5",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.14-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.14-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-gateway:3.0.7",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.14-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.14-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.86"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.86",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.86"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy:1.7.2",
+   "libraries": [
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/credential-management/signing/signer/signer-service-be:1.6.0",
+   "libraries": [
+    {
+     "name": "eu.europa.ec.joinup.sd-dss:dss-cades",
+     "version": "6.2",
+     "purl": "pkg:maven/eu.europa.ec.joinup.sd-dss/dss-cades@6.2"
+    },
+    {
+     "name": "eu.europa.ec.joinup.sd-dss:dss-jades",
+     "version": "6.2",
+     "purl": "pkg:maven/eu.europa.ec.joinup.sd-dss/dss-jades@6.2"
+    },
+    {
+     "name": "eu.europa.ec.joinup.sd-dss:dss-pades",
+     "version": "6.2",
+     "purl": "pkg:maven/eu.europa.ec.joinup.sd-dss/dss-pades@6.2"
+    },
+    {
+     "name": "eu.europa.ec.joinup.sd-dss:dss-pades-pdfbox",
+     "version": "6.2",
+     "purl": "pkg:maven/eu.europa.ec.joinup.sd-dss/dss-pades-pdfbox@6.2"
+    },
+    {
+     "name": "eu.europa.ec.joinup.sd-dss:dss-token",
+     "version": "6.2",
+     "purl": "pkg:maven/eu.europa.ec.joinup.sd-dss/dss-token@6.2"
+    },
+    {
+     "name": "eu.europa.ec.joinup.sd-dss:dss-xades",
+     "version": "6.2",
+     "purl": "pkg:maven/eu.europa.ec.joinup.sd-dss/dss-xades@6.2"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "org.bitbucket.b_c:jose4j",
+     "version": "0.9.6",
+     "purl": "pkg:maven/org.bitbucket.b_c/jose4j@0.9.6"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/credential-management/vc-issuance-verification/issuer-service/issuer-service-be:1.4.0",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-jcs",
+     "version": "1.1.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-jcs@1.1.1"
+    },
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.7.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.7.0"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdf-api",
+     "version": "1.0.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdf-api@1.0.0"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdf-n-quads",
+     "version": "1.0.2",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdf-n-quads@1.0.2"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdfc",
+     "version": "2.0.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdfc@2.0.0"
+    },
+    {
+     "name": "com.danubetech:data-integrity-java",
+     "version": "1.24.0",
+     "purl": "pkg:maven/com.danubetech/data-integrity-java@1.24.0"
+    },
+    {
+     "name": "com.danubetech:key-formats-java",
+     "version": "1.32.0",
+     "purl": "pkg:maven/com.danubetech/key-formats-java@1.32.0"
+    },
+    {
+     "name": "com.danubetech:verifiable-credentials-java",
+     "version": "1.29.0",
+     "purl": "pkg:maven/com.danubetech/verifiable-credentials-java@1.29.0"
+    },
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.9",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.9"
+    },
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "code.europa.eu:4567/simpl/simpl-open/security/credential-management/wallet/wallet-service/wallet-service-be:1.3.0",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-jcs",
+     "version": "1.1.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-jcs@1.1.1"
+    },
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.7.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.7.0"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdf-api",
+     "version": "1.0.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdf-api@1.0.0"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdf-n-quads",
+     "version": "1.0.2",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdf-n-quads@1.0.2"
+    },
+    {
+     "name": "com.apicatalog:titanium-rdfc",
+     "version": "2.0.0",
+     "purl": "pkg:maven/com.apicatalog/titanium-rdfc@2.0.0"
+    },
+    {
+     "name": "com.danubetech:data-integrity-java",
+     "version": "1.21.0",
+     "purl": "pkg:maven/com.danubetech/data-integrity-java@1.21.0"
+    },
+    {
+     "name": "com.danubetech:key-formats-java",
+     "version": "1.25.0",
+     "purl": "pkg:maven/com.danubetech/key-formats-java@1.25.0"
+    },
+    {
+     "name": "com.danubetech:verifiable-credentials-java",
+     "version": "1.27.0",
+     "purl": "pkg:maven/com.danubetech/verifiable-credentials-java@1.27.0"
+    },
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.6",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.6"
+    },
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.3",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.3?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.84"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.84",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.84"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "curlimages/curl:8.22.0",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.8-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.8-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.8-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.8-r0?arch=x86_64&distro=3.24.1"
+    }
+   ]
+  },
+  {
+   "image": "curlimages/curl:8.6.0",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.1.4-r5",
+     "purl": "pkg:apk/alpine/libcrypto3@3.1.4-r5?arch=x86_64&distro=3.19.1"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.1.4-r5",
+     "purl": "pkg:apk/alpine/libssl3@3.1.4-r5?arch=x86_64&distro=3.19.1"
+    }
+   ]
+  },
+  {
+   "image": "docker.gitea.com/gitea:28.3.0-rootless",
+   "libraries": [
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.3",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.3"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.13-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.13-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.58.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.58.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.12.2-r0",
+     "purl": "pkg:apk/alpine/libgcrypt@1.12.2-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.3"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.3",
+     "purl": "pkg:golang/stdlib@v1.27.3"
+    }
+   ]
+  },
+  {
+   "image": "docker.gitea.com/runner:6.0.0",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.4",
+     "purl": "pkg:golang/stdlib@v1.27.4"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/bitnamilegacy/redis:7.0.10-debian-11-r4",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.8.7-6",
+     "purl": "pkg:deb/debian/libgcrypt20@1.8.7-6?arch=amd64&distro=debian-11.6"
+    },
+    {
+     "name": "libssl1.1",
+     "version": "1.1.1n-0+deb11u4",
+     "purl": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6"
+    },
+    {
+     "name": "openssl",
+     "version": "1.1.1n-0+deb11u4",
+     "purl": "pkg:deb/debian/openssl@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.18.2",
+     "purl": "pkg:golang/stdlib@v1.18.2"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.19.7",
+     "purl": "pkg:golang/stdlib@v1.19.7"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/busybox:1.28",
+   "libraries": []
+  },
+  {
+   "image": "docker.io/caronc/apprise:1.5.0",
+   "libraries": [
+    {
+     "name": "libssl3t64",
+     "version": "3.5.6-1~deb13u1",
+     "purl": "pkg:deb/debian/libssl3t64@3.5.6-1~deb13u1?arch=amd64&distro=debian-13.5"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.6-1~deb13u1",
+     "purl": "pkg:deb/debian/openssl@3.5.6-1~deb13u1?arch=amd64&distro=debian-13.5"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/dagster/dagster-celery-k8s:1.12.8",
+   "libraries": [
+    {
+     "name": "libssl3t64",
+     "version": "3.5.4-1~deb13u1",
+     "purl": "pkg:deb/debian/libssl3t64@3.5.4-1~deb13u1?arch=amd64&distro=debian-13.2"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.4-1~deb13u1",
+     "purl": "pkg:deb/debian/openssl@3.5.4-1~deb13u1?arch=amd64&distro=debian-13.2"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/hashicorp/vault-k8s:1.7.6",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.54.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.54.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/keycloak/keycloak:26.4",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.3.3",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.3.3"
+    },
+    {
+     "name": "io.github.dmlloyd:jdk-classfile-backport",
+     "version": "24.0",
+     "purl": "pkg:maven/io.github.dmlloyd/jdk-classfile-backport@24.0"
+    },
+    {
+     "name": "java-21-openjdk-headless",
+     "version": "1:21.0.9.0.10-1.el9",
+     "purl": "pkg:rpm/redhat/java-21-openjdk-headless@21.0.9.0.10-1.el9?arch=x86_64&distro=redhat-9.7&epoch=1"
+    },
+    {
+     "name": "nss",
+     "version": "3.112.0-4.el9_4",
+     "purl": "pkg:rpm/redhat/nss@3.112.0-4.el9_4?arch=x86_64&distro=redhat-9.7"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.82",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.82"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.82",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.82"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.82",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.82"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/kindest/kindnetd:v20260820-69b56db7",
+   "libraries": [
+    {
+     "name": "libssl3",
+     "version": "3.0.18-1~deb12u1",
+     "purl": "pkg:deb/debian/libssl3@3.0.18-1~deb12u1?arch=amd64&distro=debian-12.13"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.25.6",
+     "purl": "pkg:golang/stdlib@v1.25.6"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.7",
+     "purl": "pkg:golang/stdlib@v1.26.7"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/kindest/local-path-provisioner:v20260820-69b56db7",
+   "libraries": [
+    {
+     "name": "stdlib",
+     "version": "v1.26.7",
+     "purl": "pkg:golang/stdlib@v1.26.7"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/library/postgres:14.6",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.8.7-6",
+     "purl": "pkg:deb/debian/libgcrypt20@1.8.7-6?arch=amd64&distro=debian-11.6"
+    },
+    {
+     "name": "libssl1.1",
+     "version": "1.1.1n-0+deb11u4",
+     "purl": "pkg:deb/debian/libssl1.1@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6"
+    },
+    {
+     "name": "openssl",
+     "version": "1.1.1n-0+deb11u4",
+     "purl": "pkg:deb/debian/openssl@1.1.1n-0%2Bdeb11u4?arch=amd64&distro=debian-11.6"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.18.2",
+     "purl": "pkg:golang/stdlib@v1.18.2"
+    }
+   ]
+  },
+  {
+   "image": "docker.io/redis:7.2",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.10.1-3+deb12u1",
+     "purl": "pkg:deb/debian/libgcrypt20@1.10.1-3%2Bdeb12u1?arch=amd64&distro=debian-12.15"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.0.22-1~deb12u2",
+     "purl": "pkg:deb/debian/libssl3@3.0.22-1~deb12u2?arch=amd64&distro=debian-12.15"
+    }
+   ]
+  },
+  {
+   "image": "docker:29.9.3-dind",
+   "libraries": [
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.3",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.3"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.57.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.57.0"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.58.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.58.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.10",
+     "purl": "pkg:golang/stdlib@v1.26.10"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.4",
+     "purl": "pkg:golang/stdlib@v1.27.4"
+    }
+   ]
+  },
+  {
+   "image": "ecr-public.aws.com/docker/library/redis:8.6.4-alpine",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=3.23.5"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=3.23.5"
+    }
+   ]
+  },
+  {
+   "image": "ghcr.io/axllent/mailpit:v1.34.0",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.59.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.59.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.4",
+     "purl": "pkg:golang/stdlib@v1.27.4"
+    }
+   ]
+  },
+  {
+   "image": "ghcr.io/bank-vaults/vault-secrets-webhook:v1.23.1",
+   "libraries": [
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.4",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.4"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.52.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.52.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.6-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.6-r0?arch=x86_64&distro=3.23.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.6-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.6-r0?arch=x86_64&distro=3.23.4"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.4",
+     "purl": "pkg:golang/stdlib@v1.26.4"
+    }
+   ]
+  },
+  {
+   "image": "ghcr.io/zalando/postgres-operator:v2.0.3",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.52.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.52.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.2"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.2"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.8",
+     "purl": "pkg:golang/stdlib@v1.26.8"
+    }
+   ]
+  },
+  {
+   "image": "keyfactor/ejbca-ce:8.2.0.1",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "9.21",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@9.21"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.6.16-6.el8_7",
+     "purl": "pkg:rpm/alma/gnutls@3.6.16-6.el8_7?arch=x86_64&distro=alma-8.8"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.8.5-7.el8_6",
+     "purl": "pkg:rpm/alma/libgcrypt@1.8.5-7.el8_6?arch=x86_64&distro=alma-8.8"
+    },
+    {
+     "name": "nss",
+     "version": "3.90.0-3.el8_8",
+     "purl": "pkg:rpm/alma/nss@3.90.0-3.el8_8?arch=x86_64&distro=alma-8.8"
+    },
+    {
+     "name": "openssl-libs",
+     "version": "1:1.1.1k-9.el8_7",
+     "purl": "pkg:rpm/alma/openssl-libs@1.1.1k-9.el8_7?arch=x86_64&distro=alma-8.8&epoch=1"
+    },
+    {
+     "name": "org.bitbucket.b_c:jose4j",
+     "version": "0.7.11",
+     "purl": "pkg:maven/org.bitbucket.b_c/jose4j@0.7.11"
+    },
+    {
+     "name": "org.bouncycastle:bcmail-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcmail-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcpg-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcpg-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcpkix-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bcpkix-jdk18on@1.75"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcprov-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bcprov-jdk18on@1.75"
+    },
+    {
+     "name": "org.bouncycastle:bctls-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bctls-jdk18on@1.75"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk15on",
+     "version": "1.69",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk15on@1.69"
+    },
+    {
+     "name": "org.bouncycastle:bcutil-jdk18on",
+     "version": "1.75",
+     "purl": "pkg:maven/org.bouncycastle/bcutil-jdk18on@1.75"
+    }
+   ]
+  },
+  {
+   "image": "neo4j:5.14.0",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.8.7-6",
+     "purl": "pkg:deb/debian/libgcrypt20@1.8.7-6?arch=amd64&distro=debian-11.8"
+    },
+    {
+     "name": "libssl1.1",
+     "version": "1.1.1w-0+deb11u1",
+     "purl": "pkg:deb/debian/libssl1.1@1.1.1w-0%2Bdeb11u1?arch=amd64&distro=debian-11.8"
+    },
+    {
+     "name": "openssl",
+     "version": "1.1.1w-0+deb11u1",
+     "purl": "pkg:deb/debian/openssl@1.1.1w-0%2Bdeb11u1?arch=amd64&distro=debian-11.8"
+    }
+   ]
+  },
+  {
+   "image": "nginx:1.31-alpine",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r1",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r1?arch=x86_64&distro=3.24.4"
+    }
+   ]
+  },
+  {
+   "image": "python:3.14.4",
+   "libraries": [
+    {
+     "name": "libgcrypt20",
+     "version": "1.11.0-7",
+     "purl": "pkg:deb/debian/libgcrypt20@1.11.0-7?arch=amd64&distro=debian-13.4"
+    },
+    {
+     "name": "libssl-dev",
+     "version": "3.5.5-1~deb13u2",
+     "purl": "pkg:deb/debian/libssl-dev@3.5.5-1~deb13u2?arch=amd64&distro=debian-13.4"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1~deb13u2",
+     "purl": "pkg:deb/debian/libssl3t64@3.5.5-1~deb13u2?arch=amd64&distro=debian-13.4"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1~deb13u2",
+     "purl": "pkg:deb/debian/openssl@3.5.5-1~deb13u2?arch=amd64&distro=debian-13.4"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/argoproj/argocd:v3.6.3",
+   "libraries": [
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.3",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.3"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.7",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.7"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v4",
+     "version": "v4.5.2",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.54.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.54.0"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.58.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.58.0"
+    },
+    {
+     "name": "libgcrypt20",
+     "version": "1.12.0-2ubuntu1.1",
+     "purl": "pkg:deb/ubuntu/libgcrypt20@1.12.0-2ubuntu1.1?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "libssl3t64",
+     "version": "3.5.5-1ubuntu3.7",
+     "purl": "pkg:deb/ubuntu/libssl3t64@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-1ubuntu3.7",
+     "purl": "pkg:deb/ubuntu/openssl@3.5.5-1ubuntu3.7?arch=amd64&distro=ubuntu-26.04"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.1",
+     "purl": "pkg:golang/stdlib@v1.27.1"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.3",
+     "purl": "pkg:golang/stdlib@v1.27.3"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.4",
+     "purl": "pkg:golang/stdlib@v1.27.4"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/jetstack/cert-manager-cainjector:v1.21.3",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.57.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.57.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.10",
+     "purl": "pkg:golang/stdlib@v1.26.10"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/jetstack/cert-manager-controller:v1.21.3",
+   "libraries": [
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.4",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.4"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.57.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.57.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.10",
+     "purl": "pkg:golang/stdlib@v1.26.10"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/jetstack/cert-manager-webhook:v1.21.3",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.57.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.57.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.10",
+     "purl": "pkg:golang/stdlib@v1.26.10"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/jetstack/trust-manager:v0.26.0",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.57.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.57.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.3",
+     "purl": "pkg:golang/stdlib@v1.27.3"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/jetstack/trust-pkg-debian-trixie:20250419-deb13u1.1",
+   "libraries": [
+    {
+     "name": "stdlib",
+     "version": "v1.27.3",
+     "purl": "pkg:golang/stdlib@v1.27.3"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/metallb/controller:v0.16.2",
+   "libraries": [
+    {
+     "name": "stdlib",
+     "version": "v1.26.9",
+     "purl": "pkg:golang/stdlib@v1.26.9"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/metallb/speaker:v0.16.2",
+   "libraries": [
+    {
+     "name": "stdlib",
+     "version": "v1.26.9",
+     "purl": "pkg:golang/stdlib@v1.26.9"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/openbao/openbao:2.6.2",
+   "libraries": [
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.3",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.3"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v3",
+     "version": "v3.0.5",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.4",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.4"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v4",
+     "version": "v4.5.2",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.53.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.53.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.7-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.7-r0?arch=x86_64&distro=3.24.1"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.6",
+     "purl": "pkg:golang/stdlib@v1.26.6"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/openbao/openbao:2.7.3",
+   "libraries": [
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.3",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.3"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v3",
+     "version": "v3.0.5",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v3@v3.0.5"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.4",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.4"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v4",
+     "version": "v4.5.2",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.59.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.59.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.9-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.9-r0?arch=x86_64&distro=3.24.4"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.27.4",
+     "purl": "pkg:golang/stdlib@v1.27.4"
+    }
+   ]
+  },
+  {
+   "image": "quay.io/strimzi/operator:1.3.1",
+   "libraries": [
+    {
+     "name": "com.nimbusds:nimbus-jose-jwt",
+     "version": "10.0.2",
+     "purl": "pkg:maven/com.nimbusds/nimbus-jose-jwt@10.0.2"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.10-9.el9_8",
+     "purl": "pkg:rpm/redhat/gnutls@3.8.10-9.el9_8?arch=x86_64&distro=redhat-9.9"
+    },
+    {
+     "name": "java-21-openjdk-headless",
+     "version": "1:21.0.13.1.2-1.2.el9",
+     "purl": "pkg:rpm/redhat/java-21-openjdk-headless@21.0.13.1.2-1.2.el9?arch=x86_64&distro=redhat-9.9&epoch=1"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.10.0-13.el9_8",
+     "purl": "pkg:rpm/redhat/libgcrypt@1.10.0-13.el9_8?arch=x86_64&distro=redhat-9.9"
+    },
+    {
+     "name": "nss",
+     "version": "3.124.0-5.el9_6",
+     "purl": "pkg:rpm/redhat/nss@3.124.0-5.el9_6?arch=x86_64&distro=redhat-9.9"
+    },
+    {
+     "name": "openssl",
+     "version": "1:3.5.9-1.el9_9",
+     "purl": "pkg:rpm/redhat/openssl@3.5.9-1.el9_9?arch=x86_64&distro=redhat-9.9&epoch=1"
+    },
+    {
+     "name": "openssl-libs",
+     "version": "1:3.5.9-1.el9_9",
+     "purl": "pkg:rpm/redhat/openssl-libs@3.5.9-1.el9_9?arch=x86_64&distro=redhat-9.9&epoch=1"
+    }
+   ]
+  },
+  {
+   "image": "registry.k8s.io/coredns/coredns:v1.14.6",
+   "libraries": [
+    {
+     "name": "github.com/golang-jwt/jwt/v4",
+     "version": "v4.5.2",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.53.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.53.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.5",
+     "purl": "pkg:golang/stdlib@v1.26.5"
+    }
+   ]
+  },
+  {
+   "image": "registry.k8s.io/ingress-nginx/controller:v1.15.1@sha256:594ceea76b01c592858f803f9ff4d2cb40542cae2060410b2c95f75907d659e1",
+   "libraries": [
+    {
+     "name": "libcrypto3",
+     "version": "3.5.5-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.5.5-r0?arch=x86_64&distro=3.23.3"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.5.5-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.5.5-r0?arch=x86_64&distro=3.23.3"
+    },
+    {
+     "name": "openssl",
+     "version": "3.5.5-r0",
+     "purl": "pkg:apk/alpine/openssl@3.5.5-r0?arch=x86_64&distro=3.23.3"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.1",
+     "purl": "pkg:golang/stdlib@v1.26.1"
+    }
+   ]
+  },
+  {
+   "image": "registry.k8s.io/kube-proxy:v1.37.0",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.54.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.54.0"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.0.20-1~deb12u2",
+     "purl": "pkg:deb/debian/libssl3@3.0.20-1~deb12u2?arch=amd64&distro=debian-12.14"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.6",
+     "purl": "pkg:golang/stdlib@v1.26.6"
+    }
+   ]
+  },
+  {
+   "image": "registry.k8s.io/kube-state-metrics/kube-state-metrics:v2.20.0",
+   "libraries": [
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.1"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.54.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.54.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.6",
+     "purl": "pkg:golang/stdlib@v1.26.6"
+    }
+   ]
+  },
+  {
+   "image": "registry.k8s.io/metrics-server/metrics-server:v0.9.0",
+   "libraries": [
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.53.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.53.0"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.26.4",
+     "purl": "pkg:golang/stdlib@v1.26.4"
+    }
+   ]
+  },
+  {
+   "image": "registry.k8s.io/sig-storage/nfs-provisioner:v4.0.8",
+   "libraries": [
+    {
+     "name": "gnutls",
+     "version": "3.7.8-3.fc36",
+     "purl": "pkg:rpm/fedora/gnutls@3.7.8-3.fc36?arch=x86_64&distro=fedora-36"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.0.0-20190923035154-9ee001bba392",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.0.0-20190923035154-9ee001bba392"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.10.1-3.fc36",
+     "purl": "pkg:rpm/fedora/libgcrypt@1.10.1-3.fc36?arch=x86_64&distro=fedora-36"
+    },
+    {
+     "name": "openssl-libs",
+     "version": "1:3.0.5-2.fc36",
+     "purl": "pkg:rpm/fedora/openssl-libs@3.0.5-2.fc36?arch=x86_64&distro=fedora-36&epoch=1"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.16.2",
+     "purl": "pkg:golang/stdlib@v1.16.2"
+    }
+   ]
+  },
+  {
+   "image": "secoresearch/fuseki:5.3.0",
+   "libraries": [
+    {
+     "name": "com.apicatalog:titanium-json-ld",
+     "version": "1.4.1",
+     "purl": "pkg:maven/com.apicatalog/titanium-json-ld@1.4.1"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.8-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.8-r0?arch=x86_64&distro=3.21.2"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.3.2-r4",
+     "purl": "pkg:apk/alpine/libcrypto3@3.3.2-r4?arch=x86_64&distro=3.21.2"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.10.3-r1",
+     "purl": "pkg:apk/alpine/libgcrypt@1.10.3-r1?arch=x86_64&distro=3.21.2"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.3.2-r4",
+     "purl": "pkg:apk/alpine/libssl3@3.3.2-r4?arch=x86_64&distro=3.21.2"
+    },
+    {
+     "name": "openssl",
+     "version": "3.3.2-r4",
+     "purl": "pkg:apk/alpine/openssl@3.3.2-r4?arch=x86_64&distro=3.21.2"
+    }
+   ]
+  },
+  {
+   "image": "semaphoreui/semaphore:v2.17.34",
+   "libraries": [
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.4.0",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.4.0"
+    },
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.0",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.0"
+    },
+    {
+     "name": "github.com/cloudflare/circl",
+     "version": "v1.6.1",
+     "purl": "pkg:golang/github.com/cloudflare/circl@v1.6.1"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.0.5",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.0.5"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.2",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.2"
+    },
+    {
+     "name": "github.com/go-jose/go-jose/v4",
+     "version": "v4.1.3",
+     "purl": "pkg:golang/github.com/go-jose/go-jose/v4@v4.1.3"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v4",
+     "version": "v4.5.1",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.1"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v4",
+     "version": "v4.5.2",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v4@v4.5.2"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.2.2",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.2.2"
+    },
+    {
+     "name": "github.com/golang-jwt/jwt/v5",
+     "version": "v5.3.0",
+     "purl": "pkg:golang/github.com/golang-jwt/jwt/v5@v5.3.0"
+    },
+    {
+     "name": "gnutls",
+     "version": "3.8.12-r0",
+     "purl": "pkg:apk/alpine/gnutls@3.8.12-r0?arch=x86_64&distro=3.21.6"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.35.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.35.0"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.37.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.37.0"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.45.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.45.0"
+    },
+    {
+     "name": "golang.org/x/crypto",
+     "version": "v0.48.0",
+     "purl": "pkg:golang/golang.org/x/crypto@v0.48.0"
+    },
+    {
+     "name": "libcrypto3",
+     "version": "3.3.6-r0",
+     "purl": "pkg:apk/alpine/libcrypto3@3.3.6-r0?arch=x86_64&distro=3.21.6"
+    },
+    {
+     "name": "libgcrypt",
+     "version": "1.10.3-r1",
+     "purl": "pkg:apk/alpine/libgcrypt@1.10.3-r1?arch=x86_64&distro=3.21.6"
+    },
+    {
+     "name": "libssl3",
+     "version": "3.3.6-r0",
+     "purl": "pkg:apk/alpine/libssl3@3.3.6-r0?arch=x86_64&distro=3.21.6"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.23.3",
+     "purl": "pkg:golang/stdlib@v1.23.3"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.23.5",
+     "purl": "pkg:golang/stdlib@v1.23.5"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.24.11",
+     "purl": "pkg:golang/stdlib@v1.24.11"
+    },
+    {
+     "name": "stdlib",
+     "version": "v1.25.5",
+     "purl": "pkg:golang/stdlib@v1.25.5"
     }
    ]
   }

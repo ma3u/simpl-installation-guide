@@ -82,8 +82,8 @@
   class: ca
   match: ["CN=SimplCA", "CN=OnBoardingCA"]
   owner: "Simpl upstream: data-space PKI (authority), operators"
-  target: 2027-12-31
-  roadmap: C2
+  target: 2027-03-31
+  roadmap: C2 (pulled forward after the NSA advisory of 2 Dec 2026)
   reason: P-256 CAs valid to 2056 and 2041, past NIST's 2035 cut-off. Re-issue with lifetimes ending before 2035 (P-384
     as stopgap), then move to composite ML-DSA (D1).
 

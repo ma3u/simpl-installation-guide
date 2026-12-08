@@ -1,6 +1,6 @@
-# CBOM summary (2026-12-08T11:33:13Z, kind-simpl)
+# CBOM summary (2026-12-08T16:25:25Z, kind-simpl)
 
-CycloneDX CBOM: `cbom.cdx.json` (262 components). Probe client: OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026).
+CycloneDX CBOM: `cbom.cdx.json` (474 components). Probe client: OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026).
 
 | Measure | Value |
 |---|---|
