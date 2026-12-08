@@ -33,7 +33,7 @@ window.NARRATION = [
   },
   {
     "id": "09-outlook",
-    "text": "What comes next? Four suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 700 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Automate the SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. And use cases with real data, with the European Health Data Space first: the data plane runs at the data source, so sensitive data stays with its holder and is shared only under a contract."
+    "text": "What comes next? Five suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 700 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Go post-quantum: participants still agree their keys the classical way, so data recorded today could be decrypted later. Java 25 makes that hybrid, tested in our lab, and the EU wants high-risk systems moved by 2030. Automate the SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. And use cases with real data, with the European Health Data Space first: the data plane runs at the data source, so sensitive data stays with its holder and is shared only under a contract."
   },
   {
     "id": "10-simpl-live",
