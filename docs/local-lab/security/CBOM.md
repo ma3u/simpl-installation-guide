@@ -8,9 +8,15 @@ Interactive version with tooltips and tables: [CBOM dashboard](https://ma3u.gith
 
 ![Stat tiles: crypto assets, quantum-vulnerable assets, hybrid key exchange, post-quantum certificates, hybrid handshakes, CBOM gate](cbom-kpi.svg)
 
+**Quantum-vulnerable or unencrypted assets by category.** Every one needs a post-quantum or encrypted replacement.
+
 ![Quantum-vulnerable or unencrypted assets by category](cbom-vulnerable.svg)
 
+**When the assets must be gone:** allowlisted assets by target date in [`cbom-allowlist.yaml`](cbom-allowlist.yaml); ⚠ = due within 90 days.
+
 ![Allowlisted assets by target date](cbom-deadlines.svg)
+
+**CA certificates: how long they stay valid.** Red with ✗: still valid after NIST's 2035 cut-off.
 
 ![CA certificates: valid until, against NIST's 2030 and 2035 dates](cbom-ca-lifetimes.svg)
 
