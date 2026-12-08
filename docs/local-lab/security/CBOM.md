@@ -2,19 +2,67 @@
 
 Local lab `kind-simpl`, measured on 8 Dec 2026. Machine-readable CBOM: [cbom.cdx.json](cbom.cdx.json) (CycloneDX 1.6, 474 components incl. 205 crypto libraries from the SBOMs of 94 of 96 lab images, validated against the schema), measured from the live lab by [`cbom-collect.py`](cbom-collect.py) ([how](#regenerate-it), [numbers](cbom-summary.md), raw [facts](cbom-facts.json)); every local test run now writes a fresh one. It was measured with the [JDK 25 experiment](PQC-TIER2-JDK25.md) active, so the tier-2 endpoints show as hybrid; the tables below describe stock Simpl. Per-component evidence: [cbom-app-inventory.md](cbom-app-inventory.md).
 
+## At a glance
+
+Interactive version with tooltips and tables: [CBOM dashboard](https://ma3u.github.io/simpl-installation-guide/cbom-dashboard.html). Regenerated with every test run ([`cbom-dashboard.py`](cbom-dashboard.py)).
+
+![Stat tiles: crypto assets, quantum-vulnerable assets, hybrid key exchange, post-quantum certificates, hybrid handshakes, CBOM gate](cbom-kpi.svg)
+
+![Quantum-vulnerable or unencrypted assets by category](cbom-vulnerable.svg)
+
+![Allowlisted assets by target date](cbom-deadlines.svg)
+
+![CA certificates: valid until, against NIST's 2030 and 2035 dates](cbom-ca-lifetimes.svg)
+
 ## Short answers
 
 **Which cryptography do we use?** Classical public-key cryptography everywhere: RSA-2048 (Keycloak tokens, ingress certificates, Kubernetes), ECDSA P-256 (the whole data-space trust chain from SimplCA to each participant, DID keys, proof JWTs) and Ed25519 (OpenBao transit key, VC issuer). Key exchange is X25519 or P-256 ECDHE. Data is encrypted with AES-256-GCM or AES-128-GCM, passwords are hashed with argon2id, SCRAM-SHA-256 or bcrypt.
 
 **Are we post-quantum ready?** No. One hop is: browsers and Go clients that reach the cluster through ingress-nginx already get the hybrid key exchange X25519MLKEM768. Every other public-key operation is quantum-vulnerable: 18 of the 27 algorithms in the CBOM are quantum-vulnerable: RSA, elliptic-curve (ECDSA, ECDHE, X25519) and Ed25519, plus 3DES, which is weak anyway. Most important: the mTLS channel between participants (the tier-2 gateway, where data-space traffic flows) uses X25519 only. The symmetric parts (AES-256, SHA-384/512, argon2id) are fine.
 
-**Is it important now?** Yes, and since the first week of December 2026 it is urgent, not a 2030 project:
+**Is it important now?** Yes, and since the first week of December 2026 it is urgent, not a 2030 project ([background](#background-why-it-became-urgent)):
 - **What changed.** On 30 Nov 2026 Anthropic published lattice-cryptanalysis research; on 2 Dec the NSA issued "Immediate Actions to Push Toward Post-Quantum Cryptography", backed the same day by Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle; on 5 Dec OpenAI and Anthropic said their researchers had independently found a classical (non-quantum) cryptanalytic advance against "at least one widely deployed public-key system", without naming it. The NSA asks for an inventory of every elliptic curve other than P-384 and P-521, and of EdDSA. **That is exactly Simpl's crypto:** P-256 for the whole data-space trust chain, X25519 between participants, Ed25519 for VCs.
 - **What it does not mean.** No algorithm has been named as broken. The US agencies say the advances are "not an immediate and widespread threat"; Rob Joyce, former NSA cyber director: "There is no break of RSA" and elliptic curves are "still solid". So: act now, but no emergency shutdown.
 - **Key exchange first.** Data recorded today can be decrypted later ("harvest now, decrypt later"), and health data under EHDS must stay confidential for decades. Hybrid X25519MLKEM768 stays safe even if X25519 falls, because ML-KEM still protects the key. ENISA's EUCC mechanisms (3 Dec 2026) recommend exactly this group. In the lab it is one base-image change ([JDK 25](PQC-TIER2-JDK25.md)).
 - **Signatures and PKI next, not by 2030.** Our CAs are P-256 and valid until 2041 and 2056. Re-issuing them on P-384 (the NSA's interim choice) is a 2027 task now (roadmap C2), not a 2030 one; post-quantum signatures follow.
 
 Deadlines moved too: the US federal deadline went from 2035 to 2030, Cloudflare moved its fully post-quantum target from 2029 to 2027, and Chrome stops trusting P-256 CA keys in public TLS from 15 Mar 2027. Some non-quantum weaknesses below (Kafka without TLS, 3DES) are still the cheapest to fix.
+
+## Background: why it became urgent
+
+Two different threats meet in December 2026:
+
+1. **Quantum computers** (Shor's algorithm) break RSA and every elliptic curve, including X25519 and Ed25519. Nobody has built one big enough yet, but the estimates keep shrinking, and traffic recorded today can be decrypted the day one exists ("harvest now, decrypt later").
+2. **AI-assisted classical cryptanalysis** is new. It needs no quantum computer, so if it hits an algorithm, that algorithm is weak *now*, for signatures as well as for encryption.
+
+| When | What happened | Why it matters here |
+|---|---|---|
+| 2019 | Estimate: RSA-2048 needs ~20 million noisy qubits (Gidney, Ekerå) | the old "decades away" picture |
+| Aug 2024 | NIST publishes ML-KEM (FIPS 203) and ML-DSA (FIPS 204) | the replacements exist |
+| May 2025 | New estimate: RSA-2048 in under a week with under 1 million noisy qubits (Gidney) | 20× fewer qubits than in 2019 |
+| Jun 2025 | EU roadmap: start by end of 2026, high-risk systems (health data) by end of 2030 | EHDS data spaces are high-risk |
+| Mar 2026 | Reported estimate: 256-bit elliptic curves with under half a million qubits | ECC (our P-256, X25519, Ed25519) is not safer than RSA |
+| Oct 2026 | NIST IR 8547 final: RSA and ECC deprecated after 2030, disallowed after 2035. JDK 25.0.5 turns on hybrid TLS by default | the cut-off dates, and a cheap fix for Java |
+| 30 Nov 2026 | Anthropic publishes four lattice-cryptanalysis papers; cryptographers rate the attack far from practical | ML-KEM and ML-DSA stay the recommended choice, used as hybrids |
+| 2 Dec 2026 | NSA: "Immediate Actions to Push Toward Post-Quantum Cryptography". Same day: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle back it; the US agencies say "not an immediate and widespread threat" | inventory every curve other than P-384/P-521, and EdDSA: all of Simpl's public-key crypto |
+| 3 Dec 2026 | ENISA, EUCC agreed mechanisms v3: ML-KEM only as hybrid, X25519MLKEM768 for TLS 1.3 | the EU names the same group our JDK 25 test uses |
+| 4 Dec 2026 | Chrome: no public TLS chains with P-256 CA keys from 15 Mar 2027 | P-256 CAs are being phased out in the web PKI |
+| 5 Dec 2026 | OpenAI and Anthropic: independently found a classical cryptanalytic advance against "at least one widely deployed public-key system"; not named | if it is 256-bit curves (speculation, not confirmed), our trust chain is weak today |
+
+**Why a data space is exposed.** Mosca's rule: if data must stay secret for *X* years and the migration takes *Y* years, you are late when *X + Y* exceeds the time *Z* until the attack works. Health data under EHDS: *X* = decades. Migrating a data-space PKI with every participant, connector and credential: *Y* = 3 to 5 years. *Z* is unknown and shrinking, and the 5 Dec finding may make it zero for one algorithm. So the key exchange has to be fixed now, and the PKI migration has to start now.
+
+**What breaks in Simpl if 256-bit curves fall:**
+
+| Asset | Algorithm | Consequence | Protected today? | Roadmap |
+|---|---|---|---|---|
+| Data-space traffic between participants (tier-2 mTLS) | X25519 key exchange | recorded traffic decrypted | stock: no; lab with JDK 25: yes (hybrid) | B1 |
+| Browser and API traffic into the cluster | X25519MLKEM768 | – | **yes** (ingress-nginx, OpenSSL 3.5) | B5 |
+| SimplCA, OnBoardingCA, participant certificates | ECDSA P-256 | anyone can impersonate a participant or onboard a fake one | no | C2 (P-384, Q1 2027), D1 |
+| DID keys and proof JWTs | ES256 (P-256) | forged identity proofs | no | C1, D3 |
+| Verifiable credentials, OpenBao transit key | Ed25519 | forged credentials and signatures | no | D3, D4 |
+| Keycloak tokens | RS256 (RSA-2048) | forged tokens (only if RSA is hit; not on the NSA list) | no | D2 |
+
+What is *not* known: which system the 5 Dec finding concerns, and the exact text of the NSA advisory and of ENISA's document (both read through press reports). Sources are listed under [Deadlines that apply](#deadlines-that-apply).
 
 ## What uses which algorithm
 
@@ -93,6 +141,12 @@ Most of this cannot be fixed in one installation, because the algorithms are har
 3. Configurable signature algorithms in onboarding, authentication provider, tier-1 gateway and VC services.
 4. Kafka over TLS by default in the charts, and no example private keys in the charts.
 
+**EDC 1.0, the next connector, does not address post-quantum cryptography yet** (checked 8 Dec 2026 against `eclipse-edc/Connector` at v1.0.0-RC9, released 3 Dec 2026):
+- **Signatures:** the token and credential code signs and verifies only EC (P-256 family), RSA and Ed25519 (`CryptoConverter`, `JwkParser`); no ML-DSA. No code, issue or pull request in the `eclipse-edc` organisation mentions ML-DSA, ML-KEM or post-quantum. The Decentralized Claims Protocol 1.0 has no post-quantum profile either.
+- **Building blocks are there:** EDC depends on Bouncy Castle 1.87 (ML-DSA and ML-KEM classes), nimbus-jose-jwt 10.11 and Tink 1.24. Adding ML-DSA (RFC 9964) means changes in EDC's key handling, the DID documents and the DCP credential formats.
+- **Key exchange comes from the JDK:** EDC's HTTP calls (Dataspace Protocol, DCP) use the JVM's TLS, so a JDK 25.0.5+ runtime makes them hybrid without code changes. The IdentityHub sample image is on `eclipse-temurin:24.0.2`, which has no hybrid TLS; operators should build on 25.0.5+.
+- So when Simpl moves to EDC 1.0, the same two-speed plan applies: hybrid key exchange via the runtime now, post-quantum signatures only after upstream work in EDC and DCP. An upstream issue for EDC is worth raising.
+
 ## Regenerate it
 
 The CBOM is measured from the running lab, not written by hand (roadmap A1 to A4). Every local `tests/run-all.sh` does this on its own and puts the results next to the test report; `CBOM=0` switches it off.
@@ -105,6 +159,7 @@ The CBOM is measured from the running lab, not written by hand (roadmap A1 to A4
 | 4. CycloneDX 1.6 CBOM and readiness numbers; keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence | [`cbom.py`](cbom.py) `cbom-facts.json -o cbom.cdx.json --summary cbom-summary.md` | `cbom.cdx.json`, `cbom-summary.md` |
 | 5. What changed since the last CBOM (readiness numbers, assets added, removed, changed) | [`cbom-diff.py`](cbom-diff.py) `old new -o cbom-diff.md` | `cbom-diff.md` |
 | 6. Gate: every quantum-vulnerable or unencrypted asset needs an entry in [`cbom-allowlist.yaml`](cbom-allowlist.yaml) with owner, target date and roadmap step; unlisted assets and overdue entries fail | [`cbom-gate.py`](cbom-gate.py) `cbom.cdx.json -o cbom-gate.md` (exit 1 on fail); CI: [`cbom-gate.gitlab-ci.yml`](cbom-gate.gitlab-ci.yml) | `cbom-gate.md` |
+| 7. Charts: stat tiles, vulnerable assets by category, deadlines, CA lifetimes, trend over runs, handshakes | [`cbom-dashboard.py`](cbom-dashboard.py) `cbom.cdx.json --gate cbom-gate.json --tls tls-groups.tsv --history '<earlier CBOMs>'` | `cbom-*.svg`, `cbom-dashboard.html` |
 
 By hand, from the repository root:
 
@@ -112,7 +167,8 @@ By hand, from the repository root:
 local-lab/security/cbom-collect.py -o /tmp/cbom-facts.json --sbom-dir ~/.cache/simpl-cbom/sbom
 local-lab/security/cbom.py /tmp/cbom-facts.json -o /tmp/cbom.cdx.json --summary /tmp/cbom-summary.md
 local-lab/security/cbom-diff.py local-lab/security/cbom.cdx.json /tmp/cbom.cdx.json
-local-lab/security/cbom-gate.py /tmp/cbom.cdx.json
+local-lab/security/cbom-gate.py /tmp/cbom.cdx.json --json /tmp/cbom-gate.json
+local-lab/security/cbom-dashboard.py /tmp/cbom.cdx.json --gate /tmp/cbom-gate.json
 ```
 
 No secret values are read. The laptop's corporate TLS-inspection CA (Secret `cert-manager/corporate-ca`) is kept with key type, size and validity only; its name is redacted (`CBOM_REDACT_SECRETS`).

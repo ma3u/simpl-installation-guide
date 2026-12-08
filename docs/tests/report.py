@@ -253,6 +253,11 @@ def cbom():
     L = ["## Cryptography (CBOM), local lab", "",
          "Measured after the Bruno run by `local-lab/security/cbom-collect.py` and built into a CycloneDX 1.6 CBOM "
          "by `cbom.py`; what the numbers mean: [`CBOM.md`](../../../local-lab/security/CBOM.md).", ""]
+    if (R / "cbom-kpi.svg").exists():
+        L += ["![CBOM stat tiles](cbom-kpi.svg)", "", "Charts: [dashboard](cbom-dashboard.html) (open locally for tooltips and tables) · "
+              + " · ".join(f"[{n.removeprefix('cbom-').removesuffix('.svg')}]({n})" for n in
+                           ("cbom-vulnerable.svg", "cbom-deadlines.svg", "cbom-ca-lifetimes.svg", "cbom-trend.svg", "cbom-handshakes.svg")
+                           if (R / n).exists()), ""]
     if (R / "cbom-summary.md").exists():
         rows, intable = [], False   # the first table only: the readiness measures
         for l in (R / "cbom-summary.md").read_text().splitlines():

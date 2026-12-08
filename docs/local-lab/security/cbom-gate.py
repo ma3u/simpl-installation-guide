@@ -26,6 +26,7 @@ ap.add_argument("--allowlist", default=str(HERE / "cbom-allowlist.yaml"))
 ap.add_argument("-o", "--out", default=None, help="Markdown report (default: stdout)")
 ap.add_argument("--today", default=dt.date.today().isoformat(), help="date the target dates are checked against")
 ap.add_argument("--strict", action="store_true", help="stale entries fail too")
+ap.add_argument("--json", default=None, help="also write the result as JSON (for cbom-dashboard.py)")
 a = ap.parse_args()
 CLASSES = ("algorithm", "ca", "key", "tls", "plaintext")
 
@@ -148,6 +149,16 @@ if stale:
     L += [f"- {e['_id']} ({e['class']}: {', '.join(e['match'])})" for e in stale] + [""]
 L += ["## Allowlist coverage", "", "| Entry | Class | Owner | Target | Roadmap | Assets |", "|---|---|---|---|---|---|"]
 L += [f"| {e['_id']} | {e['class']} | {e['owner']} | {e['target']} | {e.get('roadmap', '')} | {len(e['_hits'])} |" for e in entries if e["_hits"]]
+if a.json:
+    Path(a.json).write_text(json.dumps({
+        "verdict": "FAIL" if failed else "PASS", "today": a.today, "cbom_timestamp": ts,
+        "assets": [{"class": c, "key": k, "label": l} for c, k, l in assets],
+        "unlisted": [{"class": c, "key": k, "label": l} for c, k, l in unlisted],
+        "problems": problems,
+        "entries": [{"id": e["_id"], "class": e.get("class"), "owner": e.get("owner"), "target": e["target"],
+                     "roadmap": str(e.get("roadmap", "")), "assets": e["_hits"],
+                     "status": "stale" if not e["_hits"] else "overdue" if e in overdue else "due-soon" if e in soon else "ok"}
+                    for e in entries]}, indent=1, ensure_ascii=False) + "\n")
 text = "\n".join(L) + "\n"
 if a.out:
     Path(a.out).write_text(text)
