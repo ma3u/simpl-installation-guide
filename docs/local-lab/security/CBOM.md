@@ -1,0 +1,96 @@
+# Cryptography in Simpl-Open 4.1: CBOM and post-quantum readiness
+
+Local lab `kind-simpl`, measured on 8 Dec 2026. Machine-readable CBOM: [cbom.cdx.json](cbom.cdx.json) (CycloneDX 1.6, 90 entries, validated against the schema; rebuild with `python3 cbom.py`). Per-component evidence: [cbom-app-inventory.md](cbom-app-inventory.md).
+
+## Short answers
+
+**Which cryptography do we use?** Classical public-key cryptography everywhere: RSA-2048 (Keycloak tokens, ingress certificates, Kubernetes), ECDSA P-256 (the whole data-space trust chain from SimplCA to each participant, DID keys, proof JWTs) and Ed25519 (OpenBao transit key, VC issuer). Key exchange is X25519 or P-256 ECDHE. Data is encrypted with AES-256-GCM or AES-128-GCM, passwords are hashed with argon2id, SCRAM-SHA-256 or bcrypt.
+
+**Are we post-quantum ready?** No. One hop is: browsers and Go clients that reach the cluster through ingress-nginx already get the hybrid key exchange X25519MLKEM768. Every other public-key operation is quantum-vulnerable: 12 of the 27 algorithms in the CBOM are RSA, elliptic-curve or Ed25519 (plus 3DES, which is weak anyway). Most important: the mTLS channel between participants (the tier-2 gateway, where data-space traffic flows) uses X25519 only. The symmetric parts (AES-256, SHA-384/512, argon2id) are fine.
+
+**Is it important now?** Yes, in two speeds:
+- **Key exchange is urgent.** Data recorded today can be decrypted once a quantum computer exists ("harvest now, decrypt later"). Health data under EHDS must stay confidential for decades, which makes it a high-risk use case. The EU roadmap asks to *start* by the end of 2026 and to finish high-risk systems by the end of 2030.
+- **Signatures and PKI follow by 2030.** Signatures only have to be safe at the moment they are checked, but our CAs are valid until 2041 and 2056, long past NIST's 2035 cut-off.
+
+The US statement of 2 Dec 2026 says recent AI-driven cryptanalysis results are "not an immediate and widespread threat", so this is a planned migration, not an emergency. Some non-quantum crypto weaknesses below are more pressing than the quantum ones.
+
+## What uses which algorithm
+
+| Layer | Where | Algorithm | Quantum-safe? |
+|---|---|---|---|
+| Browser → cluster | ingress-nginx v1.15.1, OpenSSL 3.5.5 | TLS 1.3 **X25519MLKEM768** (hybrid), AES-256-GCM; TLS 1.2 ECDHE-RSA | **Key exchange yes**, certificate no |
+| Ingress certificates | 20 host certificates | RSA-2048 keys, signed by the lab root CA (ECDSA P-256) | No |
+| Participant ↔ participant | tier-2 gateway, Temurin 21.0.13 | TLS 1.3 **X25519** only, AES-128-GCM, mTLS with ECDSA P-256 on both sides | **No** (open to harvest now, decrypt later) |
+| Data-space PKI | EJBCA CE 8.2.0.1 | SimplCA (P-256, valid to 2056) → OnBoardingCA (P-256, to 2041) → participant (P-256); ManagementCA RSA-3072; keys in a software token, no HSM | No |
+| Identity tokens | Keycloak 26.4.7, 3 instances | RS256 with RSA-2048, RSA-OAEP 2048, HS512, AES-128 realm key | No (RSA); symmetric ok |
+| Participant identity | authentication provider | ECDSA P-256 key pair, stored AES-256-GCM encrypted; ES256 proofs bound to the mTLS certificate; did:web with P-256 JsonWebKey2020 | No |
+| Secrets | OpenBao 2.7.3 | Shamir 3 of 5, AES-256-GCM barrier, transit key `gaia-x-key1` Ed25519 | Storage yes, transit key no |
+| Database | PostgreSQL 17.9, OpenSSL 3.0.2 | TLS 1.3 with ECDHE P-256, self-signed RSA-2048 certificate, SCRAM-SHA-256 | No (OpenSSL 3.0 has no ML-KEM) |
+| Messaging | Kafka 4.2.1 (Strimzi) | Simpl services use **SASL/PLAIN without TLS** on port 9092; TLS listeners (RSA-4096 CAs) only for Strimzi internals | No encryption at all on 9092 |
+| Cache, service calls | Redis 7.2, HTTP inside the cluster | none | No encryption |
+| Kubernetes | kind 1.37 | RSA-2048 CA, apiserver, etcd; service-account tokens RS256 | No |
+| Verifiable credentials (paused services) | VC issuer, wallet, catalogue, signer, EDC 0.10.1 | Ed25519 did:key, ld-signatures, EU DSS 6.2, SHA-256 | No |
+
+Crypto runtimes: Temurin 21.0.13 and Red Hat JDK 21 (no ML-KEM in TLS), OpenSSL 3.5.x in the service images (ML-KEM capable but not used for outgoing Java calls), OpenSSL 3.0.2 in PostgreSQL, **OpenSSL 1.1.1k and JDK 11 in EJBCA** (both out of date), Go 1.26–1.27 in OpenBao, Argo CD and cert-manager (hybrid key exchange on by default), Bouncy Castle 1.75–1.86 (has the PQC classes, none in use).
+
+How it was measured: `openssl s_client` (OpenSSL 4.1.1) against every endpoint with each key-exchange group; certificates read from all 55 TLS Secrets and from the tier-2 chain; Keycloak public JWKS; PostgreSQL `pg_settings` and `pg_stat_ssl`; jar and library versions read from the images. No secret values were read.
+
+## Readiness scorecard
+
+| Area | Status | Blocker |
+|---|---|---|
+| Browser → ingress key exchange | **Ready** (hybrid ML-KEM negotiated) | ingress-nginx is retired since March 2026; the successor must keep OpenSSL ≥ 3.5 |
+| Java service TLS (tier-2 mTLS, Kafka, JDBC, outgoing calls) | Not ready (lab: tier-2 proven with JDK 25) | JDK 21. **JDK 25.0.5 (Oct 2026) enables X25519MLKEM768 by default** (JEP 527 backport); in the lab the tier-2 mTLS became hybrid with it ([experiment](PQC-TIER2-JDK25.md)); JDK 21 backport only expected in 2027 |
+| PostgreSQL TLS | Not ready | OpenSSL 3.0.2; needs a base image with OpenSSL ≥ 3.5 (and PostgreSQL 18 `ssl_groups` to set the group) |
+| Data-space PKI (EJBCA) | Not ready | CE 8.2 cannot issue ML-DSA. CE 9.6 (Sept 2026) supports composite (classical + ML-DSA) certificates; pure ML-DSA in CE is unverified; HSM tokens now need the Enterprise edition |
+| Keycloak tokens | Not ready | No released Keycloak signs with ML-DSA (planned for Keycloak 27). The tier-1 gateway accepts only RSA keys, so it must change too |
+| JOSE / DID / VC signatures | Not ready | RFC 9964 (ML-DSA for JOSE/COSE) exists since May 2026; the W3C quantum-resistant VC cryptosuites are only a first draft; nimbus-jose-jwt support not checked |
+| OpenBao | Partly | 2.7 has hybrid TLS and ML-DSA in PKI and transit; our transit key is Ed25519 |
+| Symmetric, hashes, passwords | **Ready** | AES-128 realm key and AES-128-GCM on tier-2 are acceptable (NIST category 1); AES-256 preferred |
+
+## Fix first: weaknesses that do not need a quantum computer
+
+1. **Kafka without encryption.** All Simpl services send SASL/PLAIN credentials and messages in clear text on port 9092. Switch them to the existing TLS listener (SASL_SSL or mTLS).
+2. **OpenBao unseal keys stored next to the vault.** All 5 Shamir key shares and the root token are Kubernetes Secrets in `common` (`secrets-unseal-keys`, `secrets-root-token`), which cancels the 3-of-5 split. Lab-acceptable, never in production: use auto-unseal with a KMS or HSM.
+3. **EJBCA runtime out of date.** OpenSSL 1.1.1k (end of life since Sept 2023), JDK 11.0.21, Bouncy Castle 1.75. The CA keys sit in a software token without HSM.
+4. **PostgreSQL allows 3DES** (`ssl_ciphers=HIGH:MEDIUM:+3DES`) for TLS 1.2. Use `HIGH:!aNULL:!3DES:!MEDIUM` or require TLS 1.3.
+5. **Keycloak** still advertises RSA1_5 encryption and PKCE `plain`. Disable both.
+6. **Plain HTTP and Redis inside the cluster.** Acceptable on one node; on a shared cluster add a mesh or TLS.
+7. **A hard-coded example EC private key** in `repos/authority-iaa-chart/charts/templates/walt.id/verifier-api2-config-map.yaml:89` (walt.id example, only used with `oid4vp.enabled`, not deployed here). Report it upstream.
+8. **Not cryptography, but found on the way:** CVE-2026-126086 / GHSA-c428-7pwp-hf5x (19 Nov 2026, CVSS 4.0 8.8), credential-verification bypass in the EDC decentralized-claims, JWT and LDP verifiable-credential modules. **Simpl is not affected in this build:** connector-be 1.1.3 bundles EDC 0.10.1 and none of the named modules (checked in the image's `connector.jar` on 8 Dec 2026; Simpl authenticates participants with its own tier-2 mTLS instead of DCP). The advisory lists no version range, so repeat the check when Simpl moves to EDC 1.x with DCP.
+
+## Deadlines that apply
+
+| Source | What it says | Checked |
+|---|---|---|
+| EU, NIS Cooperation Group roadmap (June 2025) | Start the transition by end of 2026, high-risk use cases by end of 2030, the rest as far as feasible by 2035 | yes |
+| EU Quantum Act, proposal (Nov 2026) | Public administrations under NIS2 must buy PQC and crypto-agile solutions; still a proposal | yes |
+| BSI TR-02102-1 (Jan 2026) | Classical-only key agreement recommended only until end of 2031 (2030 for very high protection); hybrid recommended; ML-KEM-768/1024, ML-DSA-65/87 | yes |
+| NIST IR 8547, final (Oct 2026) | RSA, ECDSA, EdDSA, (EC)DH deprecated after 2030, disallowed after 2035 | yes |
+| NSA advisory "Immediate Actions to Push Toward Post-Quantum" (1 Dec 2026) | Make a crypto inventory, move to ML-KEM and ML-DSA; P-384 or RSA-3072 as a stopgap for roots | reported only (NSA PDF not reachable) |
+| CNSA 2.0 (NSA, FAQ Dec 2024) | New national-security acquisitions compliant from 1 Jan 2027, mandatory by end of 2031; ML-KEM-1024, ML-DSA-87 | reported |
+| US joint statement ONCD, NSA, CISA (2 Dec 2026) | AI companies disclosed discoveries affecting "some cryptography currently in use"; no immediate and widespread threat; accelerate the transition | yes |
+| Chrome Root Program (4 Dec 2026) | From 15 Mar 2027, Chrome blocks public TLS chains with a P-256 **CA** key | yes; does not hit our private CAs, check the public CA used on STACKIT |
+
+Sources: [EU PQC policy](https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography), [Quantum Act FAQ](https://digital-strategy.ec.europa.eu/en/faqs/quantum-act-explained), [BSI TR-02102-1](https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TG02102/BSI-TR-02102-1.pdf), [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final), [joint statement](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities), [Chrome P-256 CAs](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o), [RFC 10024 hybrid TLS](https://www.rfc-editor.org/rfc/rfc10024), [RFC 9964 ML-DSA in JOSE](https://datatracker.ietf.org/doc/html/rfc9964), [JDK 25.0.5 release notes](https://builds.shipilev.net/backports-monitor/release-notes-25.0.5.txt), [EJBCA CE 9.6](https://www.ejbca.org/resources/new-release-announcement-ejbca-community-edition-9-6/), [ingress-nginx retirement](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/), [EDC advisory](https://github.com/advisories/GHSA-c428-7pwp-hf5x).
+
+## Roadmap and the JDK 25 experiment
+
+- **[PQC-ROADMAP.md](PQC-ROADMAP.md)**: the plan, starting with CBOM automation and the low-hanging fruit, then crypto agility (2027), post-quantum signatures (by 2030) and removing classical algorithms (2035).
+- **[PQC-TIER2-JDK25.md](PQC-TIER2-JDK25.md)**: the cheapest fix, tested on 8 Dec 2026. With the same Simpl jars on JDK 25.0.5, all 23 captured participant-to-participant handshakes used X25519MLKEM768 (before: X25519), and Phase A passed 111/111 requests and 225/225 tests.
+
+## What Simpl upstream needs
+
+Most of this cannot be fixed in one installation, because the algorithms are hard-wired in the components: ECDSA P-256 in the onboarding and authentication provider, RSA-only in the tier-1 gateway, Ed25519 in the VC services, JDK 21 in all images. Suggested contributions:
+1. A CBOM per release (this file as a start) and an owner for crypto agility.
+2. Base images on JDK 25.0.5+ (hybrid TLS by default).
+3. Configurable signature algorithms in onboarding, authentication provider, tier-1 gateway and VC services.
+4. Kafka over TLS by default in the charts, and no example private keys in the charts.
+
+## Not covered or not verified
+
+- STACKIT: endpoints did not answer on 8 Dec 2026, so its public certificates and TLS settings are not in the CBOM.
+- Data-service keys stored in OpenBao KV (EDC, signer, wallet) were not read.
+- Whether nimbus-jose-jwt 10.9 supports ML-DSA (RFC 9964).
+- Whether EJBCA Community Edition can issue pure ML-DSA certificates.
+- The exact text of the NSA advisory of 1 Dec 2026 and CNSA 2.0 FAQ updates after Dec 2024.

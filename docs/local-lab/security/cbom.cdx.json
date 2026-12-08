@@ -1,0 +1,1978 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:1c73f82b-68b6-555e-86d6-56e39525b6af",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-08T12:00:00Z",
+    "component": {
+      "type": "platform",
+      "bom-ref": "simpl-open-4.1-local-lab",
+      "name": "Simpl-Open 4.1 local lab (kind-simpl)",
+      "version": "4.1"
+    },
+    "properties": [
+      {
+        "name": "simpl:scope",
+        "value": "running local lab, 8 Dec 2026; STACKIT not reachable, not covered"
+      },
+      {
+        "name": "simpl:evidence",
+        "value": "CBOM.md, cbom-app-inventory.md"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-3072",
+      "name": "RSA-3072",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "3072"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-4096",
+      "name": "RSA-4096",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 152,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "4096"
+        },
+        "oid": "1.2.840.113549.1.1.1"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rs256",
+      "name": "RS256 (RSASSA-PKCS1-v1_5 SHA-256, RSA-2048)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa-oaep",
+      "name": "RSA-OAEP (RSA-2048)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048"
+        },
+        "oid": "1.2.840.113549.1.1.7"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-rsa1_5",
+      "name": "RSA1_5 (RSAES-PKCS1-v1_5), advertised by Keycloak",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "2048"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdsa-p256",
+      "name": "ECDSA P-256 with SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "secp256r1"
+        },
+        "oid": "1.2.840.10045.4.3.2"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdsa-p384",
+      "name": "ECDSA P-384 with SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "secp384r1"
+        },
+        "oid": "1.2.840.10045.4.3.3"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdsa-p521",
+      "name": "ECDSA P-521",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "secp521r1"
+        },
+        "oid": "1.2.840.10045.4.3.4"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ed25519",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "Ed25519"
+        },
+        "oid": "1.3.101.112"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-x25519",
+      "name": "X25519 (ECDHE)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "Curve25519"
+        },
+        "oid": "1.3.101.110"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-ecdhe-p256",
+      "name": "ECDHE P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0,
+          "curve": "secp256r1"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-x25519mlkem768",
+      "name": "X25519MLKEM768 (hybrid, RFC 10024)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keygen",
+            "encapsulate",
+            "decapsulate"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 3,
+          "parameterSetIdentifier": "768",
+          "curve": "Curve25519"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-aes-256-gcm",
+      "name": "AES-256-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "256",
+          "mode": "gcm"
+        },
+        "oid": "2.16.840.1.101.3.4.1.46"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-aes-128-gcm",
+      "name": "AES-128-GCM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "parameterSetIdentifier": "128",
+          "mode": "gcm"
+        },
+        "oid": "2.16.840.1.101.3.4.1.6"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-aes-128",
+      "name": "AES-128 (Keycloak realm key)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1,
+          "parameterSetIdentifier": "128"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-chacha20-poly1305",
+      "name": "ChaCha20-Poly1305",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-3des",
+      "name": "3DES (allowed by PostgreSQL ssl_ciphers)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0,
+          "parameterSetIdentifier": "168"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "true"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-sha256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2,
+          "parameterSetIdentifier": "256"
+        },
+        "oid": "2.16.840.1.101.3.4.2.1"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-sha384",
+      "name": "SHA-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 192,
+          "nistQuantumSecurityLevel": 4,
+          "parameterSetIdentifier": "384"
+        },
+        "oid": "2.16.840.1.101.3.4.2.2"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-sha512",
+      "name": "SHA-512",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "512"
+        },
+        "oid": "2.16.840.1.101.3.4.2.3"
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-hs512",
+      "name": "HMAC-SHA-512 (HS512)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "tag",
+            "verify"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "512"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-hs256",
+      "name": "HMAC-SHA-256 (HS256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "tag",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2,
+          "parameterSetIdentifier": "256"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-argon2id",
+      "name": "Argon2id (t=5, m=7 MiB, p=1)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-bcrypt",
+      "name": "bcrypt",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keyderive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-scram-sha256",
+      "name": "SCRAM-SHA-256 (PBKDF2-HMAC-SHA-256, 4096 it.)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kdf",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "keyderive",
+            "tag"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "alg-shamir",
+      "name": "Shamir secret sharing 3 of 5 (OpenBao unseal)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "executionEnvironment": "software-plain-ram",
+          "implementationPlatform": "generic",
+          "certificationLevel": [
+            "none"
+          ],
+          "cryptoFunctions": [
+            "other"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5,
+          "parameterSetIdentifier": "3/5"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:quantum-vulnerable",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-lab-root",
+      "name": "CN=Simpl-Open Local Root CA (simpl.test only)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=Simpl-Open Local Root CA (simpl.test only)",
+          "issuerName": "CN=Simpl-Open Local Root CA (simpl.test only)",
+          "signatureAlgorithmRef": "alg-ecdsa-p256",
+          "subjectPublicKeyRef": "alg-ecdsa-p256",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "cert-manager simpl-root-ca; issues all ingress certificates"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-ingress-leaf",
+      "name": "CN=*.simpl.test host certificates (20 Secrets)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=*.simpl.test host certificates (20 Secrets)",
+          "issuerName": "Simpl-Open Local Root CA",
+          "signatureAlgorithmRef": "alg-ecdsa-p256",
+          "subjectPublicKeyRef": "alg-rsa-2048",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "ingress-nginx TLS Secrets in authority, provider, consumer, common, argocd"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-simplca",
+      "name": "CN=SimplCA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=SimplCA",
+          "issuerName": "CN=SimplCA",
+          "signatureAlgorithmRef": "alg-ecdsa-p256",
+          "subjectPublicKeyRef": "alg-ecdsa-p256",
+          "certificateFormat": "X.509",
+          "notValidAfter": "2056-01-01T00:00:00Z"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "EJBCA root of the data-space trust chain"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-onboardingca",
+      "name": "CN=OnBoardingCA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=OnBoardingCA",
+          "issuerName": "CN=SimplCA",
+          "signatureAlgorithmRef": "alg-ecdsa-p256",
+          "subjectPublicKeyRef": "alg-ecdsa-p256",
+          "certificateFormat": "X.509",
+          "notValidAfter": "2041-01-01T00:00:00Z"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "EJBCA sub-CA, issues participant credentials"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-participant",
+      "name": "CN=<participant>.simpl.test (participant credential)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=<participant>.simpl.test (participant credential)",
+          "issuerName": "CN=OnBoardingCA",
+          "signatureAlgorithmRef": "alg-ecdsa-p256",
+          "subjectPublicKeyRef": "alg-ecdsa-p256",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "tier-2 gateway server and client certificate (mTLS between participants)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-managementca",
+      "name": "CN=ManagementCA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=ManagementCA",
+          "issuerName": "CN=ManagementCA",
+          "signatureAlgorithmRef": "alg-rsa-3072",
+          "subjectPublicKeyRef": "alg-rsa-3072",
+          "certificateFormat": "X.509",
+          "notValidAfter": "2036-01-01T00:00:00Z"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "EJBCA administration CA"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-ejbca-server",
+      "name": "EJBCA server and SuperAdmin certificates",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "EJBCA server and SuperAdmin certificates",
+          "issuerName": "CN=ManagementCA",
+          "signatureAlgorithmRef": "alg-rsa-3072",
+          "subjectPublicKeyRef": "alg-rsa-2048",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "EJBCA admin access"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-kafka-ca",
+      "name": "CN=cluster-ca v0, CN=clients-ca v0",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "CN=cluster-ca v0, CN=clients-ca v0",
+          "issuerName": "CN=cluster-ca v0, CN=clients-ca v0",
+          "signatureAlgorithmRef": "alg-rsa-4096",
+          "subjectPublicKeyRef": "alg-rsa-4096",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "Strimzi cluster and clients CA (sha512WithRSAEncryption)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-k8s",
+      "name": "Kubernetes CA, apiserver, etcd CA, service-account key",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "Kubernetes CA, apiserver, etcd CA, service-account key",
+          "issuerName": "kubeadm",
+          "signatureAlgorithmRef": "alg-rs256",
+          "subjectPublicKeyRef": "alg-rsa-2048",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "kind control plane; service-account tokens are RS256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-postgres",
+      "name": "PostgreSQL server certificate (self-signed)",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "PostgreSQL server certificate (self-signed)",
+          "issuerName": "PostgreSQL server certificate (self-signed)",
+          "signatureAlgorithmRef": "alg-rsa-2048",
+          "subjectPublicKeyRef": "alg-rsa-2048",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "pg-cluster in common"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-webhooks",
+      "name": "cert-manager, trust-manager, bank-vaults and MetalLB webhook certificates",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "cert-manager, trust-manager, bank-vaults and MetalLB webhook certificates",
+          "issuerName": "cert-manager, trust-manager, bank-vaults and MetalLB webhook certificates",
+          "signatureAlgorithmRef": "alg-rsa-2048",
+          "subjectPublicKeyRef": "alg-rsa-2048",
+          "certificateFormat": "X.509"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "cert-manager webhook CA is ECDSA P-384, the others RSA-2048"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crt-tier2proxy-ca",
+      "name": "tier2-proxy interception CA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "tier2-proxy interception CA",
+          "issuerName": "tier2-proxy interception CA",
+          "signatureAlgorithmRef": "alg-ecdsa-p521",
+          "subjectPublicKeyRef": "alg-ecdsa-p521",
+          "certificateFormat": "X.509",
+          "notValidAfter": "3026-01-01T00:00:00Z"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:location",
+          "value": "outbound proxy of each participant"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-keycloak-sig",
+      "name": "Keycloak realm signing keys (all realms)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "alg-rs256",
+          "size": 2048,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "tokens of every realm are RS256"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-keycloak-enc",
+      "name": "Keycloak realm encryption keys",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "alg-rsa-oaep",
+          "size": 2048,
+          "state": "active"
+        }
+      },
+      "properties": []
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-keycloak-hmac",
+      "name": "Keycloak HMAC key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "algorithmRef": "alg-hs512",
+          "size": 1024,
+          "state": "active"
+        }
+      },
+      "properties": []
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-keycloak-aes",
+      "name": "Keycloak AES key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "algorithmRef": "alg-aes-128",
+          "size": 128,
+          "state": "active"
+        }
+      },
+      "properties": []
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-participant",
+      "name": "Participant private key (authentication provider)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "alg-ecdsa-p256",
+          "size": 256,
+          "state": "active",
+          "securedBy": {
+            "mechanism": "encryption",
+            "algorithmRef": "alg-aes-256-gcm"
+          }
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "stored AES-256-GCM encrypted in the authentication-provider database"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-ejbca-ca",
+      "name": "EJBCA CA keys (SimplCA, OnBoardingCA, ManagementCA)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "alg-ecdsa-p256",
+          "size": 256,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "software crypto token in the database, no HSM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-did",
+      "name": "did:web verification key (JsonWebKey2020)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "algorithmRef": "alg-ecdsa-p256",
+          "size": 256,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "DID documents of the participants"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-transit",
+      "name": "OpenBao transit key gaia-x-key1",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "alg-ed25519",
+          "size": 256,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "transit/simpl"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-vc-issuer",
+      "name": "VC issuer did:key (paused data services)",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "algorithmRef": "alg-ed25519",
+          "size": 256,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "signs verifiable credentials"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-openbao-unseal",
+      "name": "OpenBao unseal key shares and root token",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "algorithmRef": "alg-shamir",
+          "size": 256,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "all 5 shares and the root token are stored as Kubernetes Secrets in common"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-openbao-barrier",
+      "name": "OpenBao barrier key",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "algorithmRef": "alg-aes-256-gcm",
+          "size": 256,
+          "state": "active",
+          "securedBy": {
+            "mechanism": "secret sharing",
+            "algorithmRef": "alg-shamir"
+          }
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "encrypts the KV storage"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "key-argocd",
+      "name": "Argo CD server.secretkey",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "algorithmRef": "alg-hs256",
+          "size": 256,
+          "state": "active"
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "session JWTs"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-ingress",
+      "name": "TLS at ingress-nginx (all frontends, APIs, OpenBao, Keycloak)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3, 1.2",
+          "cryptoRefArray": [
+            "alg-x25519mlkem768",
+            "alg-x25519",
+            "alg-ecdhe-p256",
+            "alg-rsa-2048",
+            "alg-aes-256-gcm",
+            "alg-aes-128-gcm",
+            "alg-chacha20-poly1305"
+          ],
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "name": "ECDHE-RSA-AES128-GCM-SHA256"
+            },
+            {
+              "name": "ECDHE-RSA-AES256-GCM-SHA384"
+            },
+            {
+              "name": "ECDHE-RSA-CHACHA20-POLY1305"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "OpenSSL 3.5.5: X25519MLKEM768 negotiated when the client offers it (browsers, Go, OpenSSL 3.5+); Java 21 clients fall back to X25519"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-tier2",
+      "name": "mTLS between participants (tier-2 gateway)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3, 1.2",
+          "cryptoRefArray": [
+            "alg-x25519",
+            "alg-ecdsa-p256",
+            "alg-aes-128-gcm",
+            "alg-aes-256-gcm"
+          ],
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_128_GCM_SHA256"
+            },
+            {
+              "name": "ECDHE-ECDSA-AES256-GCM-SHA384"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "Temurin 21.0.13: X25519 only, a client offering only ML-KEM groups is rejected; data-space traffic is open to harvest now, decrypt later. With 27-jdk25-tier2.yaml (JDK 25.0.5, lab experiment): X25519MLKEM768 (PQC-TIER2-JDK25.md)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-postgres",
+      "name": "PostgreSQL TLS",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3, 1.2",
+          "cryptoRefArray": [
+            "alg-ecdhe-p256",
+            "alg-rsa-2048",
+            "alg-aes-256-gcm",
+            "alg-3des"
+          ],
+          "cipherSuites": [
+            {
+              "name": "TLS_AES_256_GCM_SHA384"
+            },
+            {
+              "name": "HIGH:MEDIUM:+3DES"
+            }
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "OpenSSL 3.0.2, ssl_ecdh_curve prime256v1, no ML-KEM possible"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-kafka-plain",
+      "name": "Kafka SASL_PLAINTEXT / PLAIN on port 9092 (all Simpl services)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "n/a",
+          "cryptoRefArray": []
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "no encryption: credentials and messages in clear text inside the cluster"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-kafka-tls",
+      "name": "Kafka TLS listeners 9093/9094 (Strimzi internals, console)",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3",
+          "cryptoRefArray": [
+            "alg-x25519",
+            "alg-rsa-4096"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "JDK 21, no ML-KEM"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-internal-http",
+      "name": "Service to service, Redis, OpenBao listener",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "n/a",
+          "cryptoRefArray": []
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "plain HTTP / RESP inside the cluster; OpenBao clients use the ingress (TLS)"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "proto-jwt",
+      "name": "OIDC/JWT tokens and proofs",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "RFC 7519",
+          "cryptoRefArray": [
+            "alg-rs256",
+            "alg-ecdsa-p256",
+            "alg-hs256"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "simpl:note",
+          "value": "Keycloak RS256; ES256 proofs bound to the mTLS certificate (SHA-256); Argo CD HS256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl-3.5.5",
+      "name": "OpenSSL",
+      "version": "3.5.5",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "ingress-nginx v1.15.1"
+        },
+        {
+          "name": "simpl:note",
+          "value": "ML-KEM capable; ingress-nginx is retired since March 2026"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl-3.5.9",
+      "name": "OpenSSL",
+      "version": "3.5.9",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "Simpl service images (Alpine 3.24), frontends"
+        },
+        {
+          "name": "simpl:note",
+          "value": "ML-KEM capable"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl-3.0.2",
+      "name": "OpenSSL",
+      "version": "3.0.2",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "PostgreSQL (spilo, Ubuntu 22.04)"
+        },
+        {
+          "name": "simpl:note",
+          "value": "no ML-KEM"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-openssl-1.1.1k",
+      "name": "OpenSSL",
+      "version": "1.1.1k",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "EJBCA CE 8.2.0.1"
+        },
+        {
+          "name": "simpl:note",
+          "value": "end of life since Sept 2023"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-temurin-21",
+      "name": "Eclipse Temurin JDK",
+      "version": "21.0.13",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "all Simpl Java services, gateways"
+        },
+        {
+          "name": "simpl:note",
+          "value": "no ML-KEM in JSSE; hybrid TLS by default from 25.0.5"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-redhat-jdk-21",
+      "name": "Red Hat OpenJDK",
+      "version": "21.0.9 / 21.0.13.1",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "Keycloak 26.4.7, Kafka 4.2.1, Strimzi"
+        },
+        {
+          "name": "simpl:note",
+          "value": "no ML-KEM in JSSE"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-temurin-11",
+      "name": "Eclipse Temurin JDK",
+      "version": "11.0.21",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "EJBCA CE 8.2.0.1"
+        },
+        {
+          "name": "simpl:note",
+          "value": "2023 build"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-bc-186",
+      "name": "Bouncy Castle",
+      "version": "1.86",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "Simpl Java services, tier2-proxy"
+        },
+        {
+          "name": "simpl:note",
+          "value": "has ML-KEM/ML-DSA classes, not used"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-bc-182",
+      "name": "Bouncy Castle",
+      "version": "1.82",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "Keycloak"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-bc-175",
+      "name": "Bouncy Castle",
+      "version": "1.75",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "EJBCA CE 8.2.0.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-bc-184",
+      "name": "Bouncy Castle",
+      "version": "1.84",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "EDC connector 0.10.1"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-nimbus",
+      "name": "nimbus-jose-jwt",
+      "version": "10.9",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "Simpl Java services"
+        },
+        {
+          "name": "simpl:note",
+          "value": "JWS ES256/RS256"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-tink",
+      "name": "Google Tink",
+      "version": "1.15.0",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "EDC connector"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-dss",
+      "name": "EU DSS",
+      "version": "6.2",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "signer (paused)"
+        },
+        {
+          "name": "simpl:note",
+          "value": "jose4j alongside"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-go-1.27",
+      "name": "Go crypto/tls",
+      "version": "1.27.4",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "OpenBao 2.7.3, Argo CD 3.6.3, trust-manager"
+        },
+        {
+          "name": "simpl:note",
+          "value": "X25519MLKEM768 in default curve preferences since Go 1.24"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-go-1.26",
+      "name": "Go crypto/tls",
+      "version": "1.26.10",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "cert-manager 1.21.3"
+        },
+        {
+          "name": "simpl:note",
+          "value": "X25519MLKEM768 by default"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "lib-go-1.16",
+      "name": "Go crypto/tls",
+      "version": "1.16.2",
+      "properties": [
+        {
+          "name": "simpl:used-by",
+          "value": "nfs-subdir-external-provisioner"
+        },
+        {
+          "name": "simpl:note",
+          "value": "very old, no ML-KEM"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-ingress",
+      "name": "ingress-nginx controller",
+      "version": "v1.15.1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-tier2",
+      "name": "tier-2 gateway (authority, provider, consumer)",
+      "version": "3.0.7"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-tier1",
+      "name": "tier-1 gateway",
+      "version": "3.0.x"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-authprov",
+      "name": "authentication provider",
+      "version": "3.0.x"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-keycloak",
+      "name": "Keycloak (3 instances)",
+      "version": "26.4.7"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-ejbca",
+      "name": "EJBCA Community Edition",
+      "version": "8.2.0.1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-openbao",
+      "name": "OpenBao",
+      "version": "2.7.3"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-postgres",
+      "name": "PostgreSQL (Zalando spilo)",
+      "version": "17.9"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-kafka",
+      "name": "Apache Kafka (Strimzi)",
+      "version": "4.2.1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-redis",
+      "name": "Redis",
+      "version": "7.2.17"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-argocd",
+      "name": "Argo CD",
+      "version": "3.6.3"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-k8s",
+      "name": "Kubernetes control plane (kind)",
+      "version": "1.37"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-edc",
+      "name": "EDC connector (paused)",
+      "version": "0.10.1"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-vc",
+      "name": "VC issuer, wallet, contract manager (paused)",
+      "version": "-"
+    },
+    {
+      "type": "application",
+      "bom-ref": "app-signer",
+      "name": "SD signer (paused)",
+      "version": "-"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "app-ingress",
+      "dependsOn": [
+        "proto-ingress",
+        "crt-ingress-leaf",
+        "crt-lab-root",
+        "lib-openssl-3.5.5"
+      ]
+    },
+    {
+      "ref": "app-tier2",
+      "dependsOn": [
+        "proto-tier2",
+        "crt-participant",
+        "crt-onboardingca",
+        "crt-simplca",
+        "lib-temurin-21",
+        "lib-bc-186"
+      ]
+    },
+    {
+      "ref": "app-tier1",
+      "dependsOn": [
+        "proto-jwt",
+        "key-keycloak-sig",
+        "lib-temurin-21"
+      ]
+    },
+    {
+      "ref": "app-authprov",
+      "dependsOn": [
+        "key-participant",
+        "key-did",
+        "proto-jwt",
+        "lib-temurin-21",
+        "lib-bc-186",
+        "lib-nimbus"
+      ]
+    },
+    {
+      "ref": "app-keycloak",
+      "dependsOn": [
+        "key-keycloak-sig",
+        "key-keycloak-enc",
+        "key-keycloak-hmac",
+        "key-keycloak-aes",
+        "alg-argon2id",
+        "lib-redhat-jdk-21",
+        "lib-bc-182"
+      ]
+    },
+    {
+      "ref": "app-ejbca",
+      "dependsOn": [
+        "crt-simplca",
+        "crt-onboardingca",
+        "crt-managementca",
+        "crt-ejbca-server",
+        "key-ejbca-ca",
+        "lib-temurin-11",
+        "lib-openssl-1.1.1k",
+        "lib-bc-175"
+      ]
+    },
+    {
+      "ref": "app-openbao",
+      "dependsOn": [
+        "key-openbao-unseal",
+        "key-openbao-barrier",
+        "key-transit",
+        "proto-internal-http",
+        "lib-go-1.27"
+      ]
+    },
+    {
+      "ref": "app-postgres",
+      "dependsOn": [
+        "proto-postgres",
+        "crt-postgres",
+        "alg-scram-sha256",
+        "lib-openssl-3.0.2"
+      ]
+    },
+    {
+      "ref": "app-kafka",
+      "dependsOn": [
+        "proto-kafka-plain",
+        "proto-kafka-tls",
+        "crt-kafka-ca",
+        "lib-redhat-jdk-21"
+      ]
+    },
+    {
+      "ref": "app-redis",
+      "dependsOn": [
+        "proto-internal-http"
+      ]
+    },
+    {
+      "ref": "app-argocd",
+      "dependsOn": [
+        "key-argocd",
+        "alg-bcrypt",
+        "lib-go-1.27"
+      ]
+    },
+    {
+      "ref": "app-k8s",
+      "dependsOn": [
+        "crt-k8s"
+      ]
+    },
+    {
+      "ref": "app-edc",
+      "dependsOn": [
+        "lib-bc-184",
+        "lib-tink"
+      ]
+    },
+    {
+      "ref": "app-vc",
+      "dependsOn": [
+        "key-vc-issuer"
+      ]
+    },
+    {
+      "ref": "app-signer",
+      "dependsOn": [
+        "lib-dss",
+        "alg-sha256"
+      ]
+    }
+  ]
+}
