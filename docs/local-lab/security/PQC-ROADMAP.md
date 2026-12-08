@@ -14,14 +14,14 @@ The order follows risk and cost:
 
 ### A. CBOM automation
 
-Today [cbom.py](cbom.py) writes the CBOM from facts measured by hand on 8 Dec 2026. Goal: every lab test run and every Simpl release produces a fresh CBOM, a diff, and a gate.
+Goal: every lab test run and every Simpl release produces a fresh CBOM, a diff, and a gate. **A1 to A4 are done (8 Dec 2026):** every local `tests/run-all.sh` now writes a CBOM measured from the live lab, its diff and the handshake capture; how it works is in [CBOM.md](CBOM.md#regenerate-it).
 
 | # | Step | Where | Effort | Done when |
 |---|---|---|---|---|
-| A1 | **Live collector** `cbom-collect.sh`: <ul><li>reads all TLS Secrets (key type and size, signature, expiry);</li><li>probes every ingress host and tier-2 load balancer with each key-exchange group (`openssl s_client -groups`);</li><li>reads the Keycloak JWKS, PostgreSQL `pg_settings`, Kafka listeners and the OpenBao listener;</li><li>reads the JDK, OpenSSL and Go versions per image.</li></ul> It writes `facts.json`; `cbom.py` reads that instead of its fixed tables. | lab | M (2–3 days) | the same 90 entries come out of the live lab without editing code |
-| A2 | **Crypto libraries from the SBOMs.** The Trivy scan ([security scanning](https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md)) already writes a CycloneDX SBOM per image. Take bcprov, nimbus-jose-jwt, Tink, OpenSSL and JDK versions from there, for all 81 images, including STACKIT's amd64 images. | lab | S | library entries for all 81 images, not only the running ones |
-| A3 | **Handshake evidence.** Turn the packet capture of the JDK 25 experiment into a script: `tshark` on the node while the Bruno trust folder runs, counting key-exchange groups per client → server. | lab | S | `tls-groups.tsv` in each test report |
-| A4 | **Into the test run.** `tests/run-all.sh` writes `cbom.cdx.json`, `cbom-diff.md` and `tls-groups.tsv` to `tests/reports/<date>/`. | lab | S | CBOM next to every test report |
+| A1 ✅ | **Live collector** [`cbom-collect.py`](cbom-collect.py): <ul><li>reads all TLS Secrets (key type and size, signature, expiry);</li><li>probes every ingress host and tier-2 load balancer with each key-exchange group (`openssl s_client -groups`);</li><li>reads the Keycloak JWKS, PostgreSQL `pg_settings`, Kafka listeners and the OpenBao listener;</li><li>reads the JDK, OpenSSL and Go versions per image.</li></ul> It writes `cbom-facts.json`; [`cbom.py`](cbom.py) builds the CBOM from it. Keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence. | lab | M (2–3 days) | done: 262 components from the live lab (the hand-made CBOM had 90), new: Keycloak's advertised algorithms and the Kafka passthrough endpoints. Still missing until all SBOMs are cached (A2): Tink, EU DSS, EDC and EJBCA's OpenSSL 1.1.1k |
+| A2 ✅ | **Crypto libraries from the SBOMs** ([`cbom-sboms.sh`](cbom-sboms.sh), Trivy, cached per image; first full scan of the 96 lab images still running on 8 Dec 2026). The Trivy scan ([security scanning](https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md)) already writes a CycloneDX SBOM per image. Take bcprov, nimbus-jose-jwt, Tink, OpenSSL and JDK versions from there, for all 81 images, including STACKIT's amd64 images. | lab | S | library entries for all 81 images, not only the running ones |
+| A3 ✅ | **Handshake evidence** ([`cbom-tls-groups.sh`](cbom-tls-groups.sh)). Turn the packet capture of the JDK 25 experiment into a script: `tshark` on the node while the Bruno trust folder runs, counting key-exchange groups per client → server. | lab | S | `tls-groups.tsv` in each test report |
+| A4 ✅ | **Into the test run** (`CBOM=0` switches it off; diff by [`cbom-diff.py`](cbom-diff.py)). `tests/run-all.sh` writes `cbom.cdx.json`, `cbom-diff.md` and `tls-groups.tsv` to `tests/reports/<date>/`. | lab | S | CBOM next to every test report |
 | A5 | **CI gate**, like the Trivy gate: fail when a new quantum-vulnerable asset appears that is not in `cbom-allowlist.yaml`. Each allowlist entry carries an owner and a target date. | lab, then upstream | S | merge request with a new RSA key or CA without an entry fails |
 | A6 | **Evaluate scanners** for the parts we can't see from outside:<ul><li>PQCA CBOMkit-theia: certificates and keys inside images;</li><li>sonar-cryptography: crypto calls in Simpl's Java source;</li><li>to evaluate: whether they add findings beyond A1–A3.</li></ul> | lab | S | a short comparison note |
 | A7 | **Readiness numbers** in the report header:<ul><li>share of handshakes that are hybrid;</li><li>number of quantum-vulnerable assets;</li><li>CAs valid beyond 2035;</li><li>images on JDK < 25.0.5.</li></ul> | lab | S | numbers tracked per release |
@@ -70,7 +70,7 @@ Today [cbom.py](cbom.py) writes the CBOM from facts measured by hand on 8 Dec 20
 
 | When | Milestone | Proof |
 |---|---|---|
-| end of Dec 2026 | CBOM generated from the live lab (A1, A4) | `tests/reports/<date>/cbom.cdx.json` |
+| ✅ 8 Dec 2026 | CBOM generated from the live lab (A1 to A4) | `tests/reports/<date>/cbom.cdx.json` |
 | end of Jan 2027 | Lab fully hybrid between Java services (B1); Kafka encrypted (B2); quick fixes B3 to B5 | `tls-groups.tsv`: 100 % hybrid inside the lab except PostgreSQL |
 | Q1 2027 | Upstream merge requests for B1 to B6 and the CBOM CI gate (A5) | merge requests on code.europa.eu |
 | 2027 | Crypto agility C1, CA re-issue C2, EJBCA 9.6 C3, ingress replacement C4 | lab test with composite certificates |

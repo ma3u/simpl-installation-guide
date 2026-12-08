@@ -246,6 +246,41 @@ def official():
     return L
 
 
+def cbom():
+    """Section for the local lab's CBOM (run-all.sh with CBOM=1): readiness measures, diff headline, TLS handshakes."""
+    if not (R / "cbom-summary.md").exists() and not (R / "tls-groups.tsv").exists():
+        return []
+    L = ["## Cryptography (CBOM), local lab", "",
+         "Measured after the Bruno run by `local-lab/security/cbom-collect.py` and built into a CycloneDX 1.6 CBOM "
+         "by `cbom.py`; what the numbers mean: [`CBOM.md`](../../../local-lab/security/CBOM.md).", ""]
+    if (R / "cbom-summary.md").exists():
+        rows, intable = [], False   # the first table only: the readiness measures
+        for l in (R / "cbom-summary.md").read_text().splitlines():
+            if l.startswith("| Measure"): intable = True; continue
+            if intable and not l.startswith("|"): break
+            if intable and l.startswith("| "): rows.append(l)
+        L += ["| Measure | Value |", "|---|---|"] + rows + [""]
+    else:
+        L += ["❌ No CBOM: see [cbom.log](cbom.log).", ""]
+    files = [f"[{n}]({n})" for n in ("cbom.cdx.json", "cbom-summary.md", "cbom-diff.md", "tls-groups.tsv", "cbom-facts.json")
+             if (R / n).exists()]
+    if (R / "cbom-diff.md").exists():
+        head = next((l for l in (R / "cbom-diff.md").read_text().splitlines() if l.startswith("## Components")), "")
+        old = next((l for l in (R / "cbom-diff.md").read_text().splitlines() if l.startswith("Old:")), "")
+        L += [f"**Change since the last CBOM** ({old.removeprefix('Old: ').strip()}): {head.removeprefix('## Components: ')}.", ""]
+    if (R / "tls-groups.tsv").exists():
+        rows = [l.split("\t") for l in (R / "tls-groups.tsv").read_text().splitlines()[1:] if l.strip()]
+        tot = sum(int(r[3]) for r in rows); hyb = sum(int(r[3]) for r in rows if "MLKEM" in r[2])
+        t2 = [r for r in rows if "tier2-gateway" in r[1]]
+        t2t = sum(int(r[3]) for r in t2); t2h = sum(int(r[3]) for r in t2 if "MLKEM" in r[2])
+        L += [f"**TLS handshakes during the Bruno run:** {hyb} of {tot} hybrid ML-KEM; tier-2 mTLS between participants "
+              f"{t2h} of {t2t}. Classical ones:", ""]
+        cl = [r for r in rows if "MLKEM" not in r[2]]
+        L += ["| Client | Server | Group | Handshakes |", "|---|---|---|---|"] + [f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} |" for r in cl] + [""]
+    L += ["Files: " + " · ".join(files), ""]
+    return L
+
+
 def main():
     targets = [t for t in ("local", "stackit") if (R / f"{t}.json").exists()]
     redact([p for p in R.iterdir() if p.suffix in (".json", ".html", ".xml", ".log")]
@@ -357,7 +392,7 @@ def main():
             row += [f"{v[1]}/{v[0]} {mark(v[1], v[0], p)}", f"{v[3]}/{v[2]} {mark(v[3], v[2], p)}"]
         L.append("| " + " | ".join(row) + " |")
 
-    L += [""] + official()
+    L += [""] + official() + cbom()
     L += ["## Failures and causes", ""]
     for t in targets:
         fails = [r for r in data[t][0]["results"]

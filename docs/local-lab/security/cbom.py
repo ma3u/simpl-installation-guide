@@ -1,194 +1,320 @@
 #!/usr/bin/env python3
-"""Builds the CycloneDX 1.6 CBOM of the Simpl-Open 4.1 local lab from the facts measured on 8 Dec 2026.
+"""Builds the CycloneDX 1.6 CBOM and a short Markdown summary from the facts that cbom-collect.py measured in the lab.
 
-    python3 cbom.py            # writes cbom.cdx.json next to this script
+    local-lab/security/cbom.py facts.json [-o cbom.cdx.json] [--summary cbom-summary.md]
 
-Evidence for every entry: CBOM.md (this folder) and cbom-app-inventory.md. No key material, only algorithms and sizes.
-Quantum levels follow CycloneDX: nistQuantumSecurityLevel 0 = broken by a quantum computer (RSA, ECC, DH),
-1..5 = NIST PQC categories (AES-128 = 1, ML-KEM-768 = 3, AES-256 = 5).
+bom-refs are stable (algorithm names, certificate fingerprints, endpoint names, library name and version), so two CBOMs
+can be compared with cbom-diff.py. Quantum levels follow CycloneDX: nistQuantumSecurityLevel 0 = broken by a quantum
+computer (RSA, ECC, finite-field DH), 1..5 = NIST PQC categories (AES-128 = 1, ML-KEM-768 = 3, AES-256 = 5).
 """
-import json, uuid
+import argparse, datetime as dt, hashlib, json, re, uuid
+from collections import defaultdict
 from pathlib import Path
 
-OUT = Path(__file__).with_name("cbom.cdx.json")
+ap = argparse.ArgumentParser()
+ap.add_argument("facts")
+ap.add_argument("-o", "--out", default="cbom.cdx.json")
+ap.add_argument("--summary", default=None)
+a = ap.parse_args()
+F = json.load(open(a.facts))
 
-# ---- algorithms: ref, name, primitive, parameter set / curve, functions, classical bits, quantum level, oid
-ALGS = [
-    ("alg-rsa-2048", "RSA-2048", "signature", "2048", None, ["sign", "verify", "encapsulate", "decapsulate"], 112, 0, "1.2.840.113549.1.1.1"),
-    ("alg-rsa-3072", "RSA-3072", "signature", "3072", None, ["sign", "verify"], 128, 0, "1.2.840.113549.1.1.1"),
-    ("alg-rsa-4096", "RSA-4096", "signature", "4096", None, ["sign", "verify"], 152, 0, "1.2.840.113549.1.1.1"),
-    ("alg-rs256", "RS256 (RSASSA-PKCS1-v1_5 SHA-256, RSA-2048)", "signature", "2048", None, ["sign", "verify"], 112, 0, None),
-    ("alg-rsa-oaep", "RSA-OAEP (RSA-2048)", "pke", "2048", None, ["encrypt", "decrypt"], 112, 0, "1.2.840.113549.1.1.7"),
-    ("alg-rsa1_5", "RSA1_5 (RSAES-PKCS1-v1_5), advertised by Keycloak", "pke", "2048", None, ["encrypt", "decrypt"], 112, 0, None),
-    ("alg-ecdsa-p256", "ECDSA P-256 with SHA-256", "signature", None, "secp256r1", ["sign", "verify"], 128, 0, "1.2.840.10045.4.3.2"),
-    ("alg-ecdsa-p384", "ECDSA P-384 with SHA-384", "signature", None, "secp384r1", ["sign", "verify"], 192, 0, "1.2.840.10045.4.3.3"),
-    ("alg-ecdsa-p521", "ECDSA P-521", "signature", None, "secp521r1", ["sign", "verify"], 256, 0, "1.2.840.10045.4.3.4"),
-    ("alg-ed25519", "Ed25519", "signature", None, "Ed25519", ["sign", "verify"], 128, 0, "1.3.101.112"),
-    ("alg-x25519", "X25519 (ECDHE)", "key-agree", None, "Curve25519", ["keygen", "keyderive"], 128, 0, "1.3.101.110"),
-    ("alg-ecdhe-p256", "ECDHE P-256", "key-agree", None, "secp256r1", ["keygen", "keyderive"], 128, 0, None),
-    ("alg-x25519mlkem768", "X25519MLKEM768 (hybrid, RFC 10024)", "kem", "768", "Curve25519", ["keygen", "encapsulate", "decapsulate"], 128, 3, None),
-    ("alg-aes-256-gcm", "AES-256-GCM", "ae", "256", None, ["encrypt", "decrypt"], 256, 5, "2.16.840.1.101.3.4.1.46"),
-    ("alg-aes-128-gcm", "AES-128-GCM", "ae", "128", None, ["encrypt", "decrypt"], 128, 1, "2.16.840.1.101.3.4.1.6"),
-    ("alg-aes-128", "AES-128 (Keycloak realm key)", "block-cipher", "128", None, ["encrypt", "decrypt"], 128, 1, None),
-    ("alg-chacha20-poly1305", "ChaCha20-Poly1305", "ae", "256", None, ["encrypt", "decrypt"], 256, 5, None),
-    ("alg-3des", "3DES (allowed by PostgreSQL ssl_ciphers)", "block-cipher", "168", None, ["encrypt", "decrypt"], 112, 0, None),
-    ("alg-sha256", "SHA-256", "hash", "256", None, ["digest"], 128, 2, "2.16.840.1.101.3.4.2.1"),
-    ("alg-sha384", "SHA-384", "hash", "384", None, ["digest"], 192, 4, "2.16.840.1.101.3.4.2.2"),
-    ("alg-sha512", "SHA-512", "hash", "512", None, ["digest"], 256, 5, "2.16.840.1.101.3.4.2.3"),
-    ("alg-hs512", "HMAC-SHA-512 (HS512)", "mac", "512", None, ["tag", "verify"], 256, 5, None),
-    ("alg-hs256", "HMAC-SHA-256 (HS256)", "mac", "256", None, ["tag", "verify"], 128, 2, None),
-    ("alg-argon2id", "Argon2id (t=5, m=7 MiB, p=1)", "kdf", None, None, ["keyderive"], 128, 2, None),
-    ("alg-bcrypt", "bcrypt", "kdf", None, None, ["keyderive"], 128, 1, None),
-    ("alg-scram-sha256", "SCRAM-SHA-256 (PBKDF2-HMAC-SHA-256, 4096 it.)", "kdf", None, None, ["keyderive", "tag"], 128, 2, None),
-    ("alg-shamir", "Shamir secret sharing 3 of 5 (OpenBao unseal)", "other", "3/5", None, ["other"], 256, 5, None),
-]
-
-# ---- certificates: ref, subject, issuer, key alg ref, signature alg ref, not after, where
-CERTS = [
-    ("crt-lab-root", "CN=Simpl-Open Local Root CA (simpl.test only)", "self", "alg-ecdsa-p256", "alg-ecdsa-p256", None, "cert-manager simpl-root-ca; issues all ingress certificates"),
-    ("crt-ingress-leaf", "CN=*.simpl.test host certificates (20 Secrets)", "Simpl-Open Local Root CA", "alg-rsa-2048", "alg-ecdsa-p256", None, "ingress-nginx TLS Secrets in authority, provider, consumer, common, argocd"),
-    ("crt-simplca", "CN=SimplCA", "self", "alg-ecdsa-p256", "alg-ecdsa-p256", "2056", "EJBCA root of the data-space trust chain"),
-    ("crt-onboardingca", "CN=OnBoardingCA", "CN=SimplCA", "alg-ecdsa-p256", "alg-ecdsa-p256", "2041", "EJBCA sub-CA, issues participant credentials"),
-    ("crt-participant", "CN=<participant>.simpl.test (participant credential)", "CN=OnBoardingCA", "alg-ecdsa-p256", "alg-ecdsa-p256", None, "tier-2 gateway server and client certificate (mTLS between participants)"),
-    ("crt-managementca", "CN=ManagementCA", "self", "alg-rsa-3072", "alg-rsa-3072", "2036", "EJBCA administration CA"),
-    ("crt-ejbca-server", "EJBCA server and SuperAdmin certificates", "CN=ManagementCA", "alg-rsa-2048", "alg-rsa-3072", None, "EJBCA admin access"),
-    ("crt-kafka-ca", "CN=cluster-ca v0, CN=clients-ca v0", "self", "alg-rsa-4096", "alg-rsa-4096", None, "Strimzi cluster and clients CA (sha512WithRSAEncryption)"),
-    ("crt-k8s", "Kubernetes CA, apiserver, etcd CA, service-account key", "kubeadm", "alg-rsa-2048", "alg-rs256", None, "kind control plane; service-account tokens are RS256"),
-    ("crt-postgres", "PostgreSQL server certificate (self-signed)", "self", "alg-rsa-2048", "alg-rsa-2048", None, "pg-cluster in common"),
-    ("crt-webhooks", "cert-manager, trust-manager, bank-vaults and MetalLB webhook certificates", "self", "alg-rsa-2048", "alg-rsa-2048", None, "cert-manager webhook CA is ECDSA P-384, the others RSA-2048"),
-    ("crt-tier2proxy-ca", "tier2-proxy interception CA", "self", "alg-ecdsa-p521", "alg-ecdsa-p521", "3026", "outbound proxy of each participant"),
-]
-
-# ---- keys and secrets (no values): ref, name, type, alg ref, size, secured-by, note
-KEYS = [
-    ("key-keycloak-sig", "Keycloak realm signing keys (all realms)", "private-key", "alg-rs256", 2048, None, "tokens of every realm are RS256"),
-    ("key-keycloak-enc", "Keycloak realm encryption keys", "private-key", "alg-rsa-oaep", 2048, None, ""),
-    ("key-keycloak-hmac", "Keycloak HMAC key", "secret-key", "alg-hs512", 1024, None, ""),
-    ("key-keycloak-aes", "Keycloak AES key", "secret-key", "alg-aes-128", 128, None, ""),
-    ("key-participant", "Participant private key (authentication provider)", "private-key", "alg-ecdsa-p256", 256, "alg-aes-256-gcm", "stored AES-256-GCM encrypted in the authentication-provider database"),
-    ("key-ejbca-ca", "EJBCA CA keys (SimplCA, OnBoardingCA, ManagementCA)", "private-key", "alg-ecdsa-p256", 256, None, "software crypto token in the database, no HSM"),
-    ("key-did", "did:web verification key (JsonWebKey2020)", "public-key", "alg-ecdsa-p256", 256, None, "DID documents of the participants"),
-    ("key-transit", "OpenBao transit key gaia-x-key1", "private-key", "alg-ed25519", 256, None, "transit/simpl"),
-    ("key-vc-issuer", "VC issuer did:key (paused data services)", "private-key", "alg-ed25519", 256, None, "signs verifiable credentials"),
-    ("key-openbao-unseal", "OpenBao unseal key shares and root token", "secret-key", "alg-shamir", 256, None, "all 5 shares and the root token are stored as Kubernetes Secrets in common"),
-    ("key-openbao-barrier", "OpenBao barrier key", "secret-key", "alg-aes-256-gcm", 256, "alg-shamir", "encrypts the KV storage"),
-    ("key-argocd", "Argo CD server.secretkey", "secret-key", "alg-hs256", 256, None, "session JWTs"),
-]
-
-# ---- protocols: ref, name, version, cipher suites, groups (alg refs), where, quantum note
-PROTOCOLS = [
-    ("proto-ingress", "TLS at ingress-nginx (all frontends, APIs, OpenBao, Keycloak)", "1.3, 1.2",
-     ["TLS_AES_256_GCM_SHA384", "ECDHE-RSA-AES128-GCM-SHA256", "ECDHE-RSA-AES256-GCM-SHA384", "ECDHE-RSA-CHACHA20-POLY1305"],
-     ["alg-x25519mlkem768", "alg-x25519", "alg-ecdhe-p256", "alg-rsa-2048", "alg-aes-256-gcm", "alg-aes-128-gcm", "alg-chacha20-poly1305"],
-     "OpenSSL 3.5.5: X25519MLKEM768 negotiated when the client offers it (browsers, Go, OpenSSL 3.5+); Java 21 clients fall back to X25519"),
-    ("proto-tier2", "mTLS between participants (tier-2 gateway)", "1.3, 1.2", ["TLS_AES_128_GCM_SHA256", "ECDHE-ECDSA-AES256-GCM-SHA384"],
-     ["alg-x25519", "alg-ecdsa-p256", "alg-aes-128-gcm", "alg-aes-256-gcm"],
-     "Temurin 21.0.13: X25519 only, a client offering only ML-KEM groups is rejected; data-space traffic is open to harvest now, decrypt later. With 27-jdk25-tier2.yaml (JDK 25.0.5, lab experiment): X25519MLKEM768 (PQC-TIER2-JDK25.md)"),
-    ("proto-postgres", "PostgreSQL TLS", "1.3, 1.2", ["TLS_AES_256_GCM_SHA384", "HIGH:MEDIUM:+3DES"],
-     ["alg-ecdhe-p256", "alg-rsa-2048", "alg-aes-256-gcm", "alg-3des"], "OpenSSL 3.0.2, ssl_ecdh_curve prime256v1, no ML-KEM possible"),
-    ("proto-kafka-plain", "Kafka SASL_PLAINTEXT / PLAIN on port 9092 (all Simpl services)", "n/a", [], [],
-     "no encryption: credentials and messages in clear text inside the cluster"),
-    ("proto-kafka-tls", "Kafka TLS listeners 9093/9094 (Strimzi internals, console)", "1.3", [], ["alg-x25519", "alg-rsa-4096"], "JDK 21, no ML-KEM"),
-    ("proto-internal-http", "Service to service, Redis, OpenBao listener", "n/a", [], [], "plain HTTP / RESP inside the cluster; OpenBao clients use the ingress (TLS)"),
-    ("proto-jwt", "OIDC/JWT tokens and proofs", "RFC 7519", [], ["alg-rs256", "alg-ecdsa-p256", "alg-hs256"],
-     "Keycloak RS256; ES256 proofs bound to the mTLS certificate (SHA-256); Argo CD HS256"),
-]
-
-# ---- crypto libraries / runtimes: ref, name, version, used by, note
-LIBS = [
-    ("lib-openssl-3.5.5", "OpenSSL", "3.5.5", "ingress-nginx v1.15.1", "ML-KEM capable; ingress-nginx is retired since March 2026"),
-    ("lib-openssl-3.5.9", "OpenSSL", "3.5.9", "Simpl service images (Alpine 3.24), frontends", "ML-KEM capable"),
-    ("lib-openssl-3.0.2", "OpenSSL", "3.0.2", "PostgreSQL (spilo, Ubuntu 22.04)", "no ML-KEM"),
-    ("lib-openssl-1.1.1k", "OpenSSL", "1.1.1k", "EJBCA CE 8.2.0.1", "end of life since Sept 2023"),
-    ("lib-temurin-21", "Eclipse Temurin JDK", "21.0.13", "all Simpl Java services, gateways", "no ML-KEM in JSSE; hybrid TLS by default from 25.0.5"),
-    ("lib-redhat-jdk-21", "Red Hat OpenJDK", "21.0.9 / 21.0.13.1", "Keycloak 26.4.7, Kafka 4.2.1, Strimzi", "no ML-KEM in JSSE"),
-    ("lib-temurin-11", "Eclipse Temurin JDK", "11.0.21", "EJBCA CE 8.2.0.1", "2023 build"),
-    ("lib-bc-186", "Bouncy Castle", "1.86", "Simpl Java services, tier2-proxy", "has ML-KEM/ML-DSA classes, not used"),
-    ("lib-bc-182", "Bouncy Castle", "1.82", "Keycloak", ""),
-    ("lib-bc-175", "Bouncy Castle", "1.75", "EJBCA CE 8.2.0.1", ""),
-    ("lib-bc-184", "Bouncy Castle", "1.84", "EDC connector 0.10.1", ""),
-    ("lib-nimbus", "nimbus-jose-jwt", "10.9", "Simpl Java services", "JWS ES256/RS256"),
-    ("lib-tink", "Google Tink", "1.15.0", "EDC connector", ""),
-    ("lib-dss", "EU DSS", "6.2", "signer (paused)", "jose4j alongside"),
-    ("lib-go-1.27", "Go crypto/tls", "1.27.4", "OpenBao 2.7.3, Argo CD 3.6.3, trust-manager", "X25519MLKEM768 in default curve preferences since Go 1.24"),
-    ("lib-go-1.26", "Go crypto/tls", "1.26.10", "cert-manager 1.21.3", "X25519MLKEM768 by default"),
-    ("lib-go-1.16", "Go crypto/tls", "1.16.2", "nfs-subdir-external-provisioner", "very old, no ML-KEM"),
-]
-
-# ---- application components: ref, name, version, uses (refs)
-APPS = [
-    ("app-ingress", "ingress-nginx controller", "v1.15.1", ["proto-ingress", "crt-ingress-leaf", "crt-lab-root", "lib-openssl-3.5.5"]),
-    ("app-tier2", "tier-2 gateway (authority, provider, consumer)", "3.0.7", ["proto-tier2", "crt-participant", "crt-onboardingca", "crt-simplca", "lib-temurin-21", "lib-bc-186"]),
-    ("app-tier1", "tier-1 gateway", "3.0.x", ["proto-jwt", "key-keycloak-sig", "lib-temurin-21"]),
-    ("app-authprov", "authentication provider", "3.0.x", ["key-participant", "key-did", "proto-jwt", "lib-temurin-21", "lib-bc-186", "lib-nimbus"]),
-    ("app-keycloak", "Keycloak (3 instances)", "26.4.7", ["key-keycloak-sig", "key-keycloak-enc", "key-keycloak-hmac", "key-keycloak-aes", "alg-argon2id", "lib-redhat-jdk-21", "lib-bc-182"]),
-    ("app-ejbca", "EJBCA Community Edition", "8.2.0.1", ["crt-simplca", "crt-onboardingca", "crt-managementca", "crt-ejbca-server", "key-ejbca-ca", "lib-temurin-11", "lib-openssl-1.1.1k", "lib-bc-175"]),
-    ("app-openbao", "OpenBao", "2.7.3", ["key-openbao-unseal", "key-openbao-barrier", "key-transit", "proto-internal-http", "lib-go-1.27"]),
-    ("app-postgres", "PostgreSQL (Zalando spilo)", "17.9", ["proto-postgres", "crt-postgres", "alg-scram-sha256", "lib-openssl-3.0.2"]),
-    ("app-kafka", "Apache Kafka (Strimzi)", "4.2.1", ["proto-kafka-plain", "proto-kafka-tls", "crt-kafka-ca", "lib-redhat-jdk-21"]),
-    ("app-redis", "Redis", "7.2.17", ["proto-internal-http"]),
-    ("app-argocd", "Argo CD", "3.6.3", ["key-argocd", "alg-bcrypt", "lib-go-1.27"]),
-    ("app-k8s", "Kubernetes control plane (kind)", "1.37", ["crt-k8s"]),
-    ("app-edc", "EDC connector (paused)", "0.10.1", ["lib-bc-184", "lib-tink"]),
-    ("app-vc", "VC issuer, wallet, contract manager (paused)", "-", ["key-vc-issuer"]),
-    ("app-signer", "SD signer (paused)", "-", ["lib-dss", "alg-sha256"]),
-]
-
-def crypto_alg(ref, name, prim, pset, curve, funcs, classical, qlevel, oid):
-    ap = {"primitive": prim, "executionEnvironment": "software-plain-ram", "implementationPlatform": "generic",
-          "certificationLevel": ["none"], "cryptoFunctions": funcs,
-          "classicalSecurityLevel": classical, "nistQuantumSecurityLevel": qlevel}
-    if pset: ap["parameterSetIdentifier"] = pset
-    if curve: ap["curve"] = curve
-    if "gcm" in ref: ap["mode"] = "gcm"
-    cp = {"assetType": "algorithm", "algorithmProperties": ap}
-    if oid: cp["oid"] = oid
-    return {"type": "cryptographic-asset", "bom-ref": ref, "name": name, "cryptoProperties": cp,
-            "properties": [{"name": "simpl:quantum-vulnerable", "value": "true" if qlevel == 0 else "false"}]}
-
-comps = [crypto_alg(*a) for a in ALGS]
-for ref, subj, iss, key, sig, until, where in CERTS:
-    c = {"type": "cryptographic-asset", "bom-ref": ref, "name": subj,
-         "cryptoProperties": {"assetType": "certificate", "certificateProperties": {
-             "subjectName": subj, "issuerName": subj if iss == "self" else iss,
-             "signatureAlgorithmRef": sig, "subjectPublicKeyRef": key, "certificateFormat": "X.509"}},
-         "properties": [{"name": "simpl:location", "value": where}]}
-    if until: c["cryptoProperties"]["certificateProperties"]["notValidAfter"] = f"{until}-01-01T00:00:00Z"
-    comps.append(c)
-for ref, name, typ, alg, size, secured, note in KEYS:
-    rp = {"type": typ, "algorithmRef": alg, "size": size, "state": "active"}
-    if secured: rp["securedBy"] = {"mechanism": "encryption" if secured != "alg-shamir" else "secret sharing", "algorithmRef": secured}
-    comps.append({"type": "cryptographic-asset", "bom-ref": ref, "name": name,
-                  "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": rp},
-                  "properties": [{"name": "simpl:note", "value": note}] if note else []})
-for ref, name, ver, suites, algs, note in PROTOCOLS:
-    pp = {"type": "tls" if "TLS" in name or "tls" in ref else "other", "version": ver,
-          "cryptoRefArray": algs}
-    if suites: pp["cipherSuites"] = [{"name": s} for s in suites]
-    comps.append({"type": "cryptographic-asset", "bom-ref": ref, "name": name,
-                  "cryptoProperties": {"assetType": "protocol", "protocolProperties": pp},
-                  "properties": [{"name": "simpl:note", "value": note}]})
-for ref, name, ver, used_by, note in LIBS:
-    comps.append({"type": "library", "bom-ref": ref, "name": name, "version": ver,
-                  "properties": [{"name": "simpl:used-by", "value": used_by}] + ([{"name": "simpl:note", "value": note}] if note else [])})
-for ref, name, ver, uses in APPS:
-    comps.append({"type": "application", "bom-ref": ref, "name": name, "version": ver})
-
-refs = {c["bom-ref"] for c in comps}
-deps = [{"ref": ref, "dependsOn": uses} for ref, _, _, uses in APPS]
-for d in deps:
-    missing = [u for u in d["dependsOn"] if u not in refs]
-    assert not missing, (d["ref"], missing)
-
-bom = {
-    "bomFormat": "CycloneDX", "specVersion": "1.6", "serialNumber": f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'simpl-open-lab-cbom-2026-12-08')}",
-    "version": 1,
-    "metadata": {"timestamp": "2026-12-08T12:00:00Z",
-                 "component": {"type": "platform", "bom-ref": "simpl-open-4.1-local-lab", "name": "Simpl-Open 4.1 local lab (kind-simpl)", "version": "4.1"},
-                 "properties": [{"name": "simpl:scope", "value": "running local lab, 8 Dec 2026; STACKIT not reachable, not covered"},
-                                {"name": "simpl:evidence", "value": "CBOM.md, cbom-app-inventory.md"}]},
-    "components": comps, "dependencies": deps,
+# ------------------------------------------------------------------ algorithm catalogue (knowledge, not measurement)
+# ref: (name, primitive, parameter set, curve, functions, classical bits, quantum level, oid)
+CAT = {
+    "rsa-2048": ("RSA-2048", "signature", "2048", None, ["sign", "verify"], 112, 0, "1.2.840.113549.1.1.1"),
+    "rsa-3072": ("RSA-3072", "signature", "3072", None, ["sign", "verify"], 128, 0, "1.2.840.113549.1.1.1"),
+    "rsa-4096": ("RSA-4096", "signature", "4096", None, ["sign", "verify"], 152, 0, "1.2.840.113549.1.1.1"),
+    "ecdsa-p256": ("ECDSA P-256", "signature", None, "secp256r1", ["sign", "verify"], 128, 0, "1.2.840.10045.2.1"),
+    "ecdsa-p384": ("ECDSA P-384", "signature", None, "secp384r1", ["sign", "verify"], 192, 0, "1.2.840.10045.2.1"),
+    "ecdsa-p521": ("ECDSA P-521", "signature", None, "secp521r1", ["sign", "verify"], 256, 0, "1.2.840.10045.2.1"),
+    "ed25519": ("Ed25519", "signature", None, "Ed25519", ["sign", "verify"], 128, 0, "1.3.101.112"),
+    "sig-sha256withrsaencryption": ("sha256WithRSAEncryption", "signature", None, None, ["sign", "verify"], 112, 0, "1.2.840.113549.1.1.11"),
+    "sig-sha384withrsaencryption": ("sha384WithRSAEncryption", "signature", None, None, ["sign", "verify"], 112, 0, "1.2.840.113549.1.1.12"),
+    "sig-sha512withrsaencryption": ("sha512WithRSAEncryption", "signature", None, None, ["sign", "verify"], 112, 0, "1.2.840.113549.1.1.13"),
+    "sig-ecdsa-with-sha256": ("ecdsa-with-SHA256", "signature", None, None, ["sign", "verify"], 128, 0, "1.2.840.10045.4.3.2"),
+    "sig-ecdsa-with-sha384": ("ecdsa-with-SHA384", "signature", None, None, ["sign", "verify"], 192, 0, "1.2.840.10045.4.3.3"),
+    "sig-ecdsa-with-sha512": ("ecdsa-with-SHA512", "signature", None, None, ["sign", "verify"], 256, 0, "1.2.840.10045.4.3.4"),
+    "sig-ed25519": ("Ed25519 signature", "signature", None, "Ed25519", ["sign", "verify"], 128, 0, "1.3.101.112"),
+    "rs256": ("RS256 (RSASSA-PKCS1-v1_5 with SHA-256)", "signature", None, None, ["sign", "verify"], 112, 0, None),
+    "rsa-oaep": ("RSA-OAEP", "pke", None, None, ["encrypt", "decrypt"], 112, 0, "1.2.840.113549.1.1.7"),
+    "rsa1_5": ("RSA1_5 (RSAES-PKCS1-v1_5)", "pke", None, None, ["encrypt", "decrypt"], 112, 0, "1.2.840.113549.1.1.1"),
+    "es256": ("ES256 (ECDSA P-256 with SHA-256)", "signature", None, "secp256r1", ["sign", "verify"], 128, 0, None),
+    "kex-x25519mlkem768": ("X25519MLKEM768 (hybrid, RFC 10024)", "kem", "768", "Curve25519", ["keygen", "encapsulate", "decapsulate"], 128, 3, None),
+    "kex-secp256r1mlkem768": ("SecP256r1MLKEM768 (hybrid, RFC 10024)", "kem", "768", "secp256r1", ["keygen", "encapsulate", "decapsulate"], 128, 3, None),
+    "kex-secp384r1mlkem1024": ("SecP384r1MLKEM1024 (hybrid, RFC 10024)", "kem", "1024", "secp384r1", ["keygen", "encapsulate", "decapsulate"], 192, 5, None),
+    "kex-x25519": ("X25519 (ECDHE)", "key-agree", None, "Curve25519", ["keygen", "keyderive"], 128, 0, "1.3.101.110"),
+    "kex-secp256r1": ("ECDHE P-256", "key-agree", None, "secp256r1", ["keygen", "keyderive"], 128, 0, None),
+    "kex-secp384r1": ("ECDHE P-384", "key-agree", None, "secp384r1", ["keygen", "keyderive"], 192, 0, None),
+    "aes-128-gcm": ("AES-128-GCM", "ae", "128", None, ["encrypt", "decrypt"], 128, 1, "2.16.840.1.101.3.4.1.6"),
+    "aes-256-gcm": ("AES-256-GCM", "ae", "256", None, ["encrypt", "decrypt"], 256, 5, "2.16.840.1.101.3.4.1.46"),
+    "chacha20-poly1305": ("ChaCha20-Poly1305", "ae", "256", None, ["encrypt", "decrypt"], 256, 5, None),
+    "aes-128": ("AES-128", "block-cipher", "128", None, ["encrypt", "decrypt"], 128, 1, None),
+    "aes-256": ("AES-256", "block-cipher", "256", None, ["encrypt", "decrypt"], 256, 5, None),
+    "3des": ("3DES", "block-cipher", "168", None, ["encrypt", "decrypt"], 112, 0, None),
+    "hs256": ("HMAC-SHA-256 (HS256)", "mac", "256", None, ["tag", "verify"], 128, 2, None),
+    "hs512": ("HMAC-SHA-512 (HS512)", "mac", "512", None, ["tag", "verify"], 256, 5, None),
+    "argon2": ("Argon2id", "kdf", None, None, ["keyderive"], 128, 2, None),
+    "pbkdf2-sha512": ("PBKDF2-HMAC-SHA-512", "kdf", None, None, ["keyderive"], 128, 2, None),
+    "scram-sha-256": ("SCRAM-SHA-256", "kdf", None, None, ["keyderive", "tag"], 128, 2, None),
+    "md5-password": ("MD5 password hash", "hash", "128", None, ["digest"], 0, 0, None),
+    "bcrypt": ("bcrypt", "kdf", None, None, ["keyderive"], 128, 1, None),
+    "shamir": ("Shamir secret sharing", "other", None, None, ["other"], 256, 5, None),
 }
-OUT.write_text(json.dumps(bom, indent=2, ensure_ascii=False) + "\n")
-v = sum(1 for a in ALGS if a[7] == 0)
-print(f"{OUT.name}: {len(comps)} components ({len(ALGS)} algorithms, {v} quantum-vulnerable), {len(deps)} dependency sets")
+used_algs = set()
+
+def alg(ref):
+    used_algs.add(ref)
+    return "alg-" + ref
+
+def key_alg(key):
+    t, bits, curve = key.get("type"), key.get("bits"), (key.get("curve") or "")
+    if t == "RSA": return alg(f"rsa-{bits}") if f"rsa-{bits}" in CAT else None
+    if t == "EC": return alg({"prime256v1": "ecdsa-p256", "secp256r1": "ecdsa-p256", "secp384r1": "ecdsa-p384", "secp521r1": "ecdsa-p521"}.get(curve, "ecdsa-p256"))
+    if t == "Ed25519": return alg("ed25519")
+    return None
+
+def sig_alg(s):
+    r = "sig-" + (s or "").lower()
+    return alg(r) if r in CAT else None
+
+GROUP_REF = {"X25519MLKEM768": "kex-x25519mlkem768", "SecP256r1MLKEM768": "kex-secp256r1mlkem768", "SecP384r1MLKEM1024": "kex-secp384r1mlkem1024",
+             "X25519": "kex-x25519", "secp256r1": "kex-secp256r1", "prime256v1": "kex-secp256r1", "secp384r1": "kex-secp384r1"}
+
+def cipher_algs(c):
+    c = (c or "").upper(); out = []
+    if "AES128-GCM" in c or "AES_128_GCM" in c: out.append(alg("aes-128-gcm"))
+    if "AES256-GCM" in c or "AES_256_GCM" in c: out.append(alg("aes-256-gcm"))
+    if "CHACHA20" in c: out.append(alg("chacha20-poly1305"))
+    return out
+
+def date(s):
+    try: return dt.datetime.strptime(re.sub(r"\s+", " ", s), "%b %d %H:%M:%S %Y GMT").strftime("%Y-%m-%dT%H:%M:%SZ")
+    except Exception: return None
+
+def slug(s):
+    return re.sub(r"[^a-z0-9.]+", "-", s.lower()).strip("-")
+
+def prop(name, value):
+    return {"name": "simpl:" + name, "value": str(value)}
+
+comps, deps = [], defaultdict(set)
+
+# ------------------------------------------------------------------ certificates (deduplicated by fingerprint)
+certs = {}
+def add_cert(c):
+    certs.setdefault(c["fingerprint"], {**c, "locations": []})["locations"].append(c["location"])
+for src in ("secret_certificates", "ejbca_certificates", "kubernetes_certificates"):
+    for c in F.get(src) or []: add_cert(c)
+for e in F.get("endpoints") or []:
+    for c in e.get("chain") or []: add_cert(c)
+pg = F.get("postgres") or {}
+if pg.get("certificate"): add_cert(pg["certificate"])
+late_cas = []
+for fp, c in sorted(certs.items(), key=lambda kv: (kv[1].get("subject") or "", kv[0])):
+    cp = {"subjectName": c.get("subject") or "", "issuerName": c.get("issuer") or "", "certificateFormat": "X.509"}
+    if key_alg(c["key"]): cp["subjectPublicKeyRef"] = key_alg(c["key"])
+    if sig_alg(c.get("signature")): cp["signatureAlgorithmRef"] = sig_alg(c.get("signature"))
+    if date(c.get("not_after") or ""): cp["notValidAfter"] = date(c["not_after"])
+    if c.get("ca") and (cp.get("notValidAfter") or "") > "2035-12-31": late_cas.append(f"{c.get('subject')} (to {cp['notValidAfter'][:10]})")
+    locs = sorted(set(c["locations"]))
+    comps.append({"type": "cryptographic-asset", "bom-ref": "crt-" + fp[:16], "name": c.get("subject") or fp[:16],
+                  "cryptoProperties": {"assetType": "certificate", "certificateProperties": cp},
+                  "properties": [prop("ca", c.get("ca")), prop("key", f"{c['key'].get('type')} {c['key'].get('bits') or c['key'].get('curve') or ''}".strip()),
+                                 prop("locations", "; ".join(locs[:6]) + (f"; +{len(locs) - 6} more" if len(locs) > 6 else ""))]})
+
+# ------------------------------------------------------------------ protocols
+def tls_protocol(ref, name, eps, note):
+    order = list(GROUP_REF)
+    groups = sorted({g for e in eps for g in e.get("accepted_groups") or []}, key=lambda g: order.index(g) if g in order else 99)
+    defaults = sorted({e.get("default_group") for e in eps if e.get("default_group")})
+    ciphers = sorted({e.get("tls12_cipher") for e in eps if e.get("tls12_cipher")})
+    refs = [alg(GROUP_REF[g]) for g in groups if g in GROUP_REF] + [r for c in ciphers for r in cipher_algs(c)]
+    comps.append({"type": "cryptographic-asset", "bom-ref": ref, "name": name,
+                  "cryptoProperties": {"assetType": "protocol", "protocolProperties": {
+                      "type": "tls", "version": "1.3" + (", 1.2" if ciphers else ""),
+                      "cipherSuites": [{"name": c} for c in ciphers], "cryptoRefArray": sorted(set(refs))}},
+                  "properties": [prop("endpoints", len(eps)), prop("hybrid-endpoints", sum(1 for e in eps if e.get("hybrid"))),
+                                 prop("accepted-groups", ", ".join(groups) or "none"), prop("default-group", ", ".join(defaults) or "none"),
+                                 prop("note", note), prop("hosts", ", ".join(e["name"] for e in eps)[:900])]})
+
+by_kind = defaultdict(list)
+for e in F.get("endpoints") or []:
+    if e.get("accepted_groups") or e.get("tls12_cipher"): by_kind[e["kind"]].append(e)
+if by_kind.get("ingress"):
+    tls_protocol("proto-tls-ingress", "TLS at ingress-nginx (frontends, APIs, Keycloak, OpenBao)", by_kind["ingress"], "edge TLS for browsers and API clients")
+if by_kind.get("ingress-passthrough"):
+    tls_protocol("proto-tls-passthrough", "TLS passed through ingress-nginx to the backend (Kafka external listener)", by_kind["ingress-passthrough"], "terminated by the backend")
+for e in by_kind.get("tier2-mtls", []):
+    tls_protocol("proto-tls-" + slug(e["name"]), f"mTLS between participants: {e['name']}", [e], "tier-2 gateway; client certificates from OnBoardingCA")
+for e in by_kind.get("loadbalancer", []):
+    tls_protocol("proto-tls-" + slug(e["name"]), f"TLS {e['name']}", [e], "load balancer")
+
+if pg:
+    s = pg.get("settings", {})
+    refs = [alg(GROUP_REF.get(s.get("ssl_ecdh_curve", ""), "kex-secp256r1"))] + [r for x in pg.get("remote_sessions", []) for r in cipher_algs(x["cipher"])]
+    if "3DES" in (s.get("ssl_ciphers") or "").upper(): refs.append(alg("3des"))
+    comps.append({"type": "cryptographic-asset", "bom-ref": "proto-tls-postgres", "name": f"PostgreSQL TLS ({pg.get('pod')})",
+                  "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls", "version": s.get("ssl_min_protocol_version", ""),
+                      "cipherSuites": [{"name": x["cipher"]} for x in pg.get("remote_sessions", [])], "cryptoRefArray": sorted(set(refs))}},
+                  "properties": [prop("ssl", s.get("ssl")), prop("ssl_ciphers", s.get("ssl_ciphers")), prop("ssl_ecdh_curve", s.get("ssl_ecdh_curve")),
+                                 prop("ssl_groups", s.get("ssl_groups", "n/a")), prop("openssl", pg.get("openssl")), prop("server", s.get("server_version")),
+                                 prop("remote-sessions", ", ".join(f"{x['count']}x {x['version']} {x['cipher']}" for x in pg.get("remote_sessions", [])))]})
+
+kafka = F.get("kafka") or {}
+for kc in kafka.get("clusters", []):
+    for l in kc["listeners"]:
+        comps.append({"type": "cryptographic-asset", "bom-ref": f"proto-kafka-{slug(kc['name'])}-{l['name']}",
+                      "name": f"Kafka listener {l['name']}:{l['port']} ({kc['name']} {kc['version']})",
+                      "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls" if l["tls"] else "other", "version": "TLS" if l["tls"] else "plaintext"}},
+                      "properties": [prop("tls", l["tls"]), prop("authentication", l["auth"]), prop("client-references", kafka.get("client_bootstrap_ports", {}).get(str(l["port"]), 0))]})
+
+ob = F.get("openbao") or {}
+if ob.get("pod"):
+    comps.append({"type": "cryptographic-asset", "bom-ref": "proto-openbao-listener", "name": f"OpenBao listener ({ob['pod']})",
+                  "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "other" if ob.get("listener_tls_disabled") else "tls",
+                                                                                       "version": "plaintext" if ob.get("listener_tls_disabled") else "TLS"}},
+                  "properties": [prop("listener-tls-disabled", ob.get("listener_tls_disabled")),
+                                 prop("client-addresses", ", ".join(f"{k} ({v})" for k, v in (ob.get("client_addresses") or {}).items()))]})
+for r in F.get("redis") or []:
+    comps.append({"type": "cryptographic-asset", "bom-ref": "proto-redis-" + slug(r["pod"].rsplit("-", 2)[0] if "argocd" in r["pod"] else r["pod"]), "name": f"Redis {r['pod']}",
+                  "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls" if r["tls"] else "other", "version": "TLS" if r["tls"] else "plaintext"}},
+                  "properties": [prop("tls", r["tls"]), prop("image", r["image"])]})
+
+# ------------------------------------------------------------------ keys, secrets, password hashes
+for r in F.get("keycloak") or []:
+    for j in r.get("jwks", []):
+        a_ref = {"RS256": "rs256", "RSA-OAEP": "rsa-oaep", "ES256": "es256"}.get(j.get("alg"))
+        if not a_ref: continue
+        comps.append({"type": "cryptographic-asset", "bom-ref": f"key-keycloak-{r['instance']}-{r['realm']}-{j['alg'].lower()}",
+                      "name": f"Keycloak {r['instance']} realm {r['realm']}: {j['alg']} key", "cryptoProperties": {"assetType": "related-crypto-material",
+                      "relatedCryptoMaterialProperties": {"type": "public-key", "algorithmRef": alg(a_ref), **({"size": j["bits"]} if j.get("bits") else {}), "state": "active"}},
+                      "properties": [prop("default-signature", r["default_signature"])]})
+    for p in r.get("providers", []):
+        if p["provider"] == "hmac-generated":
+            a_ref, size = ("hs512" if "512" in (p["algorithm"] or "") else "hs256"), None
+        elif p["provider"] == "aes-generated":
+            a_ref, size = ("aes-256", 256) if p["size"] == "32" else ("aes-128", 128)
+        else:
+            continue
+        comps.append({"type": "cryptographic-asset", "bom-ref": f"key-keycloak-{r['instance']}-{r['realm']}-{p['name']}",
+                      "name": f"Keycloak {r['instance']} realm {r['realm']}: {p['name']}", "cryptoProperties": {"assetType": "related-crypto-material",
+                      "relatedCryptoMaterialProperties": {"type": "secret-key", "algorithmRef": alg(a_ref), **({"size": size} if size else {}), "state": "active"}}})
+legacy = defaultdict(set)   # Keycloak options that should be switched off (CBOM.md, fix-first list)
+for r in F.get("keycloak") or []:
+    adv = r.get("advertised") or {}
+    if "RSA1_5" in adv.get("id_token_encryption_alg_values_supported", []): legacy["RSA1_5 encryption"].add(f"{r['instance']}/{r['realm']}")
+    if "plain" in adv.get("code_challenge_methods_supported", []): legacy["PKCE plain"].add(f"{r['instance']}/{r['realm']}")
+if legacy.get("RSA1_5 encryption"):
+    comps.append({"type": "cryptographic-asset", "bom-ref": "proto-keycloak-rsa1_5", "name": "Keycloak advertises RSA1_5 token encryption",
+                  "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "other", "version": "OIDC", "cryptoRefArray": [alg("rsa1_5")]}},
+                  "properties": [prop("realms", ", ".join(sorted(legacy["RSA1_5 encryption"])))]})
+pw = {}
+for r in F.get("keycloak") or []:
+    for h, n in (r.get("password_hashes") or {}).items(): pw[(r["instance"], h)] = n
+for (inst, h), n in sorted(pw.items()):
+    comps.append({"type": "cryptographic-asset", "bom-ref": f"pwd-keycloak-{inst}-{slug(h)}", "name": f"Keycloak {inst}: {n} passwords hashed with {h}",
+                  "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"type": "password",
+                  "algorithmRef": alg("argon2" if h.startswith("argon2") else "pbkdf2-sha512")}}})
+for h, n in (pg.get("role_password_hashes") or {}).items():
+    if h in ("scram-sha-256", "md5"):
+        comps.append({"type": "cryptographic-asset", "bom-ref": f"pwd-postgres-{h}", "name": f"PostgreSQL: {n} role passwords {h}",
+                      "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"type": "password",
+                      "algorithmRef": alg("scram-sha-256" if h == "scram-sha-256" else "md5-password")}}})
+if ob.get("pod"):
+    comps.append({"type": "cryptographic-asset", "bom-ref": "key-openbao-unseal", "name": f"OpenBao unseal key shares ({ob.get('threshold')} of {ob.get('shares')}, {ob.get('seal_type')})",
+                  "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"type": "secret-key", "algorithmRef": alg("shamir")}},
+                  "properties": [prop("unseal-keys-in-k8s-secret", ob.get("unseal_keys_in_k8s_secret")), prop("root-token-in-k8s-secret", ob.get("root_token_in_k8s_secret"))]})
+    comps.append({"type": "cryptographic-asset", "bom-ref": "key-openbao-barrier", "name": "OpenBao barrier key (storage encryption, AES-256-GCM by design)",
+                  "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"type": "secret-key", "algorithmRef": alg("aes-256-gcm"),
+                  "size": 256, "securedBy": {"mechanism": "secret sharing", "algorithmRef": alg("shamir")}}}})
+kub = F.get("kubernetes") or {}
+if kub.get("service_account_key"):
+    sk = kub["service_account_key"]
+    comps.append({"type": "cryptographic-asset", "bom-ref": "key-kubernetes-sa", "name": "Kubernetes service-account token signing key",
+                  "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": {"type": "public-key",
+                  "algorithmRef": alg("rs256" if sk.get("type") == "RSA" else "es256"), **({"size": sk["bits"]} if sk.get("bits") else {})}},
+                  "properties": [prop("secrets-encrypted-at-rest", kub.get("secrets_encrypted_at_rest"))]})
+MANUAL_ALG = {"ECDSA-P256": "ecdsa-p256", "ECDSA-P521": "ecdsa-p521", "Ed25519": "ed25519", "HMAC-SHA256": "hs256", "AES-256-GCM": "aes-256-gcm"}
+for m in F.get("manual") or []:
+    rp = {"type": {"certificate-key": "private-key"}.get(m["kind"], m["kind"]), "algorithmRef": alg(MANUAL_ALG[m["algorithm"]]), "size": m["size"]}
+    if m.get("secured_by"): rp["securedBy"] = {"mechanism": "encryption", "algorithmRef": alg(MANUAL_ALG[m["secured_by"]])}
+    comps.append({"type": "cryptographic-asset", "bom-ref": m["ref"], "name": m["name"], "cryptoProperties": {"assetType": "related-crypto-material", "relatedCryptoMaterialProperties": rp},
+                  "properties": [prop("source", "manual"), prop("note", m.get("note", "")), prop("evidence", m.get("evidence", "")), prop("checked", m.get("checked", ""))]})
+
+# ------------------------------------------------------------------ libraries (runtimes and SBOMs) and the images using them
+libs = defaultdict(set)
+for r in F.get("runtimes") or []:
+    if r.get("java"): libs[(f"OpenJDK ({r.get('java_vendor') or 'unknown vendor'})", r["java"])].add(r["image"])
+    if r.get("openssl"): libs[("OpenSSL", r["openssl"])].add(r["image"])
+    if r.get("nginx_openssl") and r.get("nginx_openssl") != r.get("openssl"): libs[("OpenSSL (nginx)", r["nginx_openssl"])].add(r["image"])
+for s in F.get("sbom_libraries") or []:
+    for l in s["libraries"]:
+        libs[(l["name"], l["version"] or "")].add(s["image"])
+apps = defaultdict(set)
+for (name, ver), imgs in sorted(libs.items()):
+    ref = "lib-" + slug(f"{name}-{ver}")
+    comps.append({"type": "library", "bom-ref": ref, "name": name, "version": ver or "unknown", "properties": [prop("used-by", ", ".join(sorted(imgs))[:1500])]})
+    for i in imgs: apps[i].add(ref)
+for img, refs in sorted(apps.items()):
+    ref = "app-" + slug(img.split("/")[-1])[:60] + "-" + hashlib.sha1(img.encode()).hexdigest()[:6]
+    comps.append({"type": "container", "bom-ref": ref, "name": img})
+    deps[ref] |= refs
+
+# ------------------------------------------------------------------ the algorithms actually referenced
+alg_comps = []
+for r in sorted(used_algs):
+    name, prim, pset, curve, funcs, classical, q, oid = CAT[r]
+    p_ = {"primitive": prim, "executionEnvironment": "software-plain-ram", "implementationPlatform": "generic", "certificationLevel": ["none"],
+          "cryptoFunctions": funcs, "classicalSecurityLevel": classical, "nistQuantumSecurityLevel": q}
+    if pset: p_["parameterSetIdentifier"] = pset
+    if curve: p_["curve"] = curve
+    if "gcm" in r: p_["mode"] = "gcm"
+    cp = {"assetType": "algorithm", "algorithmProperties": p_}
+    if oid: cp["oid"] = oid
+    alg_comps.append({"type": "cryptographic-asset", "bom-ref": "alg-" + r, "name": name, "cryptoProperties": cp,
+                      "properties": [prop("quantum-vulnerable", "true" if q == 0 else "false")]})
+comps = alg_comps + comps
+
+# ------------------------------------------------------------------ readiness numbers (roadmap A7) and output
+tls_eps = [e for e in F.get("endpoints") or [] if e.get("accepted_groups")]
+t2 = [e for e in tls_eps if e["kind"] == "tier2-mtls"]
+java = [r for r in F.get("runtimes") or [] if r.get("java")]
+ver = lambda v: tuple(int(x) for x in re.findall(r"\d+", v)[:3])
+plain_ports = {l["port"] for c in kafka.get("clusters", []) for l in c["listeners"] if not l["tls"]}
+summary = {
+    "TLS endpoints offering hybrid ML-KEM": f"{sum(1 for e in tls_eps if e.get('hybrid'))} of {len(tls_eps)}",
+    "tier-2 mTLS endpoints offering hybrid ML-KEM": f"{sum(1 for e in t2 if e.get('hybrid'))} of {len(t2)}",
+    "algorithms in use": len(alg_comps),
+    "of them quantum-vulnerable": sum(1 for r in used_algs if CAT[r][6] == 0),
+    "certificates": len(certs),
+    "certificates with a quantum-vulnerable key": sum(1 for c in certs.values() if c["key"].get("type") in ("RSA", "EC", "Ed25519")),
+    "CAs valid after 2035": len(late_cas),
+    "Java runtimes below 25.0.5 (no hybrid TLS by default)": f"{sum(1 for r in java if ver(r['java']) < (25, 0, 5))} of {len(java)}",
+    "Kafka client references to a plaintext listener": sum(v for k, v in kafka.get("client_bootstrap_ports", {}).items() if int(k) in plain_ports),
+    "Redis without TLS": sum(1 for r in F.get("redis") or [] if not r["tls"]),
+    "OpenBao listener without TLS": ob.get("listener_tls_disabled"),
+    "Keycloak realms advertising RSA1_5 / PKCE plain": f"{len(legacy.get('RSA1_5 encryption', ()))} / {len(legacy.get('PKCE plain', ()))}",
+}
+bom = {"bomFormat": "CycloneDX", "specVersion": "1.6", "serialNumber": f"urn:uuid:{uuid.uuid5(uuid.NAMESPACE_URL, 'simpl-cbom-' + F['collected'])}", "version": 1,
+       "metadata": {"timestamp": F["collected"], "tools": {"components": [{"type": "application", "name": "simpl cbom-collect.py + cbom.py"}]},
+                    "component": {"type": "platform", "bom-ref": "simpl-lab", "name": f"Simpl-Open lab ({F['context']})"},
+                    "properties": [prop(k, v) for k, v in summary.items()] + [prop("probe-client", F.get("probe_client", "")),
+                                   prop("CAs valid after 2035 (list)", "; ".join(late_cas) or "none"), prop("warnings", "; ".join(F.get("warnings") or []) or "none")]},
+       "components": comps, "dependencies": [{"ref": r, "dependsOn": sorted(d)} for r, d in sorted(deps.items())]}
+dups = [r for r in {c["bom-ref"] for c in comps} if sum(1 for c in comps if c["bom-ref"] == r) > 1]
+assert not dups, f"duplicate bom-refs: {dups}"
+Path(a.out).write_text(json.dumps(bom, indent=1, ensure_ascii=False) + "\n")
+print(f"{a.out}: {len(comps)} components ({len(alg_comps)} algorithms, {summary['of them quantum-vulnerable']} quantum-vulnerable, {len(certs)} certificates); "
+      f"hybrid: {summary['TLS endpoints offering hybrid ML-KEM']} TLS endpoints, tier-2 {summary['tier-2 mTLS endpoints offering hybrid ML-KEM']}")
+
+if a.summary:
+    L = [f"# CBOM summary ({F['collected']}, {F['context']})", "", f"CycloneDX CBOM: `{Path(a.out).name}` ({len(comps)} components). Probe client: {F.get('probe_client', '')}.",
+         "", "| Measure | Value |", "|---|---|"] + [f"| {k} | {v} |" for k, v in summary.items()]
+    L += ["", "## TLS endpoints", "", "| Endpoint | Kind | Default group | Accepted groups | TLS 1.2 cipher |", "|---|---|---|---|---|"]
+    L += [f"| {e['name']} | {e['kind']} | {e.get('default_group') or '-'} | {', '.join(e.get('accepted_groups') or []) or '-'} | {e.get('tls12_cipher') or '-'} |"
+          for e in F.get("endpoints") or []]
+    L += ["", "## Java runtimes", "", "| Image | JDK | OpenSSL |", "|---|---|---|"]
+    L += [f"| {r['image'].split('/')[-1]} | {r['java']} {r.get('java_vendor') or ''} | {r.get('openssl') or '-'} |" for r in sorted(java, key=lambda r: r["image"])]
+    if late_cas: L += ["", "## CAs valid after 2035", ""] + [f"- {c}" for c in late_cas]
+    if F.get("warnings"): L += ["", "## Warnings", ""] + [f"- {w}" for w in F["warnings"]]
+    Path(a.summary).write_text("\n".join(L) + "\n")

@@ -1,12 +1,12 @@
 # Cryptography in Simpl-Open 4.1: CBOM and post-quantum readiness
 
-Local lab `kind-simpl`, measured on 8 Dec 2026. Machine-readable CBOM: [cbom.cdx.json](cbom.cdx.json) (CycloneDX 1.6, 90 entries, validated against the schema; rebuild with `python3 cbom.py`). Per-component evidence: [cbom-app-inventory.md](cbom-app-inventory.md).
+Local lab `kind-simpl`, measured on 8 Dec 2026. Machine-readable CBOM: [cbom.cdx.json](cbom.cdx.json) (CycloneDX 1.6, 262 components, validated against the schema), measured from the live lab by [`cbom-collect.py`](cbom-collect.py) ([how](#regenerate-it), [numbers](cbom-summary.md), raw [facts](cbom-facts.json)); every local test run now writes a fresh one. It was measured with the [JDK 25 experiment](PQC-TIER2-JDK25.md) active, so the tier-2 endpoints show as hybrid; the tables below describe stock Simpl. Per-component evidence: [cbom-app-inventory.md](cbom-app-inventory.md).
 
 ## Short answers
 
 **Which cryptography do we use?** Classical public-key cryptography everywhere: RSA-2048 (Keycloak tokens, ingress certificates, Kubernetes), ECDSA P-256 (the whole data-space trust chain from SimplCA to each participant, DID keys, proof JWTs) and Ed25519 (OpenBao transit key, VC issuer). Key exchange is X25519 or P-256 ECDHE. Data is encrypted with AES-256-GCM or AES-128-GCM, passwords are hashed with argon2id, SCRAM-SHA-256 or bcrypt.
 
-**Are we post-quantum ready?** No. One hop is: browsers and Go clients that reach the cluster through ingress-nginx already get the hybrid key exchange X25519MLKEM768. Every other public-key operation is quantum-vulnerable: 12 of the 27 algorithms in the CBOM are RSA, elliptic-curve or Ed25519 (plus 3DES, which is weak anyway). Most important: the mTLS channel between participants (the tier-2 gateway, where data-space traffic flows) uses X25519 only. The symmetric parts (AES-256, SHA-384/512, argon2id) are fine.
+**Are we post-quantum ready?** No. One hop is: browsers and Go clients that reach the cluster through ingress-nginx already get the hybrid key exchange X25519MLKEM768. Every other public-key operation is quantum-vulnerable: 18 of the 27 algorithms in the CBOM are quantum-vulnerable: RSA, elliptic-curve (ECDSA, ECDHE, X25519) and Ed25519, plus 3DES, which is weak anyway. Most important: the mTLS channel between participants (the tier-2 gateway, where data-space traffic flows) uses X25519 only. The symmetric parts (AES-256, SHA-384/512, argon2id) are fine.
 
 **Is it important now?** Yes, in two speeds:
 - **Key exchange is urgent.** Data recorded today can be decrypted once a quantum computer exists ("harvest now, decrypt later"). Health data under EHDS must stay confidential for decades, which makes it a high-risk use case. The EU roadmap asks to *start* by the end of 2026 and to finish high-risk systems by the end of 2030.
@@ -26,14 +26,14 @@ The US statement of 2 Dec 2026 says recent AI-driven cryptanalysis results are "
 | Participant identity | authentication provider | ECDSA P-256 key pair, stored AES-256-GCM encrypted; ES256 proofs bound to the mTLS certificate; did:web with P-256 JsonWebKey2020 | No |
 | Secrets | OpenBao 2.7.3 | Shamir 3 of 5, AES-256-GCM barrier, transit key `gaia-x-key1` Ed25519 | Storage yes, transit key no |
 | Database | PostgreSQL 17.9, OpenSSL 3.0.2 | TLS 1.3 with ECDHE P-256, self-signed RSA-2048 certificate, SCRAM-SHA-256 | No (OpenSSL 3.0 has no ML-KEM) |
-| Messaging | Kafka 4.2.1 (Strimzi) | Simpl services use **SASL/PLAIN without TLS** on port 9092; TLS listeners (RSA-4096 CAs) only for Strimzi internals | No encryption at all on 9092 |
+| Messaging | Kafka 4.2.1 (Strimzi) | Simpl services use **SASL/PLAIN without TLS** on port 9092; TLS listeners (RSA-4096 CAs) only for Strimzi internals; the external passthrough hosts `kafka0` and `kafka-bootstrap` offer only classical groups (JDK 21 broker) | No encryption at all on 9092 |
 | Cache, service calls | Redis 7.2, HTTP inside the cluster | none | No encryption |
 | Kubernetes | kind 1.37 | RSA-2048 CA, apiserver, etcd; service-account tokens RS256 | No |
 | Verifiable credentials (paused services) | VC issuer, wallet, catalogue, signer, EDC 0.10.1 | Ed25519 did:key, ld-signatures, EU DSS 6.2, SHA-256 | No |
 
 Crypto runtimes: Temurin 21.0.13 and Red Hat JDK 21 (no ML-KEM in TLS), OpenSSL 3.5.x in the service images (ML-KEM capable but not used for outgoing Java calls), OpenSSL 3.0.2 in PostgreSQL, **OpenSSL 1.1.1k and JDK 11 in EJBCA** (both out of date), Go 1.26–1.27 in OpenBao, Argo CD and cert-manager (hybrid key exchange on by default), Bouncy Castle 1.75–1.86 (has the PQC classes, none in use).
 
-How it was measured: `openssl s_client` (OpenSSL 4.1.1) against every endpoint with each key-exchange group; certificates read from all 55 TLS Secrets and from the tier-2 chain; Keycloak public JWKS; PostgreSQL `pg_settings` and `pg_stat_ssl`; jar and library versions read from the images. No secret values were read.
+How it was measured: `openssl s_client` (OpenSSL 4.1.1) against every endpoint with each key-exchange group; certificates read from all 55 TLS Secrets, EJBCA's database and the Kubernetes PKI (75 distinct); Keycloak public JWKS; PostgreSQL `pg_settings` and `pg_stat_ssl`; jar and library versions read from the images. No secret values were read.
 
 ## Readiness scorecard
 
@@ -86,6 +86,28 @@ Most of this cannot be fixed in one installation, because the algorithms are har
 2. Base images on JDK 25.0.5+ (hybrid TLS by default).
 3. Configurable signature algorithms in onboarding, authentication provider, tier-1 gateway and VC services.
 4. Kafka over TLS by default in the charts, and no example private keys in the charts.
+
+## Regenerate it
+
+The CBOM is measured from the running lab, not written by hand (roadmap A1 to A4). Every local `tests/run-all.sh` does this on its own and puts the results next to the test report; `CBOM=0` switches it off.
+
+| Step | Script | Writes |
+|---|---|---|
+| 1. Crypto libraries of every lab image (once per image version, cached; ~1 h for all images the first time) | [`cbom-sboms.sh`](cbom-sboms.sh) (Trivy CycloneDX SBOMs) | `~/.cache/simpl-cbom/sbom/*.cdx.json` |
+| 2. Handshakes during the Bruno run: key-exchange group per client → server | [`cbom-tls-groups.sh`](cbom-tls-groups.sh) `<out.tsv> <command>` (tshark in the kind node, handshake metadata only) | `tls-groups.tsv` |
+| 3. Facts from the live lab: every ingress host and tier-2 load balancer probed with each group, certificates from Secrets, EJBCA and the Kubernetes PKI, Keycloak keys and advertised algorithms, PostgreSQL, Kafka, OpenBao, Redis, JDK/OpenSSL version per running image | [`cbom-collect.py`](cbom-collect.py) (read-only; needs OpenSSL ≥ 3.5 as probe client) | `cbom-facts.json` |
+| 4. CycloneDX 1.6 CBOM and readiness numbers; keys that can't be seen from outside come from [`cbom-manual.json`](cbom-manual.json), each with its evidence | [`cbom.py`](cbom.py) `cbom-facts.json -o cbom.cdx.json --summary cbom-summary.md` | `cbom.cdx.json`, `cbom-summary.md` |
+| 5. What changed since the last CBOM (readiness numbers, assets added, removed, changed) | [`cbom-diff.py`](cbom-diff.py) `old new -o cbom-diff.md` | `cbom-diff.md` |
+
+By hand, from the repository root:
+
+```bash
+local-lab/security/cbom-collect.py -o /tmp/cbom-facts.json --sbom-dir ~/.cache/simpl-cbom/sbom
+local-lab/security/cbom.py /tmp/cbom-facts.json -o /tmp/cbom.cdx.json --summary /tmp/cbom-summary.md
+local-lab/security/cbom-diff.py local-lab/security/cbom.cdx.json /tmp/cbom.cdx.json
+```
+
+No secret values are read. The laptop's corporate TLS-inspection CA (Secret `cert-manager/corporate-ca`) is kept with key type, size and validity only; its name is redacted (`CBOM_REDACT_SECRETS`).
 
 ## Not covered or not verified
 
