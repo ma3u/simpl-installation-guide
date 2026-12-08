@@ -1,0 +1,33 @@
+# CBOM gate (roadmap A5, docs/local-lab/security/PQC-ROADMAP.md): fails when a CBOM holds a quantum-vulnerable or
+# unencrypted asset that docs/local-lab/security/cbom-allowlist.yaml does not cover, or when an entry is past its
+# target date. Checks the committed baseline CBOM and the newest CBOM from a test report. Weekly, so dates bite.
+name: CBOM gate
+
+on:
+  pull_request:
+    paths: ["docs/local-lab/security/cbom*", "docs/tests/reports/**/cbom.cdx.json", ".github/workflows/cbom-gate.yml"]
+  push:
+    branches: [main]
+    paths: ["docs/local-lab/security/cbom*", "docs/tests/reports/**/cbom.cdx.json", ".github/workflows/cbom-gate.yml"]
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gate the baseline and the newest test-report CBOM
+        run: |
+          S=docs/local-lab/security
+          latest=$(ls -d docs/tests/reports/*/cbom.cdx.json 2>/dev/null | sort | tail -1)
+          rc=0
+          for c in "$S/cbom.cdx.json" $latest; do
+            python3 "$S/cbom-gate.py" "$c" --allowlist "$S/cbom-allowlist.yaml" -o gate.md || rc=1
+            { echo "### $c"; echo; sed 's/^# /## /' gate.md; echo; } >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit $rc

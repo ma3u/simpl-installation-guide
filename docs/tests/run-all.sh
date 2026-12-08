@@ -7,6 +7,7 @@
 #
 #   tests/reports/<UTC date>/cbom.cdx.json|cbom-summary.md   local lab only: CycloneDX CBOM measured after the run
 #   tests/reports/<UTC date>/cbom-diff.md                 what changed against the last report folder with a CBOM
+#   tests/reports/<UTC date>/cbom-gate.md                 CBOM gate: assets not in local-lab/security/cbom-allowlist.yaml
 #   tests/reports/<UTC date>/tls-groups.tsv               key exchange of every TLS handshake during the Bruno run
 #                                                         (local-lab/security/CBOM.md, "Regenerate it")
 #
@@ -103,6 +104,9 @@ if [ "$CBOM" = 1 ] && [[ " $TARGETS " == *" local "* ]]; then
   prev=$(ls -d "$ROOT"/tests/reports/*/cbom.cdx.json 2>/dev/null | grep -v "^$R/" | sort | tail -1)
   [ -z "$prev" ] && prev=$SEC/cbom.cdx.json   # the committed baseline
   [ -f "$R/cbom.cdx.json" ] && "$SEC/cbom-diff.py" "$prev" "$R/cbom.cdx.json" -o "$R/cbom-diff.md" >> "$R/cbom.log" 2>&1
+  # CBOM gate (A5): quantum-vulnerable or unencrypted assets not in cbom-allowlist.yaml, or past their target date.
+  # Reported (cbom-gate.md, REPORT.md), does not stop the run; CI uses the exit code.
+  [ -f "$R/cbom.cdx.json" ] && "$SEC/cbom-gate.py" "$R/cbom.cdx.json" -o "$R/cbom-gate.md" >> "$R/cbom.log" 2>&1
   perl -pi -e "s#\Q$ROOT/\E##g" "$R/cbom.log" "$R/local.log"   # repository-relative paths only
 fi
 

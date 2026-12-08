@@ -49,6 +49,7 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class=""><td class="">Keycloak realms advertising RSA1_5 / PKCE plain</td><td class="">7 / 7</td></tr>
 </tbody></table>
 <p><strong>Change since the last CBOM</strong> (<code>local-lab/security/cbom.cdx.json</code> (2026-12-08T12:00:00Z, 90 components)): 235 added, 63 removed, 18 changed.</p>
+<p><strong>CBOM gate</strong> (<a href="../../../local-lab/security/cbom-allowlist.yaml">cbom-allowlist.yaml</a>): ✅ PASS, 0 not in the allowlist; 0 entries past their target date. Details: <a href="cbom-gate.md">cbom-gate.md</a>.</p>
 <p><strong>TLS handshakes during the Bruno run:</strong> 261 of 278 hybrid ML-KEM; tier-2 mTLS between participants 19 of 22. Classical ones:</p>
 <table><thead><tr><th>Client</th><th>Server</th><th>Group</th><th>Handshakes</th></tr></thead><tbody>
 <tr class=""><td class="">argocd/argocd-repo-server</td><td class="">external 3.71.164.197</td><td class="">X25519</td><td class="">1</td></tr>
@@ -62,7 +63,7 @@ tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
 <tr class=""><td class="">host (via node bridge)</td><td class="">ingress-nginx/ingress-nginx</td><td class="">X25519</td><td class="">4</td></tr>
 <tr class=""><td class="">provider/users-roles-be</td><td class="">ingress-nginx/ingress-nginx-controller (LB)</td><td class="">X25519</td><td class="">1</td></tr>
 </tbody></table>
-<p>Files: <a href="cbom.cdx.json">cbom.cdx.json</a> · <a href="cbom-summary.md">cbom-summary.md</a> · <a href="cbom-diff.md">cbom-diff.md</a> · <a href="tls-groups.tsv">tls-groups.tsv</a> · <a href="cbom-facts.json">cbom-facts.json</a></p>
+<p>Files: <a href="cbom.cdx.json">cbom.cdx.json</a> · <a href="cbom-summary.md">cbom-summary.md</a> · <a href="cbom-diff.md">cbom-diff.md</a> · <a href="cbom-gate.md">cbom-gate.md</a> · <a href="tls-groups.tsv">tls-groups.tsv</a> · <a href="cbom-facts.json">cbom-facts.json</a></p>
 <h2 id="failures-and-causes">Failures and causes</h2>
 <h3 id="local-lab-kind-on-orbstack-simpltest">Local lab (kind on OrbStack, <code>simpl.test</code>)</h3>
 <p>✅ None.</p>
