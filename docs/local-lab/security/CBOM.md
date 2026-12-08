@@ -137,7 +137,7 @@ Sources: [EU PQC policy](https://digital-strategy.ec.europa.eu/en/policies/post-
 ## Roadmap and the JDK 25 experiment
 
 - **[PQC-ROADMAP.md](PQC-ROADMAP.md)**: the plan, starting with CBOM automation and the low-hanging fruit, then crypto agility (2027), post-quantum signatures (by 2030) and removing classical algorithms (2035).
-- **[PQC-TIER2-JDK25.md](PQC-TIER2-JDK25.md)**: the cheapest fix, tested on 8 Dec 2026. With the same Simpl jars on JDK 25.0.5, all 23 captured participant-to-participant handshakes used X25519MLKEM768 (before: X25519), and Phase A passed 111/111 requests and 225/225 tests.
+- **[PQC-TIER2-JDK25.md](PQC-TIER2-JDK25.md)**: the cheapest fix, tested on 8 Dec 2026. With the same Simpl jars on JDK 25.0.5, all 23 captured participant-to-participant handshakes used X25519MLKEM768 (before: X25519), and Phase A passed 111/111 requests and 225/225 tests. In a full test run, hybrid handshakes went from 79 % (tier-2: 0 of 34) on JDK 21 to 94 % (tier-2: 19 of 22) with the experiment.
 
 ## What Simpl upstream needs
 
