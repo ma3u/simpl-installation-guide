@@ -1,9 +1,9 @@
-# Simpl Hackathon: Simpl-Open 4.0 on OVHcloud, Team 1 findings
+# Simpl Hackathon: Simpl-Open 4.0 on OVHcloud, Group 1 findings
 
 | | |
 |---|---|
 | **Event** | [Simpl Hackathon 2026](https://simpl-programme.ec.europa.eu/events/hackathon), Brussels, 9 Dec 2026 |
-| **Team** | Team 1: Matthias, Cedric, Michael, Paco |
+| **Team** | Group 1: Matthias Buchhorn-Roth, Cedric Fieux, Francisco Rey Garduño, Mitchell Vargas |
 | **What we installed** | Simpl-Open **4.0** with the official Ansible runbook, branch [`release-4.0.x`](https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x) of the installation guide (commit `6471bc6`), Stages 0–13 |
 | **Versions** | Common Components 4.0.16, Governance Authority 4.0.17, Consumer 4.0.17, Data Provider 4.0.20 (the newest stable tags that Stage 1 records) |
 | **Where** | The OVH Managed Kubernetes cluster the organisers gave our group (dev01), reached through their jump host. How to get there: [ovh-sandbox-access.md](ovh-sandbox-access.md) |
@@ -149,22 +149,27 @@ The failed sign-ins rule fired for real during a load run (208 failed sign-ins i
 - We derived a 4.0 Bruno collection from our [4.1 collection](../testing.md): the same test folders 00–11, plus two load folders (data exchange, catalogue search), with one environment for the public host names and one for in-cluster service addresses.
 - A small runner starts an indexed Kubernetes Job in its own namespace; each pod runs the Bruno CLI against the Tier 1 gateways inside the cluster. Credentials stay in a Secret inside the cluster.
 - **Results:** before onboarding 38/53 requests passed; after Stage 9, **45/53**, including Provider ↔ Consumer pings over tier-2 mutual TLS. The rest need the passwords of further participant test users ([O20](#o20)) and offerings to be published.
-- **Load test** (9 Dec, 15:27–15:53 CET, the identity, onboarding and tier-2 folders, 53 requests per run, inside the cluster):
+- **Load test** (9 Dec, 15:27–16:16 CET, the identity, onboarding and tier-2 folders, 53 requests per run, inside the cluster):
 
   | Phase | Virtual users (pods) | Duration | Runs | Requests passing per run | Simpl HTTP time per run (median, p95) | Wall time per run (median, p95) |
   |---|---|---|---|---|---|---|
   | Baseline | 2 | 10 min | 116 | 51/53 | 3.8 s, 5.4 s | 10.2 s, 11.9 s |
   | Load | 8 | 15 min | 470 | 51/53 | 3.5 s, 4.9 s | 15.2 s, 16.8 s |
+  | Stress | 16 | stopped after 7.5 min by the watchdog | none reported | – | – | – |
 
-  - With 4× the virtual users, throughput rose 2.7× (about 10 → 28 requests per second). The time Simpl spends answering a run stayed flat; the extra wall time is spent in the Bruno runner pods (100m CPU each). **The bottleneck in this test was the load generators, not Simpl.**
+  - **Bottleneck: our own load generator.** All Bruno pods landed on one node (they requested only 0.1 CPU); that node ran at 94 % with 8 users and 101 % with 16, while the other six nodes stayed below 20 %. Throughput hit a ceiling of about 28 requests per second at both 8 and 16 users. Fixed in `run-load.sh`: 0.5 CPU per pod and a topology spread over all nodes.
+  - **Simpl had headroom.** Server-side latency did not grow (0.7–1.4× per endpoint family). No Simpl container exceeded 43 % of its CPU limit; the tightest were the Authority's `authentication-provider` (205 of 500 millicores) and the shared PostgreSQL (213 of 500). By linear extrapolation these two reach their limits first, at about 70–80 requests per second.
+  - **Fan-out:** each external request causes about 16 internal calls, mostly authorisation lookups at `authentication-provider` and `users-roles`.
+  - **Slowest calls:** Keycloak password logins (p95 up to 750 ms) and tier-2 pings between agents (p95 750 ms, max 1.6 s); everything else stays below 100 ms (p50).
   - The two failing requests are the same test in every run (the Provider's participant details), not load errors.
   - In that hour Kibana counted 726,832 API calls, 2,538 sign-ins and 5,020 requests from the test user; the request-spike rule fired.
-  - The 16-user stress phase was stopped early, so Simpl's own limit was not reached.
+  - **The 16-user stress phase was stopped by our watchdog** at 16:16 CET. At 16:01, two operators on the saturated node (`crossplane-rbac-manager` and the Argo Events controller of the Data Provider) lost their leader election and restarted, most likely from CPU starvation by our generator. The 40-user peak did not run, so Simpl's own limit was not reached. Next run: the spread generator, stress (16) to peak (40).
+  - **New fault seen in the logs:** the Provider's tier-2 ping to the Authority goes to a host name that contains `unknown` (`UnknownHostException`): the Provider builds the Authority's tier-2 host name wrongly. Not filed yet.
 - 4.0 compared with 4.1: the same Tier 1 front doors, realms and component families; S3 is the in-cluster Garage; Keycloak issues the public issuer even for in-cluster logins.
 
 ## 7. GitLab issues and fixes
 
-Team 1 filed **18 issues** on code.europa.eu on 9 Dec 2026, 15:14–15:25 CET. Every title starts with `[SIMPL Hackathon Group 1]`. Labels could not be set (only project members can). The four security issues are **confidential**: only project members see them, and the link answers 404 for everyone else.
+Group 1 filed **18 issues** on code.europa.eu on 9 Dec 2026, 15:14–15:25 CET. Every title starts with `[SIMPL Hackathon Group 1]`. Labels could not be set (only project members can). The four security issues are **confidential**: only project members see them, and the link answers 404 for everyone else.
 
 | # | Issue | Topic | Findings | Fix |
 |---|---|---|---|---|
@@ -191,4 +196,4 @@ Issue 17 went to the installation guide because the organisers have no tracker o
 
 **Fixes:** the filing account can't fork or open merge requests, so the four fixes are published as patch files in [fixes/](fixes/README.md), with what each was tested with. Four more issues are already fixed in newer upstream chart versions that 4.0 doesn't use yet.
 
-**Pull requests in this mirror on 9 Dec:** [#70](https://github.com/ma3u/simpl-installation-guide/pull/70) sandbox access, [#71](https://github.com/ma3u/simpl-installation-guide/pull/71)–[#73](https://github.com/ma3u/simpl-installation-guide/pull/73) the OVHcloud slide of the deck, [#74](https://github.com/ma3u/simpl-installation-guide/pull/74) this page, [#75](https://github.com/ma3u/simpl-installation-guide/pull/75) the issues and fixes, and [#76](https://github.com/ma3u/simpl-installation-guide/pull/76) the deck slide on Bruno tests, Kibana dashboards, alerts and load tests.
+**Pull requests in this mirror on 9 Dec:** [#70](https://github.com/ma3u/simpl-installation-guide/pull/70) sandbox access, [#71](https://github.com/ma3u/simpl-installation-guide/pull/71)–[#73](https://github.com/ma3u/simpl-installation-guide/pull/73) the OVHcloud slide of the deck, [#74](https://github.com/ma3u/simpl-installation-guide/pull/74) this page, [#75](https://github.com/ma3u/simpl-installation-guide/pull/75) the issues and fixes, [#76](https://github.com/ma3u/simpl-installation-guide/pull/76) the deck slide on Bruno tests, Kibana dashboards, alerts and load tests, [#77](https://github.com/ma3u/simpl-installation-guide/pull/77) this list, and [#78](https://github.com/ma3u/simpl-installation-guide/pull/78) the deck in its new order (OVH first, contributions, Group 1) and the stress-test results.
