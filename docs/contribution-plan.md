@@ -5,6 +5,8 @@ What we have from the hackathon prep (Simpl-Open 4.1, installed end to end on a 
 
 **Status:** prepared, **not submitted yet**. Nothing has been pushed to code.europa.eu; the public mirror [ma3u/simpl-installation-guide](https://github.com/ma3u/simpl-installation-guide) holds the same changes as pull requests 1 and 2.
 
+**Blocked until the code.europa.eu account is re-activated.** None of the steps below works before that. The Simpl team's short version of the process: request access to the community-fork group, clone the community-fork repository, branch from `develop`, push the branch to the community fork, then open a merge request against upstream `develop` ([how to contribute to the code](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork#how-to-contribute-to-the-code)).
+
 ## What we contribute
 
 | # | Contribution | Kind in the process | Where it goes |
@@ -18,11 +20,11 @@ Details of 1 and 2: [single-path guide](https://github.com/ma3u/simpl-installati
 
 ## Steps
 
-1. **Onboard** (once). Sign in to code.europa.eu with an EU Login account, request access to the community-fork repositories, and wait for approval. Set up GPG commit signing and your git identity.
+1. **Onboard** (once, after the account is re-activated). Sign in to code.europa.eu with an EU Login account, request access to the Simpl-Open community fork group (step 4 of the [onboarding guide](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork#onboarding-as-contributor-to-simpl-on-codeeuropaeu)), and wait for approval. Set up GPG commit signing and your git identity.
 2. **Log the findings as issues** (contribution 3). Search the [documentation issue tracker](https://code.europa.eu/groups/simpl/simpl-open/cross-cutting/documentation/-/work_items) first, comment where an issue exists, otherwise open a new one with the issue template, screenshots and the extract from the guide. Group them: one issue per error in the guide, with the line and the fix.
-3. **Fork and branch** (contributions 1 and 2). The community fork of the guide has the same path as upstream with `simpl-open` replaced by `simpl-contributions/simpl-open-community-fork`; if it is missing, log a "Fork request" ticket in the [community-fork profile project](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/gitlab-profile/-/work_items/new?description_template=Fork+request). Branch from `develop`.
+3. **Clone the community fork and branch** (contributions 1 and 2). The fork of the guide already exists: [simpl-open-community-fork/cross-cutting/documentation/installation-guide](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/cross-cutting/documentation/installation-guide) (upstream path with `simpl-open` replaced by `simpl-contributions/simpl-open-community-fork`). For a repository without a fork, log a "Fork request" ticket in the [community-fork profile project](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/gitlab-profile/-/work_items/new?description_template=Fork+request). Create the working branch from `develop`.
 4. **Rebase the prepared work onto `develop`.** The two prepared merge requests were cut from `main` (base `eb5cf96`); the upstream process asks for `develop`. Re-apply the patches (`git am`), resolve conflicts, rerun the checks.
-5. **Open the merge requests against upstream `develop`**, not against the fork. One per contribution, with the prepared descriptions (`merge-requests/*/DESCRIPTION.md`).
+5. **Push the branch to the community fork, then open the merge requests against upstream `develop`**, not against the fork. GitLab offers the upstream target when you create the merge request. One per contribution, with the prepared descriptions (`merge-requests/*/DESCRIPTION.md`).
 6. **Follow the review.** Simpl acknowledges, evaluates, approves, declines or postpones, and answers in the merge request or issue. Reply to review comments there.
 7. **Strategic cooperation** (contribution 4): hand over at the hackathon on 9 Dec in Brussels, or open the request through the process.
 
