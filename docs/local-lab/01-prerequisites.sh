@@ -34,12 +34,15 @@ metadata: { name: kind-l2, namespace: metallb-system }
 EOF
 
 echo "== ingress-nginx (ingress class 'nginx', first MetalLB IP)"
+# ssl-ecdh-curve pins the TLS key-exchange groups, hybrid post-quantum first (security/PQC-ROADMAP.md B5): today's default
+# order, written down so a later controller or OpenSSL change can't silently drop X25519MLKEM768.
 h repo add ingress-nginx https://kubernetes.github.io/ingress-nginx >/dev/null
 h upgrade --install ingress-nginx ingress-nginx/ingress-nginx -n ingress-nginx --create-namespace --wait --timeout 20m \
   --set controller.service.loadBalancerIP="${PREFIX}.200" \
   --set controller.allowSnippetAnnotations=true \
   --set controller.config.annotations-risk-level=Critical \
   --set controller.config.proxy-buffer-size=16k \
+  --set-string controller.config.ssl-ecdh-curve=X25519MLKEM768:X25519:prime256v1:secp384r1 \
   --set controller.extraArgs.enable-ssl-passthrough=true   # Kafka external listeners use passthrough ingresses
 
 echo "== cert-manager + trust-manager"
