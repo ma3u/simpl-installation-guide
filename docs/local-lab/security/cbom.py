@@ -152,7 +152,10 @@ for e in by_kind.get("loadbalancer", []):
 if pg:
     s = pg.get("settings", {})
     refs = [alg(GROUP_REF.get(s.get("ssl_ecdh_curve", ""), "kex-secp256r1"))] + [r for x in pg.get("remote_sessions", []) for r in cipher_algs(x["cipher"])]
-    if "3DES" in (s.get("ssl_ciphers") or "").upper(): refs.append(alg("3des"))
+    suites = pg.get("ssl_cipher_suites")
+    if suites is not None:   # suites the server can offer (OpenSSL's expansion of ssl_ciphers)
+        if any("DES-CBC3" in x or "3DES" in x for x in suites): refs.append(alg("3des"))
+    elif re.search(r"(?<![!-])\b3DES\b", (s.get("ssl_ciphers") or "").upper()): refs.append(alg("3des"))   # older collector output
     comps.append({"type": "cryptographic-asset", "bom-ref": "proto-tls-postgres", "name": f"PostgreSQL TLS ({pg.get('pod')})",
                   "cryptoProperties": {"assetType": "protocol", "protocolProperties": {"type": "tls", "version": s.get("ssl_min_protocol_version", ""),
                       "cipherSuites": [{"name": x["cipher"]} for x in pg.get("remote_sessions", [])], "cryptoRefArray": sorted(set(refs))}},
