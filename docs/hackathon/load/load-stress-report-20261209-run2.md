@@ -60,6 +60,26 @@ Second run, 16:31–16:57 CET. Folders 00–05 and 09 plus **12-Load-data-exchan
 
 Folders: identity, onboarding and tier-2 paths of the SIMPL 4.0 collection, run inside dev01 (Bruno CLI pods in `g1-loadtest`). Each pod is one virtual user that runs the folders back to back.
 
+## Screenshots (Kibana)
+
+The three audit dashboards during the run. Times are CET.
+
+**16 users, 16:25–16:49** (stress phase):
+
+| Dashboard | What it shows |
+|---|---|
+| ![Identity and access, 16 users](img/kibana-17-stress16-keycloak.jpg) | Identity and access: 1,131 sign-ins, 1 failed, about 50 logins a minute from 16:38. |
+| ![Onboarding and participant lifecycle, 16 users](img/kibana-18-stress16-api-calls.jpg) | Onboarding and participant lifecycle: 463,710 internal API calls, about 20,000 a minute, mostly `authentication-provider`. The 1,504 errors are the 4 expected refusals per run. |
+| ![Data access and breach detection, 16 users](img/kibana-19-stress16-breach.jpg) | Data access and breach detection: the request-spike alert fired for the test user `m.b`; 281 KB delivered, no 401/403. |
+
+**Whole run with the 40-user peak, 16:28–17:05:**
+
+| Dashboard | What it shows |
+|---|---|
+| ![Onboarding and participant lifecycle, 40 users](img/kibana-20-peak40-api-calls.jpg) | 902,516 API calls. At 40 users (from 16:50) the rate rises only to about 30,000–35,000 a minute: the CPU limit of `authentication-provider` and PostgreSQL. It ends at 16:57, when `tier2-proxy` was OOMKilled and the watchdog stopped the test. |
+| ![Identity and access, 40 users](img/kibana-21-peak40-keycloak.jpg) | 2,212 sign-ins; up to about 110 logins a minute at 40 users. |
+| ![Data access and breach detection, 40 users](img/kibana-22-peak40-breach.jpg) | 6,609 requests between participants, 553 KB delivered by the S3 transfers, no 401/403. |
+
 ## Phases
 
 | Phase | Pods | Duration | Runs | Requests | Requests/s | Failed requests | Run time median | Run time p95 |
