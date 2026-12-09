@@ -7,7 +7,7 @@
 | **What we installed** | Simpl-Open **4.0** with the official Ansible runbook, branch [`release-4.0.x`](https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x) of the installation guide (commit `6471bc6`), Stages 0–13 |
 | **Versions** | Common Components 4.0.16, Governance Authority 4.0.17, Consumer 4.0.17, Data Provider 4.0.20 (the newest stable tags that Stage 1 records) |
 | **Where** | The OVH Managed Kubernetes cluster the organisers gave our group (dev01), reached through their jump host. How to get there: [ovh-sandbox-access.md](ovh-sandbox-access.md) |
-| **Result** | **All 14 stages passed**, 7 of them with documented deviations, in about 3.5 hours from a clean cluster (11:20–14:50 CET). Both participants onboarded; Echo shows CONNECTED and SECURED for each. 193 pods ready on 7 nodes. **The full data exchange works** (publish → find → contract → transfer, 23/23 requests) after two workarounds ([O38](#o38), [O39](#o39)). **42 findings** (state 9 Dec, 17:15 CET), filed as **23 GitLab issues**, with **4 fixes** as patches ([section 7](#7-gitlab-issues-and-fixes)). |
+| **Result** | **All 14 stages passed**, 7 of them with documented deviations, in about 3.5 hours from a clean cluster (11:20–14:50 CET). Both participants onboarded; Echo shows CONNECTED and SECURED for each. 193 pods ready on 7 nodes. **The full data exchange works** (publish → find → contract → transfer, 24/24 requests) after two workarounds ([O38](#o38), [O39](#o39)). **43 findings** (state 9 Dec, 17:30 CET), filed as **24 GitLab issues**, with **4 fixes** as patches ([section 7](#7-gitlab-issues-and-fixes)). |
 
 Simpl-Open 4.1 (our own MacBook and STACKIT installs) is covered in [installation-findings.md](../installation-findings.md). This page is only about 4.0 on OVHcloud.
 
@@ -102,6 +102,7 @@ Times come from the Ansible logs. After Stage 13 the team ran a fix round until 
 | <a id="o40"></a>O40 | 13 | After the failed signing, SD tooling still publishes a `null` description (422 `unexpected SD type: null`), and the rollback throws a `NullPointerException`. | – | Stop after a failed `sign()`; make the rollback null-safe. | product |
 | <a id="o41"></a>O41 | load test | `sd-ui` crashed once with `JavaScript heap out of memory` (limit 500Mi, no `NODE_OPTIONS`), not on the tested path. | – (restarts by itself) | Set `--max-old-space-size` to match the limit; look for a leak. | release |
 | <a id="o42"></a>O42 | 6, 9, load test | `authentication-provider` logs expected answers as **ERROR with stack trace**: 1,143 "credential not found" polls of the tier-2 init containers before the credentials exist, and every refused ping (our negative test to `tls.unknown.<domain>`, 816 times in the load test). Error counts stay red and hide real errors. | Read error tables by type and time. | Log expected answers at INFO/WARN without stack traces; back off the polling. | product |
+| <a id="o43"></a>O43 | load test | In the second load test (2 → 16 → 40 users, a full data exchange per run) `consumer01/tier2-proxy-0` (`tier2-proxy` 1.6.5) was **OOMKilled** at its 1 GiB limit with 40 users. The proxy creates a new `java.net.http.HttpClient` per proxied call and never closes it: 5,916 of 5,936 threads were idle `HttpClient-N-SelectorManager`, about 8 per test run, and memory doesn't drop when idle. Every participant hits the limit after a few thousand tier-2 calls. | Restart the proxy (Provider's proxy: 887 MiB and 5,936 threads before, 106 MiB and 19 threads after). | One shared `HttpClient`, or close each one. | product |
 
 ## 4. Root cause: why Elastic downloads failed (R1)
 
@@ -172,14 +173,14 @@ The failed sign-ins rule fired for real during a load run (208 failed sign-ins i
   - In that hour Kibana counted 726,832 API calls, 2,538 sign-ins and 5,020 requests from the test user; the request-spike rule fired.
   - **The 16-user stress phase was stopped by our watchdog** at 16:16 CET. At 16:01, two operators on the saturated node (`crossplane-rbac-manager` and the Argo Events controller of the Data Provider) lost their leader election and restarted, most likely from CPU starvation by our generator. The 40-user peak did not run, so Simpl's own limit was not reached. Next run: the spread generator, stress (16) to peak (40).
   - **New fault seen in the logs:** the Provider's tier-2 ping to the Authority goes to a host name that contains `unknown` (`UnknownHostException`): the Provider builds the Authority's tier-2 host name wrongly. Not filed yet.
-- **Data exchange, 9 Dec, 16:37 CET:** after the workarounds for [O38](#o38) and [O39](#o39), folder `06-Data-exchange` passes end to end: 1/1 run, **23/23 requests**; the offering is signed, published and found, the contract agreed and the transfer COMPLETED. Before: 31/50 tests, stuck at signing.
+- **Data exchange, 9 Dec, 16:37 CET:** after the workarounds for [O38](#o38) and [O39](#o39), folder `06-Data-exchange` passes end to end: 1/1 run, **24/24 requests, 50/50 tests**; the offering is signed, published and found, the contract agreed and the transfer COMPLETED. Before: 31/50 tests, stuck at signing.
 - **Second load test** (from 16:37 CET, 2 → 16 → 40 → 2 virtual users, generator pods with 0.5 CPU spread over all nodes, a real contract and transfer in every run): results follow in the [load and stress report](load/load-stress-report-20261209.md).
 - **Files:** the 4.0 collection with the load runner is in [bruno-4.0/](bruno-4.0/) (without `.env`; `tools/sync-secrets.sh` fills it from the cluster), the report of the first load test in [load/](load/load-stress-report-20261209.md).
 - 4.0 compared with 4.1: the same Tier 1 front doors, realms and component families; S3 is the in-cluster Garage; Keycloak issues the public issuer even for in-cluster logins.
 
 ## 7. GitLab issues and fixes
 
-Group 1 filed **23 issues** on code.europa.eu on 9 Dec 2026: 18 at 15:14–15:25 CET and 5 more at 17:14–17:16 CET. Every title starts with `[SIMPL Hackathon Group 1]`. Labels could not be set (only project members can). The four security issues are **confidential**: only project members see them, and the link answers 404 for everyone else.
+Group 1 filed **24 issues** on code.europa.eu on 9 Dec 2026: 18 at 15:14–15:25 CET, 5 at 17:14–17:16 CET and 1 at 17:23 CET. Every title starts with `[SIMPL Hackathon Group 1]`. Labels could not be set (only project members can). The four security issues are **confidential**: only project members see them, and the link answers 404 for everyone else.
 
 | # | Issue | Topic | Findings | Fix |
 |---|---|---|---|---|
@@ -206,6 +207,7 @@ Group 1 filed **23 issues** on code.europa.eu on 9 Dec 2026: 18 at 15:14–15:25
 | 21 | [sd-tooling-be#6](https://code.europa.eu/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be/-/issues/6) | Publishes after a failed signing; rollback NullPointerException | [O40](#o40) | open |
 | 22 | [data-provider-agent-chart#19](https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/19) | `sd-ui` out of memory | [O41](#o41) | open |
 | 23 | [authentication-provider-be#6](https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-be/-/issues/6) | Expected answers logged as ERROR with stack trace | [O42](#o42) | open |
+| 24 | [tier-2-proxy#6](https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy/-/issues/6) | tier2-proxy leaks one HttpClient per call until OOMKilled | [O43](#o43) | workaround: restart |
 
 Issue 17 went to the installation guide because the organisers have no tracker of their own; issue 18 went to the agent chart because the account can't open issues in `simpl-edc`.
 
