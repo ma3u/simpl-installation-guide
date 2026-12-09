@@ -153,6 +153,26 @@ Most of this cannot be fixed in one installation, because the algorithms are har
 - **Key exchange comes from the JDK:** EDC's HTTP calls (Dataspace Protocol, DCP) use the JVM's TLS, so a JDK 25.0.5+ runtime makes them hybrid without code changes. The IdentityHub sample image is on `eclipse-temurin:24.0.2`, which has no hybrid TLS; operators should build on 25.0.5+.
 - So when Simpl moves to EDC 1.0, the same two-speed plan applies: hybrid key exchange via the runtime now, post-quantum signatures only after upstream work in EDC and DCP. An upstream issue for EDC is worth raising.
 
+## Which tools build the CBOM
+
+No ready-made CBOM product. The CBOM is built by our own scripts in this folder, which measure the running lab, plus three standard open-source tools for the parts they do best:
+
+| Tool | Role |
+|---|---|
+| **Our scripts** ([`cbom-collect.py`](cbom-collect.py), [`cbom.py`](cbom.py), [`cbom-tls-groups.sh`](cbom-tls-groups.sh), [`cbom-diff.py`](cbom-diff.py), [`cbom-gate.py`](cbom-gate.py), [`cbom-dashboard.py`](cbom-dashboard.py)) | Collect the facts, write the CycloneDX 1.6 CBOM, compare runs, gate CI, draw the charts. Python standard library (PyYAML only if installed); Kubernetes access through `kubectl`, read-only. |
+| **[Trivy](https://github.com/aquasecurity/trivy)** (via [`cbom-sboms.sh`](cbom-sboms.sh)) | CycloneDX SBOMs of the lab images. The crypto libraries and their versions (OpenSSL, Bouncy Castle, Tink, nimbus-jose-jwt, …) come from these. |
+| **OpenSSL ≥ 3.5** (`openssl s_client`) | Probes every TLS endpoint once per key-exchange group, to see whether it accepts hybrid X25519MLKEM768. |
+| **tshark** (in the [netshoot](https://github.com/nicolaka/netshoot) container) | Records the key-exchange group of every real handshake during the test run, from the ServerHello. Handshake metadata only, no payload. |
+
+**Why not a ready-made scanner:** scanners read source code or image contents. They can't see what a running system actually negotiates, and for Simpl that is what matters most: the key exchange between participants, the lifetimes of the issued CAs and the listeners without TLS. Measuring the live lab also shows the effect of a change, as the [JDK 21 vs JDK 25 run](PQC-TIER2-JDK25.md#full-test-run-before-and-after) did.
+
+**Scanners to evaluate next** (roadmap A6, [PQC-ROADMAP.md](PQC-ROADMAP.md)), for what we can't see from outside:
+
+- [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) (CBOMkit project, formerly under the Post-Quantum Cryptography Alliance): certificates and keys inside the container images;
+- [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) (same project): crypto API calls in Simpl's Java source.
+
+Both write CycloneDX CBOMs too. Whether they find assets the live measurement misses is not checked yet.
+
 ## Regenerate it
 
 The CBOM is measured from the running lab, not written by hand (roadmap A1 to A4). Every local `tests/run-all.sh` does this on its own and puts the results next to the test report; `CBOM=0` switches it off.
