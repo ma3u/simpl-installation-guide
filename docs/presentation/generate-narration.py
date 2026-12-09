@@ -35,7 +35,7 @@ PRONOUNCE = {
     "mutual TLS": "mutual T-L-S", "Argo CD": "Argo C-D", "OVH": "O-V-H", "tier-2": "tier two", "4.0": "four point oh", "4.1": "four point one",
     "279": "two hundred and seventy-nine", "335": "three hundred and thirty-five", "387": "three hundred and eighty-seven",
     "87 percent": "eighty-seven percent", "700 critical": "seven hundred critical", "81 images": "eighty-one images", "69 percent": "sixty-nine percent", "40 percent": "forty percent", "28 gigabytes": "twenty-eight gigabytes", "32 gigabytes": "thirty-two gigabytes",
-    "2024": "twenty twenty-four", "2025": "twenty twenty-five", "2026": "twenty twenty-six", "2030": "twenty thirty", "2027": "twenty twenty-seven", "2035": "twenty thirty-five", "RSA": "R-S-A", "2 December": "the second of December", "NSA": "N-S-A", "AI labs": "A-I labs", "Java 25": "Java twenty-five", "EU": "E-U",
+    "2024": "twenty twenty-four", "2025": "twenty twenty-five", "2026": "twenty twenty-six", "2030": "twenty thirty", "2027": "twenty twenty-seven", "2035": "twenty thirty-five", "RSA": "R-S-A", "2 December": "the second of December", "NSA": "N-S-A", "AI labs": "A-I labs", "Java 25": "Java twenty-five", "EU": "E-U", "CPU": "C-P-U", "PostgreSQL": "Postgres",
 }
 RULES = [(re.compile(r"(?<![\w-])" + re.escape(k) + r"(?![\w])"), v)
          for k, v in sorted(PRONOUNCE.items(), key=lambda kv: -len(kv[0]))]
