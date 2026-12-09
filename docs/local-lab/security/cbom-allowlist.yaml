@@ -32,7 +32,7 @@
   owner: "Simpl upstream: chart values for all Kafka clients"
   target: 2027-01-31
   roadmap: B2
-  reason: Simpl services use SASL/PLAIN without TLS on 9092, so credentials and messages are unencrypted.
+  reason: Simpl services use SASL/PLAIN without TLS on 9092, so credentials and messages are unencrypted. The lab moves the running clients to SASL_SSL on 9095 since 9 Dec 2026 (36-kafka-tls.sh); 9092 stays for the paused data-exchange clients and the control.
 
 - id: tier2-mtls-jdk21
   class: tls
@@ -54,7 +54,7 @@
 
 - id: kafka-tls
   class: tls
-  match: [proto-tls-passthrough, proto-kafka-*-inttls, proto-kafka-*-outside]
+  match: [proto-tls-passthrough, proto-kafka-*-inttls, proto-kafka-*-outside, proto-kafka-*-intsasltls]
   owner: "third party: Strimzi Kafka on JDK 25 (or the JDK 21 backport of JEP 527)"
   target: 2027-12-31
   roadmap: C6

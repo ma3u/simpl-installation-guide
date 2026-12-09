@@ -1,0 +1,17 @@
+client	server	group	handshakes
+argocd/argocd-repo-server	external 52.29.184.235	X25519	2
+authority/tier1-gateway	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
+authority/users-roles-be	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
+common/kafka	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
+consumer/authentication-provider-be	authority/tier2-gateway (LB)	X25519MLKEM768	4
+consumer/authentication-provider-be	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	2
+consumer/authentication-provider-be	provider/tier2-gateway (LB)	X25519MLKEM768	3
+consumer/tier2-gateway	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
+consumer/users-roles-be	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
+docker/simpl-ingress-443	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	114
+host (via node bridge)	ingress-nginx/ingress-nginx	X25519MLKEM768	125
+provider/authentication-provider-be	authority/tier2-gateway (LB)	X25519MLKEM768	8
+provider/authentication-provider-be	consumer/tier2-gateway (LB)	X25519MLKEM768	3
+provider/authentication-provider-be	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	2
+provider/tier2-gateway	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
+provider/users-roles-be	ingress-nginx/ingress-nginx-controller (LB)	X25519MLKEM768	1
