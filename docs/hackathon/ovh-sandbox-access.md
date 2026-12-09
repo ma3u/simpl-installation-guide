@@ -142,4 +142,4 @@ Log each unclear step **when you hit it**, not at the end of the day:
 
 ---
 
-Written during the Simpl Hackathon on 9 Dec 2026 (R4.0, `release-4.0.x` guide with Ansible). The sandboxes are deleted after each event; host names and user names follow the pattern the organisers used then and may change.
+Written during the Simpl Hackathon on 9 Dec 2026 (R4.0, `release-4.0.x` guide with Ansible). What Team 1 found during the install: [ovh-r4.0-findings.md](ovh-r4.0-findings.md). The sandboxes are deleted after each event; host names and user names follow the pattern the organisers used then and may change.
