@@ -6,7 +6,7 @@ All four Simpl-Open agents (Common Components, Governance Authority, Data Provid
 |---|---|
 | **Result** | 111 pods ready, 32 public endpoints with Let's Encrypt certificates, Provider and Consumer onboarded, tier-2 mTLS between all three agents, Bruno collection 30/30 requests and 64/64 tests green |
 | **Time** | **53 min** from an empty project to onboarded participants (with three fixes found on the way; about 40 min when repeated), see [Timings](#timings) |
-| **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes). Torn down on 5 Dec 2026 after the tests; **rebuilt and running since 9 Dec 2026** (53 min from an empty project to the last green test). Tear down with [§8](#8-tear-down-after-your-test) |
+| **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes). **Torn down on 5 Dec 2026**, rebuilt on 9 Dec 2026 (53 min from an empty project to the last green test, [report](../tests/reports/2026-12-09-stackit/REPORT.md)) and **torn down again the same day** ([§8](#8-tear-down-after-your-test)); rebuild with the scripts below |
 | **Endpoints and logins** | [ACCESS.md](ACCESS.md) (URLs and which user); passwords were kept only in `STACKIT-CREDENTIALS.md` (mode 600, never in git), deleted with the teardown on 5 Dec 2026; a rebuild writes a new one (ACCESS.md) |
 | **Tests** | Bruno collection `SIMPL` (`~/Documents/bruno/SIMPL`), environment `simpl-stackit`. **Test report 5 Dec (local + STACKIT): [REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML](../tests/reports/2026-12-05/REPORT.html)) |
 
@@ -201,6 +201,8 @@ The workspace also lists the Simpl API specs as **SIMPL 4.1: …** (7 IAA specs 
 | Local files (never in git) | `STACKIT-CREDENTIALS.md`, `stackit/.demo-user-password`, kubeconfig `~/.kube/stackit-simplhack.yaml`, `SIMPL_STACKIT_PASSWORD` in Bruno's `.env` | `rm`, then Bruno's `tools/sync-secrets.sh` | deleted |
 
 The buckets, credentials group and DNS zone don't depend on the cluster, so they were deleted while the cluster was still going.
+
+**Again on 9 Dec 2026, 16:08–16:24 UTC**, after the rebuild and its test run: the same steps and order (buckets held 3 test objects; cluster deletion took 16 min). Local files deleted as above, plus `stackit/.s3-credentials.json`.
 
 **Check afterwards** (`stackit <service> list -p <project id>`): no SKE clusters, servers, volumes, networks, public IPs, load balancers, DNS zones or buckets. Left are only the project's own `default` credentials group and `default` security group, which STACKIT creates by itself; the 73 images `stackit image list` shows are STACKIT's public images. Look at Cost & Billing the next day.
 
