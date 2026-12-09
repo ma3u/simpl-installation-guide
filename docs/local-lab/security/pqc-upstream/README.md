@@ -1,6 +1,6 @@
 # Upstream patches: JDK 25 for the tier-2 path (hybrid ML-KEM between participants)
 
-This is step 1 of the post-quantum plan: roadmap step B1 in [PQC-ROADMAP.md](../PQC-ROADMAP.md), and issue [#85](https://github.com/ma3u/simpl-installation-guide/issues/85) with the reasons and the plan.
+This is step 1 of the post-quantum plan: roadmap step B1 in [PQC-ROADMAP.md](../PQC-ROADMAP.md), and issue [#85](https://github.com/ma3u/simpl-installation-guide/issues/85) with the reasons and the plan. Filed upstream as [tier-2-gateway#2](https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-gateway/-/issues/2).
 
 From JDK 25.0.5, Java offers and accepts the hybrid post-quantum key exchange X25519MLKEM768 by default. These two patches move the mTLS server (tier-2 gateway) and its client (authentication provider) to JDK 25. With both changed, the mTLS between participants is protected against "harvest now, decrypt later".
 
@@ -26,7 +26,7 @@ The lab ran the official 3.0.7 jars on `eclipse-temurin:25.0.5_8-jdk-alpine-3.24
 
 ## How to submit
 
-The code.europa.eu account is external: it can file issues but can't fork or open merge requests. So the patches are attached here, and the issue is filed upstream in `tier-2-gateway`. To apply a patch on `develop`:
+The code.europa.eu account is external: it can file issues but can't fork or open merge requests. So the patches are attached here, and the issue is filed upstream as [tier-2-gateway#2](https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-gateway/-/issues/2). To apply a patch on `develop`:
 
 ```bash
 git apply tier-2-gateway__jdk25-hybrid-mlkem.patch
