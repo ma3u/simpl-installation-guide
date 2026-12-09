@@ -1,6 +1,6 @@
 # A6: CBOMkit-theia against the lab images
 
-Roadmap step A6 ([PQC-ROADMAP.md](PQC-ROADMAP.md)): does a ready-made image scanner find crypto assets that our live measurement ([CBOM.md](CBOM.md#which-tools-build-the-cbom)) misses? Tested on 9 Dec 2026 with [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) **v1.2.0** (built from the tag), default plugins, against 15 images of the local lab. The second scanner of A6, [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) for the Java source, is still open.
+Roadmap step A6 ([PQC-ROADMAP.md](PQC-ROADMAP.md)): does a ready-made image scanner find crypto assets that our live measurement ([CBOM.md](CBOM.md#which-tools-build-the-cbom)) misses? Tested on 9 Dec 2026 with [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) **v1.2.0** (built from the tag), default plugins, against 15 images of the local lab. The second scanner of A6, [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) for the Java source, is in [CBOM-A6-SONAR.md](CBOM-A6-SONAR.md).
 
 **Result in short:** theia adds two real findings, private key files shipped inside images (none of them used by the lab), and context we did not list: the public root CAs and package-signing keys baked into every image. It finds no post-quantum algorithm anywhere. It can't see what the lab actually runs: the CAs and keys issued at runtime, the negotiated key exchange, Java keystores. It does not replace the live measurement; it is worth a run per release on new images, for shipped key files only.
 
@@ -43,7 +43,7 @@ Counted once per certificate or file; the `/usr/lib` and `/lib` copies of merged
 - **The key exchange that is negotiated:** theia sees files, not connections. The JDK 21 and JDK 25 tier-2 gateways look the same to it (row 1 and 2), although on the wire one is classical and the other hybrid ([PQC-TIER2-JDK25.md](PQC-TIER2-JDK25.md#full-test-run-before-and-after)).
 - **Java keystores:** the JDK's `cacerts` (PKCS#12) is not read in any of the Java images, so for Java services the root CAs shown are the OS bundle, not what Java trusts.
 - **Library versions, plaintext listeners, weak settings** (Kafka without TLS, Keycloak advertising RSA1_5, 3DES in PostgreSQL's cipher list): Trivy SBOMs and our collector cover these.
-- **The java.security check (`-b`)** works only on a CBOM with source-code evidence, as sonar-cryptography writes it. Given our lab CBOM, it skipped all 474 components ("missing evidence/occurrences in BOM").
+- **The java.security check (`-b`)** works only on a CBOM with source-code evidence, as sonar-cryptography writes it. Given our lab CBOM, it skipped all 474 components ("missing evidence/occurrences in BOM"). Given the sonar-cryptography CBOM of authentication-provider-be, it accepted the components but changed nothing ([CBOM-A6-SONAR.md](CBOM-A6-SONAR.md#theias-javasecurity-check--b)).
 - **The "Problematic CA" plugin** checked nothing in any image (`checked=0`).
 
 ## Noise
@@ -61,7 +61,7 @@ The secrets plugin (gitleaks) reports more hits than real keys:
 - Keep the live measurement as the CBOM. Theia does not add assets that change the post-quantum plan.
 - Run theia per release on **new or changed images**, and look only at the "Key files" column: a private key shipped in an image is worth a ticket regardless of quantum. One image takes 1 to 4 minutes with the laptop awake.
 - Report the ingress-nginx fixtures and the Spilo snake-oil key upstream as hygiene items (not urgent: unused in Simpl).
-- Next in A6: sonar-cryptography on the Simpl Java source, then feed its CBOM to theia's `-b` java.security check.
+- Done since: sonar-cryptography on the Simpl Java source and its CBOM through theia's `-b` check, [CBOM-A6-SONAR.md](CBOM-A6-SONAR.md).
 
 ## Rerun
 
