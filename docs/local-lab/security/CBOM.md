@@ -171,7 +171,7 @@ No ready-made CBOM product. The CBOM is built by our own scripts in this folder,
 - [CBOMkit-theia](https://github.com/cbomkit/cbomkit-theia) (CBOMkit project, formerly under the Post-Quantum Cryptography Alliance): certificates and keys inside the container images;
 - [sonar-cryptography](https://github.com/cbomkit/sonar-cryptography) (same project): crypto API calls in Simpl's Java source.
 
-Both write CycloneDX CBOMs too. Whether they find assets the live measurement misses is not checked yet.
+Both write CycloneDX CBOMs too. **CBOMkit-theia is tested** ([CBOM-A6-THEIA.md](CBOM-A6-THEIA.md), 15 lab images): it adds private key files shipped in images (ingress-nginx test fixtures, Spilo's snake-oil key, both unused) and the public root CAs and package-signing keys of the base images, but none of the runtime assets, the negotiated key exchange or the Java keystores. Rerun with [`cbom-theia.sh`](cbom-theia.sh) and [`cbom-theia-summary.py`](cbom-theia-summary.py). sonar-cryptography is not tested yet.
 
 ## Regenerate it
 
