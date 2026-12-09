@@ -47,15 +47,16 @@ The second row shows that both sides must offer the hybrid group: upgrading the 
 
 Later the same day, the whole local suite ran twice with the handshake capture of [`tests/run-all.sh`](../../tests/run-all.sh): once with the policy switched off (all JDK 21) and once with it on. Both runs passed 111/111 requests and 225/225 tests.
 
-| Handshakes during the run | JDK 21 ([2026-12-08-cbom-jdk21](../../tests/reports/2026-12-08-cbom-jdk21/tls-groups.tsv)) | JDK 25 experiment ([2026-12-08-cbom](../../tests/reports/2026-12-08-cbom/tls-groups.tsv)) |
-|---|---|---|
-| All TLS handshakes, hybrid X25519MLKEM768 | 234 of 296 (79 %) | **261 of 278 (94 %)** |
-| tier-2 mTLS (client → a tier-2 gateway) | **0 of 34** | **19 of 22** |
-| Swapped clients (authentication providers, tier-2 gateways) → ingress | 0 of 6 | 6 of 6 |
-| tier-2 endpoints offering hybrid (CBOM) | 0 of 3 | 3 of 3 |
+| Handshakes during the run | JDK 21 ([2026-12-08-cbom-jdk21](../../tests/reports/2026-12-08-cbom-jdk21/tls-groups.tsv)) | JDK 25 experiment ([2026-12-08-cbom](../../tests/reports/2026-12-08-cbom/tls-groups.tsv)) | JDK 25, after a lab restart ([2026-12-09-cbom](../../tests/reports/2026-12-09-cbom/tls-groups.tsv)) |
+|---|---|---|---|
+| All TLS handshakes, hybrid X25519MLKEM768 | 234 of 296 (79 %) | **261 of 278 (94 %)** | **292 of 321 (91 %)** |
+| tier-2 mTLS (client → a tier-2 gateway) | **0 of 34** | **19 of 22** | **48 of 53** |
+| Swapped clients (authentication providers, tier-2 gateways) → ingress | 0 of 6 | 6 of 6 | 6 of 6 |
+| tier-2 endpoints offering hybrid (CBOM) | 0 of 3 | 3 of 3 | 3 of 3 |
 
 - **Already hybrid before:** most handshakes go to ingress-nginx, which runs OpenSSL 3.5. JDK 25 adds the traffic between participants, the part that matters for "harvest now, decrypt later".
-- **The 3 classical tier-2 handshakes left:** `authority/authentication-provider-be` → authority tier-2 gateway. That client stays on JDK 21 in this experiment.
+- **The classical tier-2 handshakes left** (3 on 8 Dec, 5 on 9 Dec): all `authority/authentication-provider-be` → authority tier-2 gateway. That client stays on JDK 21 in this experiment.
+- **9 Dec:** after OrbStack and the lab were restarted, the policy still swapped the same pods, and the run passed 111/111 requests and 225/225 tests again. The first CBOM pass after that run missed the authority gateway once; a second pass and a manual `openssl s_client` both negotiated X25519MLKEM768 ([CBOM-A6-SONAR.md](CBOM-A6-SONAR.md#pqc-check-on-the-running-lab-same-evening)).
 - **Classical in both runs, not affected by this change:** the remaining JDK 21 clients to the ingress (users-roles-be, tier1-gateway), Argo CD to external Git servers, Strimzi to the Kubernetes API, and the test tools on the host.
 - The handshake counts differ between runs (connection reuse and restart timing), so compare shares, not absolute numbers.
 
