@@ -1,0 +1,64 @@
+info:
+  name: 05-Both onboarding requests are approved
+  type: http
+  seq: 5
+  tags:
+    - authority
+    - positive
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingRequests?page=0&size=50"
+  auth:
+    type: bearer
+    token: "{{notary_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const r = items(res.getBody());
+        function org(o) { return r.filter(function (x) { return x.organization === o; })[0]; }
+        test("Data Provider: APPROVED", function () { expect(org(bru.interpolate("{{provider_org}}")).status.value).to.equal("APPROVED"); });
+        test("Consumer: APPROVED", function () { expect(org(bru.interpolate("{{consumer_org}}")).status.value).to.equal("APPROVED"); });
+        test("each has a participant id", function () {
+          expect(org(bru.interpolate("{{provider_org}}")).participantId).to.be.a("string");
+          expect(org(bru.interpolate("{{consumer_org}}")).participantId).to.be.a("string");
+          bru.setVar("provider_participant_id", org(bru.interpolate("{{provider_org}}")).participantId);
+          bru.setVar("consumer_participant_id", org(bru.interpolate("{{consumer_org}}")).participantId);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `m.t` (NOTARY) → onboarding service.
+
+  **What:** the requests the applicants submitted and the notary approved. Approval creates the participant
+  in the identity provider; its id is kept for 04. It stores `consumer_participant_id`, `provider_participant_id` for later steps.
+
+  ### Before
+  - Previous step: `02-Governance-Authority` › **04-Identity attributes of the dataspace**.
+  - `{{notary_token}}` comes from `01-Tokens` › **02-Notary m.t logs in (Authority)** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_org`, `ga`, `provider_org`.
+
+  ### Expected result
+  - status 200
+  - Data Provider: APPROVED
+  - Consumer: APPROVED
+  - each has a participant id
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{notary_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `02-Governance-Authority` › **06-The participants and their active credentials**.

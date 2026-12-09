@@ -1,0 +1,118 @@
+info:
+  name: 10-The data offering is registered and signed
+  type: http
+  seq: 10
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: POST
+  url: "{{provider_be}}/sdtooling-api/v1/selfDescriptions/finalized?schemaId=DataOffering"
+  auth:
+    type: bearer
+    token: "{{publisher_token}}"
+  body:
+    type: json
+    data: |-
+      {}
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        const num = String(Math.floor(100 + Math.random() * 900));
+        const name = "SIMPL" + num;
+        bru.setVar("sd_published_name", name);
+        const T = function (c) { return { "rdf:type": { "@id": "simpl:" + c } }; };
+        const merge = function (a, b) { return Object.assign({}, a, b); };
+        const uri = function (u) { return { "@type": "xsd:anyURI", "@value": u }; };
+        const sd = merge(T("DataOffering"), {
+          "@context": { "gax-validation": "http://w3id.org/gaia-x/validation#", "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+            "sh": "http://www.w3.org/ns/shacl#", "simpl": "http://w3id.org/gaia-x/simpl#", "skos": "http://www.w3.org/2004/02/skos/core#",
+            "xsd": "http://www.w3.org/2001/XMLSchema#", "dcterms": "http://purl.org/dc/terms/", "schema": "https://schema.org/" },
+          "simpl:generalServiceProperties": merge(T("GeneralServiceProperties"), {
+            "simpl:name": name, "simpl:description": "Simpl test data " + num, "simpl:inLanguage": "en", "simpl:offeringType": "data",
+            "simpl:sharingMethodId": "MINIO_S3", "dcterms:identifier": "urn:simpl-test:" + name,
+            "schema:version": "0",
+            "simpl:serviceAccessPoint": uri(bru.interpolate("{{provider_fe}}")), "simpl:keywords": ["test"] }),
+          "simpl:dataProperties": merge(T("DataProperties"), { "simpl:format": "csv" }),
+          "simpl:assetProperties": T("AssetProperties"),
+          "simpl:providerInformation": merge(T("ProviderInformation"), {
+            "simpl:providedBy": "Data Provider", "simpl:contact": "provider@example.org", "simpl:signature": "Data Provider" }),
+          "simpl:offeringPrice": merge(T("OfferingPrice"), { "simpl:license": uri("https://creativecommons.org/licenses/by/4.0/"),
+            "simpl:currency": "EUR", "simpl:price": { "@type": "xsd:decimal", "@value": 0 }, "simpl:priceType": "free" }),
+          "simpl:servicePolicy": merge(T("ServicePolicy"), {
+            "simpl:access-policy": bru.getVar("sd_access_policy"), "simpl:usage-policy": bru.getVar("sd_usage_policy") }),
+          "simpl:contractTemplate": merge(T("ContractTemplate"), { "simpl:contractTemplateDocument": "Contract Template 1",
+            "simpl:contractTemplateHashAlg": "SHA256",
+            "simpl:contractTemplateHashValue": "22275fe551e7a16f5f2c1cc10d39a534f547323d877109d98b8e8730047bc5ed",
+            "simpl:contractTemplateURL": "https://example.org/contract-template-1.pdf" }),
+          "simpl:contractClauses": merge(T("ContractClauses"), {
+            "simpl:billingSchema": merge(T("BillingSchema"), { "dcterms:title": "Free of charge", "simpl:billingModel": "freemium",
+              "simpl:billingModelDetails": "No charge for test data", "simpl:billingSchedule": "none", "simpl:billingTrigger": "none" }),
+            "simpl:slaAgreements": merge(T("SlaAgreements"), { "dcterms:title": "Best effort", "simpl:slaAgreementsEntry": [
+              merge(T("SlaAgreementsEntry"), { "dcterms:type": "availability", "simpl:target": "95", "simpl:operator": "gte", "simpl:unit": "%" }) ] }),
+            "simpl:licenseAgreement": merge(T("LicenseAgreement"), { "dcterms:title": "CC BY 4.0",
+              "dcterms:source": "https://creativecommons.org/licenses/by/4.0/" }) }),
+          "simpl:edcConnector": merge(T("EdcConnector"), { "simpl:providerEndpointURL": bru.interpolate("{{provider_edc}}") }),
+          "simpl:edcRegistration": merge(T("EdcRegistration"), {
+            "simpl:accessPolicyId": "", "simpl:assetId": "", "simpl:contractDefinitionId": "", "simpl:servicePolicyId": "" })
+        });
+        const address = { type: "MinioS3", endpoint: bru.interpolate("{{s3_endpoint}}"),
+          bucketName: bru.interpolate("{{provider_bucket}}"), objectName: bru.interpolate("{{sample_object}}") };
+        req.setBody({ sdJson: sd, properties: { resourceAddress: { templateId: "5", value: JSON.stringify(address) } } });
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) { bru.setVar("sd_finalized", res.getBody()); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("a verifiable credential signed by the Provider", function () {
+          expect(res.getBody().proof).to.be.an("object");
+          expect(res.getBody().issuer).to.match(/^did:/);
+        });
+        test("the EDC asset and contract definition are registered", function () {
+          const reg = res.getBody().credentialSubject["simpl:edcRegistration"];
+          expect(reg["simpl:assetId"]).to.be.a("string").and.not.empty;
+          expect(reg["simpl:contractDefinitionId"]).to.be.a("string").and.not.empty;
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `provider.user` → SD tooling → Provider EDC (asset, policies, contract definition) → VC issuer (signature).
+
+  **What:** the 4.1 way to create an offering: the body follows `DataOfferingShape` (with `simpl:contractClauses`:
+  billing schema, SLA, licence; `dcterms:identifier`; `schema:version`), the data address uses the MinIO S3
+  template 5 (`{{provider_bucket}}/{{sample_object}}`, read with the Provider EDC's own S3 credentials).
+
+  **Pitfalls found (FINDINGS L44, L45, L51, L52):** `schema:version` must be an integer (the tooling adds 1; `0` gives
+  version 1, `1.0` gives HTTP 500); the licence URL must be downloadable (it is hashed); the VC issuer needs a
+  real signing identity for `actor_1` (placeholders give HTTP 500 "Last unit does not have enough valid bits"). It stores `sd_finalized`, `sd_published_name` for later steps.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **09-The usage policy is generated**.
+  - `{{publisher_token}}` comes from `06-Data-exchange` › **06-Publisher provider.user logs in (Provider)**.
+  - `{{sd_access_policy}}` comes from `06-Data-exchange` › **08-The access policy is generated**.
+  - `{{sd_usage_policy}}` comes from `06-Data-exchange` › **09-The usage policy is generated**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`, `provider_bucket`, `provider_edc`, `provider_fe`, `s3_endpoint`, `sample_object`.
+
+  ### Expected result
+  - status 200
+  - a verifiable credential signed by the Provider
+  - the EDC asset and contract definition are registered
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{publisher_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **11-The data offering is published**.

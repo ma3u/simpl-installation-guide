@@ -1,0 +1,61 @@
+info:
+  name: 18-The Provider EDC offers the asset
+  type: http
+  seq: 18
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/connectorCatalog/assets"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "providerEndpoint": "{{offer_edc}}",
+        "contractDefinitionId": "{{contract_definition_id}}",
+        "assetId": "{{asset_id}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one offer", function () { expect((res.getBody().offers || []).length).to.be.at.least(1); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `m.b` → contract consumption → Consumer EDC → Provider EDC catalog (DSP over tier 2).
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **17-The offering names its EDC asset and contract definition**.
+  - `{{asset_id}}` comes from `06-Data-exchange` › **17-The offering names its EDC asset and contract definition**.
+  - `{{contract_definition_id}}` comes from `06-Data-exchange` › **17-The offering names its EDC asset and contract definition**.
+  - `{{offer_edc}}` comes from `06-Data-exchange` › **17-The offering names its EDC asset and contract definition**.
+  - `{{sd_consumer_token}}` comes from `06-Data-exchange` › **15-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - at least one offer
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{sd_consumer_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **19-The contract negotiation starts**.

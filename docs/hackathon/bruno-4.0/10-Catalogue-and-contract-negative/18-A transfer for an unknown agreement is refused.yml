@@ -1,0 +1,65 @@
+info:
+  name: 18-A transfer for an unknown agreement is refused
+  type: http
+  seq: 18
+  tags:
+    - dataexchange
+    - negative
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/transfers"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "contractId": "00000000-0000-0000-0000-000000000000",
+        "providerEndpoint": "https://{{provider_tier2}}/edc/protocol",
+        "templateId": "5",
+        "dataDestination": {
+          "type": "MinioS3",
+          "endpoint": "{{s3_endpoint}}",
+          "bucketName": "{{consumer_bucket}}",
+          "objectName": "received/never.csv"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 400", function () { expect(res.getStatus()).to.equal(400); });
+        test("no transfer process was started", function () { expect(res.getBody().transferProcessId).to.be.undefined; });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Consumer's EDC refuses to start a transfer without a valid contract agreement (transfersNegative.feature).
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **17-No transfer for an unknown id**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_bucket`, `provider_tier2`, `s3_endpoint`.
+
+  ### Expected result
+  - status 400
+  - no transfer process was started
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `10-Catalogue-and-contract-negative` › **19-No offer for an unknown asset**.

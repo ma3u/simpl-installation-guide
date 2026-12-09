@@ -1,0 +1,48 @@
+info:
+  name: 14-An unknown schema version
+  type: http
+  seq: 14
+  tags:
+    - dataexchange
+    - negative
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas/DataOffering/99"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** a version that was never published: 404 from the schema-sync adapter.
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **13-The same version in the Provider's SD tooling**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 404
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `10-Catalogue-and-contract-negative` › **15-An unknown schema**.

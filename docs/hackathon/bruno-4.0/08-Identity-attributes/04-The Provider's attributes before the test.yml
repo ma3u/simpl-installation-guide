@@ -1,0 +1,58 @@
+info:
+  name: 04-The Provider's attributes before the test
+  type: http
+  seq: 4
+  tags:
+    - management
+    - positive
+    - security-attributes
+
+http:
+  method: GET
+  url: "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) {
+          // keep the original assignment (without a leftover test attribute) to restore it at the end
+          const keep = res.getBody().filter(function (a) { return a.code !== "BRUNO_TEST_ATTR"; }).map(function (a) { return { code: a.code }; });
+          bru.setVar("ia_original", JSON.stringify(keep));
+          bru.setVar("ia_with_test", JSON.stringify(keep.concat([{ code: "BRUNO_TEST_ATTR" }])));
+        }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("DATA_PROVIDER is assigned", function () { expect((res.getBody() || []).map(function (a) { return a.code; })).to.include("DATA_PROVIDER"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the attributes the Authority assigned to the Data Provider (from its onboarding template, plus what 06 relies on). It stores `ia_original`, `ia_with_test` for later steps.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **03-The Provider's participant id (public endpoint)**.
+  - `{{ia_provider_id}}` comes from `08-Identity-attributes` › **03-The Provider's participant id (public endpoint)**.
+  - `{{ia_token}}` comes from `08-Identity-attributes` › **01-Attribute manager m.m logs in (Authority)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 200
+  - DATA_PROVIDER is assigned
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **05-A test attribute is created**.

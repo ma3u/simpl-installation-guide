@@ -1,0 +1,56 @@
+info:
+  name: 02-The Consumer searches the catalogue
+  type: http
+  seq: 2
+  tags:
+    - load
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions?q={{load_query}}"
+  auth:
+    type: bearer
+    token: "{{load_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const hits = ((res.getBody() || {}).items || []).filter(function (h) { return h && h.n && h.n.claimsGraphUri; });
+        const hit = hits[Math.floor(Math.random() * hits.length)];
+        bru.setVar("load_hits", hits.length);
+        if (hit) { bru.setVar("load_resource_id", encodeURIComponent([].concat(hit.n.claimsGraphUri)[0])); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one offering to exchange", function () { expect(bru.getVar("load_hits")).to.be.at.least(1); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** quick search for `{{load_query}}`; one of the hits is picked at random, so parallel runs spread over all offerings. It stores `load_hits`, `load_resource_id` for later steps.
+
+  ### Before
+  - Previous step: `12-Load-data-exchange` › **01-Consumer m.b logs in**.
+  - `{{load_token}}` comes from `12-Load-data-exchange` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `load_query`.
+
+  ### Expected result
+  - status 200
+  - at least one offering to exchange
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{load_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `12-Load-data-exchange` › **03-The Consumer opens the offering**.

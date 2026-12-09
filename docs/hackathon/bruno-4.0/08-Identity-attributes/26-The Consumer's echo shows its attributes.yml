@@ -1,0 +1,55 @@
+info:
+  name: 26-The Consumer's echo shows its attributes
+  type: http
+  seq: 26
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/echo"
+  auth:
+    type: bearer
+    token: "{{ia_consumer_onboarder_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("CONNECTED over mTLS", function () { expect(b.connectionStatus).to.equal("CONNECTED"); expect(b.mtlsStatus).to.equal("SECURED"); });
+        test("CONSUMER, not DATA_PROVIDER", function () {
+          const c = (b.identityAttributes || []).map(function (a) { return a.code; });
+          expect(c).to.include("CONSUMER"); expect(c).to.not.include("DATA_PROVIDER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Authority's answer over tier 2 about who the Consumer is.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **25-Onboarder a.w logs in (Consumer)**.
+  - `{{ia_consumer_onboarder_token}}` comes from `08-Identity-attributes` › **25-Onboarder a.w logs in (Consumer)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - CONNECTED over mTLS
+  - CONSUMER, not DATA_PROVIDER
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_consumer_onboarder_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **27-An onboarder may not synchronise at the Consumer**.

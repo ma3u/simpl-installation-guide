@@ -1,0 +1,62 @@
+info:
+  name: 04-The Provider EDC offers the asset
+  type: http
+  seq: 4
+  tags:
+    - load
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/connectorCatalog/assets"
+  auth:
+    type: bearer
+    token: "{{load_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "providerEndpoint": "{{load_offer_edc}}",
+        "contractDefinitionId": "{{load_contract_definition_id}}",
+        "assetId": "{{load_asset_id}}"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one offer", function () { expect((res.getBody().offers || []).length).to.be.at.least(1); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** Consumer EDC → Provider EDC catalog request (DSP over tier-2 mTLS).
+
+  ### Before
+  - Previous step: `12-Load-data-exchange` › **03-The Consumer opens the offering**.
+  - `{{load_asset_id}}` comes from `12-Load-data-exchange` › **03-The Consumer opens the offering**.
+  - `{{load_contract_definition_id}}` comes from `12-Load-data-exchange` › **03-The Consumer opens the offering**.
+  - `{{load_offer_edc}}` comes from `12-Load-data-exchange` › **03-The Consumer opens the offering**.
+  - `{{load_token}}` comes from `12-Load-data-exchange` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - at least one offer
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{load_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `12-Load-data-exchange` › **05-The contract negotiation starts**.

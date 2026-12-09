@@ -1,0 +1,52 @@
+info:
+  name: 23-A second role with the same code is refused at the Consumer
+  type: http
+  seq: 23
+  tags:
+    - management
+    - negative
+    - users-roles
+
+http:
+  method: POST
+  url: "{{consumer_be}}/userApi/tier1/v2/roles"
+  auth:
+    type: bearer
+    token: "{{ur_c_token}}"
+  body:
+    type: json
+    data: |-
+      {"code": "BRUNO_TEST_ROLE", "name": "Bruno test role", "description": "duplicate", "enabled": true}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 409", function () { expect(res.getStatus()).to.equal(409); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** role codes are unique per participant.
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **22-A test role is created at the Consumer**.
+  - `{{ur_c_token}}` comes from `07-Users-and-roles` › **17-Users-and-roles manager t.w logs in (Consumer)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 409
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `07-Users-and-roles` › **24-Onboarder a.w logs in (Consumer)**.

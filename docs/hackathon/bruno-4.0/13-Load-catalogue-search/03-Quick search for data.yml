@@ -1,0 +1,54 @@
+info:
+  name: 03-Quick search for data
+  type: http
+  seq: 3
+  tags:
+    - load
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions?q=data"
+  auth:
+    type: bearer
+    token: "{{browse_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const hits = ((res.getBody() || {}).items || []).filter(function (h) { return h && h.n && h.n.claimsGraphUri; });
+        const hit = hits[Math.floor(Math.random() * hits.length)];
+        bru.setVar("load_hits", hits.length);
+        if (hit) { bru.setVar("load_resource_id", encodeURIComponent([].concat(hit.n.claimsGraphUri)[0])); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** quick search `data` in the federated catalogue. It stores `load_hits`, `load_resource_id` for later steps.
+
+  ### Before
+  - Previous step: `13-Load-catalogue-search` › **02-Quick search for load_query**.
+  - `{{browse_token}}` comes from `13-Load-catalogue-search` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{browse_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `13-Load-catalogue-search` › **04-Quick search for test**.

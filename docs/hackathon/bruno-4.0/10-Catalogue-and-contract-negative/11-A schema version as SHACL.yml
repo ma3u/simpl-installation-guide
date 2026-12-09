@@ -1,0 +1,53 @@
+info:
+  name: 11-A schema version as SHACL
+  type: http
+  seq: 11
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas/DataOffering/{{cn_schema_version}}"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("Turtle with the DataOffering node shape", function () {
+          const t = String(res.getBody());
+          expect(t).to.contain("sh:NodeShape"); expect(t).to.contain("DataOffering");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** `GET /v2/schemas/{id}/{version}`: the shape of exactly that version.
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **10-The catalogue's schemas**.
+  - `{{cn_schema_version}}` comes from `10-Catalogue-and-contract-negative` › **10-The catalogue's schemas**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - Turtle with the DataOffering node shape
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cn_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `10-Catalogue-and-contract-negative` › **12-Publisher provider.user logs in (Provider)**.

@@ -1,0 +1,53 @@
+info:
+  name: 05-The Provider's roles
+  type: http
+  seq: 5
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles?page=0&pageSize=10"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("built-in roles, more than one page", function () {
+          expect(res.getBody().total).to.be.at.least(10);
+          expect(items(res.getBody()).every(function (r) { return r.code && r.id; })).to.equal(true);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the roles of the Provider (built-in ones like SIMPL_USER, ONBOARDER_M, T1UAR_M, SD_PUBLISHER, SD_CONSUMER, …).
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **04-Search the user a.w**.
+  - `{{ur_token}}` comes from `07-Users-and-roles` › **01-Users-and-roles manager t.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 200
+  - built-in roles, more than one page
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ur_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `07-Users-and-roles` › **06-Search the role SD_PUBLISHER**.

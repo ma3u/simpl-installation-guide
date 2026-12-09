@@ -1,0 +1,75 @@
+info:
+  name: 08-The transfer starts
+  type: http
+  seq: 8
+  tags:
+    - load
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/transfers"
+  auth:
+    type: bearer
+    token: "{{load_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "contractId": "{{load_contract_id}}",
+        "providerEndpoint": "{{load_provider_dsp}}",
+        "templateId": "{{load_template_id}}",
+        "dataDestination": {
+          "type": "MinioS3",
+          "endpoint": "{{s3_endpoint}}",
+          "bucketName": "{{consumer_bucket}}",
+          "objectName": "{{load_object}}",
+          "deprovisioningEnabled": "false"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        bru.setVar("load_object", "received/load/" + bru.interpolate("{{process.env.HOSTNAME}}") + "-" + Date.now() + ".csv");
+    - type: after-response
+      code: |-
+        if ([200, 201].includes(res.getStatus())) { bru.setVar("load_transfer_id", res.getBody().transferProcessId); }
+    - type: tests
+      code: |-
+        test("200/201", function () { expect([200, 201]).to.include(res.getStatus()); });
+        test("a transfer process id", function () { expect(bru.getVar("load_transfer_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Provider's EDC pushes the offering's object into `{{consumer_bucket}}/{{load_object}}`. It stores `load_object`, `load_transfer_id` for later steps.
+
+  ### Before
+  - Previous step: `12-Load-data-exchange` › **07-A destination template for S3**.
+  - `{{load_contract_id}}` comes from `12-Load-data-exchange` › **06-The contract is agreed**.
+  - `{{load_provider_dsp}}` comes from `12-Load-data-exchange` › **06-The contract is agreed**.
+  - `{{load_template_id}}` comes from `12-Load-data-exchange` › **07-A destination template for S3**.
+  - `{{load_token}}` comes from `12-Load-data-exchange` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_bucket`, `s3_endpoint`.
+
+  ### Expected result
+  - 200/201
+  - a transfer process id
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{load_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `12-Load-data-exchange` › **09-The transfer is completed**.

@@ -1,0 +1,53 @@
+info:
+  name: 10-The catalogue's schemas
+  type: http
+  seq: 10
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const d = ((res.getBody() || {}).schemas || []).filter(function (x) { return x.id === "DataOffering"; })[0];
+        if (d) { bru.setVar("cn_schema_version", d.version); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("DataOffering with a version", function () { expect(bru.getVar("cn_schema_version")).to.match(/^\d+$/); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the schemas the search UI offers (sdSearch/schema), synchronised from the Authority's Schema Manager (06 uploads DataOffering). It stores `cn_schema_version` for later steps.
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **09-Search needs a login**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - DataOffering with a version
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cn_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `10-Catalogue-and-contract-negative` › **11-A schema version as SHACL**.

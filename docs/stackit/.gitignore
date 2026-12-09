@@ -2,3 +2,4 @@ STACKIT-CREDENTIALS.md
 .demo-user-password
 *.log
 manifests/
+.s3-credentials.json

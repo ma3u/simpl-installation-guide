@@ -1,0 +1,54 @@
+info:
+  name: 21-A destination template for MinIO S3
+  type: http
+  seq: 21
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/resourceAddresses/sharingMethods/MINIO_S3/templates?offeringType=DATA"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        const t = [].concat(res.getBody() || [])[0]; if (t) { bru.setVar("template_id", String(t.id)); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one template", function () { expect(bru.getVar("template_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the destination address templates the Consumer offers for the offering's sharing method. 4.1 has
+  MinIO S3 (5), Bulk S3 (7) and DataStream (10), but **no HTTP push** template (the PSO flow used a fixed id 3). It stores `template_id` for later steps.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **20-The contract is agreed**.
+  - `{{sd_consumer_token}}` comes from `06-Data-exchange` › **15-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - at least one template
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{sd_consumer_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **22-The transfer starts**.

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Simpl-Open test report 2026-12-09-stackit</title><style>body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1180px;margin:32px auto;
+padding:0 24px;color:#1f2328}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:2em}
+table{border-collapse:collapse;margin:1em 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid #d1d9e0;padding:6px 10px;vertical-align:top}th{background:#f6f8fa}
+code{background:#eff1f3;padding:.15em .35em;border-radius:5px;font-size:85%}
+pre{background:#f6f8fa;padding:14px;border-radius:6px;overflow:auto;font-size:12.5px}pre code{background:none;padding:0}
+img{border:1px solid #d1d9e0;border-radius:6px;margin:4px}a{color:#0969da}
+td.ok{background:#dafbe1;color:#116329}td.bad{background:#ffebe9;color:#a40e26;font-weight:600}
+td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#57606a}
+tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
+tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
+<h1 id="test-report-2026-12-09-stackit">Test report 2026-12-09-stackit</h1>
+<p>All tests of the Bruno collection <strong>SIMPL</strong> (166 requests incl. poll rounds, 335 tests) and an endpoint check of every public Ingress, run against the local lab and the STACKIT install with the same collection and <a href="../../run-all.sh"><code>tests/run-all.sh</code></a>. Secrets are redacted in all files of this folder.</p>
+<h2 id="summary">Summary</h2>
+<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Requests passed</th><th>Tests passed</th><th>Core 00–05</th><th>Data exchange 06</th><th>Management &amp; negative 07–11</th><th>Endpoints (valid cert / reachable)</th><th>Bruno report</th></tr></thead><tbody>
+<tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-09T10:12:40Z</td><td class="">81 s</td><td class="ok">166/166 ✅</td><td class="ok">335/335 ✅</td><td class="ok"><strong>64/64</strong> ✅</td><td class="ok">50/50 ✅</td><td class="ok">221/221 ✅</td><td class="ok">31/31 ✅ / 31/31 ✅</td><td class=""><a href="stackit.html">HTML</a> · <a href="stackit.xml">JUnit</a> · <a href="stackit.log">log</a></td></tr>
+</tbody></table>
+<p><strong>Legend:</strong> ✅ passed · ❌ failed · 🟡 partly passed · ⏸ failed only because the services are paused on purpose (local lab, memory).</p>
+<p><strong>Reading it:</strong> folders 00–05 (platform, logins, Authority, applicant, tier-2 trust, refusals) must be green. Folder 06 publishes a data offering as the Provider, finds it as the Consumer, negotiates a contract and transfers a sample object S3 to S3 (Simpl-Open 4.1 flow; run <code>local-lab/33-data-exchange-prereqs.sh</code> once per install). In the local lab its data services are paused on purpose (see <a href="#failures-and-causes">Failures</a>). Folders 07–11 add the management APIs and negative cases of the official suites: users and roles, identity attributes (each creates a test object and deletes it in the same run), public credential endpoints, catalogue and contract refusals (10 needs the data services), consent management and quality scoring.</p>
+<h2 id="results-per-folder">Results per folder</h2>
+<table><thead><tr><th>Folder</th><th>stackit: requests</th><th>stackit: tests</th></tr></thead><tbody>
+<tr class=""><td class="">00-Preflight</td><td class="ok">5/5 ✅</td><td class="ok">9/9 ✅</td></tr>
+<tr class=""><td class="">01-Tokens</td><td class="ok">5/5 ✅</td><td class="ok">15/15 ✅</td></tr>
+<tr class=""><td class="">02-Governance-Authority</td><td class="ok">6/6 ✅</td><td class="ok">16/16 ✅</td></tr>
+<tr class=""><td class="">03-Applicant</td><td class="ok">2/2 ✅</td><td class="ok">4/4 ✅</td></tr>
+<tr class=""><td class="">04-Trust</td><td class="ok">6/6 ✅</td><td class="ok">14/14 ✅</td></tr>
+<tr class=""><td class="">05-Refusals</td><td class="ok">6/6 ✅</td><td class="ok">6/6 ✅</td></tr>
+<tr class=""><td class="">06-Data-exchange</td><td class="ok">24/24 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">07-Users-and-roles</td><td class="ok">28/28 ✅</td><td class="ok">50/50 ✅</td></tr>
+<tr class=""><td class="">08-Identity-attributes</td><td class="ok">30/30 ✅</td><td class="ok">60/60 ✅</td></tr>
+<tr class=""><td class="">09-Credentials</td><td class="ok">23/23 ✅</td><td class="ok">51/51 ✅</td></tr>
+<tr class=""><td class="">10-Catalogue-and-contract-negative</td><td class="ok">19/19 ✅</td><td class="ok">35/35 ✅</td></tr>
+<tr class=""><td class="">11-Consent-and-quality</td><td class="ok">12/12 ✅</td><td class="ok">25/25 ✅</td></tr>
+</tbody></table>
+<h2 id="official-simpl-iaa-suite-stackit">Official Simpl IAA suite (STACKIT)</h2>
+<p>The Simpl test team's own <a href="https://code.europa.eu/simpl/simpl-open/testing/simpl-iaa-test-automation">simpl-iaa-test-automation</a>, read-only part of its smoke suite: every protected IAA endpoint must refuse anonymous and wrong-role callers. Nothing is written. How and why: <a href="../../official/README.md"><code>tests/official/README.md</code></a>.</p>
+<table><thead><tr><th>Target</th><th>Started (UTC)</th><th>Duration</th><th>Scenarios passed</th><th>Tags</th><th>Details</th></tr></thead><tbody>
+<tr class=""><td class="">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</td><td class="">2026-12-09T10:12:40Z</td><td class="">49 s</td><td class="ok"><strong>50/50</strong> ✅</td><td class=""><code>@trustComponents and @lvl_smoke and @non_destructive and @rbac and not @destructive</code></td><td class=""><a href="official-stackit/SUMMARY.html">scenarios</a> · <a href="official-stackit/cucumber.json">Cucumber JSON</a> · <a href="official-stackit/mvn-test.log">Maven log</a></td></tr>
+</tbody></table>
+<h2 id="failures-and-causes">Failures and causes</h2>
+<h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
+<p>✅ None.</p>
+<h2 id="endpoints">Endpoints</h2>
+<p>Every host of every Ingress, called from this Mac: DNS answer, certificate verified by curl against the system trust store (Let's Encrypt on STACKIT, the lab CA in the keychain locally), HTTP status of the Ingress path. 401/302/307 are logins or redirects (the service is up); 503 means no ready backend.</p>
+<h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
+<table><thead><tr><th>Namespace</th><th>URL</th><th>IP</th><th>HTTP</th><th>Certificate</th></tr></thead><tbody>
+<tr class=""><td class="">argocd</td><td class="">https://argocd.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.be.authority.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/identity-provider</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/onboarding</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/participant-utility</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/sap</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://authority.fe.authority.simplhack.runs.onstackit.cloud/users-roles</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://schema-manager-fe.authority.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">authority</td><td class="">https://vocabulary-manager.authority.simplhack.runs.onstackit.cloud/v1</td><td class="">192.214.189.216</td><td class="ok">500 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka-bootstrap.common.simplhack.runs.onstackit.cloud</td><td class="">192.214.189.216</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">kafka0.common.simplhack.runs.onstackit.cloud</td><td class="">192.214.189.216</td><td class="ok">passthrough ✅</td><td class="ok">tls-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://mailpit.common.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://redpanda.common.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">common</td><td class="">https://secrets.common.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">307 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://catalogue-ui.consumer.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.be.consumer.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simplhack.runs.onstackit.cloud/participant-utility</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">consumer</td><td class="">https://participant.fe.consumer.simplhack.runs.onstackit.cloud/users-roles</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://catalogue-ui.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://files.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">403 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://gitea.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant-oauth-client.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.be.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">401 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/consent-management</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/participant-utility</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://participant.fe.provider.simplhack.runs.onstackit.cloud/users-roles</td><td class="">192.214.189.216</td><td class="ok">200 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://sd-ui.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+<tr class=""><td class="">provider</td><td class="">https://superset.provider.simplhack.runs.onstackit.cloud/</td><td class="">192.214.189.216</td><td class="ok">302 ✅</td><td class="ok">cert-ok ✅</td></tr>
+</tbody></table>
+<h2 id="cluster-state-at-test-time">Cluster state at test time</h2>
+<h3 id="stackit-ske-simplhackrunsonstackitcloud">STACKIT (SKE, <code>simplhack.runs.onstackit.cloud</code>)</h3>
+<pre><code># nodes
+NAME                                                STATUS   ROLES    AGE   VERSION    INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                                      KERNEL-VERSION     CONTAINER-RUNTIME
+shoot--b22cf88a61--simplhack-simpl-z1-6b749-chg58   Ready    worker   40m   v1.35.10   10.250.3.152   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.3   6.12.114-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6b749-d2jmq   Ready    worker   40m   v1.35.10   10.250.0.28    &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.3   6.12.114-flatcar   containerd://2.2.10
+shoot--b22cf88a61--simplhack-simpl-z1-6b749-dn2dd   Ready    worker   40m   v1.35.10   10.250.2.255   &lt;none&gt;        Flatcar Container Linux by Kinvolk 4757.2.3   6.12.114-flatcar   containerd://2.2.10
+
+# pods per namespace (ready / running / all)
+argocd                   5 /   5 /   5
+authority               26 /  26 /  26
+cert-manager             3 /   3 /   3
+common                  13 /  13 /  15
+common-vswh              2 /   2 /   2
+consumer                23 /  23 /  25
+ingress-nginx            1 /   1 /   1
+kube-state-metrics       1 /   1 /   1
+kube-system             30 /  30 /  30
+nfs-server               1 /   1 /   1
+provider                39 /  39 /  45
+
+# pods not ready</code></pre>
+<h2 id="run-it-again">Run it again</h2>
+<pre><code>tests/run-all.sh                    # both targets, writes tests/reports/&lt;date&gt;/
+TARGETS=stackit tests/run-all.sh    # one target
+OFFICIAL=1 tests/run-all.sh         # plus the official Simpl IAA smoke suite on STACKIT</code></pre>
+<p>Or in Bruno: open the collection <strong>SIMPL</strong>, pick the environment <strong>simpl-local</strong> or <strong>simpl-stackit</strong>, Runner → Run. <code>--exclude-tags dataexchange</code> gives the green core run.</p>
+</body></html>

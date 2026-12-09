@@ -1,0 +1,885 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix gax-validation: <http://w3id.org/gaia-x/validation#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix simpl: <http://w3id.org/gaia-x/simpl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gax-validation:DataOfferingShape a sh:NodeShape ;
+    sh:property [ skos:example "'(a structure object of type DataProperties'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "data properties" ;
+            sh:node gax-validation:DataPropertiesShape ;
+            sh:order 1 ;
+            sh:path simpl:dataProperties ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'(a structure object of type EdcConnector'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "edc connector" ;
+            sh:node gax-validation:EdcConnectorShape ;
+            sh:order 9 ;
+            sh:path simpl:edcConnector ],
+        [ skos:example "'(a structure object of type GeneralServiceProperties'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "general service properties" ;
+            sh:node gax-validation:GeneralServicePropertiesShape ;
+            sh:order 1 ;
+            sh:path simpl:generalServiceProperties ],
+        [ skos:example "'(a structure object of type AssetProperties'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "asset properties" ;
+            sh:node gax-validation:AssetPropertiesShape ;
+            sh:order 2 ;
+            sh:path simpl:assetProperties ],
+        [ skos:example "'(a structure object of type ProviderInformation'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "provider information" ;
+            sh:node gax-validation:ProviderInformationShape ;
+            sh:order 3 ;
+            sh:path simpl:providerInformation ],
+        [ skos:example "'(a structure object of type OfferingPrice'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "offering price" ;
+            sh:node gax-validation:OfferingPriceShape ;
+            sh:order 4 ;
+            sh:path simpl:offeringPrice ],
+        [ skos:example "'(a structure object of type ServicePolicy'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "service policy" ;
+            sh:node gax-validation:ServicePolicyShape ;
+            sh:order 5 ;
+            sh:path simpl:servicePolicy ],
+        [ skos:example "'(a structure object of type ContractTemplate'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract template" ;
+            sh:node gax-validation:ContractTemplateShape ;
+            sh:order 6 ;
+            sh:path simpl:contractTemplate ],
+        [ skos:example "'(a structure object of type ContractClauses'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract clauses" ;
+            sh:node gax-validation:ContractClausesShape ;
+            sh:order 7 ;
+            sh:path simpl:contractClauses ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'(a structure object of type EdcRegistration'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "edc registration" ;
+            sh:node gax-validation:EdcRegistrationShape ;
+            sh:order 8 ;
+            sh:path simpl:edcRegistration ] ;
+    sh:targetClass simpl:DataOffering .
+
+gax-validation:AssetPropertiesShape a sh:NodeShape ;
+    sh:targetClass simpl:AssetProperties .
+
+gax-validation:BillingSchemaShape a sh:NodeShape ;
+    sh:property [ skos:example "'Credit status OK/NOK'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Endpoint from the billing system from which the credit status of the usage contract can be retrieved. The credit status shows whether all invoices that have passed their due date are paid." ;
+            sh:maxCount 1 ;
+            sh:name "payment information point" ;
+            sh:order 10 ;
+            sh:path simpl:paymentInformationPoint ;
+            sh:pattern "^https?:\\/\\/.+$" ],
+        [ skos:example "'Is the credit status of the usage contract = OK?'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Endpoint at which the compliance of the credit status of the usage contract can be checked, based on the payment information point." ;
+            sh:maxCount 1 ;
+            sh:name "payment decision point" ;
+            sh:order 11 ;
+            sh:path simpl:paymentDecisionPoint ;
+            sh:pattern "^https?:\\/\\/.+$" ],
+        [ skos:example "'Suspend the usage contract'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "A predefined action that needs to be taken in case of non-compliance of the credit status." ;
+            sh:maxCount 1 ;
+            sh:name "payment action" ;
+            sh:order 12 ;
+            sh:path simpl:paymentAction ;
+            sh:pattern "^https?:\\/\\/.+$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210'" ;
+            sh:datatype xsd:string ;
+            sh:description "Cryptographic hash of the document for integrity verification" ;
+            sh:maxCount 1 ;
+            sh:name "hash" ;
+            sh:order 13 ;
+            sh:path simpl:hash ;
+            sh:pattern "^sha256:[a-fA-F0-9]{64}$" ],
+        [ skos:example "'Enterprise Billing Plan', 'Standard Billing'" ;
+            sh:datatype xsd:string ;
+            sh:description "Billing schema name" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "title" ;
+            sh:order 1 ;
+            sh:path dcterms:title ;
+            sh:pattern "^(?!\\s*$).+$" ],
+        [ skos:example "'subscription', 'pay-per-use', 'tiered', 'freemium'" ;
+            sh:datatype xsd:string ;
+            sh:description "Billing model type (e.g., subscription, pay-as-you-go, tiered)" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "billing model" ;
+            sh:order 2 ;
+            sh:path simpl:billingModel ;
+            sh:pattern "^(subscription|pay-as-you-go|tiered|freemium|usage-based)$" ],
+        [ skos:example "'subscription: fixed monthly payment of 10 EUR, pay-per-use: 5 EUR per data transfer, flat-fee: One time fixed payment of 50 EUR at the start of consumption'" ;
+            sh:datatype xsd:string ;
+            sh:description "Details about the billing model, such as pricing tiers, usage limits, or subscription plans" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "billing model details" ;
+            sh:order 3 ;
+            sh:path simpl:billingModelDetails ;
+            sh:pattern "^(?!\\s*$).+" ],
+        [ skos:example "'https://provider.example.com/pricing/standard.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Reference to external pricing document (document mode)" ;
+            sh:maxCount 1 ;
+            sh:name "source" ;
+            sh:order 4 ;
+            sh:path dcterms:source ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ skos:example "'subscription: fixed, pay-per-use: data transfer, flat-fee: fixed'" ;
+            sh:datatype xsd:string ;
+            sh:description "Measured parameter for calculating the bill" ;
+            sh:maxCount 1 ;
+            sh:name "billing unit" ;
+            sh:order 5 ;
+            sh:path simpl:billingUnit ;
+            sh:pattern "^(fixed|data transfer)$" ],
+        [ skos:example "'subscription: 10 EUR, pay-per-use: 5 EUR, flat-fee: 50 EUR'" ;
+            sh:datatype xsd:numeric ;
+            sh:description "Price per measured unit with a 3 letter currency" ;
+            sh:maxCount 1 ;
+            sh:name "billing unit price" ;
+            sh:order 6 ;
+            sh:path simpl:billingUnitPrice ;
+            sh:pattern "^\\d+(\\.\\d{1,2})?\\s[A-Z]{3}$" ],
+        [ skos:example "'pay-per-use: Measured usage defines the  amount of data transfers in a current billing period.'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Evaluation of the measured performance" ;
+            sh:maxCount 1 ;
+            sh:name "billing information point" ;
+            sh:order 7 ;
+            sh:path simpl:billingInformationPoint ],
+        [ skos:example "'subscription: Monthly - First day of the month, pay-per-use: Monthly - First day of the month, flat-fee: One time'" ;
+            sh:datatype xsd:string ;
+            sh:description "The definition of the billing schedule that determines the billing trigger" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "billing schedule" ;
+            sh:order 8 ;
+            sh:path simpl:billingSchedule ],
+        [ skos:example "'subscription: 01/MM/YYYY, pay-per-use: 01/MM/YYYY, flat-fee: 01/01/2026'" ;
+            sh:datatype xsd:string ;
+            sh:description "The trigger for billing: a structured representation of the billing schedule or a consumption based billing trigger" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "billing trigger" ;
+            sh:order 9 ;
+            sh:path simpl:billingTrigger ] ;
+    sh:targetClass simpl:BillingSchema .
+
+gax-validation:ContractClausesShape a sh:NodeShape ;
+    sh:property [ skos:example "'(a structure object of type GenericContract'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:name "generic contract" ;
+            sh:node gax-validation:GenericContractShape ;
+            sh:order 1 ;
+            sh:path simpl:genericContract ],
+        [ skos:example "'(a structure object of type SlaAgreements'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "sla agreements" ;
+            sh:node gax-validation:SlaAgreementsShape ;
+            sh:order 2 ;
+            sh:path simpl:slaAgreements ],
+        [ skos:example "'(a structure object of type LicenseAgreement'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "license agreement" ;
+            sh:node gax-validation:LicenseAgreementShape ;
+            sh:order 3 ;
+            sh:path simpl:licenseAgreement ],
+        [ skos:example "'(a structure object of type BillingSchema'" ;
+            sh:description "Basic classification of the service as per provision type and service model." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "billing schema" ;
+            sh:node gax-validation:BillingSchemaShape ;
+            sh:order 4 ;
+            sh:path simpl:billingSchema ] ;
+    sh:targetClass simpl:ContractClauses .
+
+gax-validation:ContractTemplateShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Contract Template 1', 'Contract Template 2'" ;
+            sh:datatype xsd:string ;
+            sh:description "Indicates Contract Template Document" ;
+            sh:in ( "Contract Template 1" "Contract Template 2" "Contract Template 3" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract template document" ;
+            sh:order 1 ;
+            sh:path simpl:contractTemplateDocument ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Free text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Indicates HASH VALUE" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract template hash value" ;
+            sh:order 2 ;
+            sh:path simpl:contractTemplateHashValue ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Free text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Indicates HASH ALGORITHM" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract template hash alg" ;
+            sh:order 3 ;
+            sh:path simpl:contractTemplateHashAlg ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'URL'" ;
+            sh:datatype xsd:string ;
+            sh:description "URL" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract template u r l" ;
+            sh:order 4 ;
+            sh:path simpl:contractTemplateURL ] ;
+    sh:targetClass simpl:ContractTemplate .
+
+gax-validation:DataPropertiesShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'http://provenanceURL.eu'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Provenance" ;
+            sh:maxCount 1 ;
+            sh:name "produced by" ;
+            sh:order 1 ;
+            sh:path simpl:producedBy ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'csv, xml'" ;
+            sh:datatype xsd:string ;
+            sh:description "Format under which the data is distributed (e.g. csv, xml, …)." ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "format" ;
+            sh:order 2 ;
+            sh:path simpl:format ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'http://mysite/swagger-ui/index.html'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Schema of the dataset, depends on the type of data for JSON it would be JSON Schema Description that states what fields the data has and the types." ;
+            sh:name "open api" ;
+            sh:order 3 ;
+            sh:path simpl:openApi ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'http://mysite/swagger-ui/index.html'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Additional Information about the dataset" ;
+            sh:maxCount 1 ;
+            sh:name "additional info" ;
+            sh:order 4 ;
+            sh:path simpl:additionalInfo ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Related datasets" ;
+            sh:name "related datasets" ;
+            sh:order 5 ;
+            sh:path simpl:relatedDatasets ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Target users" ;
+            sh:name "target users" ;
+            sh:order 6 ;
+            sh:path simpl:targetUsers ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Data Quality (to include metrics such as completeness, accuracy, timeliness and other)" ;
+            sh:name "data quality" ;
+            sh:order 7 ;
+            sh:path simpl:dataQuality ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Encryption: Describes the encryption algorithms and keys used to secure the data" ;
+            sh:maxCount 1 ;
+            sh:name "encryption" ;
+            sh:order 8 ;
+            sh:path simpl:encryption ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Anonymization/pseudonymization: Indicates whether sensitive information has been anonymized or pseudonymized to protect privacy" ;
+            sh:maxCount 1 ;
+            sh:name "anonymization" ;
+            sh:order 9 ;
+            sh:path simpl:anonymization ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ],
+        [ skos:example "'Lineage report'" ;
+            sh:datatype xsd:string ;
+            sh:description "Lineage report to define the data lineage of the dataset" ;
+            sh:maxCount 1 ;
+            sh:name "lineage report" ;
+            sh:order 10 ;
+            sh:path simpl:lineageReport ;
+            sh:pattern "[:,\\{\\}\\[\\]]|(\".*?\")|('.*?')|[-\\w.]+" ],
+        [ skos:example "'Profiling report'" ;
+            sh:datatype xsd:string ;
+            sh:description "Profiling report to define the data profiling of the dataset" ;
+            sh:maxCount 1 ;
+            sh:name "profiling report" ;
+            sh:order 11 ;
+            sh:path simpl:profilingReport ;
+            sh:pattern "[:,\\{\\}\\[\\]]|(\".*?\")|('.*?')|[-\\w.]+" ] ;
+    sh:targetClass simpl:DataProperties .
+
+gax-validation:EdcConnectorShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'providerEndpointURL'" ;
+            sh:datatype xsd:string ;
+            sh:description "Provider endpoint url" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "provider endpoint u r l" ;
+            sh:order 1 ;
+            sh:path simpl:providerEndpointURL ] ;
+    sh:targetClass simpl:EdcConnector .
+
+gax-validation:EdcRegistrationShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Identifier'" ;
+            sh:datatype xsd:string ;
+            sh:description "Unique identifier of contract definition" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contract definition id" ;
+            sh:order 1 ;
+            sh:path simpl:contractDefinitionId ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Identifier'" ;
+            sh:datatype xsd:string ;
+            sh:description "Unique identifier of service policy" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "service policy id" ;
+            sh:order 2 ;
+            sh:path simpl:servicePolicyId ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Identifier'" ;
+            sh:datatype xsd:string ;
+            sh:description "Unique identifier of access policy" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "access policy id" ;
+            sh:order 3 ;
+            sh:path simpl:accessPolicyId ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Identifier'" ;
+            sh:datatype xsd:string ;
+            sh:description "Unique identifier of asset" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "asset id" ;
+            sh:order 4 ;
+            sh:path simpl:assetId ] ;
+    sh:targetClass simpl:EdcRegistration .
+
+gax-validation:GeneralServicePropertiesShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Title'" ;
+            sh:datatype xsd:string ;
+            sh:description "A short text title for the dataset/application/infrastructure" ;
+            sh:maxCount 1 ;
+            sh:maxLength 255 ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:name "name" ;
+            sh:order 1 ;
+            sh:path simpl:name ;
+            sh:pattern "^[\\p{L}\\p{N}\\s.,\\-_:/]+$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Description'" ;
+            sh:datatype xsd:string ;
+            sh:description "A description for the dataset/application/infrastructure" ;
+            sh:maxCount 1 ;
+            sh:maxLength 1000 ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:name "description" ;
+            sh:order 2 ;
+            sh:path simpl:description ;
+            sh:pattern "^[\\p{L}\\p{N}\\s.,\\-_:/]+$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'URL, handle'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "The location where the dataset/application/infrastructure can be found (likely an endpoint URL)" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "service access point" ;
+            sh:order 3 ;
+            sh:path simpl:serviceAccessPoint ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Keywords'" ;
+            sh:datatype xsd:string ;
+            sh:description "Keywords" ;
+            sh:maxCount 16 ;
+            sh:maxLength 50 ;
+            sh:minLength 1 ;
+            sh:name "keywords" ;
+            sh:order 4 ;
+            sh:path simpl:keywords ;
+            sh:pattern "^(.|\\s)*[a-zA-Z]+(.|\\s)*$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'EN, IT'" ;
+            sh:datatype xsd:string ;
+            sh:description "Language (of the metadata, like the title, description)" ;
+            sh:in ( "bg" "hr" "cs" "da" "nl" "en" "et" "fi" "fr" "de" "el" "hu" "ga" "it" "lv" "lt" "mt" "pl" "pt" "ro" "sk" "sl" "es" "sv" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "in language" ;
+            sh:order 5 ;
+            sh:path simpl:inLanguage ],
+        [ simpl:configure ( "hiddenInFrontend" "useForAdvancedSearch" ) ;
+            skos:example "'application, data, infrastructure'" ;
+            sh:datatype xsd:string ;
+            sh:description "Offering type using for search" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "offering type" ;
+            sh:order 6 ;
+            sh:path simpl:offeringType ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'Id'" ;
+            sh:datatype xsd:string ;
+            sh:description "Sharing Method Id type using for Resource Address Template" ;
+            sh:maxCount 1 ;
+            sh:name "sharing method id" ;
+            sh:order 7 ;
+            sh:path simpl:sharingMethodId ],
+        [ simpl:configure ( "hiddenInFrontend" "useForAdvancedSearch" ) ;
+            skos:example "'550e8400-e29b-41d4-a716-446655440000'" ;
+            sh:datatype xsd:string ;
+            sh:description "Unique identifier (UUID) of the Resource Description" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "identifier" ;
+            sh:order 8 ;
+            sh:path dcterms:identifier ;
+            sh:pattern "^[a-zA-Z][a-zA-Z0-9+.-]*:.+$" ],
+        [ simpl:configure ( "hiddenInFrontend" "useForAdvancedSearch" ) ;
+            skos:example "'1'" ;
+            sh:datatype xsd:string ;
+            sh:description "Version number of the Resource Description" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "version" ;
+            sh:order 9 ;
+            sh:path schema:version ;
+            sh:pattern "^[0-9]+(\\.[0-9]+)*$" ] ;
+    sh:targetClass simpl:GeneralServiceProperties .
+
+gax-validation:GenericContractShape a sh:NodeShape ;
+    sh:property [ skos:example "'Name'" ;
+            sh:datatype xsd:string ;
+            sh:description "Generic Contract" ;
+            sh:maxCount 1 ;
+            sh:name "title" ;
+            sh:order 1 ;
+            sh:path dcterms:title ;
+            sh:pattern "^(?!\\s*$).+$" ],
+        [ skos:example "'https://provider.example.com/doc/gold.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Reference to external Generic Contract Clause document (document mode)" ;
+            sh:maxCount 1 ;
+            sh:name "source" ;
+            sh:order 2 ;
+            sh:path dcterms:source ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'" ;
+            sh:datatype xsd:string ;
+            sh:description "Cryptographic hash of the document for integrity verification" ;
+            sh:maxCount 1 ;
+            sh:name "hash" ;
+            sh:order 3 ;
+            sh:path simpl:hash ;
+            sh:pattern "^sha256:[a-fA-F0-9]{64}$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'SHA-256'" ;
+            sh:datatype xsd:string ;
+            sh:description "Hash algorithm used to calculate the Generic Contract Clause document hash" ;
+            sh:maxCount 1 ;
+            sh:name "hash algorithm" ;
+            sh:order 4 ;
+            sh:path simpl:hashAlgorithm ;
+            sh:pattern "^SHA-256$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'name.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Original uploaded or referenced Generic Contract Clause document name" ;
+            sh:maxCount 1 ;
+            sh:name "document name" ;
+            sh:order 5 ;
+            sh:path simpl:documentName ;
+            sh:pattern "^(?!\\s*$).+" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'application/pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "MIME type of the uploaded or referenced Generic Contract Clause document" ;
+            sh:maxCount 1 ;
+            sh:name "media type" ;
+            sh:order 6 ;
+            sh:path simpl:mediaType ;
+            sh:pattern "^[a-zA-Z0-9!#$&^_.+-]+\\/[a-zA-Z0-9!#$&^_.+-]+$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'cc-sla-12345'" ;
+            sh:datatype xsd:string ;
+            sh:description "Technical identifier of the stored Generic Contract Clause document, if provided by the storage capability" ;
+            sh:maxCount 1 ;
+            sh:name "document id" ;
+            sh:order 7 ;
+            sh:path simpl:documentId ;
+            sh:pattern "^(?!\\s*$).+" ] ;
+    sh:targetClass simpl:GenericContract .
+
+gax-validation:LicenseAgreementShape a sh:NodeShape ;
+    sh:property [ skos:example "'Non-Commercial Research License'" ;
+            sh:datatype xsd:string ;
+            sh:description "License agreement name" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "title" ;
+            sh:order 1 ;
+            sh:path dcterms:title ],
+        [ skos:example "'https://provider.example.com/custom-terms.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Reference to an existing license document" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "source" ;
+            sh:order 2 ;
+            sh:path dcterms:source ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'SHA-256'" ;
+            sh:datatype xsd:string ;
+            sh:description "Hash algorithm used to calculate the SLA document hash" ;
+            sh:maxCount 1 ;
+            sh:name "hash algorithm" ;
+            sh:order 3 ;
+            sh:path simpl:hashAlgorithm ;
+            sh:pattern "^SHA-256$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'gold-tier-sla.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Original uploaded or referenced SLA document name" ;
+            sh:maxCount 1 ;
+            sh:name "document name" ;
+            sh:order 4 ;
+            sh:path simpl:documentName ;
+            sh:pattern "^(?!\\s*$).+" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'application/pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "MIME type of the uploaded or referenced SLA document" ;
+            sh:maxCount 1 ;
+            sh:name "media type" ;
+            sh:order 5 ;
+            sh:path simpl:mediaType ;
+            sh:pattern "^[a-zA-Z0-9!#$&^_.+-]+\\/[a-zA-Z0-9!#$&^_.+-]+$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'cc-sla-12345'" ;
+            sh:datatype xsd:string ;
+            sh:description "Technical identifier of the stored SLA document, if provided by the storage capability" ;
+            sh:maxCount 1 ;
+            sh:name "document id" ;
+            sh:order 6 ;
+            sh:path simpl:documentId ;
+            sh:pattern "^(?!\\s*$).+" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'sha256:a1b2c3d4e5f6789abc123def456789abcdef0123456789abcdef0123456789ab'" ;
+            sh:datatype xsd:string ;
+            sh:description "Cryptographic hash of the document for integrity verification" ;
+            sh:maxCount 1 ;
+            sh:name "hash" ;
+            sh:order 7 ;
+            sh:path simpl:hash ;
+            sh:pattern "^sha256:[a-fA-F0-9]{64}$" ] ;
+    sh:targetClass simpl:LicenseAgreement .
+
+gax-validation:OfferingPriceShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'www.simpl.com'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "URL to the used license" ;
+            sh:maxLength 255 ;
+            sh:minCount 1 ;
+            sh:minLength 1 ;
+            sh:name "license" ;
+            sh:order 1 ;
+            sh:path simpl:license ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'BGN, EUR, CZK'" ;
+            sh:datatype xsd:string ;
+            sh:description "Price and conditions" ;
+            sh:in ( "BGN" "EUR" "CZK" "DKK" "HUF" "PLN" "RON" "SEK" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "currency" ;
+            sh:order 2 ;
+            sh:path simpl:currency ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'0, 1, 2'" ;
+            sh:datatype xsd:decimal ;
+            sh:description "Price and conditions" ;
+            sh:maxCount 1 ;
+            sh:maxInclusive 99999999999.0 ;
+            sh:minCount 1 ;
+            sh:minInclusive 0.0 ;
+            sh:name "price" ;
+            sh:order 3 ;
+            sh:path simpl:price ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'free, commercial'" ;
+            sh:datatype xsd:string ;
+            sh:description "Price Type" ;
+            sh:in ( "free" "commercial" ) ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "price type" ;
+            sh:order 4 ;
+            sh:path simpl:priceType ] ;
+    sh:targetClass simpl:OfferingPrice .
+
+gax-validation:ProviderInformationShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'123'" ;
+            sh:datatype xsd:string ;
+            sh:description "A reference to ID of the dataset/application/infrastructure provider" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "provided by" ;
+            sh:order 1 ;
+            sh:path simpl:providedBy ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'support'" ;
+            sh:datatype xsd:string ;
+            sh:description "Who to contact in case of questions/issues" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "contact" ;
+            sh:order 2 ;
+            sh:path simpl:contact ;
+            sh:pattern "^[\\w\\-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'signature'" ;
+            sh:datatype xsd:string ;
+            sh:description "A digital signature that ensures that the provider is the one that uploaded the Self-description" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "signature" ;
+            sh:order 3 ;
+            sh:path simpl:signature ;
+            sh:pattern "^[a-zA-Z0-9][a-zA-Z0-9\\s]*$" ] ;
+    sh:targetClass simpl:ProviderInformation .
+
+gax-validation:ServicePolicyShape a sh:NodeShape ;
+    sh:property [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'ODRL policy'" ;
+            sh:datatype xsd:string ;
+            sh:description "Access policy to define who can access the dataset" ;
+            sh:minCount 1 ;
+            sh:name "access-policy" ;
+            sh:order 1 ;
+            sh:path simpl:access-policy ;
+            sh:pattern "[:,\\{\\}\\[\\]]|(\".*?\")|('.*?')|[-\\w.]+" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'ODRL policy'" ;
+            sh:datatype xsd:string ;
+            sh:description "Usage policy to define how a dataset can be used" ;
+            sh:minCount 1 ;
+            sh:name "usage-policy" ;
+            sh:order 2 ;
+            sh:path simpl:usage-policy ;
+            sh:pattern "[:,\\{\\}\\[\\]]|(\".*?\")|('.*?')|[-\\w.]+" ],
+        [ simpl:configure ( "useForAdvancedSearch" ) ;
+            skos:example "'Free text'" ;
+            sh:datatype xsd:string ;
+            sh:description "Indicates compliance with relevant data protection regulations and standards" ;
+            sh:name "data protection regime" ;
+            sh:order 3 ;
+            sh:path simpl:dataProtectionRegime ;
+            sh:pattern "[:,\\{\\}\\[\\]]|(\".*?\")|('.*?')|[-\\w.]+" ] ;
+    sh:targetClass simpl:ServicePolicy .
+
+gax-validation:SlaAgreementsEntryShape a sh:NodeShape ;
+    sh:property [ skos:example "'availability', 'response-time', 'update-deadline', 'max-data-age', 'data-completeness', 'throughput', 'first-response-time', 'resolution-time'" ;
+            sh:datatype xsd:string ;
+            sh:description "SLA type from extensible vocabulary" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "type" ;
+            sh:order 1 ;
+            sh:path dcterms:type ;
+            sh:pattern "^[a-z][a-z0-9\\-]*$" ],
+        [ skos:example "'99.9', 'PT5S', 'PT24H', '08:00:00+02:00', '1000'" ;
+            sh:datatype xsd:string ;
+            sh:description "Target value (number, duration ISO 8601, or time)" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "target" ;
+            sh:order 2 ;
+            sh:path simpl:target ;
+            sh:pattern "^(?!\\s*$).+$" ],
+        [ skos:example "'eq', 'gt', 'gte', 'lt', 'lte'" ;
+            sh:datatype xsd:string ;
+            sh:description "Comparison operator for target evaluation" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "operator" ;
+            sh:order 3 ;
+            sh:path simpl:operator ;
+            sh:pattern "^(eq|gt|gte|lt|lte)$" ],
+        [ skos:example "'percent', 'ms', 's', 'req/s', 'records'" ;
+            sh:datatype xsd:string ;
+            sh:description "Unit of measurement when applicable" ;
+            sh:maxCount 1 ;
+            sh:name "unit" ;
+            sh:order 4 ;
+            sh:path simpl:unit ;
+            sh:pattern "^[a-zA-Z0-9/%]+$" ],
+        [ skos:example "'99.935'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Evaluation of the measured performance" ;
+            sh:maxCount 1 ;
+            sh:name "sla information point" ;
+            sh:order 5 ;
+            sh:path simpl:slaInformationPoint ;
+            sh:pattern "^\\d+\\.\\d{3}$" ] ;
+    sh:targetClass simpl:SlaAgreementsEntry .
+
+gax-validation:SlaAgreementsShape a sh:NodeShape ;
+    sh:property [ skos:example "'Gold Tier SLA', 'Data Freshness Guarantee'" ;
+            sh:datatype xsd:string ;
+            sh:description "SLA name" ;
+            sh:maxCount 1 ;
+            sh:minCount 1 ;
+            sh:name "title" ;
+            sh:order 1 ;
+            sh:path dcterms:title ;
+            sh:pattern "^(?!\\s*$).+$" ],
+        [ skos:example "" ;
+            sh:description "SLA entries defining specific service level objectives" ;
+            sh:minCount 1 ;
+            sh:name "sla agreements entry" ;
+            sh:node gax-validation:SlaAgreementsEntryShape ;
+            sh:order 2 ;
+            sh:path simpl:slaAgreementsEntry ],
+        [ skos:example "'https://provider.example.com/sla/gold-tier.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Reference to external SLA document (document mode)" ;
+            sh:maxCount 1 ;
+            sh:name "source" ;
+            sh:order 3 ;
+            sh:path dcterms:source ;
+            sh:pattern "^([Hh][Tt][Tt][Pp][Ss]?):\\/\\/(?:www\\.)?[A-Za-z0-9][-A-Za-z0-9@:%_\\+~#=\\.]{0,255}\\.[A-Za-z0-9()]{1,6}\\b(?:[-A-Za-z0-9()@:%_\\+.~#?&/=]*)$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'sha256:9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08'" ;
+            sh:datatype xsd:string ;
+            sh:description "Cryptographic hash of the document for integrity verification" ;
+            sh:maxCount 1 ;
+            sh:name "hash" ;
+            sh:order 4 ;
+            sh:path simpl:hash ;
+            sh:pattern "^sha256:[a-fA-F0-9]{64}$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'SHA-256'" ;
+            sh:datatype xsd:string ;
+            sh:description "Hash algorithm used to calculate the SLA document hash" ;
+            sh:maxCount 1 ;
+            sh:name "hash algorithm" ;
+            sh:order 5 ;
+            sh:path simpl:hashAlgorithm ;
+            sh:pattern "^SHA-256$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'gold-tier-sla.pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "Original uploaded or referenced SLA document name" ;
+            sh:maxCount 1 ;
+            sh:name "document name" ;
+            sh:order 6 ;
+            sh:path simpl:documentName ;
+            sh:pattern "^(?!\\s*$).+" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'application/pdf'" ;
+            sh:datatype xsd:string ;
+            sh:description "MIME type of the uploaded or referenced SLA document" ;
+            sh:maxCount 1 ;
+            sh:name "media type" ;
+            sh:order 7 ;
+            sh:path simpl:mediaType ;
+            sh:pattern "^[a-zA-Z0-9!#$&^_.+-]+\\/[a-zA-Z0-9!#$&^_.+-]+$" ],
+        [ simpl:configure ( "hiddenInFrontend" ) ;
+            skos:example "'cc-sla-12345'" ;
+            sh:datatype xsd:string ;
+            sh:description "Technical identifier of the stored SLA document, if provided by the storage capability" ;
+            sh:maxCount 1 ;
+            sh:name "document id" ;
+            sh:order 8 ;
+            sh:path simpl:documentId ;
+            sh:pattern "^(?!\\s*$).+" ],
+        [ skos:example "'99.935'" ;
+            sh:datatype xsd:anyURI ;
+            sh:description "Evaluation of the measured performance" ;
+            sh:maxCount 1 ;
+            sh:name "sla information point" ;
+            sh:order 9 ;
+            sh:path simpl:slaInformationPoint ;
+            sh:pattern "^\\d+\\.\\d{3}$" ] ;
+    sh:targetClass simpl:SlaAgreements .
+

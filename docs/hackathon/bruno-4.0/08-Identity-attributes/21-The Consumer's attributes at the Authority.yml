@@ -1,0 +1,54 @@
+info:
+  name: 21-The Consumer's attributes at the Authority
+  type: http
+  seq: 21
+  tags:
+    - management
+    - positive
+    - security-attributes
+
+http:
+  method: GET
+  url: "{{ga}}/sapApi/tier1/v2/participants/{{ia_consumer_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("CONSUMER, DATA_SEARCHER, CATALOGUE_SEARCHER; not the test attribute, not DATA_PROVIDER", function () {
+          const c = (res.getBody() || []).map(function (a) { return a.code; });
+          ["CONSUMER", "DATA_SEARCHER", "CATALOGUE_SEARCHER"].forEach(function (x) { expect(c).to.include(x); });
+          expect(c).to.not.include("BRUNO_TEST_ATTR"); expect(c).to.not.include("DATA_PROVIDER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `m.m` → SAP. **What:** the attributes the Authority assigned to the Consumer (from its onboarding template).
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **20-The Consumer's participant id (public endpoint)**.
+  - `{{ia_consumer_id}}` comes from `08-Identity-attributes` › **20-The Consumer's participant id (public endpoint)**.
+  - `{{ia_token}}` comes from `08-Identity-attributes` › **01-Attribute manager m.m logs in (Authority)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 200
+  - CONSUMER, DATA_SEARCHER, CATALOGUE_SEARCHER; not the test attribute, not DATA_PROVIDER
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **22-Users-and-roles manager t.w logs in (Consumer)**.

@@ -1,0 +1,23 @@
+info:
+  name: 07-Users-and-roles
+  type: folder
+  seq: 8
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 07 · Users and roles: the users-and-roles service of the Provider and the Consumer
+
+    What the users-and-roles manager `t.w` (T1UAR_M) of the Data Provider sees and may change: the users, the
+    roles, which identity attributes a role is mapped to. Then a full round with a **test role** `BRUNO_TEST_ROLE`:
+    create, map an identity attribute, check, refuse a duplicate and an incomplete one, delete, gone.
+    Then the same service on the **Consumer** (its own Keycloak and users): `t.w` of the Consumer reads its users
+    and the SD_CONSUMER mapping, creates and deletes a test role there, and the Consumer's `a.w` is refused.
+    Everything created here is deleted in the same run; a leftover from an aborted run is removed before the
+    role is created again.
+
+    Reference: official feature files `usersroles/` (Create-New-Role, Delete-Role, Find-Roles-IdentityAttributes,
+    Update-Roles-Identity-Attributes, Search-Users, Search-Roles, User-retrieves-basic-user-info).
+  type: text/markdown

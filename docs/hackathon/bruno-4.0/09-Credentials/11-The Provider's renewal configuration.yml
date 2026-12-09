@@ -1,0 +1,51 @@
+info:
+  name: 11-The Provider's renewal configuration
+  type: http
+  seq: 11
+  tags:
+    - credentials
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/automaticRenewal"
+  auth:
+    type: bearer
+    token: "{{cr_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("says whether automatic renewal is set", function () { expect(res.getBody().set).to.be.a("boolean"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the participant's automatic credential renewal configuration
+  (Participant-Tier-2-admin-retrieves-participant-renewal-config.feature). Read only: setting it (`PATCH`)
+  would change how the credential is renewed.
+
+  ### Before
+  - Previous step: `09-Credentials` › **10-Onboarder a.w logs in (Provider)**.
+  - `{{cr_token}}` comes from `09-Credentials` › **10-Onboarder a.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 200
+  - says whether automatic renewal is set
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cr_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `09-Credentials` › **12-The Provider's active credential**.

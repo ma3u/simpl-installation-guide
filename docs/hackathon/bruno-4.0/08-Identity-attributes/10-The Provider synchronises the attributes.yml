@@ -1,0 +1,50 @@
+info:
+  name: 10-The Provider synchronises the attributes
+  type: http
+  seq: 10
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: POST
+  url: "{{provider_be}}/authApi/tier1/v2/identityAttributes/synchronize"
+  auth:
+    type: bearer
+    token: "{{ia_provider_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `t.w` (T1UAR_M) → the Provider's authentication provider → Authority.
+
+  **What:** refreshes the Provider's local copy of the dataspace's identity attributes
+  (Participant-agent-synchronizes-identity-attributes.feature); roles can only be mapped to attributes in that copy.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **09-Users-and-roles manager t.w logs in (Provider)**.
+  - `{{ia_provider_t1uar_token}}` comes from `08-Identity-attributes` › **09-Users-and-roles manager t.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 204
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_provider_t1uar_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **11-The Provider's local copy has the test attribute**.

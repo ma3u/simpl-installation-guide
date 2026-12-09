@@ -1,0 +1,53 @@
+info:
+  name: 22-The Consumer's participant details
+  type: http
+  seq: 22
+  tags:
+    - credentials
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/participant"
+  auth:
+    type: bearer
+    token: "{{cr_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("Consumer organisation, same id as the public profile", function () {
+          expect(res.getBody().organization).to.equal(bru.interpolate("{{consumer_org}}"));
+          expect(res.getBody().id).to.equal(bru.getVar("cr_consumer_id"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Consumer as the Authority knows it.
+
+  ### Before
+  - Previous step: `09-Credentials` › **21-The Consumer's key algorithm**.
+  - `{{cr_c_token}}` comes from `09-Credentials` › **19-Onboarder a.w logs in (Consumer)**.
+  - `{{cr_consumer_id}}` comes from `09-Credentials` › **16-The Consumer's public profile**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_org`.
+
+  ### Expected result
+  - status 200
+  - Consumer organisation, same id as the public profile
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cr_c_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `09-Credentials` › **23-The Consumer's renewal configuration needs a login**.

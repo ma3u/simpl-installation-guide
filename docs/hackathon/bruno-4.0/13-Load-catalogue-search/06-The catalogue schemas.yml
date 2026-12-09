@@ -1,0 +1,48 @@
+info:
+  name: 06-The catalogue schemas
+  type: http
+  seq: 6
+  tags:
+    - load
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v2/schemas"
+  auth:
+    type: bearer
+    token: "{{browse_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the schemas the catalogue offers for advanced search.
+
+  ### Before
+  - Previous step: `13-Load-catalogue-search` › **05-Open a random offering**.
+  - `{{browse_token}}` comes from `13-Load-catalogue-search` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{browse_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

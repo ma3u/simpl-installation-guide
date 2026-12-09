@@ -1,0 +1,50 @@
+info:
+  name: 06-Provider has a keypair
+  type: http
+  seq: 6
+  tags:
+    - tier2
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/keypairs?page=0&size=10"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("at least one keypair", function () { expect(items(res.getBody()).length).to.be.at.least(1); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** Provider `a.w` → authentication provider. **What:** the keypair whose CSR the Authority signed during onboarding.
+
+  ### Before
+  - Previous step: `04-Trust` › **05-Provider pings the Authority**.
+  - `{{provider_token}}` comes from `01-Tokens` › **04-Provider onboarder a.w logs in** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 200
+  - at least one keypair
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{provider_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

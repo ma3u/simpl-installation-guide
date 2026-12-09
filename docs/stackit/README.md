@@ -6,7 +6,7 @@ All four Simpl-Open agents (Common Components, Governance Authority, Data Provid
 |---|---|
 | **Result** | 111 pods ready, 32 public endpoints with Let's Encrypt certificates, Provider and Consumer onboarded, tier-2 mTLS between all three agents, Bruno collection 30/30 requests and 64/64 tests green |
 | **Time** | **53 min** from an empty project to onboarded participants (with three fixes found on the way; about 40 min when repeated), see [Timings](#timings) |
-| **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes). **Torn down on 5 Dec 2026 after the tests** ([§8](#8-tear-down-after-your-test)); rebuild with the scripts below in about 40 min |
+| **Cost** | about €1.55/h while running (3 × g2i.8, 4 load balancers, volumes). Torn down on 5 Dec 2026 after the tests; **rebuilt and running since 9 Dec 2026** (53 min from an empty project to the last green test). Tear down with [§8](#8-tear-down-after-your-test) |
 | **Endpoints and logins** | [ACCESS.md](ACCESS.md) (URLs and which user); passwords were kept only in `STACKIT-CREDENTIALS.md` (mode 600, never in git), deleted with the teardown on 5 Dec 2026; a rebuild writes a new one (ACCESS.md) |
 | **Tests** | Bruno collection `SIMPL` (`~/Documents/bruno/SIMPL`), environment `simpl-stackit`. **Test report 5 Dec (local + STACKIT): [REPORT.md](../tests/reports/2026-12-05/REPORT.md)** ([HTML](../tests/reports/2026-12-05/REPORT.html)) |
 
@@ -61,7 +61,7 @@ Everything is scripted; each step is one command. `env.sh` holds the settings (p
 | 15 | Bruno tests and endpoint check, both targets, with report | `tests/run-all.sh` (or `bru run --env simpl-stackit --exclude-tags dataexchange`) | core 30/30 requests, 64/64 tests; [report](../tests/reports/2026-12-05/REPORT.md) |
 | 16 | Tag the remaining resources | `stackit server update … --labels simpl-hackathon=true,purpose=simpl-hackathon` (nodes, network) | labels set |
 
-The demo-user password for this install is generated randomly (it must satisfy the `onboarding` realm's password policy: upper and lower case, digit, special character) and stored in `.demo-user-password` (mode 600).
+The demo-user password for this install is generated randomly (it must satisfy the `onboarding` realm's password policy: upper and lower case, digit, special character) and stored in `.demo-user-password` (mode 600). Don't use `#` as the special character: Bruno reads the password from its `.env`, where an unquoted `#` starts a comment, so every Bruno login fails with 401 while the scripts work (seen on the rebuild of 9 Dec 2026). `-` is safe.
 
 ## Timings
 

@@ -1,0 +1,69 @@
+info:
+  name: 23-The transfer is completed
+  type: http
+  seq: 23
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: GET
+  url: "{{consumer_be}}/contract-consumption/v1/transfers/{{transfer_process_id}}"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        await bru.sleep(3000);
+    - type: after-response
+      code: |-
+        const MAX = 20;
+        const n = (bru.getVar("transfer_polls") || 0) + 1;
+        const state = (res.getBody() || {}).state || "";
+        bru.setVar("transfer_polls", n);
+        const last = ["COMPLETED", "FINALIZED", "TERMINATED"].includes(state) || n >= MAX || res.getStatus() >= 400;
+        bru.setVar("transfer_polls_pending", !last);  // tests only count on the last round
+        if (last) { bru.setVar("transfer_polls", 0); }
+        else { try { bru.runner.setNextRequest("23-The transfer is completed"); } catch (e) { bru.setNextRequest("23-The transfer is completed"); } }
+    - type: tests
+      code: |-
+        if (!bru.getVar("transfer_polls_pending")) {
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("COMPLETED (polls up to 20 times)", function () {
+          expect(["COMPLETED", "FINALIZED"]).to.include(res.getBody().state);
+        });
+        }
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** polls the transfer until COMPLETED: the CSV is in the Consumer's bucket. Check it with
+  `aws --endpoint-url {{s3_endpoint}} s3 ls s3://{{consumer_bucket}}/received/`. It stores `transfer_polls`, `transfer_polls_pending` for later steps.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **22-The transfer starts**.
+  - `{{sd_consumer_token}}` comes from `06-Data-exchange` › **15-Consumer m.b logs in**.
+  - `{{transfer_process_id}}` comes from `06-Data-exchange` › **22-The transfer starts**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - COMPLETED (polls up to 20 times)
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{sd_consumer_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

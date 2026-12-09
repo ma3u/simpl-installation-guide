@@ -1,0 +1,54 @@
+info:
+  name: 17-The Consumer's DID document
+  type: http
+  seq: 17
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/identity/did"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("did:web of the Consumer, key linked to its active certificate", function () {
+          const d = res.getBody();
+          expect(d.id).to.equal("did:web:" + bru.interpolate("{{consumer_be_public}}").replace("https://", ""));
+          expect(d.verificationMethod[0].type).to.equal("JsonWebKey2020");
+          expect(d.verificationMethod[0].publicKeyJwk.x5u).to.equal(bru.getVar("consumer_cert_url"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Consumer's credential as a DID document.
+
+  ### Before
+  - Previous step: `09-Credentials` › **16-The Consumer's public profile**.
+  - `{{consumer_cert_url}}` comes from `09-Credentials` › **16-The Consumer's public profile**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_be_public`.
+
+  ### Expected result
+  - status 200
+  - did:web of the Consumer, key linked to its active certificate
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again.
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `09-Credentials` › **18-The Consumer's certificate chain as PEM**.

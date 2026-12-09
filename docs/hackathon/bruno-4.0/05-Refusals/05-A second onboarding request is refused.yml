@@ -1,0 +1,55 @@
+info:
+  name: 05-A second onboarding request is refused
+  type: http
+  seq: 5
+  tags:
+    - negative
+    - onboarding
+
+http:
+  method: POST
+  url: "{{ga}}/onboardingApplicantApi/tier1/v2/onboardingRequests"
+  auth:
+    type: bearer
+    token: "{{applicant_provider_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "organization": "{{provider_org}}",
+        "participantType": { "id": "{{data_provider_type_id}}" },
+        "applicant": { "firstName": "Lab", "lastName": "Applicant", "email": "{{applicant_provider}}" }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 409", function () { expect(res.getStatus()).to.equal(409); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** the Provider's applicant, already onboarded. **What:** one request per applicant.
+
+  ### Before
+  - Previous step: `05-Refusals` › **04-An onboarder may not read identity attributes**.
+  - `{{applicant_provider_token}}` comes from `01-Tokens` › **03-Provider applicant logs in** (another folder: run it first, or run both folders together in the Runner).
+  - `{{data_provider_type_id}}` comes from `02-Governance-Authority` › **01-Four participant types** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `applicant_provider`, `ga`, `provider_org`.
+
+  ### Expected result
+  - status 409
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{applicant_provider_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `05-Refusals` › **06-Ping to an unknown participant fails**.

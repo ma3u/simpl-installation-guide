@@ -1,0 +1,46 @@
+info:
+  name: 26-The Consumer's users need a login
+  type: http
+  seq: 26
+  tags:
+    - management
+    - negative
+    - users-roles
+
+http:
+  method: GET
+  url: "{{consumer_be}}/userApi/tier1/v2/users"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** no token, no user list.
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **25-An onboarder may not create roles at the Consumer**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 401
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `07-Users-and-roles` › **27-The Consumer's test role is deleted**.

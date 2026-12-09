@@ -1,0 +1,15 @@
+info:
+  name: 13-Load-catalogue-search
+  type: folder
+  seq: 14
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 13 · Load: catalogue browsing (read only)
+
+    What many users do most of the time: log in, search, open offerings, look at schemas. Reads only, no EDC.
+    `load/run-load.sh --folder 13-Load-catalogue-search`.
+  type: text/markdown

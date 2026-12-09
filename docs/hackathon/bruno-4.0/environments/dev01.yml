@@ -1,0 +1,72 @@
+# OVH cluster dev01 through the public Ingress (Bruno app on a laptop)
+variables:
+  - name: domain
+    value: "dev01.simpl-hackathon.eu"
+  - name: ga
+    value: "https://authority.be.authority01.{{domain}}"
+  - name: provider_be
+    value: "https://participant.be.dataprovider01.{{domain}}"
+  - name: consumer_be
+    value: "https://participant.be.consumer01.{{domain}}"
+  - name: ga_public
+    value: "https://authority.be.authority01.{{domain}}"
+  - name: provider_be_public
+    value: "https://participant.be.dataprovider01.{{domain}}"
+  - name: consumer_be_public
+    value: "https://participant.be.consumer01.{{domain}}"
+  - name: provider_fe
+    value: "https://participant.fe.dataprovider01.{{domain}}"
+  - name: client_id
+    value: "frontend-cli"
+  - name: t2iaa_user
+    value: "e.j"
+  - name: notary_user
+    value: "m.t"
+  - name: onboarder_user
+    value: "a.w"
+  - name: applicant_provider
+    value: "{{process.env.SIMPL_DEV01_APPLICANT_PROVIDER}}"
+  - name: applicant_consumer
+    value: "{{process.env.SIMPL_DEV01_APPLICANT_CONSUMER}}"
+  - name: provider_tier2
+    value: "tls.participant.dataprovider01.{{domain}}"
+  - name: consumer_tier2
+    value: "tls.participant.consumer01.{{domain}}"
+  - name: authority_tier2
+    value: "tls.authority.authority01.{{domain}}"
+  - name: provider_edc
+    value: "https://tls.participant.dataprovider01.{{domain}}/edc"
+  - name: schema_admin_user
+    value: "ga.manager"
+  - name: publisher_user
+    value: "provider.user"
+  - name: t1uar_user
+    value: "t.w"
+  - name: sd_consumer_user
+    value: "m.b"
+  - name: attribute_manager_user
+    value: "m.m"
+  - name: federation_user
+    value: "f.a"
+  - name: consent_user
+    value: "d.c"
+  - name: quality_scoring
+    value: "{{ga}}/qss"
+  - name: s3_endpoint
+    value: "https://s3.{{domain}}"
+  - name: provider_bucket
+    value: "{{process.env.SIMPL_DEV01_PROVIDER_BUCKET}}"
+  - name: consumer_bucket
+    value: "{{process.env.SIMPL_DEV01_CONSUMER_BUCKET}}"
+  - name: sample_object
+    value: "simpl-sample.csv"
+  - name: load_query
+    value: "SIMPL"
+  - name: provider_org
+    value: "{{process.env.SIMPL_DEV01_PROVIDER_ORG}}"
+  - name: consumer_org
+    value: "{{process.env.SIMPL_DEV01_CONSUMER_ORG}}"
+  - name: demo_password
+    value: "{{process.env.SIMPL_DEV01_PASSWORD}}"
+  - name: applicant_password
+    value: "{{process.env.SIMPL_DEV01_APPLICANT_PASSWORD}}"

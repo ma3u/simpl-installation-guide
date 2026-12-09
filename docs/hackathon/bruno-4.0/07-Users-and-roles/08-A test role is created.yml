@@ -1,0 +1,72 @@
+info:
+  name: 08-A test role is created
+  type: http
+  seq: 8
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: POST
+  url: "{{provider_be}}/userApi/tier1/v2/roles"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+  body:
+    type: json
+    data: |-
+      {"code": "BRUNO_TEST_ROLE", "name": "Bruno test role", "description": "created and deleted by the Bruno collection SIMPL", "enabled": true}
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        async function send(o) {  // bru.sendRequest that also returns 4xx answers instead of throwing
+          try { return await bru.sendRequest(o); } catch (e) { return e.response || { status: 0, data: null }; }
+        }
+        // remove a leftover of an aborted run, so the create below can't fail with 409
+        const auth = { Authorization: "Bearer " + bru.getVar("ur_token") };
+        const base = bru.interpolate("{{provider_be}}/userApi/tier1/v2/roles");
+        const old = await send({ method: "GET", url: base + "?code=BRUNO_TEST_ROLE", headers: auth });
+        for (const r of ((old.data || {}).items || [])) {
+          if (r.code === "BRUNO_TEST_ROLE") { await send({ method: "DELETE", url: base + "/" + r.id, headers: auth }); }
+        }
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) { bru.setVar("ur_test_role_id", res.getBody().id); }
+    - type: tests
+      code: |-
+        test("status 201", function () { expect(res.getStatus()).to.equal(201); });
+        test("role BRUNO_TEST_ROLE with an id, enabled", function () {
+          expect(res.getBody().code).to.equal("BRUNO_TEST_ROLE");
+          expect(res.getBody().id).to.be.a("string");
+          expect(res.getBody().enabled).to.equal(true);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** `POST /roles` (Create-New-Role.feature). Deleted again a few requests later. It stores `ur_test_role_id` for later steps.
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **07-SD_PUBLISHER is mapped to DATA_PROVIDER_PUBLISHER**.
+  - `{{ur_token}}` comes from `07-Users-and-roles` › **01-Users-and-roles manager t.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 201
+  - role BRUNO_TEST_ROLE with an id, enabled
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ur_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `07-Users-and-roles` › **09-The test role gets an identity attribute**.

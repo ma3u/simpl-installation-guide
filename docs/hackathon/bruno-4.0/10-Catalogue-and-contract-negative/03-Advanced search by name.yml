@@ -1,0 +1,62 @@
+info:
+  name: 03-Advanced search by name
+  type: http
+  seq: 3
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: POST
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/advanced"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "simpl:GeneralServiceProperties": {
+          "@type": "simpl:GeneralServiceProperties",
+          "name": "SIMPL"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("hits, every name contains SIMPL", function () {
+          expect(b.totalCount).to.be.at.least(1);
+          b.items.forEach(function (i) { expect(i.n.name).to.contain("SIMPL"); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** structured search on `simpl:GeneralServiceProperties` (adapterAdvancedSearch.feature, happy flow).
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **02-Quick search finds the test offerings**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - hits, every name contains SIMPL
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cn_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `10-Catalogue-and-contract-negative` › **04-Advanced search by language**.

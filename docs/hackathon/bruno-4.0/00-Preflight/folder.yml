@@ -1,0 +1,15 @@
+info:
+  name: 00-Preflight
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 00 · Preflight: are the three agents up?
+
+    Each agent's Keycloak answers through its **tier-1 gateway** (`/auth/realms/...`), and the gateway refuses
+    an API call without a token. No password needed: run with the tag `smoke` to check an installation in seconds.
+  type: text/markdown

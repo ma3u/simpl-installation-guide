@@ -1,0 +1,54 @@
+info:
+  name: 04-Consumer Keycloak answers
+  type: http
+  seq: 4
+  tags:
+    - smoke
+    - positive
+    - keycloak
+
+http:
+  method: GET
+  url: "{{consumer_be}}/auth/realms/participant/.well-known/openid-configuration"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("issuer is this agent's realm participant", function () {
+          // Keycloak has a fixed public hostname: the issuer is the public URL even when called inside the cluster
+          expect(res.getBody().issuer).to.equal(bru.interpolate("{{consumer_be_public}}/auth/realms/participant"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** anyone → Consumer (`{{consumer_be}}`).
+
+  **What:** the OpenID discovery document of Keycloak realm `participant`, served through the agent's tier-1 gateway.
+
+  **Look at:** `issuer` must be the public URL; a wrong `domainSuffix` or a missing ingress shows here first.
+
+  ### Before
+  - Previous step: `00-Preflight` › **03-Data Provider Keycloak answers**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_be_public`.
+
+  ### Expected result
+  - status 200
+  - issuer is this agent's realm participant
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again.
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `00-Preflight` › **05-The gateway refuses a call without a token**.

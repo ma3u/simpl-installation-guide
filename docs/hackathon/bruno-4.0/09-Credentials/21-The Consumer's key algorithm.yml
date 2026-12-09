@@ -1,0 +1,52 @@
+info:
+  name: 21-The Consumer's key algorithm
+  type: http
+  seq: 21
+  tags:
+    - credentials
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/keypairs/algorithm"
+  auth:
+    type: bearer
+    token: "{{cr_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("ECDSA P-256 with SHA-256", function () {
+          expect(res.getBody().algorithm).to.equal("ECDSA");
+          expect(res.getBody().keyLength).to.equal(256);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the algorithm the Consumer's agent uses for new keypairs.
+
+  ### Before
+  - Previous step: `09-Credentials` › **20-The Consumer's active credential**.
+  - `{{cr_c_token}}` comes from `09-Credentials` › **19-Onboarder a.w logs in (Consumer)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - ECDSA P-256 with SHA-256
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cr_c_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `09-Credentials` › **22-The Consumer's participant details**.
