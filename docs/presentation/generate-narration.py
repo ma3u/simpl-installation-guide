@@ -3,6 +3,7 @@
 
     export ELEVENLABS_API_KEY=...            # your key; never stored or printed by this script
     export ELEVENLABS_VOICE_ID=...           # your own (cloned) voice; default Alice
+    export ELEVENLABS_VOICE_MITCHELL=...     # optional: one voice per "speaker" in narration.js
     python3 presentation/generate-narration.py            # all slides
     python3 presentation/generate-narration.py 03 07      # only these slides
 
@@ -52,7 +53,12 @@ def slides():
     return json.loads(src[src.index("["): src.rindex("]") + 1])
 
 
-def speak(text, previous, following):
+def voice_for(slide):
+    speaker = slide.get("speaker", "")
+    return os.environ.get(f"ELEVENLABS_VOICE_{speaker.upper()}", "") if speaker else ""
+
+
+def speak(text, previous, following, voice=""):
     body = {"text": text, "model_id": MODEL, "voice_settings": SETTINGS, "language_code": "en"}
     if not STITCH:
         previous = following = ""
@@ -61,7 +67,7 @@ def speak(text, previous, following):
     if following:
         body["next_text"] = following
     req = urllib.request.Request(
-        f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}?output_format={FORMAT}",
+        f"https://api.elevenlabs.io/v1/text-to-speech/{voice or VOICE}?output_format={FORMAT}",
         data=json.dumps(body).encode(),
         headers={"xi-api-key": KEY, "Content-Type": "application/json", "Accept": "audio/mpeg"},
         method="POST")
@@ -86,11 +92,11 @@ def main():
             continue
         try:
             audio = speak(spoken(s["text"]), spoken(all_slides[i - 1]["text"]) if i else "",
-                          spoken(all_slides[i + 1]["text"]) if i + 1 < len(all_slides) else "")
+                          spoken(all_slides[i + 1]["text"]) if i + 1 < len(all_slides) else "", voice_for(s))
         except urllib.error.HTTPError as e:
             sys.exit(f"{target.name}: HTTP {e.code} {e.read().decode(errors='replace')[:300]}")
         target.write_bytes(audio)
-        print(f"{target.name}: {len(audio) // 1024} KB, {len(s['text'])} characters")
+        print(f"{target.name}: {len(audio) // 1024} KB, {len(s['text'])} characters, {s.get('speaker', 'default voice')}")
 
 
 if __name__ == "__main__":
