@@ -11,7 +11,7 @@ window.NARRATION = [
   },
   {
     "id": "03-ovh",
-    "text": "At the hackathon, our Group 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged thirty-seven findings, filed them as eighteen issues on GitLab, and prepared four fixes.",
+    "text": "At the hackathon, our Group 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. Late in the day, the full data exchange worked too: publish, find, contract and transfer, after two workarounds. We gave the issuer a test signing identity, and the Provider rights on the Consumer's bucket. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged forty-two findings, filed them as twenty-three issues on GitLab, and prepared four fixes.",
     "speaker": "Mitchell"
   },
   {
@@ -26,7 +26,7 @@ window.NARRATION = [
   },
   {
     "id": "06-contributions",
-    "text": "We gave our findings back to the Simpl team. Group 1 filed eighteen issues on code.europa.eu, four of them confidential security reports. Four fixes are ready as patches, because our account could not open merge requests, and four more issues are already fixed in newer chart versions that 4.0 does not use yet. Ten pull requests in the public mirror of our guide hold the findings, the patches, the contribution plan and this presentation.",
+    "text": "We gave our findings back to the Simpl team. Group 1 filed twenty-three issues on code.europa.eu, four of them confidential security reports. Four fixes are ready as patches, because our account could not open merge requests, and four more issues are already fixed in newer chart versions that 4.0 does not use yet. Thirteen pull requests in the public mirror of our guide hold the findings, the patches, the tests, the dashboards, the contribution plan and this presentation.",
     "speaker": "Francisco"
   },
   {

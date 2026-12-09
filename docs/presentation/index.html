@@ -138,6 +138,7 @@ p, li { font-size: 30px; line-height: 1.4; }
 .issues .t { grid-column: 3; grid-row: 1; font: 500 13px/1 var(--mono); font-style: normal; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
 .issues .t.c { color: var(--orange); } .issues .t.p { color: var(--good); } .issues .t.u { color: var(--mute); }
 .issues a:hover, .issues a:focus-visible { border-color: var(--cyan); outline: none; }
+#s6d .issues { gap: 5px 16px; } #s6d .issues a { padding: 4px 12px; } #s6d .issues span { font-size: 17px; } #s6d .issues code { font-size: 14px; }
 body.portrait #s6d .cols { display: flex; flex-direction: column; } body.portrait .issues { gap: 6px 10px; } body.portrait .issues a { padding: 6px 8px; } body.portrait .issues span { font-size: 17px; } body.portrait .issues .t { font-size: 11px; } body.portrait #s6d .tgt { display: none; }
 #s10 { padding: 0; justify-content: flex-end; }
 .teambg { position: absolute; inset: 0; background: #04142f url(img/ovh-team1.jpg) center 35% / cover no-repeat; }
@@ -148,6 +149,7 @@ body.portrait #s6d .cols { display: flex; flex-direction: column; } body.portrai
 .names li { font: 600 34px/1 var(--display); padding: 16px 26px; border-radius: 999px; background: #04142fcc; border: 1px solid var(--cyan); }
 body.portrait #s10 { justify-content: flex-start; } body.portrait .teambg { background-size: 100% auto; background-position: center 150px; } body.portrait .teambg::after { background: linear-gradient(180deg, #04142f00 0%, #04142f00 36%, #04142f 44%, #04142f 100%); } body.portrait .teamfoot { padding: 800px 64px 0; }
 body.portrait .names { flex-direction: column; align-items: flex-start; } body.portrait .names li { font-size: 30px; }
+#s6b .stack { gap: 14px; } #s6b .tile { padding: 14px 28px; gap: 24px; } #s6b .tile .num { font-size: 72px; min-width: 170px; } #s6b .tile p { font-size: 24px; }
 #s6c .stack { gap: 14px; } #s6c .tile { padding: 14px 28px; gap: 24px; } #s6c .tile .num { font-size: 72px; min-width: 210px; } #s6c .tile p { font-size: 25px; } body.portrait #s6c .tgt { display: none; }
 
 /* ---------- slide 1: constellation ---------- */
@@ -498,15 +500,16 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 3 -->
-<section class="slide" id="s6b" data-steps=".17,.34,.83,.95">
+<section class="slide" id="s6b" data-steps="0.127,0.251,0.397,0.872,0.95">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">It runs on <span class="gold">OVHcloud</span></h2>
   <div class="cols">
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="14">14</span><span style="font-size:48px">/14</span></span><p><b>stages passed</b><br>of the official Ansible runbook for Simpl-Open 4.0 in 3.5 h; 7 with documented deviations</p></div>
-      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="2">2</span></span><p><b>participants onboarded</b><br>Consumer and Data Provider hold Authority credentials; Echo: CONNECTED, SECURED</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="37">37</span></span><p><b>findings logged</b><br>filed as 18 GitLab issues, with 4 fixes ready as patches</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="14">14</span><span style="font-size:48px">/14</span></span><p><b>stages passed</b><br>of the official Ansible runbook in 3.5 h; 7 with documented deviations</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="2">2</span></span><p><b>participants onboarded</b><br>Consumer and Data Provider; Echo: CONNECTED, SECURED</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="1">1</span></span><p><b>full data exchange</b><br>publish → find → contract → transfer, after 2 workarounds: test signing identity, bucket rights</p></div>
+      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="42">42</span></span><p><b>findings logged</b><br>filed as 23 GitLab issues, with 4 fixes ready as patches</p></div>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Group 1 sandbox on OVHcloud · 9 Dec 2026</em><b class="live">live system</b></div>
@@ -517,7 +520,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="4">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">18 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
+  <p class="src" data-step="5">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">23 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
 </section>
 
 <!-- 4 -->
@@ -577,7 +580,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 6 -->
-<section class="slide" id="s6d" data-steps="0.102,0.314,0.709,0.97">
+<section class="slide" id="s6d" data-steps="0.095,0.298,0.664,0.97">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 · contributions <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">What we <span class="gold">gave back</span></h2>
@@ -601,11 +604,16 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/6" target="_blank" rel="noopener"><code>installation-guide#6</code><span>Guide gaps in 7 stages</span><em class="t p">patch</em></a></li>
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/7" target="_blank" rel="noopener"><code>installation-guide#7</code><span>OVH clusters: ingress, registries</span></a></li>
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/17" target="_blank" rel="noopener"><code>data-provider-agent-chart#17</code><span>EDC with InMemoryVault</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/18" target="_blank" rel="noopener"><code>data-provider-agent-chart#18</code><span>VC issuer: placeholder signing identity</span><em class="t p">workaround</em></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/14" target="_blank" rel="noopener"><code>installation-guide#14</code><span>Transfer: no rights on the bucket</span><em class="t p">workaround</em></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be/-/issues/6" target="_blank" rel="noopener"><code>sd-tooling-be#6</code><span>Publishes after a failed signing</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/19" target="_blank" rel="noopener"><code>data-provider-agent-chart#19</code><span>sd-ui out of memory</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-be/-/issues/6" target="_blank" rel="noopener"><code>authentication-provider-be#6</code><span>Expected answers logged as ERROR</span></a></li>
     </ol>
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="18">18</span></span><p><b>GitLab issues</b><br>on code.europa.eu; 4 security reports are confidential</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="23">23</span></span><p><b>GitLab issues</b><br>on code.europa.eu; 4 security reports are confidential</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="4">4</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/fixes/README.md" target="_blank" rel="noopener">fixes ready as patches</a></b><br>4 more issues are already fixed in newer charts</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="10">10</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/pulls?q=is%3Apr+created%3A2026-12-09" target="_blank" rel="noopener">pull requests, #70–#79</a></b><br>findings, patches, contribution plan and this deck in the guide's mirror</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="13">13</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/pulls?q=is%3Apr+created%3A2026-12-09" target="_blank" rel="noopener">pull requests, #70–#82</a></b><br>findings, patches, tests, dashboards, contribution plan and this deck in the guide's mirror</p></div>
     </div>
   </div>
   <p class="src" data-step="4">The filing account can't fork or open merge requests, so the fixes are patch files with the test each passed. Confidential issues answer 404 unless you are a project member. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">issues, findings and fixes</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/fixes/README.md" target="_blank" rel="noopener">patches</a></p>
