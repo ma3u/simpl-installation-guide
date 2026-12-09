@@ -1,0 +1,59 @@
+info:
+  name: 19-No offer for an unknown asset
+  type: http
+  seq: 19
+  tags:
+    - dataexchange
+    - negative
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/connectorCatalog/assets"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "providerEndpoint": "{{provider_edc}}",
+        "contractDefinitionId": "00000000-0000-0000-0000-000000000000",
+        "assetId": "00000000-0000-0000-0000-000000000000"
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("an empty offer list", function () { expect(res.getBody().offers).to.deep.equal([]); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Provider EDC's catalog has nothing for an unknown asset (connectorCatalogAssetsNegative.feature).
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **18-A transfer for an unknown agreement is refused**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `provider_edc`.
+
+  ### Expected result
+  - status 200
+  - an empty offer list
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

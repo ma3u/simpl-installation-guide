@@ -1,0 +1,58 @@
+info:
+  name: 04-The Authority's DID document
+  type: http
+  seq: 4
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{ga}}/authApi/tier1/v2/identity/did"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const d = res.getBody();
+        test("did:web of the Authority's public host", function () { expect(d.id).to.equal("did:web:" + bru.interpolate("{{ga_public}}").replace("https://", "")); });
+        test("one JsonWebKey2020 method pointing at the active certificate", function () {
+          expect(d.verificationMethod.length).to.be.at.least(1);
+          const m = d.verificationMethod[0];
+          expect(m.type).to.equal("JsonWebKey2020");
+          expect(m.controller).to.equal(d.id);
+          expect(m.publicKeyJwk.x5u).to.equal(bru.getVar("authority_cert_url"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the active credential as a DID document (Agent-publishes-credentials-as-did-document.feature); `x5u` links the PEM chain.
+
+  ### Before
+  - Previous step: `09-Credentials` › **03-The Authority's public profile**.
+  - `{{authority_cert_url}}` comes from `09-Credentials` › **03-The Authority's public profile**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`, `ga_public`.
+
+  ### Expected result
+  - status 200
+  - did:web of the Authority's public host
+  - one JsonWebKey2020 method pointing at the active certificate
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again.
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `09-Credentials` › **05-The Authority's certificate chain as PEM**.

@@ -1,0 +1,70 @@
+info:
+  name: 11-The data offering is published
+  type: http
+  seq: 11
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: POST
+  url: "{{provider_be}}/sdtooling-api/v1/selfDescriptions/publications"
+  auth:
+    type: bearer
+    token: "{{publisher_token}}"
+  body:
+    type: json
+    data: |-
+      {}
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        // no throw: a missing self-description is reported as a failed test, not a run error
+        const fin = bru.getVar("sd_finalized");
+        if (fin) { req.setBody(fin); }
+    - type: tests
+      code: |-
+        test("the previous step (finalized) returned a signed self-description", function () {
+          expect(bru.getVar("sd_finalized"), "step 10 failed, nothing to publish").to.be.ok;
+        });
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("active in the federated catalogue, version 1", function () {
+          expect(res.getBody().status).to.equal("active");
+          expect(res.getBody().currentVersion).to.equal(1);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `provider.user` → SD tooling → Authority's federated catalogue (tier 2).
+
+  **What:** stores the signed offering; the catalogue validates it against the shape and the ontology and runs its
+  quality rules. On a fresh 4.1 install this fails with 422 until the ontology fix L52 is applied
+  (`simpl:hash` and six other properties are declared with several domains; the catalogue keeps only the last).
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **10-The data offering is registered and signed**.
+  - `{{publisher_token}}` comes from `06-Data-exchange` › **06-Publisher provider.user logs in (Provider)**.
+  - `{{sd_finalized}}` comes from `06-Data-exchange` › **10-The data offering is registered and signed**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - the previous step (finalized) returned a signed self-description
+  - status 200
+  - active in the federated catalogue, version 1
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{publisher_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **12-Users-and-roles manager t.w logs in (Consumer)**.

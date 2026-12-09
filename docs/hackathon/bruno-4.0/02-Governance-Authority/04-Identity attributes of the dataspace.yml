@@ -1,0 +1,56 @@
+info:
+  name: 04-Identity attributes of the dataspace
+  type: http
+  seq: 4
+  tags:
+    - authority
+    - positive
+    - security-attributes
+
+http:
+  method: GET
+  url: "{{ga}}/sapApi/tier1/v2/identityAttributes?page=0&size=100"
+  auth:
+    type: bearer
+    token: "{{t2iaa_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER", function () {
+          const c = items(res.getBody()).map(function (a) { return a.code; });
+          ["CONSUMER", "DATA_PROVIDER", "DATA_SEARCHER", "CATALOGUE_SEARCHER"].forEach(function (x) { expect(c).to.include(x); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `e.j` → security attributes provider (SAP).
+
+  **What:** identity attributes are what a participant's credential carries; roles in each agent's
+  users-and-roles service are mapped to them.
+
+  ### Before
+  - Previous step: `02-Governance-Authority` › **03-PDF is an accepted document type**.
+  - `{{t2iaa_token}}` comes from `01-Tokens` › **01-Tier-2 manager e.j logs in (Authority)** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 200
+  - the built-in attributes CONSUMER, DATA_PROVIDER, DATA_SEARCHER, CATALOGUE_SEARCHER
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{t2iaa_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `02-Governance-Authority` › **05-Both onboarding requests are approved**.

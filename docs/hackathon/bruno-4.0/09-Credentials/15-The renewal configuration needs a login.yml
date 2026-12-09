@@ -1,0 +1,46 @@
+info:
+  name: 15-The renewal configuration needs a login
+  type: http
+  seq: 15
+  tags:
+    - credentials
+    - negative
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/automaticRenewal"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 401", function () { expect(res.getStatus()).to.equal(401); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** unlike the public identity endpoints, the renewal configuration is behind the tier-1 gateway's token check.
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `09-Credentials` › **14-The Provider's participant details**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 401
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `09-Credentials` › **16-The Consumer's public profile**.

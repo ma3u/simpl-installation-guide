@@ -1,0 +1,25 @@
+info:
+  name: 06-Data-exchange
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 06 · Data exchange: publish, find, contract, transfer (Simpl 4.0, flow ported from 4.1)
+
+    The Data Provider publishes a **data offering** (a signed self-description with access and usage policy) to the
+    Authority's federated catalogue; the Consumer finds it, negotiates a contract through its EDC and has the data
+    pushed into its own S3 bucket. Started from the Simpl test team's flows (PSO collection, code.europa.eu
+    `simpl/pso/pso-test`) and adapted to 4.1: schema from the **Schema Manager**, SD body with
+    `simpl:contractClauses`, SD tooling `finalized` (EDC registration + signature) before `publications`,
+    MinIO S3 instead of HTTP push (4.1 has no HTTP push template).
+
+    **Once per installation:** `simpl-open/local-install/33-data-exchange-prereqs.sh` (VC issuer test identity,
+    catalogue ontology fix L52, sample object in the Provider bucket).
+
+    Needs the data-exchange services (EDC, SD tooling, catalogue, contract): they run on STACKIT; in the local lab
+    they may be paused (`22-pause-data-services.sh`). Locally: `bru run --env simpl-local --exclude-tags dataexchange`.
+  type: text/markdown

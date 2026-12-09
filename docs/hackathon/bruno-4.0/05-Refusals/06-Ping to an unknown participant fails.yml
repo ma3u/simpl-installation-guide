@@ -1,0 +1,46 @@
+info:
+  name: 06-Ping to an unknown participant fails
+  type: http
+  seq: 6
+  tags:
+    - negative
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/ping?fqdn=tls.unknown.{{domain}}"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("an error, not 200", function () { expect(res.getStatus()).to.not.equal(200); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** tier-2 only reaches gateways that resolve and present an Authority-issued certificate.
+
+  ### Before
+  - Previous step: `05-Refusals` › **05-A second onboarding request is refused**.
+  - `{{provider_token}}` comes from `01-Tokens` › **04-Provider onboarder a.w logs in** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `domain`, `provider_be`.
+
+  ### Expected result
+  - an error, not 200
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{provider_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

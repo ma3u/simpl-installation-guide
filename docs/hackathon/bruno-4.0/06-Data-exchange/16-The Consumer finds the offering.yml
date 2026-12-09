@@ -1,0 +1,59 @@
+info:
+  name: 16-The Consumer finds the offering
+  type: http
+  seq: 16
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions?q={{sd_published_name}}"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        await bru.sleep(3000);
+    - type: after-response
+      code: |-
+        const hit = ((res.getBody() || {}).items || [])[0];
+        if (hit) { bru.setVar("sd_resource_id", encodeURIComponent([].concat(hit.n.claimsGraphUri)[0])); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the published offering is in the results", function () {
+          expect(JSON.stringify(res.getBody())).to.contain(bru.getVar("sd_published_name"));
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `m.b` → Consumer's catalogue search → Authority's federated catalogue (over tier 2). It stores `sd_resource_id` for later steps.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **15-Consumer m.b logs in**.
+  - `{{sd_consumer_token}}` comes from `06-Data-exchange` › **15-Consumer m.b logs in**.
+  - `{{sd_published_name}}` comes from `06-Data-exchange` › **10-The data offering is registered and signed**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - the published offering is in the results
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{sd_consumer_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **17-The offering names its EDC asset and contract definition**.

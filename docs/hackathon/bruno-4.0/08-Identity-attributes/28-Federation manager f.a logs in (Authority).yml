@@ -1,0 +1,83 @@
+info:
+  name: 28-Federation manager f.a logs in (Authority)
+  type: http
+  seq: 28
+  tags:
+    - management
+    - positive
+    - keycloak
+
+http:
+  method: POST
+  url: "{{ga}}/auth/realms/authority/protocol/openid-connect/token"
+  auth:
+    type: none
+  body:
+    type: form-urlencoded
+    data:
+      - name: grant_type
+        value: "password"
+      - name: client_id
+        value: "{{client_id}}"
+      - name: username
+        value: "{{federation_user}}"
+      - name: password
+        value: "{{demo_password}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        if (!bru.getEnvVar("demo_password")) {
+          throw new Error("No demo password: run tools/sync-secrets.sh, then reopen the collection.");
+        }
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) { bru.setVar("ia_fed_token", res.getBody().access_token); }
+    - type: tests
+      code: |-
+        const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+        function b64urlDecode(s) {
+          let bits = 0, val = 0, out = "";
+          for (const ch of String(s).replace(/=+$/, "")) {
+            const i = B64.indexOf(ch === "+" ? "-" : ch === "/" ? "_" : ch);
+            if (i < 0) continue;
+            val = ((val << 6) | i) & 0xffffff; bits += 6;
+            if (bits >= 8) { bits -= 8; out += String.fromCharCode((val >> bits) & 255); }
+          }
+          return decodeURIComponent(escape(out));
+        }
+        function claims(jwt) { return JSON.parse(b64urlDecode(String(jwt).split(".")[1])); }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("an access token from realm authority", function () {
+          expect(claims(res.getBody().access_token).iss).to.match(/\/realms\/authority$/);
+        });
+        test("role FED_M", function () {
+          expect(claims(res.getBody().access_token).realm_access.roles).to.include("FED_M");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `f.a`, federation manager of the Governance Authority. It stores `ia_fed_token` for later steps.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **27-An onboarder may not synchronise at the Consumer**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `client_id`, `demo_password`, `federation_user`, `ga`.
+
+  ### Expected result
+  - status 200
+  - an access token from realm authority
+  - role FED_M
+
+  ### If it fails
+  - `401 invalid_grant / Invalid user credentials`: the user does not exist in this realm or has another password. Run `tools/sync-secrets.sh`, reopen the collection, and check the user in Keycloak.
+  - `400 unauthorized_client` / `invalid_client`: the client id or its direct-access grant is off in this realm.
+
+  ### Next
+  `08-Identity-attributes` › **29-The Authority's trusted authorities**.

@@ -1,0 +1,54 @@
+info:
+  name: 19-The Consumer's users
+  type: http
+  seq: 19
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{consumer_be}}/userApi/tier1/v2/users?username={{onboarder_user}}"
+  auth:
+    type: bearer
+    token: "{{ur_c_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the Consumer's own a.w, with role ONBOARDER_M", function () {
+          const u = items(res.getBody());
+          expect(u.length).to.equal(1);
+          expect(u[0].roles).to.include("ONBOARDER_M");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** user search in the Consumer's realm `participant` (not the Provider's).
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **18-The session of t.w at the Consumer**.
+  - `{{ur_c_token}}` comes from `07-Users-and-roles` › **17-Users-and-roles manager t.w logs in (Consumer)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `onboarder_user`.
+
+  ### Expected result
+  - status 200
+  - the Consumer's own a.w, with role ONBOARDER_M
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ur_c_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `07-Users-and-roles` › **20-The Consumer's roles**.

@@ -1,0 +1,63 @@
+info:
+  name: 02-One onboarding template per participant type
+  type: http
+  seq: 2
+  tags:
+    - authority
+    - positive
+    - onboarding
+
+http:
+  method: GET
+  url: "{{ga}}/onboardingManagementApi/v1/onboardingProcedureTemplates"
+  auth:
+    type: bearer
+    token: "{{t2iaa_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const t = {}; res.getBody().forEach(function (x) { t[x.participantType.value] = x; });
+        test("a template for DATA_PROVIDER and for CONSUMER", function () {
+          expect(t).to.have.property("DATA_PROVIDER"); expect(t).to.have.property("CONSUMER");
+        });
+        test("the Data Provider template grants DATA_PROVIDER", function () {
+          expect(t.DATA_PROVIDER.identityAttributes.map(function (a) { return a.code; })).to.include("DATA_PROVIDER");
+        });
+        test("the Consumer template grants CONSUMER", function () {
+          expect(t.CONSUMER.identityAttributes.map(function (a) { return a.code; })).to.include("CONSUMER");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** `e.j` → onboarding service.
+
+  **What:** a fresh Authority has **no templates**, so nobody can apply until a T2IAA_M user creates one per
+  participant type (finding L35). The onboarding script creates them with identity attributes and a PDF document.
+
+  ### Before
+  - Previous step: `02-Governance-Authority` › **01-Four participant types**.
+  - `{{t2iaa_token}}` comes from `01-Tokens` › **01-Tier-2 manager e.j logs in (Authority)** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 200
+  - a template for DATA_PROVIDER and for CONSUMER
+  - the Data Provider template grants DATA_PROVIDER
+  - the Consumer template grants CONSUMER
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{t2iaa_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `02-Governance-Authority` › **03-PDF is an accepted document type**.

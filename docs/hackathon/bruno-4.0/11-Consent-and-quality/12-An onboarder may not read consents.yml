@@ -1,0 +1,47 @@
+info:
+  name: 12-An onboarder may not read consents
+  type: http
+  seq: 12
+  tags:
+    - negative
+    - consent-management
+
+http:
+  method: GET
+  url: "{{provider_be}}/consentManagementApi/tier1/v1/consentAssertions"
+  auth:
+    type: bearer
+    token: "{{cm_onboarder_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 403", function () { expect(res.getStatus()).to.equal(403); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** reading consent assertions needs CONSENT_M.
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `11-Consent-and-quality` › **11-Onboarder a.w logs in (Provider)**.
+  - `{{cm_onboarder_token}}` comes from `11-Consent-and-quality` › **11-Onboarder a.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 403
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

@@ -1,0 +1,52 @@
+info:
+  name: 05-Provider pings the Authority
+  type: http
+  seq: 5
+  tags:
+    - tier2
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/ping?fqdn={{authority_tier2}}"
+  auth:
+    type: bearer
+    token: "{{provider_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("the Authority answers with its organisation name", function () {
+          // 4.1 names it "Authority"; on dev01 the name comes from the Authority's own onboarding
+          expect(res.getBody().organization).to.be.a("string").and.not.empty;
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** Provider `a.w` → Authority's tier-2 gateway.
+
+  ### Before
+  - Previous step: `04-Trust` › **04-Consumer pings the Provider**.
+  - `{{provider_token}}` comes from `01-Tokens` › **04-Provider onboarder a.w logs in** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `authority_tier2`, `provider_be`.
+
+  ### Expected result
+  - status 200
+  - the Authority answers with its organisation name
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{provider_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `04-Trust` › **06-Provider has a keypair**.

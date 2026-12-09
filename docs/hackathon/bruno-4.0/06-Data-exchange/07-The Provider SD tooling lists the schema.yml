@@ -1,0 +1,54 @@
+info:
+  name: 07-The Provider SD tooling lists the schema
+  type: http
+  seq: 7
+  tags:
+    - dataexchange
+    - positive
+    - sd-tooling
+
+http:
+  method: GET
+  url: "{{provider_be}}/sdtooling-api/v2/schemas"
+  auth:
+    type: bearer
+    token: "{{publisher_token}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        await bru.sleep(2000);
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("schema DataOffering is available", function () {
+          expect((res.getBody().schemas || []).map(function (s) { return s.id; })).to.include("DataOffering");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the schemas the SD wizard (`sd-ui`) offers; filled from the Authority's Schema Manager.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **06-Publisher provider.user logs in (Provider)**.
+  - `{{publisher_token}}` comes from `06-Data-exchange` › **06-Publisher provider.user logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 200
+  - schema DataOffering is available
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{publisher_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **08-The access policy is generated**.

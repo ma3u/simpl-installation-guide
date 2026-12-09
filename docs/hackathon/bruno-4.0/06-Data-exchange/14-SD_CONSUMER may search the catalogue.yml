@@ -1,0 +1,52 @@
+info:
+  name: 14-SD_CONSUMER may search the catalogue
+  type: http
+  seq: 14
+  tags:
+    - dataexchange
+    - positive
+    - users-roles
+
+http:
+  method: PUT
+  url: "{{consumer_be}}/userApi/tier1/v2/roles/{{sd_consumer_role_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{consumer_t1uar_token}}"
+  body:
+    type: json
+    data: |-
+      [{"code": "DATA_SEARCHER"}, {"code": "CATALOGUE_SEARCHER"}]
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("2xx", function () { expect(res.getStatus()).to.be.within(200, 299); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** maps the identity attributes DATA_SEARCHER and CATALOGUE_SEARCHER (from the Consumer's credential) to the role, so its users may search.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **13-The Consumer role SD_CONSUMER**.
+  - `{{consumer_t1uar_token}}` comes from `06-Data-exchange` › **12-Users-and-roles manager t.w logs in (Consumer)**.
+  - `{{sd_consumer_role_id}}` comes from `06-Data-exchange` › **13-The Consumer role SD_CONSUMER**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - 2xx
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{consumer_t1uar_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **15-Consumer m.b logs in**.

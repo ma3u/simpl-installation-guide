@@ -1,0 +1,50 @@
+info:
+  name: 11-The Provider's local copy has the test attribute
+  type: http
+  seq: 11
+  tags:
+    - management
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{provider_be}}/authApi/tier1/v2/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_provider_t1uar_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        function items(b) { return Array.isArray(b) ? b : (b && (b.items || b.content)) || []; }
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("BRUNO_TEST_ATTR is in the local copy", function () { expect((items(res.getBody()) || []).map(function (a) { return a.code; })).to.include("BRUNO_TEST_ATTR"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the dataspace attributes as the Provider knows them after the sync.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **10-The Provider synchronises the attributes**.
+  - `{{ia_provider_t1uar_token}}` comes from `08-Identity-attributes` › **09-Users-and-roles manager t.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 200
+  - BRUNO_TEST_ATTR is in the local copy
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_provider_t1uar_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **12-Onboarder a.w logs in (Provider)**.

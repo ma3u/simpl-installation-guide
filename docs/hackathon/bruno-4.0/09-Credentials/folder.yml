@@ -1,0 +1,24 @@
+info:
+  name: 09-Credentials
+  type: folder
+  seq: 10
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 09 · Credentials: public identity endpoints and the participant's own credential
+
+    Each agent publishes, **without login**, who it is: its dataspace information (Authority), its participant
+    profile, its credentials as a **DID document** (`did:web`, JsonWebKey2020) and as a **PEM certificate chain**.
+    Other authorities use these to set up federation and to verify signatures. The Authority also publishes its
+    public identity attributes. Then, logged in as the Provider's onboarder: the renewal configuration, the
+    active credential, the key algorithm and the participant details. The same for the **Consumer** at the end.
+
+    Reference: official feature files `authenticationprovider/` (Agent-publish-its-information-via-public-endpoint,
+    Agent-publishes-credentials-as-did-document, -as-pem, Governance-authority-shares-public-dataspace-informations,
+    Participant-Tier-2-admin-retrieves-participant-renewal-config, Participant-user-retrieve-active-credential,
+    currentKeypairEncryptionAlgorithm, Retrieve-partecipant-details) and `securityattributesprovider/`
+    (Authority-publishes-identity-attribute-via-public-endpoint).
+  type: text/markdown

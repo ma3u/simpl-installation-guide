@@ -1,0 +1,78 @@
+info:
+  name: 05-A test attribute is created
+  type: http
+  seq: 5
+  tags:
+    - management
+    - positive
+    - security-attributes
+
+http:
+  method: POST
+  url: "{{ga}}/sapApi/tier1/v2/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_token}}"
+  body:
+    type: json
+    data: |-
+      {"code": "BRUNO_TEST_ATTR", "name": "Bruno test attribute", "description": "created and deleted by the Bruno collection SIMPL", "assignableToRoles": true, "enabled": true, "public": false, "federable": false}
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        async function send(o) {  // bru.sendRequest that also returns 4xx answers instead of throwing
+          try { return await bru.sendRequest(o); } catch (e) { return e.response || { status: 0, data: null }; }
+        }
+        // remove a leftover of an aborted run: unassign it from the Provider, then delete it
+        const auth = { Authorization: "Bearer " + bru.getVar("ia_token"), "Content-Type": "application/json" };
+        const sap = bru.interpolate("{{ga}}/sapApi/tier1/v2");
+        const all = await send({ method: "GET", url: sap + "/identityAttributes?page=0&pageSize=100", headers: auth });
+        const old = (((all.data || {}).items) || []).filter(function (a) { return a.code === "BRUNO_TEST_ATTR"; })[0];
+        if (old) {
+          await send({ method: "PUT", url: sap + "/participants/" + bru.getVar("ia_provider_id") + "/identityAttributes",
+            headers: auth, data: JSON.parse(bru.getVar("ia_original")) });
+          await send({ method: "DELETE", url: sap + "/identityAttributes/" + old.id, headers: auth });
+        }
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 201) { bru.setVar("ia_test_id", res.getBody().id); }
+    - type: tests
+      code: |-
+        test("status 201", function () { expect(res.getStatus()).to.equal(201); });
+        test("BRUNO_TEST_ATTR: not built in, not used yet", function () {
+          expect(res.getBody().code).to.equal("BRUNO_TEST_ATTR");
+          expect(res.getBody().builtIn).to.equal(false);
+          expect(res.getBody().used).to.equal(false);
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** `POST /identityAttributes` (Identity-Attributes.feature). `public` and `federable` are required
+  (400 without them). Not public, not federable: it never leaves this dataspace. It stores `ia_test_id` for later steps.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **04-The Provider's attributes before the test**.
+  - `{{ia_original}}` comes from `08-Identity-attributes` › **04-The Provider's attributes before the test**.
+  - `{{ia_provider_id}}` comes from `08-Identity-attributes` › **03-The Provider's participant id (public endpoint)**.
+  - `{{ia_token}}` comes from `08-Identity-attributes` › **01-Attribute manager m.m logs in (Authority)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 201
+  - BRUNO_TEST_ATTR: not built in, not used yet
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **06-The test attribute is assigned to the Provider**.

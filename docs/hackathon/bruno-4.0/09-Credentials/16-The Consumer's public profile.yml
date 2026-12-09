@@ -1,0 +1,57 @@
+info:
+  name: 16-The Consumer's public profile
+  type: http
+  seq: 16
+  tags:
+    - credentials
+    - smoke
+    - positive
+    - authentication-provider
+
+http:
+  method: GET
+  url: "{{consumer_be}}/authApi/tier1/v2/identity/participant"
+  auth:
+    type: none
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if (res.getStatus() === 200) { bru.setVar("cr_consumer_id", res.getBody().participantId); bru.setVar("consumer_cert_url", res.getBody().activeCredentialUrl); }
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        const b = res.getBody();
+        test("a participant, not an authority", function () { expect(b.isGovernanceAuthority).to.equal(false); });
+        test("its tier-2 gateway", function () { expect(b.tierTwoGatewayUrl).to.equal(bru.interpolate("https://{{consumer_tier2}}")); });
+        test("not the Provider", function () { expect(b.participantId).to.not.equal(bru.getVar("cr_provider_id")); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **Who:** anyone → Consumer. **What:** the Consumer's public profile. It stores `consumer_cert_url`, `cr_consumer_id` for later steps.
+
+  ### Before
+  - Previous step: `09-Credentials` › **15-The renewal configuration needs a login**.
+  - `{{cr_provider_id}}` comes from `09-Credentials` › **07-The Provider's public profile**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_tier2`.
+
+  ### Expected result
+  - status 200
+  - a participant, not an authority
+  - its tier-2 gateway
+  - not the Provider
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again.
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `09-Credentials` › **17-The Consumer's DID document**.

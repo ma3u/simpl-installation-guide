@@ -1,0 +1,49 @@
+info:
+  name: 05-Open a random offering
+  type: http
+  seq: 5
+  tags:
+    - load
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: GET
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/{{load_resource_id}}"
+  auth:
+    type: bearer
+    token: "{{browse_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200, or nothing to open", function () { expect(bru.getVar("load_resource_id") ? [200] : [200, 400, 404]).to.include(res.getStatus()); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** details of a random hit of the last search.
+
+  ### Before
+  - Previous step: `13-Load-catalogue-search` › **04-Quick search for test**.
+  - `{{browse_token}}` comes from `13-Load-catalogue-search` › **01-Consumer m.b logs in**.
+  - `{{load_resource_id}}` comes from `12-Load-data-exchange` › **02-The Consumer searches the catalogue** (another folder: run it first, or run both folders together in the Runner).
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - 200, or nothing to open
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{browse_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `13-Load-catalogue-search` › **06-The catalogue schemas**.

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Official IAA suite</title><style>body{font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1180px;margin:32px auto;
+padding:0 24px;color:#1f2328}h1,h2{border-bottom:1px solid #d1d9e0;padding-bottom:.3em}h2{margin-top:2em}
+table{border-collapse:collapse;margin:1em 0;font-size:13.5px;display:block;overflow-x:auto}
+th,td{border:1px solid #d1d9e0;padding:6px 10px;vertical-align:top}th{background:#f6f8fa}
+code{background:#eff1f3;padding:.15em .35em;border-radius:5px;font-size:85%}
+pre{background:#f6f8fa;padding:14px;border-radius:6px;overflow:auto;font-size:12.5px}pre code{background:none;padding:0}
+img{border:1px solid #d1d9e0;border-radius:6px;margin:4px}a{color:#0969da}
+td.ok{background:#dafbe1;color:#116329}td.bad{background:#ffebe9;color:#a40e26;font-weight:600}
+td.warn{background:#fff8c5;color:#7d4e00}td.paused{background:#eaeef2;color:#57606a}
+tr.bad>td:first-child{border-left:4px solid #cf222e}tr.paused>td:first-child{border-left:4px solid #8c959f}
+tr.ok>td:first-child{border-left:4px solid #1a7f37}</style></head><body>
+<h1 id="official-iaa-suite-on-stackit">Official IAA suite on STACKIT</h1>
+<p>Tags: <code>@trustComponents and @lvl_smoke and @non_destructive and @rbac and not @destructive</code></p>
+<p><strong>50/50 scenarios passed</strong></p>
+<table><thead><tr><th>Feature</th><th>Scenario</th><th>Result</th><th>First failing step</th></tr></thead><tbody>
+<tr class=""><td class="">authenticationprovider/Participant-Tier-2-admin-retrieves-participant-renewal-config.feature</td><td class="">Participant Tier 2 administrator retrieves the participant's automatic renewal configuration without sufficient permissions</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-Tier-2-admin-retrieves-participant-renewal-config.feature</td><td class="">Participant Tier 2 administrator retrieves the participant's automatic renewal configuration without authentication</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-Tier-2-admin-sets-participant-renewal-config.feature</td><td class="">Participant Tier 2 administrator sets the participant's automatic renewal configuration without sufficient permissions</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-Tier-2-admin-sets-participant-renewal-config.feature</td><td class="">Participant Tier 2 administrator sets the participant's automatic renewal configuration without authentication</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-agent-synchronizes-identity-attributes.feature</td><td class="">Synchronize participant identity attributes with governance authority - unauthenticated</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-agent-synchronizes-identity-attributes.feature</td><td class="">Synchronize participant identity attributes with governance authority - unauthorized</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-installs-credential.feature</td><td class="">Participant installs a credential but user is unauthenticated</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-installs-credential.feature</td><td class="">Participant installs a credential but user has wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-installs-credential.feature</td><td class="">Participant provides a reason when uploading a credential - Reject insufficient role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-submits-csr.feature</td><td class="">Dataspace participant submits CSR to the Dataspace Governance Authority with invalid role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/Participant-submits-csr.feature</td><td class="">Dataspace participant submits CSR to the Dataspace Governance Authority with unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/activeKeypair.feature</td><td class="">Check for existence by a user with incorrect role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/activeKeypair.feature</td><td class="">Check for existence by an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/currentKeypairEncryptionAlgorithm.feature</td><td class="">Dataspace participant retrieves current keypair encryption algorithm - Wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/currentKeypairEncryptionAlgorithm.feature</td><td class="">Dataspace participant retrieves current keypair encryption algorithm - Unauthorized user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/keyPairManagement.feature</td><td class="">Unauthorized user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/keyPairManagement.feature</td><td class="">User with wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/keyPairRenew.feature</td><td class="">Dataspace participant requests new credential issuance with invalid role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">authenticationprovider/keyPairRenew.feature</td><td class="">Dataspace participant requests new credential issuance with unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Authority-submit-replace-csr.feature</td><td class="">Dataspace Governance Authority retrieves a participant certificate signing request for a participant with a user with the wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Authority-submit-replace-csr.feature</td><td class="">Dataspace Governance Authority retrieves a participant certificate signing request for a participant with a user with an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Create-credential.feature</td><td class="">Dataspace Governance Authority attempts to issue a credential to a participant with a user with wrong roles</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Create-credential.feature</td><td class="">Dataspace Governance Authority attempts to issue a credential to a participant with an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-credentials-of-participant-by-identifier.feature</td><td class="">Retrieval of a credential by an user with the wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-credentials-of-participant-by-identifier.feature</td><td class="">Retrieval of a credential by an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-participant-csr.feature</td><td class="">Dataspace Governance Authority retrieves a participant certificate signing request for a participant with a user with the wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-participant-csr.feature</td><td class="">Dataspace Governance Authority retrieves a participant certificate signing request for a participant with a user with an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-participant-details.feature</td><td class="">Retrieval of a participant's details by an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-participant-list.feature</td><td class="">Retrieval of participants by an user with the wrong role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Retrieve-participant-list.feature</td><td class="">Retrieval of participants by an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Updates-the-status-of-a-credential.feature</td><td class="">Dataspace Governance Authority provides a reason when changing a credential status - PATCH /credentials/{credentialId} returns 401 for unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/Updates-the-status-of-a-credential.feature</td><td class="">Dataspace Governance Authority provides a reason when changing a credential status - PATCH /credentials/{credentialId} returns 403 for unauthorized role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/User-retrieves-default-renewal-config.feature</td><td class="">Dataspace Governance Authority unauthenticated user attempts to retrieve the default automatic renewal configuration</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">identityprovider/User-retrieves-default-renewal-config.feature</td><td class="">Dataspace Governance Authority user retrieves the default automatic renewal configuration with invalid role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">onboarding/Retrieve-eIDAS-attributes.feature</td><td class="">Access denied when user without T2IAA_M role tries to retrieve eIDAS attributes</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">onboarding/Retrieve-eIDAS-attributes.feature</td><td class="">Access denied when user is not authenticated</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">onboarding/User-retrieves-basic-user-info-onboarding.feature</td><td class="">Unauthenticated user fails to retrieve user information</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Create-New-Role.feature</td><td class="">Create role with an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Get-Role-Request.feature</td><td class="">Successfully retrieve a role request - unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Participant-user-retrieves-user-of-the-participant-agent.feature</td><td class="">Search a user - 401 Unauthorized response</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Participant-user-retrieves-user-of-the-participant-agent.feature</td><td class="">Search a user - 403 Forbidden response</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Search-Role-Requests.feature</td><td class="">Search Role Requests - malformed request</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Search-Role-Requests.feature</td><td class="">Search Role Requests - unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Search-Role-Requests.feature</td><td class="">Search Role Requests - unauthorized user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Search-Roles.feature</td><td class="">Search roles - bad request</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Update-Role.feature</td><td class="">Update a role with an authenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Update-Role.feature</td><td class="">Update a role with unauthorized role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Update-Roles-Identity-Attributes.feature</td><td class="">updates the list of identity attributes with an unauthenticated user</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/Update-Roles-Identity-Attributes.feature</td><td class="">updates the list of identity attributes with a user without T1UAR_M role</td><td class="">passed</td><td class=""></td></tr>
+<tr class=""><td class="">usersroles/User-retrieves-basic-user-info.feature</td><td class="">Unauthenticated user fails to retrieve user information</td><td class="">passed</td><td class=""></td></tr>
+</tbody></table>
+</body></html>

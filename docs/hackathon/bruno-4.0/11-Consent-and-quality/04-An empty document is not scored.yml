@@ -1,0 +1,53 @@
+info:
+  name: 04-An empty document is not scored
+  type: http
+  seq: 4
+  tags:
+    - negative
+    - quality-scoring
+
+http:
+  method: POST
+  url: "{{quality_scoring}}/qualityscoring/validate"
+  auth:
+    type: bearer
+    token: "{{qs_token}}"
+  body:
+    type: json
+    data: |-
+      {}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 400", function () { expect(res.getStatus()).to.equal(400); });
+        test("explains that the input can't be identified", function () { expect(res.getBody().detail).to.contain("could not be identified"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** an empty JSON object has no resource to score (feature: *Validate empty JSON-LD negative flow*; 4.1 words the message differently).
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `11-Consent-and-quality` › **03-A data offering gets a quality score**.
+  - `{{qs_token}}` comes from `11-Consent-and-quality` › **02-Attribute manager m.m logs in (Authority)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `quality_scoring`.
+
+  ### Expected result
+  - status 400
+  - explains that the input can't be identified
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `11-Consent-and-quality` › **05-Quality scoring needs a login**.

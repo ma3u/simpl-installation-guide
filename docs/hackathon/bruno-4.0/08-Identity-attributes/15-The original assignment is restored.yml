@@ -1,0 +1,53 @@
+info:
+  name: 15-The original assignment is restored
+  type: http
+  seq: 15
+  tags:
+    - management
+    - positive
+    - security-attributes
+
+http:
+  method: PUT
+  url: "{{ga}}/sapApi/tier1/v2/participants/{{ia_provider_id}}/identityAttributes"
+  auth:
+    type: bearer
+    token: "{{ia_token}}"
+  body:
+    type: json
+    data: |-
+      {{ia_original}}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 204", function () { expect(res.getStatus()).to.equal(204); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** clean-up: the Provider gets exactly the attributes it had before (Delete-identity-attributes-to-onboarded-participant.feature).
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **14-An onboarder may not synchronise**.
+  - `{{ia_original}}` comes from `08-Identity-attributes` › **04-The Provider's attributes before the test**.
+  - `{{ia_provider_id}}` comes from `08-Identity-attributes` › **03-The Provider's participant id (public endpoint)**.
+  - `{{ia_token}}` comes from `08-Identity-attributes` › **01-Attribute manager m.m logs in (Authority)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 204
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ia_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `08-Identity-attributes` › **16-The test attribute is deleted**.

@@ -1,8 +1,8 @@
 # Simpl-Open on STACKIT: endpoints and logins
 
-> **Torn down on 5 Dec 2026.** The cluster, DNS zone and buckets are deleted, so these URLs no longer answer. The page stays as a record of what was deployed; [README.md](README.md) explains how to rebuild it.
+> **Running again since 9 Dec 2026** (rebuilt 09:21–10:14 UTC, SKE 1.35.10, Flatcar 4757.2.3). Test report of the rebuild: [tests/reports/2026-12-09-stackit/REPORT.md](../tests/reports/2026-12-09-stackit/REPORT.md): Bruno 166/166 requests, 335/335 tests, official IAA smoke 50/50, 31/31 endpoints with valid certificates.
 >
-> The local credential files this page refers to were deleted with it: `STACKIT-CREDENTIALS.md`, `stackit/.demo-user-password` and the kubeconfig `~/.kube/stackit-simplhack.yaml`. After a rebuild you generate a new demo password file before onboarding (README step 13 and the note below it), `stackit ske kubeconfig create` (below) writes a new kubeconfig, and the last command in the table below writes a new `STACKIT-CREDENTIALS.md`.
+> Load balancer IPs of this build: ingress `192.214.189.216`; tier-2 gateways Authority `188.34.93.14`, Provider `188.34.105.189`, Consumer `188.34.96.19`. The local credential files are new: `STACKIT-CREDENTIALS.md`, `stackit/.demo-user-password`, `stackit/.s3-credentials.json` (all mode 600, never in git) and the kubeconfig `~/.kube/stackit-simplhack.yaml` (expires after 12 h).
 
 Cluster `simplhack` (SKE, project ZScaler, EU01), domain `simplhack.runs.onstackit.cloud`. All certificates are publicly trusted (Let's Encrypt), so every endpoint opens in any browser without warnings.
 

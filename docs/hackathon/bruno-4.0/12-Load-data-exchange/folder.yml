@@ -1,0 +1,25 @@
+info:
+  name: 12-Load-data-exchange
+  type: folder
+  seq: 13
+
+request:
+  auth: inherit
+
+docs:
+  content: |-
+    # 12 · Load: one real data exchange per run
+
+    One run = one complete exchange between the Consumer and the Data Provider, exactly as a user does it:
+    log in, search the catalogue, open a **random** published offering, ask the Provider's EDC for it,
+    negotiate a contract until FINALIZED, transfer the data into the Consumer's Garage bucket until COMPLETED.
+
+    Built to be repeated: `load/run-load.sh` runs this folder N times in each of P pods **inside the cluster**
+    (environment `dev01-incluster`, service DNS, nothing over the internet). Each transfer writes its own object
+    `received/load/<pod>-<timestamp>.csv`, so runs never collide.
+
+    **Needs:** at least one published offering (run 06 once: it publishes `SIMPL<nnn>`), and the Stage 9
+    onboarding of both participants (tier 2 and EDC up). Every request shows up in Kibana: dashboard
+    *Simpl · Data access audit and breach detection*; under heavy load the *Request spike* alert rule fires
+    on purpose.
+  type: text/markdown

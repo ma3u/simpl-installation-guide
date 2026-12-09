@@ -1,0 +1,9 @@
+{
+  "contractId": "{{CONTRACT_ID}}",
+  "providerEndpoint": "https://tls.participant.greendataprovider.sdevops.es/edc/protocol",
+  "templateId": "3",
+  "dataDestination": {
+    "type": "HttpData",
+    "baseUrl": "http://localhost/transfer"
+  }
+}

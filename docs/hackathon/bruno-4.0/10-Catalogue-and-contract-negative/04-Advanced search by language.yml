@@ -1,0 +1,61 @@
+info:
+  name: 04-Advanced search by language
+  type: http
+  seq: 4
+  tags:
+    - dataexchange
+    - positive
+    - catalogue-search
+
+http:
+  method: POST
+  url: "{{consumer_be}}/xfsc-advsearch-be/v1/selfDescriptions/advanced"
+  auth:
+    type: bearer
+    token: "{{cn_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "simpl:GeneralServiceProperties": {
+          "@type": "simpl:GeneralServiceProperties",
+          "inLanguage": "en"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 200", function () { expect(res.getStatus()).to.equal(200); });
+        test("hits, all in English", function () {
+          expect(res.getBody().totalCount).to.be.at.least(1);
+          res.getBody().items.forEach(function (i) { expect(i.n.inLanguage).to.equal("en"); });
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** another property of the same node: the offering's language.
+
+  ### Before
+  - Previous step: `10-Catalogue-and-contract-negative` › **03-Advanced search by name**.
+  - `{{cn_token}}` comes from `10-Catalogue-and-contract-negative` › **01-Consumer m.b logs in**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`.
+
+  ### Expected result
+  - status 200
+  - hits, all in English
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{cn_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `10-Catalogue-and-contract-negative` › **05-Quick search without hits**.

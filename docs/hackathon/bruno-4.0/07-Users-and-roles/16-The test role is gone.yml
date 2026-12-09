@@ -1,0 +1,48 @@
+info:
+  name: 16-The test role is gone
+  type: http
+  seq: 16
+  tags:
+    - management
+    - positive
+    - users-roles
+
+http:
+  method: GET
+  url: "{{provider_be}}/userApi/tier1/v2/roles/{{ur_test_role_id}}"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the deleted role is not found any more.
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **15-The test role is deleted**.
+  - `{{ur_test_role_id}}` comes from `07-Users-and-roles` › **08-A test role is created**.
+  - `{{ur_token}}` comes from `07-Users-and-roles` › **01-Users-and-roles manager t.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 404
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{ur_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `07-Users-and-roles` › **17-Users-and-roles manager t.w logs in (Consumer)**.

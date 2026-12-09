@@ -1,0 +1,50 @@
+info:
+  name: 30-No federation mapping for an unknown authority
+  type: http
+  seq: 30
+  tags:
+    - management
+    - negative
+    - security-attributes
+
+http:
+  method: GET
+  url: "{{ga}}/sapApi/tier1/v2/trustedAuthorities/00000000-0000-0000-0000-000000000000/mapping"
+  auth:
+    type: bearer
+    token: "{{ia_fed_token}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 404", function () { expect(res.getStatus()).to.equal(404); });
+        test("federationMappingNotFound", function () { expect(res.getBody().type).to.contain("federationMappingNotFound"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** `GET /trustedAuthorities/{id}/mapping` (Get-federation-mapping.feature) for an id that doesn't exist.
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `08-Identity-attributes` › **29-The Authority's trusted authorities**.
+  - `{{ia_fed_token}}` comes from `08-Identity-attributes` › **28-Federation manager f.a logs in (Authority)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `ga`.
+
+  ### Expected result
+  - status 404
+  - federationMappingNotFound
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  Last step of this folder: continue with the next folder.

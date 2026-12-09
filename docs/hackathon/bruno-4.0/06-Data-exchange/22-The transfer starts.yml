@@ -1,0 +1,72 @@
+info:
+  name: 22-The transfer starts
+  type: http
+  seq: 22
+  tags:
+    - dataexchange
+    - positive
+    - contract
+    - edc
+
+http:
+  method: POST
+  url: "{{consumer_be}}/contract-consumption/v1/transfers"
+  auth:
+    type: bearer
+    token: "{{sd_consumer_token}}"
+  body:
+    type: json
+    data: |-
+      {
+        "contractId": "{{contract_id}}",
+        "providerEndpoint": "{{provider_dsp}}",
+        "templateId": "{{template_id}}",
+        "dataDestination": {
+          "type": "MinioS3",
+          "endpoint": "{{s3_endpoint}}",
+          "bucketName": "{{consumer_bucket}}",
+          "objectName": "received/{{sd_published_name}}.csv",
+          "deprovisioningEnabled": "false"
+        }
+      }
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        if ([200, 201].includes(res.getStatus())) { bru.setVar("transfer_process_id", res.getBody().transferProcessId); }
+    - type: tests
+      code: |-
+        test("200/201", function () { expect([200, 201]).to.include(res.getStatus()); });
+        test("a transfer process id", function () { expect(bru.getVar("transfer_process_id")).to.be.a("string"); });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** the Provider's EDC pushes the object into the Consumer's bucket `{{consumer_bucket}}` as `received/<offering>.csv`. It stores `transfer_process_id` for later steps.
+
+  ### Before
+  - Previous step: `06-Data-exchange` › **21-A destination template for MinIO S3**.
+  - `{{contract_id}}` comes from `06-Data-exchange` › **20-The contract is agreed**.
+  - `{{provider_dsp}}` comes from `06-Data-exchange` › **20-The contract is agreed**.
+  - `{{sd_consumer_token}}` comes from `06-Data-exchange` › **15-Consumer m.b logs in**.
+  - `{{sd_published_name}}` comes from `06-Data-exchange` › **10-The data offering is registered and signed**.
+  - `{{template_id}}` comes from `06-Data-exchange` › **21-A destination template for MinIO S3**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `consumer_be`, `consumer_bucket`, `s3_endpoint`.
+
+  ### Expected result
+  - 200/201
+  - a transfer process id
+
+  ### If it fails
+  - **401**: the token in the Auth tab is empty or expired. Tokens live 5 minutes: run `01-Tokens` again (this one uses `{{sd_consumer_token}}`).
+  - **403**: the user lacks the role this step needs (see *Why*).
+  - **404 / empty values in the URL**: a variable from *Before* is not set yet: run the folder from the top in the Runner, not this request alone.
+
+  ### Next
+  `06-Data-exchange` › **23-The transfer is completed**.

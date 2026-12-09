@@ -1,0 +1,57 @@
+info:
+  name: 12-A role without code and name is refused
+  type: http
+  seq: 12
+  tags:
+    - management
+    - negative
+    - users-roles
+
+http:
+  method: POST
+  url: "{{provider_be}}/userApi/tier1/v2/roles"
+  auth:
+    type: bearer
+    token: "{{ur_token}}"
+  body:
+    type: json
+    data: |-
+      {"description": "no code, no name"}
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("status 400", function () { expect(res.getStatus()).to.equal(400); });
+        test("the validation errors name code and name", function () {
+          const keys = (res.getBody().errors || []).map(function (e) { return e.key; });
+          expect(keys).to.include("code"); expect(keys).to.include("name");
+        });
+
+settings:
+  encodeUrl: false
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |-
+  ### Why
+  **What:** `code`, `name` and `enabled` are required (Create-New-Role.feature, *Create role without name*).
+
+  > **Negative test.** This call is *meant* to be refused. The error status (401/403/404/409 …) is the expected, passing result: check the **Tests** tab, not the colour of the status.
+
+  ### Before
+  - Previous step: `07-Users-and-roles` › **11-A second role with the same code is refused**.
+  - `{{ur_token}}` comes from `07-Users-and-roles` › **01-Users-and-roles manager t.w logs in (Provider)**.
+  - From the environment (`dev01` / `dev01-incluster`, values from `.env`): `provider_be`.
+
+  ### Expected result
+  - status 400
+  - the validation errors name code and name
+
+  ### If it fails
+  - It returns **2xx**: the platform accepted something it must refuse, which is a real finding.
+  - Another error code: compare the status with the test; a gateway in front may answer first.
+
+  ### Next
+  `07-Users-and-roles` › **13-Onboarder a.w logs in (Provider)**.
