@@ -5,7 +5,7 @@ window.NARRATION = [
   },
   {
     "id": "02-task",
-    "text": "The task of the day is easy to say: install Simpl-Open 4.1 and test its installation guide. That means four agents: the Common Components, the Governance Authority, a Data Provider and a Consumer. Then onboard both participants, prove the trust between them, and exchange data from end to end."
+    "text": "The task of the day is easy to say: install Simpl-Open and test its installation guide: version 4.1 on my MacBook and STACKIT, and the official version 4.0 on OVH at the hackathon. That means four agents: the Common Components, the Governance Authority, a Data Provider and a Consumer. Then onboard both participants, prove the trust between them, and exchange data from end to end."
   },
   {
     "id": "03-challenges",

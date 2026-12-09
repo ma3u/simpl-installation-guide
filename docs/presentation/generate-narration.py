@@ -32,7 +32,7 @@ STITCH = not MODEL.startswith(("eleven_v3", "eleven_v4"))   # previous_text/next
 PRONOUNCE = {
     "Simpl-Open 4.1": "Simple Open four point one", "Simpl-Open": "Simple Open", "Simpl-Live": "Simple Live",
     "Simpl": "Simple", "code.europa.eu": "code dot europa dot E-U", "EU Login": "E-U Login", "STACKIT": "Stack it", "EDC 1.0": "E-D-C one point oh", "EDC": "E-D-C", "READMEs": "read-me files",
-    "mutual TLS": "mutual T-L-S", "Argo CD": "Argo C-D", "OVH": "O-V-H", "tier-2": "tier two",
+    "mutual TLS": "mutual T-L-S", "Argo CD": "Argo C-D", "OVH": "O-V-H", "tier-2": "tier two", "4.0": "four point oh", "4.1": "four point one",
     "279": "two hundred and seventy-nine", "335": "three hundred and thirty-five", "387": "three hundred and eighty-seven",
     "87 percent": "eighty-seven percent", "700 critical": "seven hundred critical", "81 images": "eighty-one images", "69 percent": "sixty-nine percent", "40 percent": "forty percent", "28 gigabytes": "twenty-eight gigabytes", "32 gigabytes": "thirty-two gigabytes",
     "2024": "twenty twenty-four", "2025": "twenty twenty-five", "2026": "twenty twenty-six", "2030": "twenty thirty", "2027": "twenty twenty-seven", "2035": "twenty thirty-five", "RSA": "R-S-A", "2 December": "the second of December", "NSA": "N-S-A", "AI labs": "A-I labs", "Java 25": "Java twenty-five", "EU": "E-U",
