@@ -106,7 +106,7 @@ How it was measured: `openssl s_client` (OpenSSL 4.1.1) against every endpoint w
 
 ## Fix first: weaknesses that do not need a quantum computer
 
-1. **Kafka without encryption.** All Simpl services send SASL/PLAIN credentials and messages in clear text on port 9092. Switch them to the existing TLS listener (SASL_SSL or mTLS).
+1. **Kafka without encryption.** All Simpl services send SASL/PLAIN credentials and messages in clear text on port 9092. Switch them to TLS. In the lab since 9 Dec 2026, every running client uses SASL_SSL on a new listener 9095; the paused data-exchange clients still use 9092 ([B2](PQC-B2-KAFKA.md)).
 2. **OpenBao unseal keys stored next to the vault.** All 5 Shamir key shares and the root token are Kubernetes Secrets in `common` (`secrets-unseal-keys`, `secrets-root-token`), which cancels the 3-of-5 split. Lab-acceptable, never in production: use auto-unseal with a KMS or HSM.
 3. **EJBCA runtime out of date.** OpenSSL 1.1.1k (end of life since Sept 2023), JDK 11.0.21, Bouncy Castle 1.75. The CA keys sit in a software token without HSM.
 4. **PostgreSQL's cipher setting names 3DES** (`ssl_ciphers=HIGH:MEDIUM:+3DES`) for TLS 1.2. Its OpenSSL 3.0.2 has no 3DES or MEDIUM suites, so nothing weak is offered; the CBOM counted the setting text until 9 Dec 2026 and now records what OpenSSL expands it to. Set to `HIGH:!aNULL:!MEDIUM:!3DES` in the lab anyway, so an older OpenSSL can't bring 3DES back ([B3](PQC-B3-B4.md)).
