@@ -1,0 +1,59 @@
+From 4d7a0add13956051c3936d63ac5bae1e0ded1034 Mon Sep 17 00:00:00 2001
+From: Matthias Buchhorn
+Date: Wed, 9 Dec 2026 15:31:51 +0100
+Subject: [PATCH] Merge dataprovider_infrastructure.extraValues.crossplane into
+ the injected credentials
+
+The infrastructure source renders a static 'crossplane:' map with the
+Kafka and Gitea credentials and then appends extraValues with toYaml.
+When extraValues contains a 'crossplane' key (for example
+extraValues.crossplane.enabled: true), the values document gets two
+top-level 'crossplane:' keys. The last one wins, the credentials are
+dropped, and provider-infrastructure fails to render
+(gitea-repo-creds.yaml: b64enc of nil).
+
+Build the crossplane map in the template and merge extraValues.crossplane
+into it; emit the remaining extraValues keys as before. Rendering without
+extraValues is unchanged apart from key order and quoting.
+
+The same append pattern is used for the other sources; they have no
+overlapping static key today and are left as they are.
+
+Refs: https://code.europa.eu/simpl/simpl-open/infrastructure/provisioning/infrastructure-provisioning/infrastructure-provisioning/provider-infrastructure-chart/-/issues/3
+---
+ charts/templates/application.yaml | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/charts/templates/application.yaml b/charts/templates/application.yaml
+index d6fb951..c163039 100644
+--- a/charts/templates/application.yaml
++++ b/charts/templates/application.yaml
+@@ -166,16 +166,17 @@ spec:
+         secrets:
+           role: {{ .Values.secrets.role }}
+           secretEngine: {{ .Values.secrets.secretEngine }}
++        {{- /* Merge extraValues.crossplane into the injected credentials instead of
++               emitting a second top-level "crossplane:" key, which would replace them. */}}
++        {{- $infraExtra := .Values.dataprovider_infrastructure.extraValues | default dict }}
++        {{- $kafka := dict "username" (printf "%s_infrabe" .Values.namespaceTag.dataprovider) "password" .Values.crossplane.kafka.password }}
++        {{- $gitea := dict "username" "gitops_test" "password" .Values.crossplane.gitea.password }}
++        {{- $crossplane := mergeOverwrite (dict "kafka" $kafka "gitea" $gitea) (deepCopy (get $infraExtra "crossplane" | default dict)) }}
+         crossplane:
+-          kafka:
+-            username: {{ .Values.namespaceTag.dataprovider }}_infrabe
+-            password: {{ .Values.crossplane.kafka.password }}
+-          gitea:
+-            username: gitops_test
+-            password: {{ .Values.crossplane.gitea.password }}
++          {{- toYaml $crossplane | nindent 10 }}
+         resourcePreset: {{ .Values.resourcePreset }}
+-        {{- if .Values.dataprovider_infrastructure.extraValues }}
+-          {{- toYaml .Values.dataprovider_infrastructure.extraValues  | nindent 8 }}
++        {{- with omit $infraExtra "crossplane" }}
++          {{- toYaml . | nindent 8 }}
+         {{- end }}
+   {{- end }}
+   {{- if .Values.dataprovider_monitoring.enabled }}
+-- 
+2.56.1
+

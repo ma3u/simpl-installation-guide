@@ -1,0 +1,82 @@
+From 89babfa4d749c35d95110ea596378790ec46b644 Mon Sep 17 00:00:00 2001
+From: Matthias Buchhorn
+Date: Wed, 9 Dec 2026 15:31:12 +0100
+Subject: [PATCH] Fix Heartbeat targets for the Data Provider infrastructure
+ monitors
+
+Three monitors in the dataprovider block can never be up:
+
+- infrastructure-argo-cd-server: the argo-cd chart exposes the server
+  Service on port 80/443; 8080 is the container port. Use port 80 and
+  /healthz.
+- infrastructure-be: there is no Ingress infrastructure-be.<ns>.<domain>.
+  The backend is only reachable as Service infrastructure-be-api-svc:80
+  and has no health endpoint, so use a TCP check on the Service.
+- schema-manager-fe: the schema manager is an Authority component and is
+  already monitored in the authority block. Remove it from the
+  dataprovider block.
+
+Seen on an R4.0 installation (eck-monitoring 1.0.0), where the same
+targets were patched by hand and all monitors went up.
+
+Refs: https://code.europa.eu/simpl/simpl-open/administration/observability/logging/eck-monitoring/eck-monitoring-chart/-/issues/9
+---
+ charts/templates/heartbeat.yaml | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
+
+diff --git a/charts/templates/heartbeat.yaml b/charts/templates/heartbeat.yaml
+index d42fa38..88ed564 100644
+--- a/charts/templates/heartbeat.yaml
++++ b/charts/templates/heartbeat.yaml
+@@ -503,14 +503,14 @@ spec:
+       id: infrastructure-argo-cd-repo-server-{{ .Values.namespaceTag }}
+       name: infrastructure-argo-cd-repo-server-{{ .Values.namespaceTag }}
+       hosts: ["tcp://infrastructure-argo-cd-repo-server.{{ .Values.namespaceTag }}.svc:8081"]
+-    # Down      
++    # The argo-cd chart exposes the server Service on port 80 (the pod listens on 8080)
+     - type: http
+       schedule: '@every 35s'
+       fields:
+         service_group: infrastructure
+       id: infrastructure-argo-cd-server-{{ .Values.namespaceTag }}
+       name: infrastructure-argo-cd-server-{{ .Values.namespaceTag }}
+-      hosts: ["http://infrastructure-argo-cd-server.{{ .Values.namespaceTag }}.svc:8080"]
++      hosts: ["http://infrastructure-argo-cd-server.{{ .Values.namespaceTag }}.svc:80/healthz"]
+     # Down
+     - type: tcp
+       schedule: '@every 35s'
+@@ -527,15 +527,15 @@ spec:
+       id: gitea-http-{{ .Values.namespaceTag }}
+       name: gitea-http-{{ .Values.namespaceTag }}
+       hosts: ["http://gitea-http.{{ .Values.namespaceTag }}.svc:3000"]
+-    # INGRESS Infra
+-    # Down
+-    - type: http
++    # infrastructure-be has no Ingress and no health endpoint, so check the Service port
++    - type: tcp
+       schedule: '@every 35s'
+       fields:
+         service_group: infrastructure
+       id: infrastructure-be-{{ .Values.namespaceTag }}
+       name: infrastructure-be-{{ .Values.namespaceTag }}
+-      hosts: ["https://infrastructure-be.{{ .Values.namespaceTag }}.{{ .Values.domainSuffix }}"]
++      hosts: ["tcp://infrastructure-be-api-svc.{{ .Values.namespaceTag }}.svc:80"]
++    # INGRESS Infra
+     # UP
+     - type: http
+       schedule: '@every 35s'
+@@ -603,11 +603,6 @@ spec:
+       id: sd-ui-{{ .Values.namespaceTag }}
+       name: sd-ui-{{ .Values.namespaceTag }}
+       hosts: ["https://sd-ui.{{ .Values.namespaceTag }}.{{ .Values.domainSuffix }}"]
+-    - type: http
+-      schedule: '35 * * * * * *'
+-      id: schema-manager-fe-{{ .Values.namespaceTag }}
+-      name: schema-manager-fe-{{ .Values.namespaceTag }}
+-      hosts: ["https://schema-manager-fe.{{ .Values.namespaceTag }}.{{ .Values.domainSuffix }}"]
+ 
+     # SERVICES C&B
+     - type: http
+-- 
+2.56.1
+
