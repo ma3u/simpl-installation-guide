@@ -1,0 +1,90 @@
+From 47aade434422cee1841e982b3d8179cbcaf3cbe9 Mon Sep 17 00:00:00 2001
+From: Matthias Buchhorn
+Date: Wed, 9 Dec 2026 15:34:54 +0100
+Subject: [PATCH] Ansible guide: fill five gaps found in Stages 4, 8, 9 and 12
+
+- Stage 4: add troubleshooting for Pods whose Vault agent gets
+  '403 permission denied' because they started before openbao-config
+  created the Kubernetes auth role.
+- Stage 8, Garage: name the S3 region (us-east-1), the orchestration
+  bucket, the one-key-per-component rule and the Garage CLI commands as
+  an alternative to the UI.
+- Stage 9.2: say that the onboarding procedure template from 9.1 must
+  exist before the applicant starts.
+- Stage 12: say how to read the Mailpit inbox credentials, and refer to
+  the Stage 4 rollover exception in STOP GATE 12.
+
+Refs: https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/6
+---
+ SIMPL_Open_Installation_Guide_Ansible.md | 32 +++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
+
+diff --git a/SIMPL_Open_Installation_Guide_Ansible.md b/SIMPL_Open_Installation_Guide_Ansible.md
+index 0fceb4d..7df916c 100644
+--- a/SIMPL_Open_Installation_Guide_Ansible.md
++++ b/SIMPL_Open_Installation_Guide_Ansible.md
+@@ -390,6 +390,13 @@ On a fresh installation, Kafka and Notification Service can start before OpenBao
+ 2. Sync the OpenBao child Application in Argo CD to rerun `openbao-config`. Confirm that OpenBao is healthy and unsealed and that `openbao-config` succeeded.
+ 3. Resync Kafka and Notification Service. Confirm both workloads are Ready before passing Stop Gate 4.
+ 
++### Troubleshooting: Pods fail with `403 permission denied` although OpenBao is unsealed
++
++Workloads that read their secrets through the Vault agent can start before the `openbao-config` Job has created the Kubernetes auth role. The `vault-agent-init` container then logs `403 permission denied` on `auth/kubernetes/login` and backs off for several minutes, even though OpenBao is healthy and unsealed.
++
++1. Confirm that the `openbao-config` Job has succeeded.
++2. Delete the affected Pods, for example Kafka and Notification Service, so they log in again. Confirm both workloads are Ready before passing Stop Gate 4.
++
+ | **STOP GATE 4** |
+ |-----------------|
+ | PASS when the Common Components applications are synced and healthy, required replicas are ready and required Jobs have completed and the OpenBao checks above pass. For the isolated v4.0 rollover issue, apply the documented exception. |
+@@ -577,6 +584,21 @@ On a fresh installation, Garage access credentials are not automatically generat
+    - Garage Secret Access Key.
+ 6. Store these values in the corresponding OpenBao secrets described in the Consumer and Data Provider sections below.
+ 
++Notes for this procedure:
++
++- Use one access key per component and grant it rights only on that component's bucket.
++- The orchestration platform expects the bucket `dagster-workflow-bucket`.
++- Configure S3 clients with the region `us-east-1`. With another region, for example `garage`, requests fail with `AuthorizationHeaderMalformed`.
++- The same steps work with the Garage CLI in the Garage Pod when the UI is not available:
++
++~~~bash
++kubectl -n <garage-namespace> exec <garage-pod> -- /garage bucket create <bucket>
++kubectl -n <garage-namespace> exec <garage-pod> -- /garage key create <key-name>
++kubectl -n <garage-namespace> exec <garage-pod> -- /garage bucket allow --read --write --owner <bucket> --key <key-name>
++~~~
++
++`garage key create` prints the Access Key ID and the Secret Access Key. Store them in OpenBao and do not keep them in the shell history or in the run record.
++
+ Repeat this procedure for each component requiring Garage storage, including the orchestration platform when selected.
+ 
+ ☐ The required Garage buckets and access credentials have been created and configured in OpenBao.
+@@ -768,6 +790,8 @@ When editing a template:
+ 
+ ☐ The applicant account is registered. (applicant)
+ 
++The onboarding procedure template from step 9.1 must exist for the participant type before the applicant starts. Without a template, the onboarding portal only reports that the procedure is not configured yet.
++
+ 1. Open `<authority-frontend>/onboarding/application/info` and click Access the onboarding portal.
+ 
+ 2. On the "Sign in to onboarding" page, click New user? Register.
+@@ -1010,9 +1034,15 @@ Collect notification workload status and validate the Mailpit SMTP endpoint when
+ 
+ ☐ If Mailpit is in scope, confirm its workload is Ready and its SMTP Service has a ready endpoint. Open the Mailpit inbox using the configured ingress URL.
+ 
++The Mailpit inbox is protected with basic authentication. The user name is `admin`. Read the password from the key `ui` of the Secret `mailpit-secrets` in the Common Components namespace without printing it to a shared terminal or log:
++
++~~~bash
++kubectl -n <common-namespace> get secret mailpit-secrets -o jsonpath='{.data.ui}' | base64 -d
++~~~
++
+ | STOP GATE 12 |
+ |---|
+-| PASS when Common Components is Synced and Healthy and the Notification Service has the required ready replicas. When Mailpit is in scope, also confirm its workload and SMTP endpoint are ready and its inbox opens through the ingress. |
++| PASS when Common Components is Synced and Healthy and the Notification Service has the required ready replicas. When Mailpit is in scope, also confirm its workload and SMTP endpoint are ready and its inbox opens through the ingress. For the isolated v4.0 rollover issue described in Stage 4, apply the documented exception. |
+ 
+ # Stage 13. End-to-end acceptance
+ 
+-- 
+2.56.1
+

@@ -1,0 +1,284 @@
+From 5c8e06fdc59c87b2817fabbf86eb8c54d256c553 Mon Sep 17 00:00:00 2001
+From: Matthias Buchhorn
+Date: Wed, 9 Dec 2026 15:33:55 +0100
+Subject: [PATCH] simpl-ansible: clearer manifest checks, retries for child
+ Applications, Stage 13 drift handling
+
+Four problems stopped a run on a correct R4.0 installation:
+
+- Preflight: the hackathon environment expected the context 'dev01', but
+  OVH kubeconfigs name it 'kubernetes-admin@dev01'. Use that default and
+  print which variable to change.
+- Stages 4, 6 and 8: the manifest assertions ran with no_log, so a stale
+  targetRevision failed without any reason. Use the pattern of the Data
+  Provider stage: collect the issues without displaying values and fail
+  with a readable message. Bump the prefilled hackathon manifests to the
+  current patch versions (Common 4.0.16, Consumer 4.0.17, Provider 4.0.20).
+- Stages 6 and 8: 'List ... child chart revisions' failed with
+  'applications.argoproj.io not found' because the deployer needs some
+  seconds to render the child Application. Retry for up to two minutes.
+- Stage 13: the revision check failed on any deployer that is OutOfSync,
+  even when every chart revision matched the Stage 1 record, and stopped
+  before the operator prompt. Report revision mismatch and sync drift
+  separately. Drift still fails by default; allow_sync_drift: true lets
+  the operator continue and record a documented override.
+
+Refs: https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/5
+---
+ simpl-ansible/environment.example.yml         |  3 +
+ .../common-components-deployer-hackathon.yaml |  2 +-
+ .../consumer-deployer-hackathon.yaml          |  2 +-
+ .../dataprovider-deployer-hackathon.yaml      |  2 +-
+ simpl-ansible/hackathon/environment.yml       |  6 +-
+ simpl-ansible/install.yml                     | 88 +++++++++++++------
+ 6 files changed, 72 insertions(+), 31 deletions(-)
+
+diff --git a/simpl-ansible/environment.example.yml b/simpl-ansible/environment.example.yml
+index 0aef57e..7d239f8 100644
+--- a/simpl-ansible/environment.example.yml
++++ b/simpl-ansible/environment.example.yml
+@@ -22,6 +22,9 @@ diagnose_dns: false
+ inspect_previous_logs: false
+ check_certificate: false
+ direct_apply: false
++# Stage 13 fails when a deployer is not Synced. Set to true only when the drift comes from a
++# documented override (for example an image registry on a child Application) and record the reason.
++allow_sync_drift: false
+ check_elastic_login: false
+ broker_count: 3
+ controller_count: 3
+diff --git a/simpl-ansible/hackathon/common-components-deployer-hackathon.yaml b/simpl-ansible/hackathon/common-components-deployer-hackathon.yaml
+index c0e26a8..9755b61 100644
+--- a/simpl-ansible/hackathon/common-components-deployer-hackathon.yaml
++++ b/simpl-ansible/hackathon/common-components-deployer-hackathon.yaml
+@@ -9,7 +9,7 @@ spec:
+   project: 'default'                                   # project in which the deployer app is created
+   source:
+     repoURL: 'https://code.europa.eu/api/v4/projects/2270/packages/helm/stable'
+-    targetRevision: 4.0.15                             # version of package
++    targetRevision: 4.0.16                             # version of package
+     helm:
+       values: |
+         values:
+diff --git a/simpl-ansible/hackathon/consumer-deployer-hackathon.yaml b/simpl-ansible/hackathon/consumer-deployer-hackathon.yaml
+index b56a80a..447cd24 100644
+--- a/simpl-ansible/hackathon/consumer-deployer-hackathon.yaml
++++ b/simpl-ansible/hackathon/consumer-deployer-hackathon.yaml
+@@ -9,7 +9,7 @@ spec:
+   project: default                                   # project in which the deployer app is created
+   source:
+     repoURL: 'https://code.europa.eu/api/v4/projects/2271/packages/helm/stable'
+-    targetRevision: 4.0.16                              # version of package
++    targetRevision: 4.0.17                              # version of package
+     helm:
+       values: |
+         values:
+diff --git a/simpl-ansible/hackathon/dataprovider-deployer-hackathon.yaml b/simpl-ansible/hackathon/dataprovider-deployer-hackathon.yaml
+index ab2e6fd..9da25c0 100644
+--- a/simpl-ansible/hackathon/dataprovider-deployer-hackathon.yaml
++++ b/simpl-ansible/hackathon/dataprovider-deployer-hackathon.yaml
+@@ -10,7 +10,7 @@ spec:
+   project: default                                   # project in which the deployer app is created
+   source:
+     repoURL: 'https://code.europa.eu/api/v4/projects/2279/packages/helm/stable'
+-    targetRevision: 4.0.19                              # version of package
++    targetRevision: 4.0.20                              # version of package
+     helm:
+       values: |
+         values:
+diff --git a/simpl-ansible/hackathon/environment.yml b/simpl-ansible/hackathon/environment.yml
+index 4ba5ede..8d19a0e 100644
+--- a/simpl-ansible/hackathon/environment.yml
++++ b/simpl-ansible/hackathon/environment.yml
+@@ -2,7 +2,8 @@
+ # Confirm the Argo CD hostname and Deployment name for your cluster.
+ # Set REPLACE-ME values before running the stages that use them.
+ kubeconfig: '{{ lookup("env", "HOME") }}/.kube/config'
+-expected_context: dev01
++# OVH kubeconfigs name the context kubernetes-admin@<cluster>. Check with: kubectl config current-context
++expected_context: kubernetes-admin@dev01
+ common_namespace: common01
+ authority_namespace: authority01
+ consumer_namespace: consumer01
+@@ -25,6 +26,9 @@ diagnose_dns: false
+ inspect_previous_logs: false
+ check_certificate: false
+ direct_apply: true
++# Stage 13 fails when a deployer is not Synced. Set to true only when the drift comes from a
++# documented override (for example an image registry on a child Application) and record the reason.
++allow_sync_drift: false
+ dataprovider_auto_crossplane_credentials: true
+ crossplane_openbao_token_secret: secrets-root-token
+ direct_apply_common: true
+diff --git a/simpl-ansible/install.yml b/simpl-ansible/install.yml
+index 74cc37f..aa8392e 100644
+--- a/simpl-ansible/install.yml
++++ b/simpl-ansible/install.yml
+@@ -20,6 +20,7 @@
+         context=$(kubectl config current-context)
+         if [ "$context" != "$EXPECTED_CONTEXT" ]; then
+           printf 'Expected Kubernetes context %s but found %s\n' "$EXPECTED_CONTEXT" "$context" >&2
++          printf 'Set expected_context in the environment file to the output of: kubectl config current-context\n' >&2
+           exit 1
+         fi
+         printf 'Active Kubernetes context: %s\n' "$context"
+@@ -520,15 +521,20 @@
+       ansible.builtin.set_fact:
+         app_doc: '{{ lookup(''file'', common_manifest) | from_yaml }}'
+       no_log: true
++    - name: Check Common Components manifest fields without displaying their values
++      ansible.builtin.set_fact:
++        common_manifest_issues: >-
++          {{ ([] if (app_doc.kind | default('')) == 'Application' else ['kind must be Application'])
++           + ([] if (app_doc.metadata.namespace | default('')) == argo_namespace else ['metadata.namespace must match argo_namespace'])
++           + ([] if (app_doc.metadata.name | default('')) == (common_namespace ~ '-deployer') else ['metadata.name must match the Common Components deployer name'])
++           + ([] if (app_doc.spec.source.targetRevision | default('') | string) == (release_record.versions.common | string) else ['spec.source.targetRevision must match the Stage 1 Common Components version ' ~ release_record.versions.common])
++           + (['Resolve any remaining manifest placeholders before applying'] if (app_doc | to_json) is search('<[A-Za-z_][A-Za-z0-9_-]*>') else []) }}
++      no_log: true
+     - name: Verify the common manifest matches this installation
+       ansible.builtin.assert:
+         that:
+-        - app_doc.kind == 'Application'
+-        - app_doc.metadata.namespace == argo_namespace
+-        - app_doc.metadata.name == common_namespace ~ '-deployer'
+-        - app_doc.spec.source.targetRevision | string == release_record.versions.common | string
+-        - app_doc | to_json is not search('<[A-Za-z_][A-Za-z0-9_-]*>')
+-      no_log: true
++        - common_manifest_issues | length == 0
++        fail_msg: '{{ common_manifest_issues | join("; ") }}'
+     - name: Apply the reviewed common Application
+       ansible.builtin.command:
+         argv:
+@@ -678,15 +684,20 @@
+       ansible.builtin.set_fact:
+         app_doc: '{{ lookup(''file'', authority_manifest) | from_yaml }}'
+       no_log: true
++    - name: Check Authority manifest fields without displaying their values
++      ansible.builtin.set_fact:
++        authority_manifest_issues: >-
++          {{ ([] if (app_doc.kind | default('')) == 'Application' else ['kind must be Application'])
++           + ([] if (app_doc.metadata.namespace | default('')) == argo_namespace else ['metadata.namespace must match argo_namespace'])
++           + ([] if (app_doc.metadata.name | default('')) == (authority_namespace ~ '-deployer') else ['metadata.name must match the Authority deployer name'])
++           + ([] if (app_doc.spec.source.targetRevision | default('') | string) == (release_record.versions.authority | string) else ['spec.source.targetRevision must match the Stage 1 Authority version ' ~ release_record.versions.authority])
++           + (['Resolve any remaining manifest placeholders before applying'] if (app_doc | to_json) is search('<[A-Za-z_][A-Za-z0-9_-]*>') else []) }}
++      no_log: true
+     - name: Verify the authority manifest matches this installation
+       ansible.builtin.assert:
+         that:
+-        - app_doc.kind == 'Application'
+-        - app_doc.metadata.namespace == argo_namespace
+-        - app_doc.metadata.name == authority_namespace ~ '-deployer'
+-        - app_doc.spec.source.targetRevision | string == release_record.versions.authority | string
+-        - app_doc | to_json is not search('<[A-Za-z_][A-Za-z0-9_-]*>')
+-      no_log: true
++        - authority_manifest_issues | length == 0
++        fail_msg: '{{ authority_manifest_issues | join("; ") }}'
+     - name: Apply the reviewed authority Application
+       ansible.builtin.command:
+         argv:
+@@ -742,6 +753,9 @@
+         executable: /bin/bash
+       register: command_result
+       changed_when: false
++      retries: 12
++      delay: 10
++      until: command_result.rc == 0
+     - name: Evidence | List Authority child chart revisions
+       ansible.builtin.debug:
+         var: command_result.stdout_lines
+@@ -871,15 +885,21 @@
+       no_log: true
+       when: &id007
+       - enable_consumer
++    - name: Check Consumer manifest fields without displaying their values
++      ansible.builtin.set_fact:
++        consumer_manifest_issues: >-
++          {{ ([] if (app_doc.kind | default('')) == 'Application' else ['kind must be Application'])
++           + ([] if (app_doc.metadata.namespace | default('')) == argo_namespace else ['metadata.namespace must match argo_namespace'])
++           + ([] if (app_doc.metadata.name | default('')) == (consumer_namespace ~ '-deployer') else ['metadata.name must match the Consumer deployer name'])
++           + ([] if (app_doc.spec.source.targetRevision | default('') | string) == (release_record.versions.consumer | string) else ['spec.source.targetRevision must match the Stage 1 Consumer version ' ~ release_record.versions.consumer])
++           + (['Resolve any remaining manifest placeholders before applying'] if (app_doc | to_json) is search('<[A-Za-z_][A-Za-z0-9_-]*>') else []) }}
++      no_log: true
++      when: *id007
+     - name: Verify the consumer manifest matches this installation
+       ansible.builtin.assert:
+         that:
+-        - app_doc.kind == 'Application'
+-        - app_doc.metadata.namespace == argo_namespace
+-        - app_doc.metadata.name == consumer_namespace ~ '-deployer'
+-        - app_doc.spec.source.targetRevision | string == release_record.versions.consumer | string
+-        - app_doc | to_json is not search('<[A-Za-z_][A-Za-z0-9_-]*>')
+-      no_log: true
++        - consumer_manifest_issues | length == 0
++        fail_msg: '{{ consumer_manifest_issues | join("; ") }}'
+       when: *id007
+     - name: Apply the reviewed consumer Application
+       ansible.builtin.command:
+@@ -930,6 +950,9 @@
+         executable: /bin/bash
+       register: command_result
+       changed_when: false
++      retries: 12
++      delay: 10
++      until: command_result.rc == 0
+       when: &id010
+       - enable_consumer
+     - name: Evidence | List Consumer child chart revisions
+@@ -1076,6 +1099,9 @@
+         executable: /bin/bash
+       register: command_result
+       changed_when: false
++      retries: 12
++      delay: 10
++      until: command_result.rc == 0
+       when: &id015
+       - enable_dataprovider
+     - name: Evidence | List Data Provider child chart revisions
+@@ -1302,27 +1328,35 @@
+           names=$(jq -er '.[].name' <<< "$EXPECTED_DEPLOYERS")
+           mapfile -t deployers <<< "$names"
+           kubectl -n "$ARGO_NAMESPACE" get applications.argoproj.io "${deployers[@]}" -o json |
+-            jq -r --argjson expected "$EXPECTED_DEPLOYERS" '
++            jq -r --argjson expected "$EXPECTED_DEPLOYERS" --arg allow_drift "$ALLOW_SYNC_DRIFT" '
+               (.items // [.]) as $actual |
+               [$expected[] as $target |
+                 ($actual | map(select(.metadata.name == $target.name)) | first) as $app |
+                 {name: $target.name,
+-                 expected: [$target.chart, ($target.version | tostring), ($target.version | tostring), "Synced"],
++                 expected: [$target.chart, ($target.version | tostring), ($target.version | tostring)],
+                  observed: [$app.spec.source.chart, ($app.spec.source.targetRevision // "<unset>" | tostring),
+-                            ($app.status.sync.revision // "<unset>" | tostring), $app.status.sync.status]
+-                           | map(. // "<unset>")}
++                            ($app.status.sync.revision // "<unset>" | tostring)]
++                           | map(. // "<unset>"),
++                 sync: ($app.status.sync.status // "<unset>")}
+               ] as $rows |
+-              (["APPLICATION", "EXPECTED (CHART / TARGET / REVISION / SYNC)",
+-                "ACTUAL (CHART / TARGET / REVISION / SYNC)"] | @tsv),
+-              ($rows[] | [.name, (.expected | join(" / ")), (.observed | join(" / "))] | @tsv),
+-              (if any($rows[]; .expected != .observed) then
+-                 "" | halt_error(1)
++              [$rows[] | select(.expected != .observed) | .name] as $mismatched |
++              [$rows[] | select(.sync != "Synced") | .name + " (" + .sync + ")"] as $drifted |
++              (["APPLICATION", "EXPECTED (CHART / TARGET / REVISION)",
++                "ACTUAL (CHART / TARGET / REVISION)", "SYNC"] | @tsv),
++              ($rows[] | [.name, (.expected | join(" / ")), (.observed | join(" / ")), .sync] | @tsv),
++              (if ($drifted | length) > 0 then "SYNC DRIFT: " + ($drifted | join(", ")) else empty end),
++              (if ($mismatched | length) > 0 then
++                 "Chart revision differs from the Stage 1 release record: " + ($mismatched | join(", ")) + "\n" | halt_error(1)
++               elif ($drifted | length) > 0 and $allow_drift != "true" then
++                 "Chart revisions match, but these deployers are not Synced: " + ($drifted | join(", "))
++                 + ". Resolve the drift, or set allow_sync_drift: true if it comes from a documented override and record the reason.\n" | halt_error(1)
+                else empty end)'
+         executable: /bin/bash
+       register: command_result
+       changed_when: false
+       environment:
+         ARGO_NAMESPACE: '{{ argo_namespace }}'
++        ALLOW_SYNC_DRIFT: '{{ allow_sync_drift | default(false) | bool | lower }}'
+         EXPECTED_DEPLOYERS: |-
+           {{ ([{'name': common_namespace ~ '-deployer', 'chart': 'common_components', 'version': release_record.versions.common}]
+            + ([{'name': authority_namespace ~ '-deployer', 'chart': 'authority', 'version': release_record.versions.authority}] if enable_authority else [])
+-- 
+2.56.1
+
