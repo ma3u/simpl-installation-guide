@@ -138,6 +138,7 @@ p, li { font-size: 30px; line-height: 1.4; }
 .issues .t { grid-column: 3; grid-row: 1; font: 500 13px/1 var(--mono); font-style: normal; padding: 3px 8px; border-radius: 999px; border: 1px solid; }
 .issues .t.c { color: var(--orange); } .issues .t.p { color: var(--good); } .issues .t.u { color: var(--mute); }
 .issues a:hover, .issues a:focus-visible { border-color: var(--cyan); outline: none; }
+#s6d .issues { gap: 5px 16px; } #s6d .issues a { padding: 4px 12px; } #s6d .issues span { font-size: 17px; } #s6d .issues code { font-size: 14px; }
 body.portrait #s6d .cols { display: flex; flex-direction: column; } body.portrait .issues { gap: 6px 10px; } body.portrait .issues a { padding: 6px 8px; } body.portrait .issues span { font-size: 17px; } body.portrait .issues .t { font-size: 11px; } body.portrait #s6d .tgt { display: none; }
 #s10 { padding: 0; justify-content: flex-end; }
 .teambg { position: absolute; inset: 0; background: #04142f url(img/ovh-team1.jpg) center 35% / cover no-repeat; }
@@ -148,6 +149,7 @@ body.portrait #s6d .cols { display: flex; flex-direction: column; } body.portrai
 .names li { font: 600 34px/1 var(--display); padding: 16px 26px; border-radius: 999px; background: #04142fcc; border: 1px solid var(--cyan); }
 body.portrait #s10 { justify-content: flex-start; } body.portrait .teambg { background-size: 100% auto; background-position: center 150px; } body.portrait .teambg::after { background: linear-gradient(180deg, #04142f00 0%, #04142f00 36%, #04142f 44%, #04142f 100%); } body.portrait .teamfoot { padding: 800px 64px 0; }
 body.portrait .names { flex-direction: column; align-items: flex-start; } body.portrait .names li { font-size: 30px; }
+#s6b .stack { gap: 14px; } #s6b .tile { padding: 14px 28px; gap: 24px; } #s6b .tile .num { font-size: 72px; min-width: 170px; } #s6b .tile p { font-size: 24px; }
 #s6c .stack { gap: 14px; } #s6c .tile { padding: 14px 28px; gap: 24px; } #s6c .tile .num { font-size: 72px; min-width: 210px; } #s6c .tile p { font-size: 25px; } body.portrait #s6c .tgt { display: none; }
 
 /* ---------- slide 1: constellation ---------- */
@@ -230,7 +232,7 @@ body.portrait #s4 .term pre { font-size: 15px; }
 .result { display: grid; grid-template-columns: 250px 1fr auto; align-items: center; gap: 20px; padding: 20px 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; }
 .result b { font: 700 34px/1 var(--display); } .result .num { font-size: 64px; }
 .meter { height: 12px; border-radius: 6px; background: #04142f; overflow: hidden; } .meter i { display: block; height: 100%; background: var(--good); transform-origin: left; transform: scaleX(0); transition: transform 1.8s ease .3s; }
-.on .meter i, .result.on .meter i { transform: scaleX(1); }
+.on .meter i, .result.on .meter i { transform: scaleX(var(--f, 1)); }
 .flow { display: flex; align-items: center; gap: 0; font: 500 24px/1 var(--mono); color: var(--paper); }
 .flow span { padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: #08224f; }
 .flow i { flex: 1; height: 3px; min-width: 30px; background: linear-gradient(90deg, var(--orange) 50%, transparent 50%) 0 0 / 16px 3px; animation: march .8s linear infinite; }
@@ -498,39 +500,68 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 3 -->
-<section class="slide" id="s6b" data-steps=".17,.34,.83,.95">
+<section class="slide" id="s6b" data-steps="0.127,0.251,0.397,0.871,0.95">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">It runs on <span class="gold">OVHcloud</span></h2>
   <div class="cols">
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="14">14</span><span style="font-size:48px">/14</span></span><p><b>stages passed</b><br>of the official Ansible runbook for Simpl-Open 4.0 in 3.5 h; 7 with documented deviations</p></div>
-      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="2">2</span></span><p><b>participants onboarded</b><br>Consumer and Data Provider hold Authority credentials; Echo: CONNECTED, SECURED</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="37">37</span></span><p><b>findings logged</b><br>filed as 18 GitLab issues, with 4 fixes ready as patches</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="14">14</span><span style="font-size:48px">/14</span></span><p><b>stages passed</b><br>of the official Ansible runbook in 3.5 h; 7 with documented deviations</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="2">2</span></span><p><b>participants onboarded</b><br>Consumer and Data Provider; Echo: CONNECTED, SECURED</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="1">1</span></span><p><b>full data exchange</b><br>publish → find → contract → transfer, after 2 workarounds: test signing identity, bucket rights</p></div>
+      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="43">43</span></span><p><b>findings logged</b><br>filed as 24 GitLab issues, with 4 fixes ready as patches</p></div>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Group 1 sandbox on OVHcloud · 9 Dec 2026</em><b class="live">live system</b></div>
       <div class="reel">
-        <img src="img/ovh-approved.jpg" alt="Onboarding detail of the Consumer: request APPROVED, credentials created" data-cap="Stage 9: the Authority approves the Consumer">
+        <img src="img/ovh-echo-consumer.jpg" alt="Echo page of the Consumer: CONNECTED and mTLS SECURED" data-cap="The Consumer's echo: CONNECTED, SECURED">
         <img src="img/ovh-echo.jpg" alt="Echo page of the Data Provider: CONNECTED and mTLS SECURED" data-cap="The Data Provider's echo: CONNECTED, SECURED">
       </div>
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="4">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">18 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
+  <p class="src" data-step="5">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">24 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
 </section>
 
 <!-- 4 -->
-<section class="slide" id="s6c" data-steps="0.077,0.224,0.326,0.483,0.8">
+<section class="slide" id="s5b" data-steps="0.173,0.309,0.444,0.566,0.829">
+  <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
+  <p class="eyebrow a">At the hackathon · Group 1 · one portal, a view per role <span class="ver v40">Simpl-Open 4.0</span></p>
+  <h2 class="a" style="--d:.1">Each user sees <span class="mag">their own</span> features</h2>
+  <div class="cols">
+    <div class="roles">
+      <div class="role" data-step="1" data-user="ej"><code>e.j</code><div><b>Tier-2 manager</b><small>created the onboarding templates</small></div></div>
+      <div class="role" data-step="2" data-user="ap"><code>g1-…</code><div><b>Applicant</b><small>registers and submits the onboarding request</small></div></div>
+      <div class="role" data-step="3" data-user="mt"><code>m.t</code><div><b>Notary</b><small>reviews and approves both requests</small></div></div>
+      <div class="role" data-step="4" data-user="aw"><code>a.w</code><div><b>Onboarder at the participant</b><small>keypair, credential, echo</small></div></div>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>Group 1 sandbox on OVHcloud · logged in</em><b class="live">live system</b></div>
+      <div class="reel">
+        <img src="img/ovh-role-applicant.jpg" data-user="ap" alt="Onboarding request status IN REVIEW for Group1 Consumer, seen by the applicant" data-cap="Applicant: request for Group1 Consumer, IN REVIEW">
+        <img class="contain" src="img/ovh-role-notary.jpg" data-user="mt" alt="Request list of the notary m.t before the first request" data-cap="m.t: the notary's request list, before Stage 9">
+        <img src="img/ovh-approved.jpg" data-user="mt" alt="Onboarding detail of the Consumer: request APPROVED, credentials created" data-cap="m.t approves the Consumer: credentials created">
+        <img class="contain" src="img/ovh-role-keypair.jpg" data-user="aw" alt="Agent settings of the Consumer with the active keypair consumer01-g1" data-cap="a.w: keypair consumer01-g1, active">
+        <img src="img/ovh-echo.jpg" data-user="aw" alt="Echo page of the Data Provider: CONNECTED and mTLS SECURED" data-cap="a.w at the Provider: echo CONNECTED, mTLS SECURED">
+        <img src="img/ovh-role-restricted.jpg" data-user="aw" alt="Role Restricted Access page in Users and Roles, logged in as a.w" data-cap="a.w in Users and Roles, without that role: Role Restricted Access">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src" data-step="5">The attribute manager (m.m) and the users and roles manager (t.w) were shown with 4.1 on the MacBook; on OVH their seeded passwords were not reset. The tier-2 manager created the templates through the API. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md#logged-in" target="_blank" rel="noopener">4.1 roles on the MacBook</a></p>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s6c" data-steps="0.062,0.198,0.28,0.407,0.741">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 · beyond the runbook <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">Tested, watched and <span class="gold">load-tested</span></h2>
   <div class="cols">
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="51">51</span><span style="font-size:40px">/53</span></span><p><b>Bruno end-to-end requests pass</b><br>on every run, from inside the cluster</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="85">85</span><span style="font-size:40px">/87</span></span><p><b>Bruno end-to-end requests pass</b><br>inside the cluster, data exchange included</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="4">4</span></span><p><b>Kibana audit dashboards</b><br>who accessed which data, with traffic lights</p></div>
       <div class="tile" data-step="3"><span class="num"><span class="count" data-to="6">6</span></span><p><b>breach alert rules</b><br>password guessing and a request spike fired for real</p></div>
-      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="43">43</span><span style="font-size:40px"> %</span></span><p><b>peak CPU of any Simpl service</b><br>at 28 requests/s; our load generator's node hit 100&nbsp;% first</p></div>
+      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="37">37</span><span style="font-size:40px">/s</span></span><p><b>requests with 16 virtual users</b><br>data exchange in every run; at 40 users the tier-2 proxy ran out of memory</p></div>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Kibana on the Group 1 cluster</em><b class="live">live system</b></div>
@@ -545,11 +576,11 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="5">Load and stress, inside the cluster: 2 → 8 → 16 virtual users. Throughput capped at 28 requests/s because all generator pods ran on one node; Simpl's latency did not grow. First limits expected at the Authority's authentication-provider and PostgreSQL, at about 70–80 requests/s. Our watchdog stopped the 16-user phase after two operators on the shared cluster restarted. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#5-kibana-dashboards-and-alerts-for-data-sharing-and-audit-r2" target="_blank" rel="noopener">dashboards and alerts</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#6-bruno-tests-and-load-tests-for-40-r3" target="_blank" rel="noopener">Bruno and load tests</a></p>
+  <p class="src" data-step="5">Stress test, inside the cluster, 2 → 16 → 40 virtual users. At 40, the Consumer's <code>tier2-proxy</code> was OOMKilled: it opens a new <code>HttpClient</code> per call and never closes it (5,916 leaked threads; filed as <a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy/-/issues/6" target="_blank" rel="noopener">tier-2-proxy#6</a>). The Authority's authentication-provider and PostgreSQL ran at 87&nbsp;% of their CPU limits. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#5-kibana-dashboards-and-alerts-for-data-sharing-and-audit-r2" target="_blank" rel="noopener">dashboards and alerts</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#6-bruno-tests-and-load-tests-for-40-r3" target="_blank" rel="noopener">Bruno and load tests</a></p>
 </section>
 
-<!-- 5 -->
-<section class="slide" id="s6d" data-steps="0.102,0.314,0.709,0.97">
+<!-- 6 -->
+<section class="slide" id="s6d" data-steps="0.095,0.297,0.663,0.97">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 · contributions <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">What we <span class="gold">gave back</span></h2>
@@ -573,17 +604,23 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/6" target="_blank" rel="noopener"><code>installation-guide#6</code><span>Guide gaps in 7 stages</span><em class="t p">patch</em></a></li>
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/7" target="_blank" rel="noopener"><code>installation-guide#7</code><span>OVH clusters: ingress, registries</span></a></li>
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/17" target="_blank" rel="noopener"><code>data-provider-agent-chart#17</code><span>EDC with InMemoryVault</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/18" target="_blank" rel="noopener"><code>data-provider-agent-chart#18</code><span>VC issuer: placeholder signing identity</span><em class="t p">workaround</em></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/issues/14" target="_blank" rel="noopener"><code>installation-guide#14</code><span>Transfer: no rights on the bucket</span><em class="t p">workaround</em></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be/-/issues/6" target="_blank" rel="noopener"><code>sd-tooling-be#6</code><span>Publishes after a failed signing</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/19" target="_blank" rel="noopener"><code>data-provider-agent-chart#19</code><span>sd-ui out of memory</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-be/-/issues/6" target="_blank" rel="noopener"><code>authentication-provider-be#6</code><span>Expected answers logged as ERROR</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy/-/issues/6" target="_blank" rel="noopener"><code>tier-2-proxy#6</code><span>HttpClient leak: OOMKilled under load</span></a></li>
     </ol>
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="18">18</span></span><p><b>GitLab issues</b><br>on code.europa.eu; 4 security reports are confidential</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="24">24</span></span><p><b>GitLab issues</b><br>on code.europa.eu; 4 security reports are confidential</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="4">4</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/fixes/README.md" target="_blank" rel="noopener">fixes ready as patches</a></b><br>4 more issues are already fixed in newer charts</p></div>
-      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="10">10</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/pulls?q=is%3Apr+created%3A2026-12-09" target="_blank" rel="noopener">pull requests, #70–#79</a></b><br>findings, patches, contribution plan and this deck in the guide's mirror</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="13">13</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/pulls?q=is%3Apr+created%3A2026-12-09" target="_blank" rel="noopener">pull requests, #70–#82</a></b><br>findings, patches, tests, dashboards, contribution plan and this deck in the guide's mirror</p></div>
     </div>
   </div>
   <p class="src" data-step="4">The filing account can't fork or open merge requests, so the fixes are patch files with the test each passed. Confidential issues answer 404 unless you are a project member. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">issues, findings and fixes</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/fixes/README.md" target="_blank" rel="noopener">patches</a></p>
 </section>
 
-<!-- 6 -->
+<!-- 7 -->
 <section class="slide" id="s3" data-steps="0.15,0.392,0.624,0.812">
   <p class="eyebrow a">Before the hackathon · four main challenges <span class="ver">Simpl-Open 4.1</span></p>
   <h2 class="a" style="--d:.1">What made the day hard</h2>
@@ -604,7 +641,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   <p class="src" data-step="4">Sources: <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide" target="_blank" rel="noopener">official installation guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">our single-path guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/installation-findings.md" target="_blank" rel="noopener">52 findings of the real install</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">memory tuning</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">data exchange prerequisites</a></p>
 </section>
 
-<!-- 7 -->
+<!-- 8 -->
 <section class="slide" id="s4" data-steps=".1,.275,.37,.48,.92">
   <span class="tgt a" style="--d:.2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><b>Any laptop</b></span>
   <p class="eyebrow a">Achievement 1 · for every developer <span class="ver">Simpl-Open 4.1</span></p>
@@ -638,7 +675,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
   <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide, 12 steps</a> · <a href="https://github.com/ma3u/simpl-installation-guide/tree/main/docs/local-lab" target="_blank" rel="noopener">scripts and manifests</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">optimisations, measured</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/security-scanning.md" target="_blank" rel="noopener">security scanning</a></p>
 </section>
 
-<!-- 8 -->
+<!-- 9 -->
 <section class="slide" id="s5" data-steps=".06,.45,.575,.67">
   <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
   <p class="eyebrow a">Achievement 2 · on the Mac <span class="ver">Simpl-Open 4.1</span></p>
@@ -662,35 +699,6 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     </div>
   </div>
   <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">native arm64, measured</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check of the local lab</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">endpoints and logins</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-08-paused/REPORT.md" target="_blank" rel="noopener">MacBook test report 8 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06-native-ejbca/REPORT.md" target="_blank" rel="noopener">run with native EJBCA</a></p>
-</section>
-
-<!-- 9 -->
-<section class="slide" id="s5b" data-steps=".12,.27,.4,.52,.66">
-  <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
-  <p class="eyebrow a">Live system · one portal, a view per role <span class="ver">Simpl-Open 4.1</span></p>
-  <h2 class="a" style="--d:.1">Each user sees <span class="mag">their own</span> features</h2>
-  <div class="cols">
-    <div class="roles">
-      <div class="role" data-step="1" data-user="ej"><code>e.j</code><div><b>Tier-2 manager</b><small>onboarding templates, echo and ping</small></div></div>
-      <div class="role" data-step="2" data-user="mt"><code>m.t</code><div><b>Notary</b><small>reviews and approves onboarding requests</small></div></div>
-      <div class="role" data-step="3" data-user="mm"><code>m.m</code><div><b>Attribute manager</b><small>identity attributes of the data space</small></div></div>
-      <div class="role" data-step="4" data-user="aw"><code>a.w</code><div><b>Onboarder at the participant</b><small>keypair, credential, echo</small></div></div>
-      <div class="role" data-step="5" data-user="tw"><code>t.w</code><div><b>Users and roles manager</b><small>roles, synchronises the attributes</small></div></div>
-    </div>
-    <div class="frame a" style="--d:.3">
-      <div class="bar"><span></span><span></span><span></span><em>https://…simpl.test · logged in</em><b class="live">live system</b></div>
-      <div class="reel">
-        <img src="img/role-ej-utilities.jpg" data-user="ej" alt="Participant utilities with Echo and Ping, logged in as e.j" data-cap="e.j: participant utilities with Echo and Ping">
-        <img src="img/local-approved.jpg" data-user="mt" alt="Onboarding request list, logged in as m.t" data-cap="m.t: both onboarding requests, APPROVED">
-        <img src="img/local-attributes.jpg" data-user="mm" alt="Identity attributes list, logged in as m.m" data-cap="m.m: the identity attributes of the data space">
-        <img src="img/local-echo.jpg" data-user="aw" alt="Echo page of the Provider, logged in as a.w" data-cap="a.w at the Provider: echo CONNECTED, mTLS SECURED">
-        <img src="img/role-tw-attributes.jpg" data-user="tw" alt="Attributes list of the Provider with a synchronise button, logged in as t.w" data-cap="t.w at the Provider: attributes, with Synchronise">
-        <img src="img/role-ej-restricted.jpg" data-user="ej" alt="Role Restricted Access page, logged in as e.j" data-cap="e.j without the Notary role: Role Restricted Access">
-      </div>
-      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
-    </div>
-  </div>
-  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/BROWSER-CHECK.md#logged-in" target="_blank" rel="noopener">logged-in browser check</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/local-lab/ACCESS.md" target="_blank" rel="noopener">users and endpoints</a></p>
 </section>
 
 <!-- 10 -->
@@ -720,8 +728,8 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 11 -->
-<section class="slide" id="s7" data-steps=".06,.3,.5,.62,.8">
-  <p class="eyebrow a">Achievement 4 · on MacBook and STACKIT <span class="ver">Simpl-Open 4.1</span></p>
+<section class="slide" id="s7" data-steps="0.045,0.227,0.379,0.47,0.76,0.948">
+  <p class="eyebrow a">Achievement 4 · on MacBook, STACKIT and OVHcloud <span class="ver">Simpl-Open 4.1</span><span class="ver v40">4.0</span></p>
   <h2 class="a" style="--d:.1">Every step is <span class="ok">tested</span></h2>
   <div class="cols">
     <div class="stack" style="gap:20px">
@@ -732,7 +740,8 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="flow" data-step="2"><span>publish</span><i></i><span>find</span><i></i><span>contract</span><i></i><span>transfer</span></div>
       <div class="result" data-step="3"><b><img class="lg" src="img/logo-stackit.svg" alt="STACKIT"></b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="279">279</span>/279</span></div>
       <div class="result" data-step="4"><b><img class="lg ap" src="img/logo-apple.svg" alt="" aria-hidden="true">MacBook</b><div class="meter"><i></i></div><span class="num ok"><span class="count" data-to="335">335</span>/335</span></div>
-      <p class="mute" data-step="5" style="font-size:25px">STACKIT ran the collection of 5 Dec. Since then it has grown to <b class="gold">335 tests</b> with new Consumer checks; the MacBook passes all of them, data exchange included.</p>
+      <div class="result" data-step="5"><b><img class="lg" src="img/logo-ovhcloud.svg" alt="OVHcloud"></b><div class="meter" style="--f:.978"><i></i></div><span class="num ok"><span class="count" data-to="180">180</span>/184</span></div>
+      <p class="mute" data-step="6" style="font-size:23px">STACKIT ran the 4.1 collection of 5 Dec; it has grown to <b class="gold">335 tests</b>, and the MacBook passes all of them. On OVHcloud, Group 1 ran 9 of the 14 folders of the 4.0 collection: <b class="gold">contract FINALIZED, transfer COMPLETED</b>. The 4 failing tests are two participant-details calls that answer 403 for the onboarder.</p>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Bruno run dashboard · collection SIMPL</em><b class="live">real runs</b></div>
@@ -745,7 +754,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="5">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">6 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
+  <p class="src" data-step="6">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-05/REPORT.md" target="_blank" rel="noopener">test report 5 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/reports/2026-12-06/REPORT.md" target="_blank" rel="noopener">6 Dec</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/testing.md" target="_blank" rel="noopener">test guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/tests/SEQUENCE.md" target="_blank" rel="noopener">every request as a sequence diagram</a></p>
 </section>
 
 <!-- 12 -->
