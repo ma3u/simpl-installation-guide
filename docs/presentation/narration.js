@@ -17,7 +17,7 @@ window.NARRATION = [
   },
   {
     "id": "05-contributions",
-    "text": "We gave our findings back to the Simpl team. Group 1 filed eighteen issues on code.europa.eu, four of them confidential security reports. Four fixes are ready as patches, because our account could not open merge requests, and four more issues are already fixed in newer chart versions that 4.0 does not use yet. Nine pull requests in the public mirror of our guide hold the findings, the patches and this presentation."
+    "text": "We gave our findings back to the Simpl team. Group 1 filed eighteen issues on code.europa.eu, four of them confidential security reports. Four fixes are ready as patches, because our account could not open merge requests, and four more issues are already fixed in newer chart versions that 4.0 does not use yet. Ten pull requests in the public mirror of our guide hold the findings, the patches, the contribution plan and this presentation."
   },
   {
     "id": "06-challenges",
