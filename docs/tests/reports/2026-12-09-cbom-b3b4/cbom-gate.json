@@ -1,0 +1,590 @@
+{
+ "verdict": "PASS",
+ "today": "2026-12-09",
+ "cbom_timestamp": "2026-12-09T21:21:50Z",
+ "assets": [
+  {
+   "class": "algorithm",
+   "key": "alg-ecdsa-p256",
+   "label": "ECDSA P-256"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-ecdsa-p384",
+   "label": "ECDSA P-384"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-ecdsa-p521",
+   "label": "ECDSA P-521"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-ed25519",
+   "label": "Ed25519"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-kex-secp256r1",
+   "label": "ECDHE P-256"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-kex-secp384r1",
+   "label": "ECDHE P-384"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-kex-x25519",
+   "label": "X25519 (ECDHE)"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-rs256",
+   "label": "RS256 (RSASSA-PKCS1-v1_5 with SHA-256)"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-rsa-2048",
+   "label": "RSA-2048"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-rsa-3072",
+   "label": "RSA-3072"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-rsa-4096",
+   "label": "RSA-4096"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-rsa-oaep",
+   "label": "RSA-OAEP"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-sig-ecdsa-with-sha256",
+   "label": "ecdsa-with-SHA256"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-sig-ecdsa-with-sha384",
+   "label": "ecdsa-with-SHA384"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-sig-sha256withrsaencryption",
+   "label": "sha256WithRSAEncryption"
+  },
+  {
+   "class": "algorithm",
+   "key": "alg-sig-sha512withrsaencryption",
+   "label": "sha512WithRSAEncryption"
+  },
+  {
+   "class": "ca",
+   "key": "CN=OnBoardingCA",
+   "label": "CN=OnBoardingCA (ecdsa-p256, to 2041-11-26)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=Simpl-Open Local Root CA (simpl.test only)",
+   "label": "CN=Simpl-Open Local Root CA (simpl.test only) (ecdsa-p256, to 2036-11-27)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=SimplCA",
+   "label": "CN=SimplCA (ecdsa-p256, to 2056-11-22)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=cert,O=metallb",
+   "label": "CN=cert,O=metallb (rsa-2048, to 2036-11-27)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=cert-manager-webhook-ca",
+   "label": "CN=cert-manager-webhook-ca (ecdsa-p384, to 2027-11-30)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=clients-ca v0,O=io.strimzi",
+   "label": "CN=clients-ca v0,O=io.strimzi (rsa-4096, to 2027-11-30)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=cluster-ca v0,O=io.strimzi",
+   "label": "CN=cluster-ca v0,O=io.strimzi (rsa-4096, to 2027-11-30)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=etcd-ca",
+   "label": "CN=etcd-ca (rsa-2048, to 2036-11-27)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=front-proxy-ca",
+   "label": "CN=front-proxy-ca (rsa-2048, to 2036-11-27)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=kubernetes",
+   "label": "CN=kubernetes (rsa-2048, to 2036-11-27)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=spilo.example.org",
+   "label": "CN=spilo.example.org (rsa-2048, to 2027-01-08)"
+  },
+  {
+   "class": "ca",
+   "key": "CN=svc-cat-ca",
+   "label": "CN=svc-cat-ca (rsa-2048, to 2036-11-27)"
+  },
+  {
+   "class": "ca",
+   "key": "O=EJBCA Container Quickstart,CN=ManagementCA,UID=c-0rufd18ojxnuf81f9",
+   "label": "O=EJBCA Container Quickstart,CN=ManagementCA,UID=c-0rufd18ojxnuf81f9 (rsa-3072, to 2036-11-29)"
+  },
+  {
+   "class": "ca",
+   "key": "corporate TLS-inspection CA (name redacted)",
+   "label": "corporate TLS-inspection CA (name redacted) (rsa-4096, to 2042-01-17)"
+  },
+  {
+   "class": "ca",
+   "key": "corporate TLS-inspection CA (name redacted)",
+   "label": "corporate TLS-inspection CA (name redacted) (rsa-4096, to 2032-03-14)"
+  },
+  {
+   "class": "tls",
+   "key": "proto-tls-passthrough",
+   "label": "TLS passed through ingress-nginx to the backend (Kafka external listener) (0 of 2 endpoints hybrid)"
+  },
+  {
+   "class": "tls",
+   "key": "proto-tls-postgres",
+   "label": "PostgreSQL TLS (common/pg-cluster-0)"
+  },
+  {
+   "class": "plaintext",
+   "key": "proto-kafka-common-kafka-intplain",
+   "label": "Kafka listener intplain:9092 (common/kafka 4.2.1)"
+  },
+  {
+   "class": "tls",
+   "key": "proto-kafka-common-kafka-inttls",
+   "label": "Kafka listener inttls:9093 (common/kafka 4.2.1)"
+  },
+  {
+   "class": "tls",
+   "key": "proto-kafka-common-kafka-outside",
+   "label": "Kafka listener outside:9094 (common/kafka 4.2.1)"
+  },
+  {
+   "class": "plaintext",
+   "key": "proto-openbao-listener",
+   "label": "OpenBao listener (common/openbao-common-0)"
+  },
+  {
+   "class": "plaintext",
+   "key": "proto-redis-argocd-argocd-redis",
+   "label": "Redis argocd/argocd-redis-76bd4b48cd-pvh5p"
+  },
+  {
+   "class": "plaintext",
+   "key": "proto-redis-authority-redis-master-0",
+   "label": "Redis authority/redis-master-0"
+  },
+  {
+   "class": "plaintext",
+   "key": "proto-redis-consumer-redis-master-0",
+   "label": "Redis consumer/redis-master-0"
+  },
+  {
+   "class": "plaintext",
+   "key": "proto-redis-provider-redis-master-0",
+   "label": "Redis provider/redis-master-0"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-authority-authority-rs256",
+   "label": "Keycloak authority realm authority: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-authority-authority-rsa-oaep",
+   "label": "Keycloak authority realm authority: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-authority-master-rs256",
+   "label": "Keycloak authority realm master: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-authority-master-rsa-oaep",
+   "label": "Keycloak authority realm master: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-authority-onboarding-rsa-oaep",
+   "label": "Keycloak authority realm onboarding: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-authority-onboarding-rs256",
+   "label": "Keycloak authority realm onboarding: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-consumer-master-rsa-oaep",
+   "label": "Keycloak consumer realm master: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-consumer-master-rs256",
+   "label": "Keycloak consumer realm master: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-consumer-participant-rs256",
+   "label": "Keycloak consumer realm participant: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-consumer-participant-rsa-oaep",
+   "label": "Keycloak consumer realm participant: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-provider-master-rs256",
+   "label": "Keycloak provider realm master: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-provider-master-rsa-oaep",
+   "label": "Keycloak provider realm master: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-provider-participant-rs256",
+   "label": "Keycloak provider realm participant: RS256 key"
+  },
+  {
+   "class": "key",
+   "key": "key-keycloak-provider-participant-rsa-oaep",
+   "label": "Keycloak provider realm participant: RSA-OAEP key"
+  },
+  {
+   "class": "key",
+   "key": "key-kubernetes-sa",
+   "label": "Kubernetes service-account token signing key"
+  },
+  {
+   "class": "key",
+   "key": "key-participant",
+   "label": "Participant private key (authentication provider)"
+  },
+  {
+   "class": "key",
+   "key": "key-did",
+   "label": "did:web verification key (JsonWebKey2020)"
+  },
+  {
+   "class": "key",
+   "key": "key-proof-jwt",
+   "label": "Ephemeral proof JWTs bound to the mTLS certificate"
+  },
+  {
+   "class": "key",
+   "key": "key-transit",
+   "label": "OpenBao transit key gaia-x-key1"
+  },
+  {
+   "class": "key",
+   "key": "key-vc-issuer",
+   "label": "VC issuer did:key (paused data services)"
+  },
+  {
+   "class": "key",
+   "key": "key-tier2proxy-ca",
+   "label": "tier2-proxy interception CA"
+  }
+ ],
+ "unlisted": [],
+ "problems": [],
+ "entries": [
+  {
+   "id": "3des",
+   "class": "algorithm",
+   "owner": "Simpl upstream: PostgreSQL chart (lab first)",
+   "target": "2027-01-31",
+   "roadmap": "B3",
+   "assets": [],
+   "status": "stale"
+  },
+  {
+   "id": "keycloak-rsa1_5",
+   "class": "algorithm",
+   "owner": "Simpl upstream: IAA realm imports (lab first)",
+   "target": "2027-01-31",
+   "roadmap": "B4",
+   "assets": [],
+   "status": "stale"
+  },
+  {
+   "id": "kafka-plaintext",
+   "class": "plaintext",
+   "owner": "Simpl upstream: chart values for all Kafka clients",
+   "target": "2027-01-31",
+   "roadmap": "B2",
+   "assets": [
+    "Kafka listener intplain:9092 (common/kafka 4.2.1)"
+   ],
+   "status": "due-soon"
+  },
+  {
+   "id": "tier2-mtls-jdk21",
+   "class": "tls",
+   "owner": "Simpl upstream: IAA base images (JDK 25.0.5+)",
+   "target": "2027-01-31",
+   "roadmap": "B1",
+   "assets": [],
+   "status": "stale"
+  },
+  {
+   "id": "postgres-tls",
+   "class": "tls",
+   "owner": "Simpl upstream: PostgreSQL image (spilo with OpenSSL >= 3.5)",
+   "target": "2027-12-31",
+   "roadmap": "C5",
+   "assets": [
+    "PostgreSQL TLS (common/pg-cluster-0)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "kafka-tls",
+   "class": "tls",
+   "owner": "third party: Strimzi Kafka on JDK 25 (or the JDK 21 backport of JEP 527)",
+   "target": "2027-12-31",
+   "roadmap": "C6",
+   "assets": [
+    "TLS passed through ingress-nginx to the backend (Kafka external listener) (0 of 2 endpoints hybrid)",
+    "Kafka listener inttls:9093 (common/kafka 4.2.1)",
+    "Kafka listener outside:9094 (common/kafka 4.2.1)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "redis-plaintext",
+   "class": "plaintext",
+   "owner": "Simpl upstream: chart values (Redis TLS); third party: Argo CD",
+   "target": "2027-12-31",
+   "roadmap": "C (to add)",
+   "assets": [
+    "Redis argocd/argocd-redis-76bd4b48cd-pvh5p",
+    "Redis authority/redis-master-0",
+    "Redis consumer/redis-master-0",
+    "Redis provider/redis-master-0"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "openbao-listener",
+   "class": "plaintext",
+   "owner": "lab",
+   "target": "2027-12-31",
+   "roadmap": "B7",
+   "assets": [
+    "OpenBao listener (common/openbao-common-0)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "data-space-root-and-onboarding-ca",
+   "class": "ca",
+   "owner": "Simpl upstream: data-space PKI (authority), operators",
+   "target": "2027-03-31",
+   "roadmap": "C2 (pulled forward after the NSA advisory of 2 Dec 2026)",
+   "assets": [
+    "CN=OnBoardingCA (ecdsa-p256, to 2041-11-26)",
+    "CN=SimplCA (ecdsa-p256, to 2056-11-22)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "ejbca-management-ca",
+   "class": "ca",
+   "owner": "Simpl upstream: EJBCA deployment",
+   "target": "2027-12-31",
+   "roadmap": "C3",
+   "assets": [
+    "O=EJBCA Container Quickstart,CN=ManagementCA,UID=c-0rufd18ojxnuf81f9 (rsa-3072, to 2036-11-29)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "classical-signatures-rsa",
+   "class": "algorithm",
+   "owner": "Simpl upstream: IAA (Keycloak, tier-1 gateway), platform",
+   "target": "2030-12-31",
+   "roadmap": "D2, D5",
+   "assets": [
+    "RS256 (RSASSA-PKCS1-v1_5 with SHA-256)",
+    "RSA-2048",
+    "RSA-3072",
+    "RSA-4096",
+    "RSA-OAEP",
+    "sha256WithRSAEncryption",
+    "sha512WithRSAEncryption"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "classical-signatures-ecc",
+   "class": "algorithm",
+   "owner": "Simpl upstream: IAA (authentication provider, onboarding), VC services",
+   "target": "2030-12-31",
+   "roadmap": "D1, D3, D4",
+   "assets": [
+    "ECDSA P-256",
+    "ECDSA P-384",
+    "ECDSA P-521",
+    "Ed25519",
+    "ecdsa-with-SHA256",
+    "ecdsa-with-SHA384"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "participant-and-did-keys",
+   "class": "key",
+   "owner": "Simpl upstream: IAA (authentication provider, tier-2 proxy)",
+   "target": "2030-12-31",
+   "roadmap": "C1, D1, D3",
+   "assets": [
+    "Participant private key (authentication provider)",
+    "did:web verification key (JsonWebKey2020)",
+    "Ephemeral proof JWTs bound to the mTLS certificate",
+    "tier2-proxy interception CA"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "vc-and-transit-keys",
+   "class": "key",
+   "owner": "Simpl upstream: VC issuer, signer (OpenBao transit)",
+   "target": "2030-12-31",
+   "roadmap": "D3, D4",
+   "assets": [
+    "OpenBao transit key gaia-x-key1",
+    "VC issuer did:key (paused data services)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "keycloak-realm-keys",
+   "class": "key",
+   "owner": "Simpl upstream: IAA (Keycloak)",
+   "target": "2030-12-31",
+   "roadmap": "D2",
+   "assets": [
+    "Keycloak authority realm authority: RS256 key",
+    "Keycloak authority realm authority: RSA-OAEP key",
+    "Keycloak authority realm master: RS256 key",
+    "Keycloak authority realm master: RSA-OAEP key",
+    "Keycloak authority realm onboarding: RSA-OAEP key",
+    "Keycloak authority realm onboarding: RS256 key",
+    "Keycloak consumer realm master: RSA-OAEP key",
+    "Keycloak consumer realm master: RS256 key",
+    "Keycloak consumer realm participant: RS256 key",
+    "Keycloak consumer realm participant: RSA-OAEP key",
+    "Keycloak provider realm master: RS256 key",
+    "Keycloak provider realm master: RSA-OAEP key",
+    "Keycloak provider realm participant: RS256 key",
+    "Keycloak provider realm participant: RSA-OAEP key"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "lab-root-ca",
+   "class": "ca",
+   "owner": "lab",
+   "target": "2030-12-31",
+   "roadmap": "D1",
+   "assets": [
+    "CN=Simpl-Open Local Root CA (simpl.test only) (ecdsa-p256, to 2036-11-27)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "component-cas",
+   "class": "ca",
+   "owner": "third party: Strimzi, spilo, cert-manager, MetalLB",
+   "target": "2030-12-31",
+   "roadmap": "D5",
+   "assets": [
+    "CN=cert,O=metallb (rsa-2048, to 2036-11-27)",
+    "CN=cert-manager-webhook-ca (ecdsa-p384, to 2027-11-30)",
+    "CN=clients-ca v0,O=io.strimzi (rsa-4096, to 2027-11-30)",
+    "CN=cluster-ca v0,O=io.strimzi (rsa-4096, to 2027-11-30)",
+    "CN=spilo.example.org (rsa-2048, to 2027-01-08)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "classical-key-exchange",
+   "class": "algorithm",
+   "owner": "Simpl upstream: platform (ingress, JDK, OpenSSL)",
+   "target": "2031-12-31",
+   "roadmap": "Phase 3",
+   "assets": [
+    "ECDHE P-256",
+    "ECDHE P-384",
+    "X25519 (ECDHE)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "kubernetes-pki",
+   "class": "ca",
+   "owner": "third party: Kubernetes, cloud providers",
+   "target": "2035-12-31",
+   "roadmap": "D5",
+   "assets": [
+    "CN=etcd-ca (rsa-2048, to 2036-11-27)",
+    "CN=front-proxy-ca (rsa-2048, to 2036-11-27)",
+    "CN=kubernetes (rsa-2048, to 2036-11-27)",
+    "CN=svc-cat-ca (rsa-2048, to 2036-11-27)"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "kubernetes-service-account-key",
+   "class": "key",
+   "owner": "third party: Kubernetes, cloud providers",
+   "target": "2035-12-31",
+   "roadmap": "D5",
+   "assets": [
+    "Kubernetes service-account token signing key"
+   ],
+   "status": "ok"
+  },
+  {
+   "id": "corporate-inspection-ca",
+   "class": "ca",
+   "owner": "lab (laptop IT, not Simpl)",
+   "target": "2035-12-31",
+   "roadmap": "-",
+   "assets": [
+    "corporate TLS-inspection CA (name redacted) (rsa-4096, to 2042-01-17)",
+    "corporate TLS-inspection CA (name redacted) (rsa-4096, to 2032-03-14)"
+   ],
+   "status": "ok"
+  }
+ ]
+}

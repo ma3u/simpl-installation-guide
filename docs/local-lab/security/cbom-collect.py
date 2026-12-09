@@ -217,13 +217,17 @@ def collect_postgres():
                                "where a.client_addr is not null group by 1,2 order by 3 desc")
     roles = {h: int(c) for h, c in sql("postgres", "select case when rolpassword like 'SCRAM%' then 'scram-sha-256' when rolpassword like 'md5%' then 'md5' else 'none' end, count(*) from pg_authid group by 1")}
     ossl = k("-n", PG_NS, "exec", PG_POD, "-c", "postgres", "--", "openssl", "version").strip()
+    # what the ssl_ciphers string expands to in this OpenSSL build (TLS 1.2 suites; the string alone over-reports,
+    # e.g. "+3DES" in a build that has no 3DES suites)
+    suites = k("-n", PG_NS, "exec", PG_POD, "-c", "postgres", "--", "openssl", "ciphers", settings.get("ssl_ciphers") or "DEFAULT").strip().split(":")
     certfile = settings.get("ssl_cert_file") or (sql("postgres", "show ssl_cert_file") or [[""]])[0][0]
     pem = k("-n", PG_NS, "exec", PG_POD, "-c", "postgres", "--", "cat", certfile)
     cert = cert_info(pem)
     if cert:
         cert["location"] = f"postgres {PG_NS}/{PG_POD} {certfile}"; cert["source"] = "postgres"
     return {"pod": f"{PG_NS}/{PG_POD}", "settings": settings, "openssl": ossl, "remote_sessions": [{"version": v, "cipher": c, "count": int(n)} for v, c, n in sessions],
-            "role_password_hashes": roles, "certificate": cert}
+            "role_password_hashes": roles, "certificate": cert,
+            "ssl_cipher_suites": [x for x in suites if x]}
 
 def collect_kafka():
     res = {"clusters": [], "client_bootstrap_ports": {}}

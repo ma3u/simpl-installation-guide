@@ -14,7 +14,12 @@ ENV KC_DB=postgres \
     KC_CACHE_STACK=jdbc-ping \
     KC_HTTP_RELATIVE_PATH=/ \
     KC_METRICS_ENABLED=false \
-    KC_CACHE_CONFIG_FILE=cache-ispn.xml
+    KC_CACHE_CONFIG_FILE=cache-ispn.xml \
+    KC_SPI_CEKMANAGEMENT__RSA1_5__ENABLED=false
+
+# KC_SPI_CEKMANAGEMENT__RSA1_5__ENABLED=false: lab hardening (security/PQC-ROADMAP.md B4). Drops the legacy
+# RSA1_5 (RSAES-PKCS1-v1_5) key transport for encrypted tokens; it is no longer offered in the realms' discovery.
+# Build-time option, so it lives here and not in the charts' runtime env.
 
 ADD --chown=keycloak:keycloak --chmod=644 \
     https://code.europa.eu/api/v4/projects/2214/packages/maven/eu/europa/ec/simpl/keycloak-authenticator/2.9.2/keycloak-authenticator-2.9.2.jar \
@@ -32,4 +37,5 @@ ENV KC_DB=postgres \
     KC_CACHE_STACK=jdbc-ping \
     KC_HTTP_RELATIVE_PATH=/ \
     KC_METRICS_ENABLED=false \
-    KC_CACHE_CONFIG_FILE=cache-ispn.xml
+    KC_CACHE_CONFIG_FILE=cache-ispn.xml \
+    KC_SPI_CEKMANAGEMENT__RSA1_5__ENABLED=false

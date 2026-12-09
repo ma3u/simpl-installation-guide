@@ -16,7 +16,7 @@
   owner: "Simpl upstream: PostgreSQL chart (lab first)"
   target: 2027-01-31
   roadmap: B3
-  reason: PostgreSQL ssl_ciphers still allows 3DES (HIGH:MEDIUM:+3DES). Weak today, not only against quantum computers.
+  reason: Stock PostgreSQL ssl_ciphers names 3DES (HIGH:MEDIUM:+3DES). Its OpenSSL 3.0.2 offers no 3DES suite; the lab sets HIGH:!aNULL:!MEDIUM:!3DES since 9 Dec 2026 (35-crypto-hardening.sh). Kept for the stock baseline cbom.cdx.json.
 
 - id: keycloak-rsa1_5
   class: algorithm
@@ -24,7 +24,7 @@
   owner: "Simpl upstream: IAA realm imports (lab first)"
   target: 2027-01-31
   roadmap: B4
-  reason: All realms advertise RSA1_5 key transport (and PKCE plain). Legacy options, remove from the realm import.
+  reason: Stock Keycloak advertises RSA1_5 key transport in all realms. Off in the lab since 9 Dec 2026 (keycloak-optimized build option); kept for the stock baseline cbom.cdx.json until upstream changes it.
 
 - id: kafka-plaintext
   class: plaintext
