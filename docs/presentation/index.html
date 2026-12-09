@@ -124,6 +124,8 @@ p, li { font-size: 30px; line-height: 1.4; }
 .cap::before { content: ""; width: 10px; height: 26px; background: var(--orange); border-radius: 3px; flex: none; }
 .pips { margin-left: auto; display: flex; gap: 8px; } .pips b { width: 26px; height: 5px; border-radius: 3px; background: #2f5fae; }
 .pips b.on { background: var(--cyan); }
+#s6b .reel { aspect-ratio: 1400 / 734; background: #04142f; } #s6b .reel img { object-position: center; transform-origin: 50% 45%; }
+#s6b .reel img.show { animation: pan6b 9s ease-in-out both; } @keyframes pan6b { from { transform: scale(1); } to { transform: scale(1.06); } }
 
 /* ---------- slide 1: constellation ---------- */
 #s1 { justify-content: center; }
@@ -519,7 +521,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <h3 class="pt">Per target</h3>
       <div><span class="tg"><img src="img/logo-apple.svg" alt="Mac:">native arm64 images</span><b>−36 % memory</b></div>
       <div><span class="tg"><img src="img/logo-stackit.svg" alt="STACKIT:">same manifests, public certificates</span><b>53 min</b></div>
-      <div><span class="tg"><img src="img/logo-ovhcloud.svg" alt="OVHcloud:">organisers' cloud</span><b class="nx">at the hackathon</b></div>
+      <div><span class="tg"><img src="img/logo-ovhcloud.svg" alt="OVHcloud:">Team 1, official 4.0 runbook</span><b class="nx">8 of 14 stages</b></div>
     </div>
     </div>
   </div>
@@ -591,7 +593,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="53">53</span><span style="font-size:48px"> min</span></span><p><b>from an empty project</b><br>to onboarded participants</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="111">111</span></span><p><b>pods ready</b><br>on 3 nodes of STACKIT Kubernetes Engine</p></div>
       <div class="tile" data-step="3"><span class="num"><span class="count" data-to="32">32</span></span><p><b>public endpoints</b><br>with Let's Encrypt certificates</p></div>
-      <div class="plat" data-step="4"><div><img src="img/logo-apple.svg" alt="Apple logo"><b>MacBook</b><small>done</small></div><div><img src="img/logo-stackit.svg" alt="STACKIT logo"><b>STACKIT</b><small>done</small></div><div class="next"><img src="img/logo-ovhcloud.svg" alt="OVHcloud logo"><b>OVHcloud</b><small>at the hackathon</small></div></div>
+      <div class="plat" data-step="4"><div><img src="img/logo-apple.svg" alt="Apple logo"><b>MacBook</b><small>done</small></div><div><img src="img/logo-stackit.svg" alt="STACKIT logo"><b>STACKIT</b><small>done</small></div><div class="next"><img src="img/logo-ovhcloud.svg" alt="OVHcloud logo"><b>OVHcloud</b><small>8 of 14 stages</small></div></div>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>https://…simplhack.runs.onstackit.cloud</em><b class="live">live system</b></div>
@@ -605,6 +607,28 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     </div>
   </div>
   <p class="src" data-step="4">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/README.md" target="_blank" rel="noopener">Simpl-Open on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/BROWSER-CHECK.md" target="_blank" rel="noopener">browser check on STACKIT</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/multi-cloud-stackit.md" target="_blank" rel="noopener">multi-cloud plan</a></p>
+</section>
+
+<!-- 7b -->
+<section class="slide" id="s6b" data-steps=".2,.46,.56,.9">
+  <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
+  <p class="eyebrow a">At the hackathon · Team 1</p>
+  <h2 class="a" style="--d:.1">It goes onto <span class="gold">OVHcloud</span></h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="8">8</span><span style="font-size:48px">/14</span></span><p><b>stages passed</b><br>of the official Ansible runbook for Simpl-Open 4.0, in 2 h 15 min from a clean cluster</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="82">82</span></span><p><b>pods ready</b><br>Common Components and Authority on OVHcloud Managed Kubernetes</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="16">16</span></span><p><b>findings logged</b><br>for the project; the two worst blockers came from the platform, not from Simpl</p></div>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>Simpl hackathon · 9 Dec 2026</em><b class="live">Team 1</b></div>
+      <div class="reel">
+        <img src="img/ovh-team1.jpg" alt="Team 1 at the hackathon: four people next to a screen that reads Shaping Europe's digital future, with the deployment flow on a flip chart" data-cap="Team 1: Matthias, Cedric, Michael and Paco">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src" data-step="4">Stages 0–7 passed; Stage 8 (Consumer and Data Provider) was running at the time of writing. Sources: <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
 </section>
 
 <!-- 7 -->
