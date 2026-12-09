@@ -42,6 +42,16 @@
 
 Folders: identity, onboarding and tier-2 paths of the SIMPL 4.0 collection, run inside dev01 (Bruno CLI pods in `g1-loadtest`). Each pod is one virtual user that runs the folders back to back.
 
+## Screenshots (Kibana)
+
+The three audit dashboards at about 16:03 CET, for the last hour: the baseline from about 15:27 (2 users), the load phase from about 15:38 (8 users), and the start of the stress phase from about 15:54 (16 users).
+
+| Dashboard | What it shows |
+|---|---|
+| ![Onboarding and participant lifecycle, first run](img/kibana-16-load-api-calls.jpg) | Onboarding and participant lifecycle: 726,832 internal API calls in the hour. The rate rises from about 7,000 to 27,000 calls a minute at 8 users and only to about 30,000 at 16 users: the limit of our own load generator, all on one node. Most calls go to `authentication-provider` and `users-roles`. |
+| ![Identity and access, first run](img/kibana-15-load-keycloak-events.jpg) | Identity and access: 2,538 sign-ins, up to about 110 a minute; two thirds in the `authority` realm, one third in `onboarding`. The table lists the 25 failed sign-ins of the hour by test user and source IP. |
+| ![Data access and breach detection, first run](img/kibana-14-load-breach-dashboard.jpg) | Data access and breach detection: 5,020 tier-2 requests from the test user `a.w`, no 401/403. The request-spike alert fired at 15:36 for `a.w`; the brute-force alert at 15:07 is from before the load test. |
+
 ## Phases
 
 | Phase | Pods | Duration | Runs | Requests | Requests/s | Failed requests | Run time median | Run time p95 |
