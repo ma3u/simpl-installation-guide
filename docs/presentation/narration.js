@@ -29,7 +29,7 @@ window.NARRATION = [
   },
   {
     "id": "08-ovh",
-    "text": "At the hackathon, our Team 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged thirty-four findings for the project."
+    "text": "At the hackathon, our Team 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged thirty-seven findings for the project."
   },
   {
     "id": "09-tests",
