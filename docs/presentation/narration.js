@@ -32,19 +32,23 @@ window.NARRATION = [
     "text": "At the hackathon, our Team 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged thirty-seven findings, filed them as eighteen issues on GitLab, and prepared four fixes."
   },
   {
-    "id": "09-tests",
+    "id": "09-ovh-beyond",
+    "text": "Beyond the runbook, we tested and watched the platform. Our Bruno end-to-end tests run inside the cluster, and fifty-one of fifty-three requests pass on every run. Four Kibana dashboards show who accessed which data, with traffic lights. Six alert rules look for breaches, and password guessing and a request spike fired for real during our load tests. With four times more virtual users, throughput rose almost three times, while Simpl's own response time stayed flat. The bottleneck was our load generators, not Simpl."
+  },
+  {
+    "id": "10-tests",
     "text": "Fourth: we test everything. Our Bruno collection has twelve folders, from logins and onboarding to the full data exchange: publish an offering, find it, agree on a contract, and transfer the data. On STACKIT, all 279 tests passed. Since then, the collection has grown to 335 tests, and today the MacBook passes all of them, in two phases."
   },
   {
-    "id": "10-outlook",
+    "id": "11-outlook",
     "text": "What comes next? Five suggestions. Update to EDC 1.0 with the Connector Fabric Manager. Fix the vulnerabilities: the scan of all 81 images, with Dagster, Superset and Gitea, found 700 critical findings. 69 percent of all findings already have a fix, and some components are years out of date. Go post-quantum, now: on 2 December the NSA urged an immediate move, after AI labs found weaknesses in some of today's public-key cryptography. Every key in Simpl is classical. Java 25, tested in our lab, already makes the participant connections hybrid; the roadmap pulls the rest forward. Automate the SDLC: pre-commit hooks and CI/CD pipelines to the MacBook, STACKIT and OVH, so every change arrives tested and gets an answer within three days. And use cases with real data, with the European Health Data Space first: the data plane runs at the data source, so sensitive data stays with its holder and is shared only under a contract."
   },
   {
-    "id": "11-simpl-live",
+    "id": "12-simpl-live",
     "text": "Who installs Simpl-Open next? The data spaces of Simpl-Live. In wave one, six data spaces finished their feasibility studies in 2024, among them the European Health Data Space. Since 2026 they are in the implementation phase. In wave two, five more initiatives, from energy and agriculture to mobility, studied the integration in 2025. Their implementations come next. Each of them starts where we started today: install, onboard, trust, exchange and test."
   },
   {
-    "id": "12-close",
+    "id": "13-close",
     "text": "One day, three platforms, one working data space. Our conclusion: AI accelerates the installation and raises the quality of data space participants. Simpl-Open runs. Now let us put real data on it. One question remains: how do we contribute these results as a Simpl community contribution? Through the Simpl-Open Community Fork on code.europa.eu: sign in with EU Login, request access, and open merge requests against the upstream develop branch. The contribution plan is linked on this slide. The guide, the scripts and the tests are public: scan the code. Thank you."
   }
 ];

@@ -149,6 +149,17 @@ The failed sign-ins rule fired for real during a load run (208 failed sign-ins i
 - We derived a 4.0 Bruno collection from our [4.1 collection](../testing.md): the same test folders 00–11, plus two load folders (data exchange, catalogue search), with one environment for the public host names and one for in-cluster service addresses.
 - A small runner starts an indexed Kubernetes Job in its own namespace; each pod runs the Bruno CLI against the Tier 1 gateways inside the cluster. Credentials stay in a Secret inside the cluster.
 - **Results:** before onboarding 38/53 requests passed; after Stage 9, **45/53**, including Provider ↔ Consumer pings over tier-2 mutual TLS. The rest need the passwords of further participant test users ([O20](#o20)) and offerings to be published.
+- **Load test** (9 Dec, 15:27–15:53 CET, the identity, onboarding and tier-2 folders, 53 requests per run, inside the cluster):
+
+  | Phase | Virtual users (pods) | Duration | Runs | Requests passing per run | Simpl HTTP time per run (median, p95) | Wall time per run (median, p95) |
+  |---|---|---|---|---|---|---|
+  | Baseline | 2 | 10 min | 116 | 51/53 | 3.8 s, 5.4 s | 10.2 s, 11.9 s |
+  | Load | 8 | 15 min | 470 | 51/53 | 3.5 s, 4.9 s | 15.2 s, 16.8 s |
+
+  - With 4× the virtual users, throughput rose 2.7× (about 10 → 28 requests per second). The time Simpl spends answering a run stayed flat; the extra wall time is spent in the Bruno runner pods (100m CPU each). **The bottleneck in this test was the load generators, not Simpl.**
+  - The two failing requests are the same test in every run (the Provider's participant details), not load errors.
+  - In that hour Kibana counted 726,832 API calls, 2,538 sign-ins and 5,020 requests from the test user; the request-spike rule fired.
+  - The 16-user stress phase was stopped early, so Simpl's own limit was not reached.
 - 4.0 compared with 4.1: the same Tier 1 front doors, realms and component families; S3 is the in-cluster Garage; Keycloak issues the public issuer even for in-cluster logins.
 
 ## 7. GitLab issues and fixes

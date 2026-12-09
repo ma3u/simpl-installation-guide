@@ -130,6 +130,7 @@ p, li { font-size: 30px; line-height: 1.4; }
 .pips b.on { background: var(--cyan); }
 #s6b .reel { aspect-ratio: 1400 / 734; background: #04142f; } #s6b .reel img { object-position: center; transform-origin: 50% 45%; }
 #s6b .reel img.show { animation: pan6b 9s ease-in-out both; } @keyframes pan6b { from { transform: scale(1); } to { transform: scale(1.06); } }
+#s6c .stack { gap: 14px; } #s6c .tile { padding: 14px 28px; gap: 24px; } #s6c .tile .num { font-size: 72px; min-width: 210px; } #s6c .tile p { font-size: 25px; } body.portrait #s6c .tgt { display: none; }
 
 /* ---------- slide 1: constellation ---------- */
 #s1 { justify-content: center; }
@@ -634,6 +635,34 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
     </div>
   </div>
   <p class="src" data-step="4">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Team 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">18 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
+</section>
+
+<!-- 7c -->
+<section class="slide" id="s6c" data-steps=".11,.32,.46,.68,.93">
+  <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
+  <p class="eyebrow a">At the hackathon · Team 1 · beyond the runbook <span class="ver v40">Simpl-Open 4.0</span></p>
+  <h2 class="a" style="--d:.1">Tested, watched and <span class="gold">load-tested</span></h2>
+  <div class="cols">
+    <div class="stack">
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="51">51</span><span style="font-size:40px">/53</span></span><p><b>Bruno end-to-end requests pass</b><br>on every run, from inside the cluster</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="4">4</span></span><p><b>Kibana audit dashboards</b><br>who accessed which data, with traffic lights</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="6">6</span></span><p><b>breach alert rules</b><br>password guessing and a request spike fired for real</p></div>
+      <div class="tile" data-step="4"><span class="num">2.7×</span><p><b>throughput with 4× virtual users</b><br>Simpl's time per run stayed flat; the load generators were the limit</p></div>
+    </div>
+    <div class="frame a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>Kibana on the Team 1 cluster</em><b class="live">live system</b></div>
+      <div class="reel">
+        <img src="img/ovh-kibana-audit.jpg" alt="Kibana dashboard Data access audit and breach detection with red, amber and green panels" data-cap="Audit dashboard: who accessed our data, breach signals in red">
+        <img src="img/ovh-kibana-rules.jpg" alt="Kibana rules page with six breach rules, all enabled and succeeding" data-cap="Six breach rules, all enabled and running">
+        <img src="img/ovh-kibana-bruteforce.jpg" alt="The failed sign-ins rule with an active alert" data-cap="Password guessing detected: the rule fires">
+        <img src="img/ovh-load-breach.jpg" alt="Audit dashboard during the load test with 5,020 requests and a request spike alert" data-cap="Load test: 5,020 requests, spike alert fired">
+        <img src="img/ovh-load-keycloak.jpg" alt="Identity audit dashboard during the load test with 2,538 sign-ins" data-cap="Load test: 2,538 sign-ins in one hour">
+        <img src="img/ovh-load-api.jpg" alt="Onboarding audit dashboard during the load test with 726,832 API calls" data-cap="Load test: 726,832 API calls in one hour">
+      </div>
+      <div class="cap"><span class="captext"></span><span class="pips"></span></div>
+    </div>
+  </div>
+  <p class="src" data-step="5">Load: 2 → 8 virtual users, 116 → 470 runs of 53 requests (10 and 15 min); Simpl's HTTP time per run 3.8 → 3.5 s (median), wall time 10.2 → 15.2 s. The 16-user stress phase was stopped early. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#5-kibana-dashboards-and-alerts-for-data-sharing-and-audit-r2" target="_blank" rel="noopener">dashboards and alerts</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#6-bruno-tests-and-load-tests-for-40-r3" target="_blank" rel="noopener">Bruno and load tests</a></p>
 </section>
 
 <!-- 7 -->
