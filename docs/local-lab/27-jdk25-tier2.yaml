@@ -4,7 +4,9 @@
 # tagged docker.io/simpl-local/<name>:<tag>-arm64-jdk25 and loaded into kind (security/PQC-TIER2-JDK25.md).
 # Runs after simpl-native-images (reinvoked) and swaps its -arm64 image for the -jdk25 one. Pods only, no Argo CD drift.
 # The authentication provider is the mTLS client of the tier-2 gateways; the authority's copy is left on JDK 21 on purpose.
-# Switch off: kubectl delete -f 27-jdk25-tier2.yaml, then restart the tier2-gateway, tier2-proxy and authentication-provider-be pods.
+# Since 9 Dec 2026 (roadmap B1) also the other Simpl Java back ends of the IAA core: tier-1 gateway, users-roles,
+# identity provider, onboarding, security-attributes provider, consent management (built the same way).
+# Switch off: kubectl delete -f 27-jdk25-tier2.yaml, then restart the pods of those deployments and statefulsets.
 apiVersion: admissionregistration.k8s.io/v1
 kind: MutatingAdmissionPolicy
 metadata:
@@ -23,7 +25,13 @@ spec:
       expression: >
         {'docker.io/simpl-local/tier-2-gateway:3.0.7-arm64': 'docker.io/simpl-local/tier-2-gateway:3.0.7-arm64-jdk25',
          'docker.io/simpl-local/tier-2-proxy:1.7.2-arm64': 'docker.io/simpl-local/tier-2-proxy:1.7.2-arm64-jdk25',
-         'docker.io/simpl-local/authentication-provider-be:3.0.7-arm64': 'docker.io/simpl-local/authentication-provider-be:3.0.7-arm64-jdk25'}
+         'docker.io/simpl-local/authentication-provider-be:3.0.7-arm64': 'docker.io/simpl-local/authentication-provider-be:3.0.7-arm64-jdk25',
+         'docker.io/simpl-local/tier-1-gateway:3.0.5-arm64': 'docker.io/simpl-local/tier-1-gateway:3.0.5-arm64-jdk25',
+         'docker.io/simpl-local/users-roles-be:3.0.4-arm64': 'docker.io/simpl-local/users-roles-be:3.0.4-arm64-jdk25',
+         'docker.io/simpl-local/identity-provider-be:3.0.5-arm64': 'docker.io/simpl-local/identity-provider-be:3.0.5-arm64-jdk25',
+         'docker.io/simpl-local/onboarding-be:3.0.4-arm64': 'docker.io/simpl-local/onboarding-be:3.0.4-arm64-jdk25',
+         'docker.io/simpl-local/security-attributes-provider-be:3.0.5-arm64': 'docker.io/simpl-local/security-attributes-provider-be:3.0.5-arm64-jdk25',
+         'docker.io/simpl-local/consent-management-be:3.0.2-arm64': 'docker.io/simpl-local/consent-management-be:3.0.2-arm64-jdk25'}
     - name: imgs   # the authority's authentication provider stays on JDK 21
       expression: >
         object.spec.containers.map(c, c.image).map(x,

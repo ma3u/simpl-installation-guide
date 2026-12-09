@@ -60,6 +60,37 @@ Later the same day, the whole local suite ran twice with the handshake capture o
 - **Classical in both runs, not affected by this change:** the remaining JDK 21 clients to the ingress (users-roles-be, tier1-gateway), Argo CD to external Git servers, Strimzi to the Kubernetes API, and the test tools on the host.
 - The handshake counts differ between runs (connection reuse and restart timing), so compare shares, not absolute numbers.
 
+### All Simpl back ends on JDK 25, and the ingress groups pinned (roadmap B1 and B5, 9 Dec 2026)
+
+**What changed:**
+- The same policy now also swaps the other six Simpl Java back ends of the IAA core to `-jdk25` images: tier-1 gateway, users-roles, identity provider, onboarding, security-attributes provider and consent management. They were built the same way, with the official jars on `eclipse-temurin:25.0.5_8-jdk-alpine-3.24`.
+- `authority/authentication-provider-be` stays on JDK 21. It is not restarted in the lab, and it serves as the control.
+- **B5:** the ingress pins its TLS groups with `ssl-ecdh-curve: X25519MLKEM768:X25519:prime256v1:secp384r1`, set in [`01-prerequisites.sh`](../01-prerequisites.sh) and applied with `helm upgrade --reuse-values`. That is today's order, written down so that a controller or OpenSSL update can't drop the hybrid group without anyone noticing.
+  - Checked with `openssl s_client -groups`: X25519MLKEM768, X25519, P-256 and P-384 are accepted.
+  - P-521 is now refused (handshake failure). With OpenSSL's default list, X448, P-521 and FFDHE were accepted before. None of the lab's clients uses them.
+
+**Full run** ([2026-12-09-cbom-b1](../../tests/reports/2026-12-09-cbom-b1/REPORT.md)): 111/111 requests, 225/225 tests, CBOM gate PASS.
+
+| Handshakes during the run | Before, tier-2 path on JDK 25 ([2026-12-09-cbom](../../tests/reports/2026-12-09-cbom/tls-groups.tsv)) | All Simpl back ends on JDK 25 ([2026-12-09-cbom-b1](../../tests/reports/2026-12-09-cbom-b1/tls-groups.tsv)) |
+|---|---|---|
+| From Simpl pods (authority, provider, consumer), hybrid | 54 of 65 | **42 of 43** |
+| of them: tier-1 gateway and users-roles → ingress | 0 of 6 | **6 of 6** |
+| tier-2 mTLS (client → a tier-2 gateway) | 48 of 53 | **30 of 31** |
+| All TLS handshakes, hybrid | 292 of 321 (91 %) | **285 of 293 (97 %)** |
+| Java runtimes below 25.0.5 (CBOM) | 11 of 14 | **5 of 14** |
+
+**Still classical:**
+- the control, `authority/authentication-provider-be` → authority tier-2 gateway (1 handshake);
+- Argo CD → external Git servers;
+- Strimzi → Kubernetes API.
+
+**Java runtimes left below 25.0.5:**
+- that same authentication provider;
+- EJBCA (JDK 11, roadmap C3);
+- Keycloak, Kafka and the Strimzi operator (Red Hat builds of JDK 21, roadmap C6).
+
+**Not compared:** memory before and after for the six new images. After the swap the pods use 186–344 MiB each, with no restarts.
+
 **Memory** (`kubectl top`, MiB):
 
 | Component | JDK 21 (8 Dec, morning) | JDK 25 |
