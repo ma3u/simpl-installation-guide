@@ -11,7 +11,7 @@ window.NARRATION = [
   },
   {
     "id": "03-ovh",
-    "text": "At the hackathon, our Group 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. Late in the day, the full data exchange worked too: publish, find, contract and transfer, after two workarounds. We gave the issuer a test signing identity, and the Provider rights on the Consumer's bucket. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged forty-two findings, filed them as twenty-three issues on GitLab, and prepared four fixes.",
+    "text": "At the hackathon, our Group 1 installed Simpl-Open 4.0 on OVH, with the official Ansible runbook. All fourteen stages passed in three and a half hours, seven of them with documented deviations. The Authority onboarded our Consumer and our Data Provider, and the Echo check shows them connected and secured. Late in the day, the full data exchange worked too: publish, find, contract and transfer, after two workarounds. We gave the issuer a test signing identity, and the Provider rights on the Consumer's bucket. The two worst blockers came from the platform, not from Simpl: the cluster could not download from Elastic, and a platform update broke the ingress controller. We logged forty-three findings, filed them as twenty-four issues on GitLab, and prepared four fixes.",
     "speaker": "Mitchell"
   },
   {
@@ -21,12 +21,12 @@ window.NARRATION = [
   },
   {
     "id": "05-ovh-beyond",
-    "text": "Beyond the runbook, we tested and watched the platform. Our Bruno end-to-end tests run inside the cluster: eighty-five of eighty-seven requests pass, the data exchange included. Four Kibana dashboards show who accessed which data, with traffic lights. Six alert rules look for breaches, and password guessing and a request spike fired for real during our load tests. Under load, we found Simpl's limits. With sixteen virtual users, the data exchange included, the platform served thirty-seven requests per second, and response times stayed good. With forty users, the Authority's authentication provider and PostgreSQL ran at eighty-seven percent of their CPU limits. And the tier-2 proxy ran out of memory: it creates a new HTTP client for every call and never closes it, so its threads pile up until the pod is killed. That is a real bug, and every long-running participant will hit it.",
+    "text": "Beyond the runbook, we tested and watched the platform. Our Bruno end-to-end tests run inside the cluster: eighty-five of eighty-seven requests pass, the data exchange included. Four Kibana dashboards show who accessed which data, with traffic lights. Six alert rules look for breaches, and password guessing and a request spike fired for real during our load tests. Under load, we found Simpl's limits. With sixteen virtual users, the data exchange included, the platform served thirty-seven requests per second, and response times stayed good. With forty users, the Authority's authentication provider and PostgreSQL ran at eighty-seven percent of their CPU limits. And the tier-2 proxy ran out of memory: it creates a new HTTP client for every call and never closes it, so its threads pile up until the pod is killed. That is a real bug, every long-running participant will hit it, and we filed it.",
     "speaker": "Francisco"
   },
   {
     "id": "06-contributions",
-    "text": "We gave our findings back to the Simpl team. Group 1 filed twenty-three issues on code.europa.eu, four of them confidential security reports. Four fixes are ready as patches, because our account could not open merge requests, and four more issues are already fixed in newer chart versions that 4.0 does not use yet. Thirteen pull requests in the public mirror of our guide hold the findings, the patches, the tests, the dashboards, the contribution plan and this presentation.",
+    "text": "We gave our findings back to the Simpl team. Group 1 filed twenty-four issues on code.europa.eu, four of them confidential security reports. Four fixes are ready as patches, because our account could not open merge requests, and four more issues are already fixed in newer chart versions that 4.0 does not use yet. Thirteen pull requests in the public mirror of our guide hold the findings, the patches, the tests, the dashboards, the contribution plan and this presentation.",
     "speaker": "Francisco"
   },
   {

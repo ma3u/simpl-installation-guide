@@ -500,7 +500,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 3 -->
-<section class="slide" id="s6b" data-steps="0.127,0.251,0.397,0.872,0.95">
+<section class="slide" id="s6b" data-steps="0.127,0.251,0.397,0.871,0.95">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">It runs on <span class="gold">OVHcloud</span></h2>
@@ -509,7 +509,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="tile" data-step="1"><span class="num"><span class="count" data-to="14">14</span><span style="font-size:48px">/14</span></span><p><b>stages passed</b><br>of the official Ansible runbook in 3.5 h; 7 with documented deviations</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="2">2</span></span><p><b>participants onboarded</b><br>Consumer and Data Provider; Echo: CONNECTED, SECURED</p></div>
       <div class="tile" data-step="3"><span class="num"><span class="count" data-to="1">1</span></span><p><b>full data exchange</b><br>publish → find → contract → transfer, after 2 workarounds: test signing identity, bucket rights</p></div>
-      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="42">42</span></span><p><b>findings logged</b><br>filed as 23 GitLab issues, with 4 fixes ready as patches</p></div>
+      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="43">43</span></span><p><b>findings logged</b><br>filed as 24 GitLab issues, with 4 fixes ready as patches</p></div>
     </div>
     <div class="frame a" style="--d:.3">
       <div class="bar"><span></span><span></span><span></span><em>Group 1 sandbox on OVHcloud · 9 Dec 2026</em><b class="live">live system</b></div>
@@ -520,7 +520,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="5">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">23 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
+  <p class="src" data-step="5">193 pods ready on 7 nodes. Main deviation: Crossplane deploys, but provisioning does not work (broken package, no cloud credentials). Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md" target="_blank" rel="noopener">Group 1 findings on OVHcloud</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes" target="_blank" rel="noopener">24 GitLab issues and 4 fixes</a> · <a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide/-/tree/release-4.0.x/simpl-ansible" target="_blank" rel="noopener">Ansible runbook, release 4.0.x</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-sandbox-access.md" target="_blank" rel="noopener">OVH sandbox access</a></p>
 </section>
 
 <!-- 4 -->
@@ -552,7 +552,7 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 5 -->
-<section class="slide" id="s6c" data-steps="0.063,0.2,0.284,0.413,0.752">
+<section class="slide" id="s6c" data-steps="0.062,0.198,0.28,0.407,0.741">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 · beyond the runbook <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">Tested, watched and <span class="gold">load-tested</span></h2>
@@ -576,11 +576,11 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
       <div class="cap"><span class="captext"></span><span class="pips"></span></div>
     </div>
   </div>
-  <p class="src" data-step="5">Stress test, inside the cluster, 2 → 16 → 40 virtual users. At 40, the Consumer's <code>tier2-proxy</code> was OOMKilled: it opens a new <code>HttpClient</code> per call and never closes it (5,916 leaked threads). The Authority's authentication-provider and PostgreSQL ran at 87&nbsp;% of their CPU limits. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#5-kibana-dashboards-and-alerts-for-data-sharing-and-audit-r2" target="_blank" rel="noopener">dashboards and alerts</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#6-bruno-tests-and-load-tests-for-40-r3" target="_blank" rel="noopener">Bruno and load tests</a></p>
+  <p class="src" data-step="5">Stress test, inside the cluster, 2 → 16 → 40 virtual users. At 40, the Consumer's <code>tier2-proxy</code> was OOMKilled: it opens a new <code>HttpClient</code> per call and never closes it (5,916 leaked threads; filed as <a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy/-/issues/6" target="_blank" rel="noopener">tier-2-proxy#6</a>). The Authority's authentication-provider and PostgreSQL ran at 87&nbsp;% of their CPU limits. Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#5-kibana-dashboards-and-alerts-for-data-sharing-and-audit-r2" target="_blank" rel="noopener">dashboards and alerts</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/ovh-r4.0-findings.md#6-bruno-tests-and-load-tests-for-40-r3" target="_blank" rel="noopener">Bruno and load tests</a></p>
 </section>
 
 <!-- 6 -->
-<section class="slide" id="s6d" data-steps="0.095,0.298,0.664,0.97">
+<section class="slide" id="s6d" data-steps="0.095,0.297,0.663,0.97">
   <span class="tgt a" style="--d:.2"><img src="img/logo-ovhcloud.svg" alt="OVHcloud"></span>
   <p class="eyebrow a">At the hackathon · Group 1 · contributions <span class="ver v40">Simpl-Open 4.0</span></p>
   <h2 class="a" style="--d:.1">What we <span class="gold">gave back</span></h2>
@@ -609,9 +609,10 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
         <li><a href="https://code.europa.eu/simpl/simpl-open/governance/resource-management/metadata-description/resource-description-tooling/sd-tooling-be/-/issues/6" target="_blank" rel="noopener"><code>sd-tooling-be#6</code><span>Publishes after a failed signing</span></a></li>
         <li><a href="https://code.europa.eu/simpl/simpl-open/cross-cutting/agents/data-provider-agent-chart/-/issues/19" target="_blank" rel="noopener"><code>data-provider-agent-chart#19</code><span>sd-ui out of memory</span></a></li>
         <li><a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/authentication-provider-federation/authentication-provider/authentication-provider-be/-/issues/6" target="_blank" rel="noopener"><code>authentication-provider-be#6</code><span>Expected answers logged as ERROR</span></a></li>
+        <li><a href="https://code.europa.eu/simpl/simpl-open/security/access-control-and-trust/supporting-security-services/gateway/tier-2-proxy/-/issues/6" target="_blank" rel="noopener"><code>tier-2-proxy#6</code><span>HttpClient leak: OOMKilled under load</span></a></li>
     </ol>
     <div class="stack">
-      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="23">23</span></span><p><b>GitLab issues</b><br>on code.europa.eu; 4 security reports are confidential</p></div>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="24">24</span></span><p><b>GitLab issues</b><br>on code.europa.eu; 4 security reports are confidential</p></div>
       <div class="tile" data-step="2"><span class="num"><span class="count" data-to="4">4</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/hackathon/fixes/README.md" target="_blank" rel="noopener">fixes ready as patches</a></b><br>4 more issues are already fixed in newer charts</p></div>
       <div class="tile" data-step="3"><span class="num"><span class="count" data-to="13">13</span></span><p><b><a href="https://github.com/ma3u/simpl-installation-guide/pulls?q=is%3Apr+created%3A2026-12-09" target="_blank" rel="noopener">pull requests, #70–#82</a></b><br>findings, patches, tests, dashboards, contribution plan and this deck in the guide's mirror</p></div>
     </div>
