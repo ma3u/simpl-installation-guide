@@ -176,7 +176,7 @@ The failed sign-ins rule fired for real during a load run (208 failed sign-ins i
   - The two failing requests are the same test in every run (the Provider's participant details), not load errors.
   - In that hour Kibana counted 726,832 API calls, 2,538 sign-ins and 5,020 requests from the test user; the request-spike rule fired.
   - **The 16-user stress phase was stopped by our watchdog** at 16:16 CET. At 16:01, two operators on the saturated node (`crossplane-rbac-manager` and the Argo Events controller of the Data Provider) lost their leader election and restarted. The second run showed this is an hourly API server or etcd stall, not our load (see below). The 40-user peak did not run, so Simpl's own limit was not reached. Next run: the spread generator, stress (16) to peak (40).
-- **Second stress run** (9 Dec, 16:31–16:57 CET; the generator now spread over all nodes; folders 00–05, 09 and **12-Load-data-exchange**, so every run does a real data exchange: search, offering, contract, S3 transfer; full report: [load and stress report](load/load-stress-report-20261209.md)):
+- **Second stress run** (9 Dec, 16:31–16:57 CET; the generator now spread over all nodes; folders 00–05, 09 and **12-Load-data-exchange**, so every run does a real data exchange: search, offering, contract, S3 transfer; full report: [second load and stress report](load/load-stress-report-20261209-run2.md)):
 
   | Phase | Virtual users | Duration | Runs | Requests/s | Run time (median, p95) |
   |---|---|---|---|---|---|
@@ -190,7 +190,7 @@ The failed sign-ins rule fired for real during a load run (208 failed sign-ins i
   - Failures under load: only the two known 403s (participant details for `a.w`). The `tls.unknown…` ping in the logs is our own negative test (05-Refusals/06), not a fault.
   - The `crossplane-rbac-manager` restarted again at 17:01, four minutes after the load stopped, at 11 % node CPU: an hourly API server or etcd stall, not our load.
 - **Data exchange, 9 Dec, 16:37 CET:** after the workarounds for [O38](#o38) and [O39](#o39), folder `06-Data-exchange` passes end to end: 1/1 run, **24/24 requests, 50/50 tests**; the offering is signed, published and found, the contract agreed and the transfer COMPLETED. Before: 31/50 tests, stuck at signing.
-- **Files:** the 4.0 collection with the load runner is in [bruno-4.0/](bruno-4.0/) (without `.env`; `tools/sync-secrets.sh` fills it from the cluster), the report of the first load test in [load/](load/load-stress-report-20261209.md).
+- **Files:** the 4.0 collection with the load runner is in [bruno-4.0/](bruno-4.0/) (without `.env`; `tools/sync-secrets.sh` fills it from the cluster), the reports of the [first](load/load-stress-report-20261209.md) and the [second](load/load-stress-report-20261209-run2.md) load test in `load/`.
 - 4.0 compared with 4.1: the same Tier 1 front doors, realms and component families; S3 is the in-cluster Garage; Keycloak issues the public issuer even for in-cluster logins.
 
 ## 7. GitLab issues and fixes
