@@ -2,3 +2,9 @@ generate_all_toc.sh
 toc_generator.py
 zz_joel_todo.md
 .envrc
+# local lab demo stand: generated per deployment, may contain passwords
+docs/local-lab/DEMO-STAND*.html
+docs/local-lab/DEMO-STAND*.json
+docs/local-lab/.icon-font-cache*
+docs/local-lab/.demo-user-password
+docs/local-lab/node_modules/

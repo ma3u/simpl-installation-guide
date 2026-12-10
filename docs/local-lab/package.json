@@ -1,0 +1,8 @@
+{
+  "name": "simpl-local-lab-demo-stand",
+  "private": true,
+  "description": "Demo-stand launcher of the local Simpl-Open lab: serves the cheat sheet and logs in automatically",
+  "dependencies": {
+    "playwright-core": "^1.65.1"
+  }
+}
