@@ -429,6 +429,15 @@ ol li{{margin:4px 0}} a{{color:#1f4e9c}}
 </ul>
 <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/multi-cloud-stackit.md" target="_blank">STACKIT plan and result</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/README.md" target="_blank">Install log</a></div>
 </div>
+<div class="card goal why" style="margin-bottom:12px"><h3>{ic("lightbulb")}Why we built this one-click overview</h3>
+<p class="muted">Not for a demo stand: we needed it ourselves. After each deployment we kept looking up the same things, and that took longer than the task itself.</p>
+<ul>
+<li><b>{len(EP)} endpoints</b> on four agents, each with its own address</li>
+<li><b>{N_LOGINS} different logins</b>: a Keycloak realm per agent, admins, tokens, basic auth</li>
+<li><b>{sum(1 for v in PW.values() if v)} passwords and tokens</b>, new with every deployment</li>
+<li><b>{sum(1 for k in PURPOSE if not k.endswith("-api"))} components</b> whose purpose is not clear from their names</li>
+</ul>
+<p>So this page reads the passwords from the cluster after each deployment, says in 3–5 words what each component is for and who logs in, and <b>one click opens any component, already logged in</b>.</p></div>
 <div class="card" style="margin-bottom:12px"><b>Presentation:</b> <a href="https://ma3u.github.io/simpl-installation-guide/" target="_blank">ma3u.github.io/simpl-installation-guide</a> (narrated, about 7 min) ·
 <b>Repository:</b> <a href="https://github.com/ma3u/simpl-installation-guide" target="_blank">github.com/ma3u/simpl-installation-guide</a> ·
 <b>Contribution plan:</b> <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/contribution-plan.md" target="_blank">status of every contribution</a></div>
