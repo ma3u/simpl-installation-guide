@@ -20,6 +20,44 @@
 > | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
 > | [Cryptography (CBOM) and post-quantum readiness](./docs/local-lab/security/CBOM.md) · [Roadmap](./docs/local-lab/security/PQC-ROADMAP.md) · [JDK 25 experiment](./docs/local-lab/security/PQC-TIER2-JDK25.md) | which algorithms Simpl uses (CycloneDX CBOM), how ready it is for post-quantum cryptography, hybrid ML-KEM between participants proven with JDK 25 |
 > | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) · [#3 STACKIT multi-cloud](https://github.com/ma3u/simpl-installation-guide/pull/3) |
+>
+> **What each component of the local lab is for.** Every component of the three agents and the Common components, in 3–5 words, with the demo user who logs in. The same lines are in the boxes of the [demo-stand cheat sheet](./docs/local-lab/ACCESS.md#demo-stand-one-page-cheat-sheet-with-automatic-login) and on slide 11 of the [presentation](https://ma3u.github.io/simpl-installation-guide/).
+>
+> | Agent | Component | What it is for | Demo user |
+> |---|---|---|---|
+> | **Platform** | Argo CD | Deploys and syncs all agents (GitOps) | `admin` |
+> | **Governance Authority** | Authority portal | Public start page, no login | – |
+> |  | Onboarding | Applicants request to join | `applicant.provider@simpl.test` |
+> |  | Approve requests | Notary approves requests | `m.t` |
+> |  | Participants | Members and credentials | `m.m` |
+> |  | Security attributes | Define identity attributes | `m.m` |
+> |  | Users and roles | Authority users and roles | `m.f` |
+> |  | Participant utility | Keypair, credential, echo | `e.j` |
+> |  | Schema Manager | SHACL schemas for offers | `ga.manager` |
+> |  | Keycloak admin | Logins, realms and users | `admin` |
+> | **Data Provider** | Provider portal | Public start page, no login | – |
+> |  | SD wizard | Describe and publish offers | `provider.user` |
+> |  | Catalogue | Search the data catalogue | `provider.user` |
+> |  | Participant utility | Credential and echo test | `t.w` |
+> |  | Users and roles | Sync roles and attributes | `t.w` |
+> |  | Consent management | Consents for shared data | `d.c` |
+> |  | Keycloak admin | Logins, realms and users | `admin` |
+> | **Consumer** | Consumer portal | Public start page, no login | – |
+> |  | Catalogue | Find, contract, transfer data | `m.b` |
+> |  | Participant utility | Credential and echo test | `t.w` |
+> |  | Users and roles | Sync roles and attributes | `t.w` |
+> |  | Keycloak admin | Logins, realms and users | `admin` |
+> | **Common components** | OpenBao | Secrets of all agents | `token` |
+> |  | Mailpit | Catches every outgoing e-mail | `admin` |
+> |  | Redpanda Console | Kafka topics and messages | `admin` |
+> |  | PostgreSQL | Databases of all agents | `postgres` |
+> |  | S3 (SeaweedFS) | Buckets for data transfer | `simpladmin` |
+>
+> <details><summary>The overview diagram</summary>
+>
+> ![Overview of the local lab: Governance Authority, Data Provider and Consumer with their portals, Keycloak and tier-2 gateways, and the Common components; every box names its purpose and demo user](./docs/presentation/img/local-overview.png)
+>
+> </details>
 
 # Installation Guide
 
