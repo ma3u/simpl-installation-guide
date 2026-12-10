@@ -249,9 +249,21 @@ body.portrait #s4 .term pre { font-size: 15px; }
 .goals li { font-size: 24px; }
 body.portrait .goals { grid-template-columns: 1fr; gap: 18px; } body.portrait .goals .card { padding: 22px 26px; gap: 14px; } body.portrait .goals h3 { font-size: 30px; } body.portrait .goals .lede { font-size: 21px; }
 body.portrait .goals .kpi .num { font-size: 48px; } body.portrait .goals .kpi p { font-size: 17px; } body.portrait .goals li { font-size: 20px; }
-#s5c .ov { flex: 0 0 auto; display: flex; flex-direction: column; align-self: center; margin-top: 18px; }
-#s5c .ov img { height: 600px; width: auto; display: block; background: #fff; }
-body.portrait #s5c .ov { flex: 0 0 auto; margin-top: auto; margin-bottom: auto; } body.portrait #s5c .ov img { width: 100%; height: auto; }
+#s5c { padding: 64px 80px 96px; gap: 26px; }
+#s5c .ovgrid { flex: 1; min-height: 0; display: flex; gap: 36px; align-items: stretch; }
+#s5c .why { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+#s5c h2 { font-size: 62px; margin-bottom: 10px; }
+#s5c .tile { padding: 10px 20px; gap: 20px; } #s5c .tile .num { font-size: 60px; min-width: 96px; } #s5c .tile p { font-size: 22px; line-height: 1.25; }
+#s5c .tile.one { border-color: var(--orange); } #s5c .tile.one .num { color: var(--orange); }
+#s5c .ov { flex: 0 0 auto; display: flex; flex-direction: column; }
+#s5c .ov img { height: 772px; width: auto; display: block; background: #fff; }
+body.portrait #s5c { padding: 56px 48px 150px; gap: 20px; }
+body.portrait #s5c .ovgrid { flex-direction: column; gap: 20px; }
+body.portrait #s5c .why { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex: 0 0 auto; }
+body.portrait #s5c h2 { grid-column: 1 / -1; font-size: 52px; }
+body.portrait #s5c .tile { flex-direction: row; align-items: center; padding: 8px 12px; gap: 12px; } body.portrait #s5c .tile.one { grid-column: 1 / -1; }
+body.portrait #s5c .tile .num { font-size: 40px; min-width: 56px; } body.portrait #s5c .tile p { font-size: 16px; }
+body.portrait #s5c .ov img { width: 100%; height: auto; }
 .four { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; }
 .four .card { flex-direction: row; gap: 32px; align-items: flex-start; }
 .four .card > div { flex: 1; min-width: 0; }
@@ -745,13 +757,22 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 
 <!-- 10 -->
 <!-- 5c -->
-<section class="slide" id="s5c" data-steps="">
+<section class="slide" id="s5c" data-steps="0.108,0.151,0.221,0.372,0.885">
   <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
-  <p class="eyebrow a">Live system · every component at a glance <span class="ver">Simpl-Open 4.1</span></p>
-  <h2 class="a" style="--d:.1">What each component <span class="gold">is for</span></h2>
-  <div class="frame ov a" style="--d:.3">
-    <div class="bar"><span></span><span></span><span></span><em>http://127.0.0.1:18899 · demo stand overview</em><b class="live">live system</b></div>
-    <img src="img/local-overview.png" alt="Overview of the local lab: Governance Authority, Data Provider and Consumer with their portals, Keycloak and tier-2 gateways, and the Common components; every box names its purpose and the demo user">
+  <p class="eyebrow a">Live system · local lab on one screen <span class="ver">Simpl-Open 4.1</span></p>
+  <div class="ovgrid">
+    <div class="why">
+      <h2 class="a" style="--d:.1">Why a <span class="gold" style="white-space:nowrap">one-click</span> overview</h2>
+      <div class="tile" data-step="1"><span class="num"><span class="count" data-to="30">30</span></span><p><b>endpoints</b><br>on four agents</p></div>
+      <div class="tile" data-step="2"><span class="num"><span class="count" data-to="15">15</span></span><p><b>different logins</b><br>realms, admins, tokens</p></div>
+      <div class="tile" data-step="3"><span class="num"><span class="count" data-to="10">10</span></span><p><b>passwords</b><br>new with every deployment</p></div>
+      <div class="tile" data-step="4"><span class="num"><span class="count" data-to="27">27</span></span><p><b>purposes</b><br>not clear from the names</p></div>
+      <div class="tile one" data-step="5"><span class="num">1</span><p><b>click</b><br>opens it, already logged in</p></div>
+    </div>
+    <div class="frame ov a" style="--d:.3">
+      <div class="bar"><span></span><span></span><span></span><em>http://127.0.0.1:18899 · one-click overview</em><b class="live">live system</b></div>
+      <img src="img/local-overview.png" alt="One-click overview of the local lab: Governance Authority, Data Provider and Consumer with their portals, Keycloak and tier-2 gateways, and the Common components; every box names its purpose and the demo user">
+    </div>
   </div>
 </section>
 
