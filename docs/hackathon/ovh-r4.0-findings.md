@@ -150,7 +150,7 @@ Six alert rules (Elasticsearch query rules in ES|QL mode, one alert per particip
 
 The failed sign-ins rule fired for real during a load run (208 failed sign-ins in 3 minutes, see [O36](#o36)). **Limits:** on the `basic` licence alerts only land in Kibana and the index (no mail or webhook); the thresholds are absolute; business events carry no dataset or offer ID, so "most used data" groups by request path.
 
-**Files:** [kibana/](kibana/): `build_dashboards.py` writes `simpl-dashboards.ndjson` (21 saved objects: 4 dashboards, 7 saved searches, 2 data views, 8 tags; import with *Stack Management → Saved objects*), `build_alert_rules.py` writes `install-alert-rules.sh` (needs `ELASTIC_PASSWORD`).
+**Files:** [kibana/](kibana/): `build_dashboards.py` writes `simpl-dashboards.ndjson` (21 saved objects: 4 dashboards, 7 saved searches, 2 data views, 8 tags; import with *Stack Management → Saved objects*), `build_alert_rules.py` writes `install-alert-rules.sh` (needs `ELASTIC_PASSWORD`). Screenshots of the dashboards and alert rules: [kibana/README.md](kibana/README.md).
 
 ## 6. Bruno tests and load tests for 4.0 (R3)
 
