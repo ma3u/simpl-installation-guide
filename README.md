@@ -21,7 +21,7 @@
 > | [Cryptography (CBOM) and post-quantum readiness](./docs/local-lab/security/CBOM.md) · [Roadmap](./docs/local-lab/security/PQC-ROADMAP.md) · [JDK 25 experiment](./docs/local-lab/security/PQC-TIER2-JDK25.md) | which algorithms Simpl uses (CycloneDX CBOM), how ready it is for post-quantum cryptography, hybrid ML-KEM between participants proven with JDK 25 |
 > | Proposed changes (pull requests against `upstream`) | [#1 guide and fixes](https://github.com/ma3u/simpl-installation-guide/pull/1) · [#2 security scanning](https://github.com/ma3u/simpl-installation-guide/pull/2) · [#3 STACKIT multi-cloud](https://github.com/ma3u/simpl-installation-guide/pull/3) |
 >
-> **What each component of the local lab is for.** Every component of the three agents and the Common components, in 3–5 words, with the demo user who logs in. The same lines are in the boxes of the [demo-stand cheat sheet](./docs/local-lab/ACCESS.md#demo-stand-one-page-cheat-sheet-with-automatic-login) and on slide 11 of the [presentation](https://ma3u.github.io/simpl-installation-guide/).
+> **What each component of the local lab is for.** We built the [one-click overview](./docs/local-lab/ACCESS.md#one-click-overview-every-endpoint-login-and-password-on-one-page) because the lab has 30 endpoints, 15 different logins, 10 passwords that change with every deployment, and components whose purpose is not clear from their names. Every component of the three agents and the Common components, in 3–5 words, with the demo user who logs in. The same lines are in the boxes of the overview and on slide 11 of the [presentation](https://ma3u.github.io/simpl-installation-guide/).
 >
 > | Agent | Component | What it is for | Demo user |
 > |---|---|---|---|

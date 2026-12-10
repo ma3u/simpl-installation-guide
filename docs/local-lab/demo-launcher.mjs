@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Demo-stand launcher for the LOCAL Simpl-Open lab: serves the cheat sheet with passwords on
+// Launcher of the one-click overview of the LOCAL Simpl-Open lab: serves the cheat sheet with passwords on
 // http://127.0.0.1:18899 and logs you in automatically when you click a "log in as" button or a box
 // of the overview. Every login identity (e.g. Provider t.w) gets its own Chrome window and profile, so
 // sessions of different users at the same agent never collide, and a second click opens at once.

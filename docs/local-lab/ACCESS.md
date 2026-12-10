@@ -30,9 +30,11 @@ Other items: `Simpl Local – Argo CD`, `– OpenBao root token`, `– Mailpit`,
 | TLS | Local CA "Simpl-Open Local Root CA (simpl.test only)", name-constrained to `*.simpl.test` |
 | Status legend | ✅ reachable as expected · 🔒 reachable, login required (401/403/redirect) · ⏳ waits for onboarding · ⚠️ reachable, see note |
 
-## Demo stand: one-page cheat sheet with automatic login
+## One-click overview: every endpoint, login and password on one page
 
-The passwords change with every deployment, so the cheat sheet never stores them: it reads them from the running cluster (Kubernetes secrets, OpenBao) and from `.demo-user-password` each time it is built. Only the scripts are in git; the generated pages are not.
+**Why we built it.** The lab has 30 endpoints on four agents, 15 different logins (a Keycloak realm per agent, admins, tokens), 10 passwords and tokens that change with every deployment, and 27 components whose purpose is not clear from their names. Looking that up each time took longer than the task itself. The overview puts all of it on one screen: every component with its purpose and its user, and one click opens it, already logged in.
+
+The passwords change with every deployment, so the page never stores them: it reads them from the running cluster (Kubernetes secrets, OpenBao) and from `.demo-user-password` each time it is built. Only the scripts are in git; the generated pages are not.
 
 ```bash
 cd local-lab

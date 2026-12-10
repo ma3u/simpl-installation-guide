@@ -51,7 +51,7 @@ window.NARRATION = [
   },
   {
     "id": "11-components",
-    "text": "Here is the whole lab at a glance, as our demo stand shows it. Each agent has its portal, its own Keycloak and a tier-2 gateway, connected by mutual TLS. Every box says what the component is for, and which demo user logs in. At the stand, one click on a box opens it, already logged in.",
+    "text": "Why did we build this page? The local lab has thirty endpoints, fifteen different logins, and ten passwords and tokens that change with every deployment. And from its name alone, you rarely know what a component is for. So we put all of it on one screen: every box says what it is for, and who logs in. After each deployment the page reads the passwords from the cluster, and one click opens any component, already logged in.",
     "speaker": "Matthias"
   },
   {

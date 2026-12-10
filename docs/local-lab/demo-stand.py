@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Demo-stand cheat sheet for the LOCAL Simpl-Open lab (kind-simpl, *.simpl.test).
+"""One-click overview (cheat sheet) of the LOCAL Simpl-Open lab (kind-simpl, *.simpl.test).
+
+Why: the lab has about 30 endpoints, a dozen different logins, passwords and tokens that change with every
+deployment, and components whose purpose is not obvious from their name. This page puts all of it on one
+screen, read from the running cluster, and opens any component with one click, already logged in.
 
 Writes two pages next to this script:
   DEMO-STAND.html               overview + endpoints + users, passwords left out (safe to show or share)
@@ -174,6 +178,7 @@ PURPOSE = {  # 3-5 words: what the component is for (half-width boxes: at most ~
     "x-bao": "Secrets of all agents", "x-mail": "Catches every outgoing e-mail",
     "x-kafka": "Kafka topics and messages", "x-pg": "Databases of all agents",
     "x-s3": "Buckets for data transfer",
+    "a-api": "Back ends for tier-1 calls", "p-api": "Back ends for tier-1 calls", "c-api": "Back ends for tier-1 calls",
 }
 BH, DY = 58, 78   # box height; how much lower everything below the agent boxes sits than before
 def _lay():
@@ -302,6 +307,9 @@ def pw_cell(key, with_pw):
     return f'<td class="m"><span class="pw">{html.escape(v)}</span> <button class="cp" data-v="{html.escape(v)}" title="copy">{ic("content_copy")}</button></td>'
 
 
+N_LOGINS = len({u.strip() for e in EP if e[6] for u in e[5].split(",") if u.strip()})
+
+
 def page(with_pw):
     doc = _page(with_pw)
     return doc.replace("@@ICONFONT@@", icon_font_css(USED_ICONS), 1)
@@ -323,7 +331,7 @@ def _page(with_pw):
             badge = f'<span class="st s{st[:1]}">{st}</span>' if st else ""
             btns = "".join(f'<button class="go" data-id="{i}" data-user="{html.escape(u["user"])}">{ic("login")} {html.escape(u["user"] if kind(i, pk) != "openbao" else "root token")}</button> '
                            for u in LOGINS[i]) if with_pw else ""
-            rows.append(f'<tr><td><b>{html.escape(name)}</b><div class="muted">{html.escape(what)}</div></td><td>{link} {badge}</td>'
+            rows.append(f'<tr><td><b>{html.escape(name)}</b>{"<div class=pu>" + html.escape(PURPOSE[i]) + "</div>" if i in PURPOSE else ""}<div class="muted">{html.escape(what)}</div></td><td>{link} {badge}</td>'
                         f'<td class="m">{html.escape(user).replace(", ", "<br>")}</td>{pw_cell(pk, with_pw)}'
                         + (f'<td class="noprint">{btns}</td>' if with_pw else '') + '</tr>')
     urows = "".join(f'<tr><td>{html.escape(r)}</td><td class="m">{html.escape(u)}</td><td>{html.escape(ro)}</td><td>{html.escape(f)}</td></tr>' for r, u, ro, f in USERS)
@@ -332,7 +340,7 @@ def _page(with_pw):
     gitea = ""
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 @@ICONFONT@@
-<title>Simpl-Open local lab · demo stand{' · credentials' if with_pw else ''}</title>
+<title>Simpl-Open local lab · one-click overview{' · credentials' if with_pw else ''}</title>
 <style>
 :root{{--ink:#1d1d24;--mute:#6b6b78;--line:#e3e3ea}}
 *{{box-sizing:border-box}} body{{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);margin:0;background:#f7f7fa}}
@@ -349,7 +357,7 @@ html{{scroll-behavior:smooth}} body{{padding-right:62px}} [data-toc]{{scroll-mar
 .hero{{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,19vw,340px);gap:16px;padding:14px 22px 16px}}
 .dia{{min-height:0;min-width:0;container-type:size;display:flex;align-items:center;justify-content:center}} .dia svg{{width:min(100cqw,calc(100cqh * 1170 / 742));height:auto}}
 .side{{display:flex;flex-direction:column;gap:12px;justify-content:center;min-height:0;overflow:auto}}
-.sg h3{{margin:0 0 10px;font-size:15px;color:#1f4e9c;line-height:1.25}} .sg h3 .ms{{margin-right:6px}}
+.sg h3,.why h3{{margin:0 0 10px;font-size:15px;color:#1f4e9c;line-height:1.25}} .sg h3 .ms{{margin-right:6px}}
 .kp{{display:grid;grid-template-columns:1fr 1fr;gap:8px}} .kp div{{background:#f4f6fb;border-radius:10px;padding:8px 10px}} .kp b{{display:block;font-size:clamp(17px,1.35vw,24px);color:#1f4e9c}} .kp span{{font-size:12px;color:var(--mute);line-height:1.2;display:block}}
 .lg{{font-size:12.5px;display:grid;gap:5px}} .dt{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px}} .dt.g{{background:#2e9d5b}} .dt.r{{background:#c0392b}} .dt.d{{border:2px dashed #c0392b;border-radius:3px}}
 @media (max-aspect-ratio:17/10){{.hero{{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}} .side{{flex-direction:row;overflow:visible}} .side .card{{flex:1}} .sg h3{{margin-bottom:6px}} .kp{{grid-template-columns:repeat(4,1fr);gap:6px}} .kp div{{padding:5px 8px}} .kp b{{font-size:18px}} .lg{{flex:.7!important;align-content:center}}}}
@@ -358,7 +366,7 @@ h1{{font-size:26px;margin:0 0 4px}} h2{{font-size:19px;margin:30px 0 10px}} .mut
 .top{{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}}
 .card{{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}}
 svg{{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}}
-svg .h{{font:700 17px sans-serif}} svg .b{{font:600 13.5px sans-serif;fill:#1d1d24}} svg .s{{font:11.5px sans-serif;fill:#6b6b78}} svg .r{{font:600 11.5px sans-serif;fill:#c0392b}} svg .pp{{font:11px sans-serif;fill:#3d3d48}}
+svg .h{{font:700 17px sans-serif}} svg .b{{font:600 13.5px sans-serif;fill:#1d1d24}} svg .s{{font:11.5px sans-serif;fill:#6b6b78}} svg .r{{font:600 11.5px sans-serif;fill:#c0392b}} svg .pp{{font:11px sans-serif;fill:#3d3d48}} .pu{{font-size:13.5px;color:#1f4e9c;margin:1px 0 2px}} .why{{border-left:4px solid #c8102e}} .why p{{margin:2px 0 8px;font-size:13px;line-height:1.35}} #pw + table td:first-child{{min-width:230px}}
 svg .bx{{fill:#fff;stroke-width:1.6}} svg a .lk:hover .bx{{fill:#eef3ff;stroke-width:2.6}} svg a{{cursor:pointer}}
 table{{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}}
 td,th{{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}} th{{background:#f0f0f5;font-size:13px}}
@@ -380,11 +388,13 @@ ol li{{margin:4px 0}} a{{color:#1f4e9c}}
 </style></head><body class="hidepw">
 <nav id="toc" class="noprint" aria-label="Contents"><i class="bar2"><b></b></i><a href="#overview" data-for="overview" title="Overview">{ic("hub")}<span>Overview</span></a><a href="#pw" data-for="pw" title="Endpoints and passwords">{ic("key")}<span>Endpoints and passwords</span></a><a href="#done" data-for="done" title="What we did">{ic("task_alt")}<span>What we did</span></a><a href="#users" data-for="users" title="Demo users">{ic("group")}<span>Demo users</span></a><a href="#flow" data-for="flow" title="Demo flow">{ic("play_circle")}<span>Demo flow</span></a><a href="#fix" data-for="fix" title="If something is off">{ic("build")}<span>If something is off</span></a></nav>
 <div class="screen" id="overview" data-toc>
-<header class="bar"><div class="ttl"><h1>Simpl-Open 4.1 · local lab · demo stand</h1>
+<header class="bar"><div class="ttl"><h1>Simpl-Open 4.1 · local lab · one-click overview</h1>
 <div class="muted">kind cluster <code>kind-simpl</code> on this Mac · <code>*.{D}</code> · generated {now} · {answered}/{probed} endpoints answered{' · <b>test passwords: do not share</b>' if with_pw else ' · passwords left out'}</div></div>
 <div class="acts noprint">{'<span id="lb"></span>' if with_pw else ''}<a class="hl" href="https://ma3u.github.io/simpl-installation-guide/" target="_blank">{ic("slideshow")} Presentation</a><a class="hl" href="#done">{ic("task_alt")} What we did</a>{'<button id="rf" title="Read the passwords of the current deployment again">' + ic("refresh") + '<span class="bl"> refresh passwords</span></button><button id="pwt" title="Passwords are blurred; hover over one to see it">' + ic("visibility") + '<span class="bl"> show passwords</span></button>' if with_pw else ''}<button id="fs" title="Full screen (key F)">{ic("fullscreen")}<span class="bl"> full screen</span></button></div></header>
 <section class="hero"><div class="dia">{svg()}</div>
 <aside class="side">
+<div class="card why"><h3>{ic("lightbulb")}Why this page</h3><p>Too many endpoints, logins and passwords to keep in your head, new with every deployment. Here: what each component is for, and one click opens it, logged in.</p>
+<div class="kp"><div><b>{len(EP)}</b><span>endpoints</span></div><div><b>{N_LOGINS}</b><span>different logins</span></div><div><b>{sum(1 for v in PW.values() if v)}</b><span>passwords, new per deployment</span></div><div><b>1</b><span>click to a logged-in page</span></div></div></div>
 <div class="card sg"><h3>{ic("laptop_mac")}A better developer experience on the Mac</h3>
 <div class="kp"><div><b>−24 %</b><span>memory vs upstream</span></div><div><b>6.5 min</b><span>restart, all pods ready</span></div><div><b>≈1 min</b><span>all 335 tests</span></div><div><b>22 GiB</b><span>four agents + data exchange</span></div></div></div>
 <div class="card sg"><h3>{ic("cloud")}STACKIT: a second, German cloud</h3>
