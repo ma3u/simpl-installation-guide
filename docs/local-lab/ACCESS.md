@@ -30,6 +30,23 @@ Other items: `Simpl Local – Argo CD`, `– OpenBao root token`, `– Mailpit`,
 | TLS | Local CA "Simpl-Open Local Root CA (simpl.test only)", name-constrained to `*.simpl.test` |
 | Status legend | ✅ reachable as expected · 🔒 reachable, login required (401/403/redirect) · ⏳ waits for onboarding · ⚠️ reachable, see note |
 
+## Demo stand: one-page cheat sheet with automatic login
+
+The passwords change with every deployment, so the cheat sheet never stores them: it reads them from the running cluster (Kubernetes secrets, OpenBao) and from `.demo-user-password` each time it is built. Only the scripts are in git; the generated pages are not.
+
+```bash
+cd local-lab
+npm install              # once: playwright-core for the launcher (uses your Google Chrome)
+./demo-launcher.mjs      # reads the passwords of the current deployment, then serves http://127.0.0.1:18899
+```
+
+- **First screen** (press <kbd>F</kbd> for full screen): the clickable overview of all three agents and the Common components, each box with its purpose and demo user, plus the two goals (Mac developer experience, STACKIT). A table of contents on the right follows you down the page.
+- **Click a box** or a login button: Chrome opens the page logged in as that user, one window and profile per user, so sessions never collide.
+- **refresh passwords** after a redeploy: reads the current secrets again (about 2 s) and reloads the page.
+- Passwords are **blurred** until you press **show passwords**; the copy buttons work while they are blurred.
+- `./demo-stand.py` alone writes `DEMO-STAND.html` (no passwords, safe to show) and `DEMO-STAND-CREDENTIALS.html` / `.json` (mode 600, git-ignored). Another cluster or domain: `KCTX=<context> DOMAIN=<domain> ./demo-stand.py`.
+- `./demo-launcher.mjs --test` logs in to every link headless and reports PASS or FAIL per link.
+
 ## One-time setup on the Mac (done)
 
 ```bash
