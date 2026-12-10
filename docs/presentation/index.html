@@ -249,6 +249,9 @@ body.portrait #s4 .term pre { font-size: 15px; }
 .goals li { font-size: 24px; }
 body.portrait .goals { grid-template-columns: 1fr; gap: 18px; } body.portrait .goals .card { padding: 22px 26px; gap: 14px; } body.portrait .goals h3 { font-size: 30px; } body.portrait .goals .lede { font-size: 21px; }
 body.portrait .goals .kpi .num { font-size: 48px; } body.portrait .goals .kpi p { font-size: 17px; } body.portrait .goals li { font-size: 20px; }
+#s5c .ov { flex: 0 0 auto; display: flex; flex-direction: column; align-self: center; margin-top: 18px; }
+#s5c .ov img { height: 600px; width: auto; display: block; background: #fff; }
+body.portrait #s5c .ov { flex: 0 0 auto; margin-top: auto; margin-bottom: auto; } body.portrait #s5c .ov img { width: 100%; height: auto; }
 .four { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; }
 .four .card { flex-direction: row; gap: 32px; align-items: flex-start; }
 .four .card > div { flex: 1; min-width: 0; }
@@ -294,12 +297,12 @@ body.portrait #s8 .four .wide > div { display: block; } body.portrait #s8 .four 
 .tl-row { padding-top: 16px; }
 .tl-name b { font: 700 32px/1 var(--display); display: block; } .tl-name small { font: 400 20px/1.2 var(--mono); color: var(--mute); }
 .tl-track { position: relative; height: 50px; }
-.bar { position: absolute; top: 0; height: 100%; border-radius: 25px; display: flex; align-items: center; padding: 0 20px; font: 600 22px/1 var(--body); font-style: normal;
+.tl-track .bar { position: absolute; top: 0; height: 100%; border-radius: 25px; display: flex; align-items: center; padding: 0 20px; font: 600 22px/1 var(--body); font-style: normal;
   white-space: nowrap; overflow: hidden; color: var(--night); transform-origin: left; transform: scaleX(0); transition: transform 1.2s cubic-bezier(.2,.7,.2,1) .25s; }
-.on .bar { transform: none; } .on .bar + .bar { transition-delay: .9s; }
-.bar.done { background: var(--good); } .bar.done.w2 { background: var(--cyan); }
-.bar.run { background: var(--orange); color: var(--night); background-image: linear-gradient(110deg, transparent 40%, #ffffff40 50%, transparent 60%); background-size: 240% 100%; animation: sheen 2.8s linear infinite; }
-.bar.next { background: transparent; border: 3px dashed var(--cyan); color: var(--cyan); }
+.on .tl-track .bar { transform: none; } .on .tl-track .bar + .bar { transition-delay: .9s; }
+.tl-track .bar.done { background: var(--good); } .tl-track .bar.done.w2 { background: var(--cyan); }
+.tl-track .bar.run { background: var(--orange); color: var(--night); background-image: linear-gradient(110deg, transparent 40%, #ffffff40 50%, transparent 60%); background-size: 240% 100%; animation: sheen 2.8s linear infinite; }
+.tl-track .bar.next { background: transparent; border: 3px dashed var(--cyan); color: var(--cyan); }
 @keyframes sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
 .tl-now { position: absolute; top: 58px; bottom: 14px; left: calc(28px + var(--name) + (100% - 56px - var(--name)) * .586); width: 0; border-left: 3px solid var(--paper); }
 .tl-now em { position: absolute; top: -8px; left: 10px; font: 500 20px/1 var(--mono); font-style: normal; color: var(--paper); background: var(--panel); padding: 2px 6px; }
@@ -387,7 +390,7 @@ body.portrait .tl { --name: 0px; padding: 16px 22px 20px; }
 body.portrait .tl-head { font-size: 20px; } body.portrait .tl-head span { display: none; } body.portrait .tl-head { grid-template-columns: repeat(5, 1fr); }
 body.portrait .tl-row { display: block; padding-top: 12px; }
 body.portrait .tl-name { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; } body.portrait .tl-name b { font-size: 26px; }
-body.portrait .tl-track { height: 44px; } body.portrait .bar { font-size: 16px; padding: 0 10px; }
+body.portrait .tl-track { height: 44px; } body.portrait .tl-track .bar { font-size: 16px; padding: 0 10px; }
 body.portrait .tl-now { left: calc(22px + (100% - 44px) * .586); top: 52px; } body.portrait .tl-now em { top: 2px; font-size: 17px; }
 body.portrait .waves { grid-template-columns: 1fr; gap: 18px; } body.portrait .waves .card { padding: 20px 24px; gap: 12px; }
 body.portrait .waves h3 { font-size: 30px; } body.portrait .waves h3 .mute { font-size: 19px; display: block; margin-top: 6px; }
@@ -741,6 +744,17 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 10 -->
+<!-- 5c -->
+<section class="slide" id="s5c" data-steps="">
+  <span class="tgt a" style="--d:.2"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><b>MacBook</b></span>
+  <p class="eyebrow a">Live system · every component at a glance <span class="ver">Simpl-Open 4.1</span></p>
+  <h2 class="a" style="--d:.1">What each component <span class="gold">is for</span></h2>
+  <div class="frame ov a" style="--d:.3">
+    <div class="bar"><span></span><span></span><span></span><em>http://127.0.0.1:18899 · demo stand overview</em><b class="live">live system</b></div>
+    <img src="img/local-overview.png" alt="Overview of the local lab: Governance Authority, Data Provider and Consumer with their portals, Keycloak and tier-2 gateways, and the Common components; every box names its purpose and the demo user">
+  </div>
+</section>
+
 <section class="slide" id="s6" data-steps=".12,.34,.46,.8">
   <span class="tgt a" style="--d:.2"><img src="img/logo-stackit.svg" alt="STACKIT"></span>
   <p class="eyebrow a">Achievement 3 · in the sovereign cloud <span class="ver">Simpl-Open 4.1</span></p>
