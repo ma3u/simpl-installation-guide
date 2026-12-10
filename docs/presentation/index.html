@@ -239,6 +239,16 @@ body.portrait #s4 .term pre { font-size: 15px; }
 @keyframes march { to { background-position: 16px 0; } }
 
 /* ---------- slide 8: outlook ---------- */
+.goals { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; flex: 1; min-height: 0; }
+.goals .card { gap: 22px; padding: 30px 34px; }
+.goals .gh { display: flex; align-items: center; gap: 20px; } .goals .gh img { height: 50px; width: auto; display: block; } .goals .gh img[src*="apple"] { height: 54px; } .goals h3 { font-size: 33px; }
+.goals .lede { font-size: 25px; color: var(--mute); }
+.goals .kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.goals .kpi > div { background: #0b2d6899; border: 1px solid var(--line); border-radius: 18px; padding: 16px 20px; }
+.goals .kpi .num { font-size: 66px; } .goals .kpi small { font-size: 30px; margin-left: 6px; } .goals .kpi p { font-size: 21px; color: var(--mute); margin-top: 8px; line-height: 1.25; }
+.goals li { font-size: 24px; }
+body.portrait .goals { grid-template-columns: 1fr; gap: 18px; } body.portrait .goals .card { padding: 22px 26px; gap: 14px; } body.portrait .goals h3 { font-size: 30px; } body.portrait .goals .lede { font-size: 21px; }
+body.portrait .goals .kpi .num { font-size: 48px; } body.portrait .goals .kpi p { font-size: 17px; } body.portrait .goals li { font-size: 20px; }
 .four { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; min-height: 0; }
 .four .card { flex-direction: row; gap: 32px; align-items: flex-start; }
 .four .card > div { flex: 1; min-width: 0; }
@@ -621,7 +631,36 @@ body.playing .startrow { opacity: 0; visibility: hidden; transition: opacity .4s
 </section>
 
 <!-- 7 -->
-<section class="slide" id="s3" data-steps="0.15,0.392,0.624,0.812">
+<!-- 3a -->
+<section class="slide" id="s3a" data-steps="0.198,0.633">
+  <p class="eyebrow a">Before the hackathon · two goals <span class="ver">Simpl-Open 4.1</span></p>
+  <h2 class="a" style="--d:.1">A better <span class="gold">Mac</span>, a second <span class="gold">German cloud</span></h2>
+  <div class="goals">
+    <div class="card" data-step="1">
+      <div class="gh"><img src="img/logo-apple.svg" alt="" aria-hidden="true"><h3>A better developer experience on the Mac</h3></div>
+      <p class="lede">The whole data space on one MacBook with Apple silicon. With the upstream settings it does not fit on a laptop: pods are refused.</p>
+      <div class="kpi">
+        <div><span class="num">−<span class="count" data-to="24">24</span><small>%</small></span><p>memory for the same components</p></div>
+        <div><span class="num">6.5<small>min</small></span><p>from restart to all pods ready</p></div>
+        <div><span class="num">≈1<small>min</small></span><p>for all 335 tests</p></div>
+      </div>
+      <ul><li>Native arm64 images: Java services start twice as fast</li><li>Keycloak starts in 4.6&nbsp;s instead of 45.8&nbsp;s</li><li>One-click logins for every demo user</li></ul>
+    </div>
+    <div class="card" data-step="2">
+      <div class="gh"><img src="img/logo-stackit.svg" alt="STACKIT"><h3>A second, German cloud provider</h3></div>
+      <p class="lede">Next to OVHcloud, the same agent manifests run on STACKIT Kubernetes Engine, the sovereign cloud of the Schwarz Group.</p>
+      <div class="kpi">
+        <div><span class="num"><span class="count" data-to="53">53</span><small>min</small></span><p>from an empty project to onboarded participants</p></div>
+        <div><span class="num"><span class="count" data-to="111">111</span></span><p>pods ready on 3 nodes</p></div>
+        <div><span class="num"><span class="count" data-to="32">32</span></span><p>public endpoints with Let's Encrypt</p></div>
+      </div>
+      <ul><li>Only the domain, the certificate issuer and five platform details change</li><li>Data exchange end to end: publish, find, contract, transfer</li><li>About €1.55 per hour while running, torn down after each test</li></ul>
+    </div>
+  </div>
+  <p class="src" data-step="2">Sources: <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/performance-tuning.md" target="_blank" rel="noopener">Mac: measurements</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/single-path-guide.md" target="_blank" rel="noopener">single-path guide</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/multi-cloud-stackit.md" target="_blank" rel="noopener">STACKIT: plan and result</a> · <a href="https://github.com/ma3u/simpl-installation-guide/blob/main/docs/stackit/README.md" target="_blank" rel="noopener">install log</a></p>
+</section>
+
+<section class="slide" id="s3" data-steps="0.051,0.317,0.581,0.793">
   <p class="eyebrow a">Before the hackathon · four main challenges <span class="ver">Simpl-Open 4.1</span></p>
   <h2 class="a" style="--d:.1">What made the day hard</h2>
   <div class="four ch">
