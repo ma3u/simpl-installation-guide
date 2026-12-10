@@ -1,6 +1,13 @@
 > **Unofficial mirror with proposed changes** by Matthias Buchhorn-Roth, prepared for the Simpl-Open hackathon (9 Dec 2026).
 > Upstream: [code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide](https://code.europa.eu/simpl/simpl-open/cross-cutting/documentation/installation-guide) (EUPL-1.2, unchanged copy on branch [`upstream`](https://github.com/ma3u/simpl-installation-guide/tree/upstream)).
 >
+> **Our two goals for Simpl-Open 4.1**
+>
+> 1. **A better developer experience on the Mac.** The whole data space (Governance Authority, Data Provider, Consumer, Common Components) runs on one MacBook with Apple silicon; with the upstream settings it does not fit on a laptop. **−24 % memory** for the same components, native arm64 images (Java services start twice as fast), **a restart in 6.5 min** to all pods ready, **all 335 Bruno tests in about one minute**. [Measurements](./docs/performance-tuning.md) · [Single-path guide](./docs/single-path-guide.md)
+> 2. **A second, German cloud provider: STACKIT.** Next to OVHcloud, the same agent manifests run on STACKIT Kubernetes Engine, the sovereign cloud of the Schwarz Group: **53 min** from an empty project to onboarded participants, 111 pods, 32 public endpoints with Let's Encrypt, data exchange end to end, about €1.55 per hour while running. [Plan and result](./docs/multi-cloud-stackit.md) · [Install log](./docs/stackit/README.md)
+>
+> Both are on slide 7 of the [narrated presentation](https://ma3u.github.io/simpl-installation-guide/).
+>
 > | Start here | |
 > |---|---|
 > | [Single-path installation guide](./docs/single-path-guide.md) | 12 tested steps from an empty cluster to onboarded Provider and Consumer (Simpl-Open 4.1) |
