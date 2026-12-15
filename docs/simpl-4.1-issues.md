@@ -22,12 +22,12 @@ Status as of 15 Dec 2026. All issues were checked against the newest upstream `m
 | Platform | Version | Findings | Tracked as | Tests |
 |---|---|---|---|---|
 | MacBook (kind, Apple silicon) | 4.1 | 58 ([L1–L58](installation-findings.md)) | 23 new GitHub issues, 5 additions to upstream issues | 335/335 |
-| STACKIT (SKE, 3 nodes) | 4.1 | 10 ([S1–S10](stackit/README.md#5-fixes-and-findings-on-stackit)), 9 of them also seen on the MacBook | the MacBook issues; S10 **not filed yet** | 279/279 |
+| STACKIT (SKE, 3 nodes) | 4.1 | 10 ([S1–S10](stackit/README.md#5-fixes-and-findings-on-stackit)), 9 of them also seen on the MacBook | the MacBook issues, and [#135](https://github.com/ma3u/simpl-installation-guide/issues/135) for S10 | 279/279 |
 | OVHcloud (hackathon sandbox) | **4.0** | [O1–O43](hackathon/ovh-r4.0-findings.md) | 24 GitLab issues on code.europa.eu, 3 of them still true for 4.1 | 180/184 |
 
 **Where the issues are.** Findings on 4.1 are tracked in this repository first, with the label [`simpl-4.1`](https://github.com/ma3u/simpl-installation-guide/issues?q=label%3Asimpl-4.1), until the route to the Commission's GitLab is agreed. The 4.0 hackathon issues are on code.europa.eu. Every 4.1 issue title starts with `[Simpl-Open 4.1]`.
 
-**Severity of the 23 new issues:** 2 high, 14 medium, 7 low. Not filed yet: S10. Security: 3 issues ([#119](https://github.com/ma3u/simpl-installation-guide/issues/119), [#120](https://github.com/ma3u/simpl-installation-guide/issues/120), [#121](https://github.com/ma3u/simpl-installation-guide/issues/121)) and S10.
+**Severity of the 24 new issues (23 from the MacBook, 1 from STACKIT):** 3 high, 14 medium, 7 low. Security: 4 issues ([#119](https://github.com/ma3u/simpl-installation-guide/issues/119), [#120](https://github.com/ma3u/simpl-installation-guide/issues/120), [#121](https://github.com/ma3u/simpl-installation-guide/issues/121), [#135](https://github.com/ma3u/simpl-installation-guide/issues/135)).
 
 ## Presentation
 
@@ -70,7 +70,7 @@ All Simpl keys are classical. JDK 25 with hybrid ML-KEM between participants is 
 
 ## 1. Issues filed for 4.1
 
-Filed on 10 Dec 2026. All are open. "Also on" names the same finding on STACKIT (S) or on OVHcloud 4.0 (O).
+Filed on 10 Dec 2026 (#135 on 15 Dec). All are open. "Also on" names the same finding on STACKIT (S) or on OVHcloud 4.0 (O).
 
 ### Charts and services
 
@@ -78,6 +78,7 @@ Filed on 10 Dec 2026. All are open. "Also on" names the same finding on STACKIT 
 |---|---|---|---|---|---|---|
 | [#98](https://github.com/ma3u/simpl-installation-guide/issues/98) | **High** | `consumer-iaa-chart` | ClusterRole name has stray quotes, so the binding points to a role that doesn't exist and every sync of the Consumer hangs | L36 | | Create the ClusterRole under the name the binding expects ([24-fix-kubectl-job-role.yaml](local-lab/24-fix-kubectl-job-role.yaml)) |
 | [#121](https://github.com/ma3u/simpl-installation-guide/issues/121) | **High**, security | `tier-2-proxy` | Writes the Kafka password in clear text to its log on every start | L58 | | Lower the log level of `PropertyLoader`; rotate the logged passwords |
+| [#135](https://github.com/ma3u/simpl-installation-guide/issues/135) | **High**, security | quality-scoring-service chart (`authority-gaia-x-edc` 1.2.8) | Public Ingress without any authentication; no value to turn it off | S10 | STACKIT | Ingress disabled and deleted ([05-lockdown-quality-scoring.sh](stackit/05-lockdown-quality-scoring.sh)); access via tier-1 `/qss/**` with a token |
 | [#119](https://github.com/ma3u/simpl-installation-guide/issues/119) | Medium, security | `authority-iaa-chart` | walt.id verifier ConfigMap ships an example EC private key; Keycloak realms allow RSA1_5 and PKCE `plain` | L56 | | RSA1_5 off and PKCE `S256` required ([35-crypto-hardening.sh](local-lab/35-crypto-hardening.sh), [PQC-B3-B4](local-lab/security/PQC-B3-B4.md)); the example key is still there |
 | [#120](https://github.com/ma3u/simpl-installation-guide/issues/120) | Medium, security | `kafka-chart` | Simpl services talk to Kafka with SASL/PLAIN on the plaintext listener | L56 | | Extra SASL/PLAIN-over-TLS listener on 9095, all clients switched ([36-kafka-tls.sh](local-lab/36-kafka-tls.sh), [PQC-B2-KAFKA](local-lab/security/PQC-B2-KAFKA.md)) |
 | [#94](https://github.com/ma3u/simpl-installation-guide/issues/94) | Medium | `authority-iaa-chart` | Keycloak downloads its extensions from code.europa.eu and rebuilds itself on every start | L26, L37 | | Own optimised Keycloak image ([keycloak-optimized/](local-lab/keycloak-optimized/), [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml)); SIMPL-34141 in IAA 1.9.27 only verifies the download |
@@ -134,7 +135,7 @@ From the [STACKIT install log §5](stackit/README.md#5-fixes-and-findings-on-sta
 | S7 | Federated catalogue crash-loops until the schema manager is up | L43 | [#97](https://github.com/ma3u/simpl-installation-guide/issues/97) |
 | S8 | EJBCA's SuperAdmin password is only in the first pod log | L27 | [#112](https://github.com/ma3u/simpl-installation-guide/issues/112) |
 | S9 | The official data-exchange test flow doesn't fit 4.1 out of the box | L44, L45, L51, L52 | [#113](https://github.com/ma3u/simpl-installation-guide/issues/113), [#118](https://github.com/ma3u/simpl-installation-guide/issues/118) |
-| **S10** | **The quality scoring service gets a public Ingress without authentication** (`authority-gaia-x-edc` 1.2.8) | — | **not filed yet** (security) |
+| **S10** | **The quality scoring service gets a public Ingress without authentication** (`authority-gaia-x-edc` 1.2.8) | — | [#135](https://github.com/ma3u/simpl-installation-guide/issues/135) (security, high) |
 
 ## 4. OVHcloud 4.0 issues that are still true for 4.1
 
