@@ -195,6 +195,8 @@ The failed sign-ins rule fired for real during a load run (208 failed sign-ins i
 
 ## 7. GitLab issues and fixes
 
+> These are the **4.0** issues. For 4.1 on the MacBook and STACKIT, and which of these are still true for 4.1, see [Simpl-Open 4.1: all issues and changes](../simpl-4.1-issues.md).
+
 Group 1 filed **24 issues** on code.europa.eu on 9 Dec 2026: 18 at 15:14–15:25 CET, 5 at 17:14–17:16 CET and 1 at 17:23 CET. Every title starts with `[SIMPL Hackathon Group 1]`. Labels could not be set (only project members can). The four security issues are **confidential**: only project members see them, and the link answers 404 for everyone else.
 
 | # | Issue | Topic | Findings | Fix |

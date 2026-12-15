@@ -2,6 +2,8 @@
 
 These feed into INSTALL-GUIDE-REVIEW.md once the install is finished.
 
+**Which issue tracks which finding:** [Simpl-Open 4.1: all issues and changes on one page](https://github.com/ma3u/simpl-installation-guide/blob/main/docs/simpl-4.1-issues.md) (MacBook, STACKIT and OVHcloud).
+
 | # | Finding | Evidence |
 |---|---|---|
 | L1 | Simpl images are **amd64 only**. On Apple Silicon or ARM nodes they only run through emulation (Rosetta/qemu). The guide doesn't mention CPU architecture at all. **The cost is measurable:** the same jar on the same Temurin build for arm64 uses 27 % less memory, starts its JVM 2× faster and answers 29 % faster (6 Dec 2026, 19 core JVMs: ≈ 2.5 GiB less). Under Rosetta the federated catalogue was too slow for the SD tooling's publish timeout (Bruno 06/11, 503); natively the whole collection passes locally. The back ends are a CPU-independent jar on the multi-arch `eclipse-temurin` base, so `docker buildx build --platform linux/amd64,linux/arm64` in the Simpl CI would publish both with no code change; ARM cloud nodes (Graviton, Ampere) would profit too. | `ejbca-preconfig:1.0.3` is a single amd64 manifest; it runs `x86_64` under Rosetta in a kind node. 46 of 117 images on the node are amd64-only (every `code.europa.eu` image, `ejbca-ce`, Dagster). Measurements: [OPTIMIZATIONS.md](performance-tuning.md#native-arm64-images-instead-of-rosetta-6-dec-2026), lab workaround [native/](local-lab/native/) |
