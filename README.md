@@ -181,6 +181,7 @@ In case of :
 > | [docs/single-path-guide.md](./docs/single-path-guide.md) | All four agents + onboarding, step by step, tested end to end on Simpl-Open 4.1 |
 > | [docs/local-lab/](./docs/local-lab/) | Local profile: kind, private domain `simpl.test`, browser-trusted local CA, admission policies instead of chart changes, scripted onboarding |
 > | [docs/multi-cloud-stackit.md](./docs/multi-cloud-stackit.md) | Multi-cloud: every prerequisite mapped to STACKIT (German sovereign cloud) managed services |
+> | [docs/plans/](./docs/plans/README.md) | What comes next: EDC 1.0 + CFM migration, vulnerability fixes, post-quantum, SDLC |
 > | [docs/simpl-4.1-issues.md](./docs/simpl-4.1-issues.md) | Every 4.1 finding on MacBook, STACKIT and OVHcloud with its issue, workaround and status |
 > | [docs/installation-findings.md](./docs/installation-findings.md) | 56 hands-on findings with evidence |
 > | [docs/hackathon/ovh-r4.0-findings.md](./docs/hackathon/ovh-r4.0-findings.md) | Simpl-Open 4.0 on OVHcloud at the hackathon: stage record and 37 findings |

@@ -14,6 +14,7 @@ Status as of 15 Dec 2026. All issues were checked against the newest upstream `m
 - [4. OVHcloud 4.0 issues that are still true for 4.1](#4-ovhcloud-40-issues-that-are-still-true-for-41)
 - [5. Findings without an issue](#5-findings-without-an-issue)
 - [6. Changes: newer versions and our lab changes](#6-changes-newer-versions-and-our-lab-changes)
+- [7. What comes next](#7-what-comes-next)
 - [Sources](#sources)
 
 ## At a glance
@@ -183,6 +184,10 @@ None of the newer tags fixes one of the issues in section 1. #94 is touched by S
 | Kafka over TLS, PostgreSQL ciphers, Keycloak realms, all back ends on JDK 25 | [post-quantum roadmap](local-lab/security/PQC-ROADMAP.md) | #119, #120, #85 |
 | Scripted onboarding and data exchange | [single-path guide](single-path-guide.md), [Bruno collection](tests/bruno/) | #113 |
 | STACKIT scripts with S1–S9 built in | [stackit/](stackit/README.md) | section 3 |
+
+## 7. What comes next
+
+The plans behind the slide "What comes next": [EDC 1.0 + CFM migration](plans/edc-1.0-cfm-migration.md) · [fix the vulnerabilities](plans/vulnerability-remediation.md) · [post-quantum roadmap](local-lab/security/PQC-ROADMAP.md) · [a fully automated SDLC](plans/sdlc-improvement.md). Overview: [plans/](plans/README.md).
 
 ## Sources
 
