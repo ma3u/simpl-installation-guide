@@ -7,6 +7,7 @@ Status as of 15 Dec 2026. All issues were checked against the newest upstream `m
 ## Contents
 
 - [At a glance](#at-a-glance)
+- [Presentation](#presentation): macOS developer experience, STACKIT, OVHcloud, post-quantum
 - [1. Issues filed for 4.1](#1-issues-filed-for-41)
 - [2. Additions to existing upstream issues](#2-additions-to-existing-upstream-issues)
 - [3. STACKIT findings](#3-stackit-findings)
@@ -26,6 +27,45 @@ Status as of 15 Dec 2026. All issues were checked against the newest upstream `m
 **Where the issues are.** Findings on 4.1 are tracked in this repository first, with the label [`simpl-4.1`](https://github.com/ma3u/simpl-installation-guide/issues?q=label%3Asimpl-4.1), until the route to the Commission's GitLab is agreed. The 4.0 hackathon issues are on code.europa.eu. Every 4.1 issue title starts with `[Simpl-Open 4.1]`.
 
 **Severity of the 23 new issues:** 2 high, 14 medium, 7 low. Not filed yet: S10. Security: 3 issues ([#119](https://github.com/ma3u/simpl-installation-guide/issues/119), [#120](https://github.com/ma3u/simpl-installation-guide/issues/120), [#121](https://github.com/ma3u/simpl-installation-guide/issues/121)) and S10.
+
+## Presentation
+
+The [narrated online presentation](https://ma3u.github.io/simpl-installation-guide/) tells the story in six minutes. Every picture opens its slide there (`#s4`, `#s6` …); the arrow keys move on.
+
+### macOS developer experience
+
+The whole data space on one MacBook with Apple silicon: one single path, native arm64 images, faster restarts and one page with every login.
+
+| | |
+|---|---|
+| [![Two goals: a better Mac, a second German cloud](images/slides/s3a.jpg)](https://ma3u.github.io/simpl-installation-guide/#s3a)<br>[**Two goals: a better Mac, a second German cloud**](https://ma3u.github.io/simpl-installation-guide/#s3a) | [![What made the day hard](images/slides/s3.jpg)](https://ma3u.github.io/simpl-installation-guide/#s3)<br>[**What made the day hard**](https://ma3u.github.io/simpl-installation-guide/#s3) |
+| [![The local installation is solved](images/slides/s4.jpg)](https://ma3u.github.io/simpl-installation-guide/#s4)<br>[**The local installation is solved**](https://ma3u.github.io/simpl-installation-guide/#s4) | [![It runs on a MacBook](images/slides/s5.jpg)](https://ma3u.github.io/simpl-installation-guide/#s5)<br>[**It runs on a MacBook**](https://ma3u.github.io/simpl-installation-guide/#s5) |
+| [![Why a one-click overview](images/slides/s5c.jpg)](https://ma3u.github.io/simpl-installation-guide/#s5c)<br>[**Why a one-click overview**](https://ma3u.github.io/simpl-installation-guide/#s5c) | |
+
+### STACKIT
+
+The same agent manifests on STACKIT Kubernetes Engine, the German sovereign cloud: 53 minutes from an empty project to onboarded participants. Findings: [section 3](#3-stackit-findings).
+
+| | |
+|---|---|
+| [![It runs on STACKIT](images/slides/s6.jpg)](https://ma3u.github.io/simpl-installation-guide/#s6)<br>[**It runs on STACKIT**](https://ma3u.github.io/simpl-installation-guide/#s6) | [![Every step is tested: STACKIT 279/279, MacBook 335/335, OVHcloud 180/184](images/slides/s7.jpg)](https://ma3u.github.io/simpl-installation-guide/#s7)<br>[**Every step is tested: STACKIT 279/279, MacBook 335/335, OVHcloud 180/184**](https://ma3u.github.io/simpl-installation-guide/#s7) |
+
+### OVHcloud (hackathon, Simpl-Open 4.0)
+
+Group 1 installed 4.0 with the official Ansible runbook on 9 Dec 2026. Issues: [section 4](#4-ovhcloud-40-issues-that-are-still-true-for-41) and [OVH findings §7](hackathon/ovh-r4.0-findings.md#7-gitlab-issues-and-fixes).
+
+| | |
+|---|---|
+| [![It runs on OVHcloud](images/slides/s6b.jpg)](https://ma3u.github.io/simpl-installation-guide/#s6b)<br>[**It runs on OVHcloud**](https://ma3u.github.io/simpl-installation-guide/#s6b) | [![Each user sees their own features](images/slides/s5b.jpg)](https://ma3u.github.io/simpl-installation-guide/#s5b)<br>[**Each user sees their own features**](https://ma3u.github.io/simpl-installation-guide/#s5b) |
+| [![Tested, watched and load-tested](images/slides/s6c.jpg)](https://ma3u.github.io/simpl-installation-guide/#s6c)<br>[**Tested, watched and load-tested**](https://ma3u.github.io/simpl-installation-guide/#s6c) | [![What we gave back](images/slides/s6d.jpg)](https://ma3u.github.io/simpl-installation-guide/#s6d)<br>[**What we gave back**](https://ma3u.github.io/simpl-installation-guide/#s6d) |
+
+### Post-quantum
+
+All Simpl keys are classical. JDK 25 with hybrid ML-KEM between participants is tested in the lab; the [CBOM dashboard](https://ma3u.github.io/simpl-installation-guide/cbom-dashboard.html) shows every algorithm in use, and the [post-quantum roadmap](local-lab/security/PQC-ROADMAP.md) the steps to 2030.
+
+| | |
+|---|---|
+| [![What comes next: EDC 1.0 + CFM, vulnerabilities, post-quantum, SDLC, EHDS](images/slides/s8.jpg)](https://ma3u.github.io/simpl-installation-guide/#s8)<br>[**What comes next: EDC 1.0 + CFM, vulnerabilities, post-quantum, SDLC, EHDS**](https://ma3u.github.io/simpl-installation-guide/#s8) | |
 
 ## 1. Issues filed for 4.1
 
