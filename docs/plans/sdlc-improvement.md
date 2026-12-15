@@ -5,7 +5,7 @@
 | **Goal** | Every change to the Simpl-Open deployment on the **MacBook, STACKIT and OVHcloud** goes through Git, a pull request, automated checks, an AI review and one human approval. It arrives tested on all three platforms, and every pull request and issue gets a human answer **within 3 days**. |
 | **Scope** | Our layer in this repository: agent values, admission policies, scripts, tests, docs, the presentation. Simpl's own code and charts stay upstream on code.europa.eu; we contribute there ([contribution plan](../contribution-plan.md)). |
 | **Status** | Plan, 15 Dec 2026. Nothing below is done yet unless marked ✅. |
-| **Related** | Slide "What comes next", card 4 · [vulnerabilities](vulnerability-remediation.md) · [EDC 1.0 + CFM](edc-1.0-cfm-migration.md) · [4.1 issues](../simpl-4.1-issues.md) |
+| **Related** | [Slide "What comes next"](https://ma3u.github.io/simpl-installation-guide/#s8), card 4 ([picture](../images/slides/s8.jpg)) · [vulnerabilities](vulnerability-remediation.md) · [EDC 1.0 + CFM](edc-1.0-cfm-migration.md) · [4.1 issues](../simpl-4.1-issues.md) |
 
 ## 1. Where we are (checked 15 Dec 2026)
 
