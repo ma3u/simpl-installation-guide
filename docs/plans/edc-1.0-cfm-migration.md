@@ -6,7 +6,7 @@
 | **Today** | simpl-edc `connector-be` 1.1.3, built on **EDC 0.10.1** (released 2024). The newest upstream release line is 0.18.2 (12 Nov 2026). |
 | **Expected date** | The EDC core team expects **1.0 final at the end of 2026**. Sources agree: the GitHub milestone "1.0.0" is due 16 Dec 2026 and has 0 open issues; the newest build is **1.0.0-RC9 (3 Dec 2026)**; a maintainer wrote on 26 Nov 2026 "targeted for late 2026, but we can't pinpoint an exact date". |
 | **Status** | Plan, 15 Dec 2026. Facts checked against the EDC and CFM repositories on 15 Dec 2026 ([sources](#sources)). |
-| **Related** | Slide "What comes next", card 1 · [vulnerabilities](vulnerability-remediation.md) · [SDLC improvement](sdlc-improvement.md) · [post-quantum roadmap](../local-lab/security/PQC-ROADMAP.md) |
+| **Related** | [Slide "What comes next"](https://ma3u.github.io/simpl-installation-guide/#s8), card 1 ([picture](../images/slides/s8.jpg)) · [vulnerabilities](vulnerability-remediation.md) · [SDLC improvement](sdlc-improvement.md) · [post-quantum roadmap](../local-lab/security/PQC-ROADMAP.md) |
 
 ## 1. What changes between EDC 0.10 and 1.0
 

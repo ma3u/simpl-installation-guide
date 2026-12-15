@@ -1,6 +1,8 @@
 # Plans: what comes next after Simpl-Open 4.1
 
-The suggestions of the slide "What comes next", worked out as plans (15 Dec 2026):
+The suggestions of the slide "What comes next", worked out as plans (15 Dec 2026). The picture opens the slide in the [online presentation](https://ma3u.github.io/simpl-installation-guide/#s8).
+
+[![Slide "What comes next": 1 update to EDC 1.0 + CFM, 2 fix the vulnerabilities, 3 go post-quantum now, 4 fully automated SDLC, 5 real data: EHDS first](../images/slides/s8.jpg)](https://ma3u.github.io/simpl-installation-guide/#s8)
 
 | # | Plan | In one line |
 |---|---|---|
