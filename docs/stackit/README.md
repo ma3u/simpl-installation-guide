@@ -109,7 +109,7 @@ STACKIT's CLI has no label option for DNS zones and buckets, so they carry the n
 
 ## 5. Fixes and findings on STACKIT
 
-Everything that differed from the laptop, and how it was solved (all fixes are in the scripts):
+Everything that differed from the laptop, and how it was solved (all fixes are in the scripts). Which issue tracks each finding: [Simpl-Open 4.1 issues and changes](../simpl-4.1-issues.md#3-stackit-findings).
 
 | # | Finding | Fix |
 |---|---|---|

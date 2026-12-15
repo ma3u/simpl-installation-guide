@@ -14,7 +14,7 @@
 > | [Local lab profile](./docs/local-lab/) | kind, private domain `simpl.test`, trusted local CA, scripted onboarding |
 > | [Multi-cloud: Simpl-Open on STACKIT](./docs/stackit/README.md) | all four agents on STACKIT SKE (German sovereign cloud) in 53 minutes, scripted, with timings and screenshots |
 > | [Hackathon: Simpl-Open 4.0 on OVHcloud](./docs/hackathon/ovh-r4.0-findings.md) · [Sandbox access](./docs/hackathon/ovh-sandbox-access.md) | Team 1 installed 4.0 with the official Ansible runbook: 14/14 stages, both participants onboarded, 37 findings |
-> | [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 56 findings, test levels, measurements, tested versions |
+> | [**4.1 issues and changes**](./docs/simpl-4.1-issues.md) · [Installation findings](./docs/installation-findings.md) · [Testing](./docs/testing.md) · [Tuning](./docs/performance-tuning.md) · [Versions](./docs/versions.md) | 56 findings, test levels, measurements, tested versions |
 > | [Test report 5 Dec 2026](./docs/tests/reports/2026-12-05/REPORT.md) · [Bruno collection](./docs/tests/bruno/) | all Bruno tests and an endpoint check on the local lab and STACKIT: STACKIT 113/113 tests incl. data exchange (publish → search → contract → S3 transfer) |
 > | [STACKIT endpoints and logins](./docs/stackit/ACCESS.md) · [Browser check](./docs/stackit/BROWSER-CHECK.md) | every public URL with a screenshot, portal roles, log scan, passwords from the CLI |
 > | [Image security scanning](./docs/security-scanning.md) | Trivy scan of all release images in CI |
@@ -181,6 +181,7 @@ In case of :
 > | [docs/single-path-guide.md](./docs/single-path-guide.md) | All four agents + onboarding, step by step, tested end to end on Simpl-Open 4.1 |
 > | [docs/local-lab/](./docs/local-lab/) | Local profile: kind, private domain `simpl.test`, browser-trusted local CA, admission policies instead of chart changes, scripted onboarding |
 > | [docs/multi-cloud-stackit.md](./docs/multi-cloud-stackit.md) | Multi-cloud: every prerequisite mapped to STACKIT (German sovereign cloud) managed services |
+> | [docs/simpl-4.1-issues.md](./docs/simpl-4.1-issues.md) | Every 4.1 finding on MacBook, STACKIT and OVHcloud with its issue, workaround and status |
 > | [docs/installation-findings.md](./docs/installation-findings.md) | 56 hands-on findings with evidence |
 > | [docs/hackathon/ovh-r4.0-findings.md](./docs/hackathon/ovh-r4.0-findings.md) | Simpl-Open 4.0 on OVHcloud at the hackathon: stage record and 37 findings |
 > | [docs/performance-tuning.md](./docs/performance-tuning.md) | Sizing and tuning with measurements |
