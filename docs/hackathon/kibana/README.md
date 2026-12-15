@@ -44,3 +44,12 @@ Each dashboard got a colour key at the top: red = look here first, amber = worth
 | ![Data sharing overview with traffic lights](img/kibana-11-data-sharing-traffic-lights.jpg) | **Data sharing overview** (15:19): 39 business events, 18 exchanges, 0 failed; data flows between participants and the latency per operation. |
 | ![Identity and access with traffic lights](img/kibana-12-identity-traffic-lights.jpg) | **Identity and access** (15:19): red for 254 failed sign-ins in the last 7 days, listed by user and source IP. |
 | ![Onboarding with traffic lights](img/kibana-13-onboarding-traffic-lights.jpg) | **Onboarding and participant lifecycle** (15:19): 24,708 API calls in all three agents; red for errors, most of them expected refusals that Simpl logs as ERROR. |
+
+### Stage 11 of the installation: logging and monitoring
+
+| Screenshot | What it shows |
+|---|---|
+| ![Kibana sign-in page](img/stage11-01-kibana-login.jpg) | Kibana's sign-in page (12:25), the entry point for Stage 11. |
+| ![Kibana alert rules enabled](img/stage11-01-kibana-rules-enabled.jpg) | The alert rules after we enabled them (14:37): 19 rules, the 13 that Simpl installs (disabled after the install, see [O25](../ovh-r4.0-findings.md#o25)) plus our six breach rules; all run without failures. |
+| ![Kibana dashboard list](img/stage11-02-kibana-dashboards.jpg) | The dashboard list (14:40): the four Group 1 dashboards with their tags, then the dashboards Simpl ships (Healthchecks, Agents Usage Monitoring, User Activity, ELK infrastructure syslog, Technical and Business Monitoring, HPA). Kibana's home page doesn't link them ([O35](../ovh-r4.0-findings.md#o35)). |
+| ![Discover with business logs](img/stage11-03-kibana-discover-business-logs.jpg) | *Discover* on the business logs (data view `bussines-logs`, as Simpl spells it), 14:25–14:40: the first tier-2 echo and ping requests and a credential install between the onboarded participants, each with its `businessOperation`, `correlationId`, origin and destination. |
