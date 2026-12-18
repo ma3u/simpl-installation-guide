@@ -1,4 +1,18 @@
-# Contribution plan: our results as a Simpl community contribution
+# Open-source contribution plan: Sopra Steria SE (Germany) to Simpl-Open
+
+> **Open-source contribution by Sopra Steria SE, Germany.** Everything listed below is offered to the Simpl-Open project of the European Commission as a voluntary open-source contribution, through the project's own community process. It is not a deliverable of a contract, and it comes **without any warranty, support or liability**.
+
+| | |
+|---|---|
+| **Contributor** | Sopra Steria SE, Germany |
+| **Recipient** | Simpl-Open (European Commission), [community contribution process](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/gitlab-profile/-/blob/main/README.md) |
+| **Licence** | The licence of the receiving project: **EUPL 1.2** for the Simpl-Open repositories (as in this repository's [`LICENSE`](https://github.com/ma3u/simpl-installation-guide/blob/main/LICENSE)) |
+| **Warranty and liability** | None. The contributions are provided **"as is"**, as in articles 7 (disclaimer of warranty) and 8 (disclaimer of liability) of the EUPL 1.2. Sopra Steria gives no guarantee that they are complete, correct or fit for a purpose, and takes on no obligation to maintain, support or update them. |
+| **Approach** | As suggested by Sopra Steria's Open Source Program Office (OSPO): contribute in the company's name, under the project's licence, without a guarantee. |
+| **Internal approval** | **Pending.** Initial green light given; the formal approval by the CTO of Sopra Steria SE Germany follows after a short alignment call. Until then nothing is submitted as a merge request in the company's name. |
+| **What is contributed** | Issues, documentation, test collections, scripts, patches and plans; no confidential data, no customer data, no credentials |
+
+## How we contribute
 
 What we have and how it reaches the Simpl-Open project through the official community process:
 [Community Contribution Processes](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/gitlab-profile/-/blob/main/README.md) (v1.2, 7 Oct 2026). Simpl reviews all community contributions and aims to respond within 3 working days ([How to contribute](https://simpl-programme.ec.europa.eu/dashboard/how-contribute)).
@@ -49,6 +63,7 @@ Details of 1 and 2: [single-path guide](https://github.com/ma3u/simpl-installati
 
 | # | Step | Progress on 15 Dec |
 |---|---|---|
+| 0 | Internal approval (OSPO, CTO Sopra Steria SE Germany) | Initial green light; alignment call and formal approval open |
 | 1 | Onboard | Partly done: signed in, issues work. Community-fork access is open. |
 | 2 | Log the findings as issues | Done for 4.0 (24 issues on code.europa.eu) and for 4.1 (24 issues and 5 additions on GitHub). Open: the 4.1 issues on code.europa.eu. |
 | 3 | Clone the community fork and branch | Open, needs step 1 |
@@ -57,6 +72,7 @@ Details of 1 and 2: [single-path guide](https://github.com/ma3u/simpl-installati
 | 6 | Follow the review | Started: watch the 24 issues on code.europa.eu for answers |
 | 7 | Strategic cooperation | Open: raise contributions 4, 7, 8 and 10 with the Simpl team |
 
+0. **Internal approval** (once). Sopra Steria's OSPO reviews the contributions and the terms above; the CTO of Sopra Steria SE Germany gives the formal approval after a short alignment call. Merge requests in the company's name wait for this approval; issues that report defects in the public code continue as before.
 1. **Onboard** (once). Sign in to code.europa.eu with an EU Login account, request access to the Simpl-Open community fork group (step 4 of the [onboarding guide](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork#onboarding-as-contributor-to-simpl-on-codeeuropaeu)), and wait for approval. Set up GPG commit signing and your git identity. The Simpl team's short version of the whole process: request access to the community-fork group, clone the community-fork repository, branch from `develop`, push the branch to the community fork, then open a merge request against upstream `develop` ([how to contribute to the code](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork#how-to-contribute-to-the-code)).
 2. **Log the findings as issues** (contributions 3 and 5). Search the [documentation issue tracker](https://code.europa.eu/groups/simpl/simpl-open/cross-cutting/documentation/-/work_items) first, comment where an issue exists, otherwise open a new one with the issue template, screenshots and the extract from the guide. Group them: one issue per error in the guide, with the line and the fix. What we learned on 9 Dec: file an issue in the repository that holds the code, check the newest upstream version before filing (four of our 4.0 issues were already fixed in chart versions that 4.0 doesn't use), and mark security issues as confidential.
 3. **Clone the community fork and branch** (contributions 1, 2 and 6). The fork of the guide already exists: [simpl-open-community-fork/cross-cutting/documentation/installation-guide](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/cross-cutting/documentation/installation-guide) (upstream path with `simpl-open` replaced by `simpl-contributions/simpl-open-community-fork`). For a repository without a fork, log a "Fork request" ticket in the [community-fork profile project](https://code.europa.eu/simpl/simpl-contributions/simpl-open-community-fork/gitlab-profile/-/work_items/new?description_template=Fork+request). Create the working branch from `develop`.
@@ -77,6 +93,7 @@ Status: worked out in the [SDLC plan](https://github.com/ma3u/simpl-installation
 
 ## Not decided
 
+- **Formal approval** by the CTO of Sopra Steria SE Germany, after the alignment call; and whether the commits carry a company account or personal accounts with the company named in the merge requests.
 - Whether the Simpl team wants the local evaluation profile (kind, local CA) inside the installation guide or next to it.
 - Whether the Bruno collection fits in `simpl-test-automation`; to clarify before any merge request.
 - Where the dashboards and alert rules belong (inside `eck-monitoring-chart` or as an optional add-on), and whether Simpl wants them at all.
