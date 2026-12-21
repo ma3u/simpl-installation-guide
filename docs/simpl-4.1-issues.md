@@ -27,7 +27,7 @@ Status as of 15 Dec 2026. All issues were checked against the newest upstream `m
 
 **Where the issues are.** Findings on 4.1 are tracked in this repository first, with the label [`simpl-4.1`](https://github.com/ma3u/simpl-installation-guide/issues?q=label%3Asimpl-4.1), until the route to the Commission's GitLab is agreed. The 4.0 hackathon issues are on code.europa.eu. Every 4.1 issue title starts with `[Simpl-Open 4.1]`.
 
-**Severity of the 24 new issues (23 from the MacBook, 1 from STACKIT):** 3 high, 14 medium, 7 low. Security: 4 issues ([#119](https://github.com/ma3u/simpl-installation-guide/issues/119), [#120](https://github.com/ma3u/simpl-installation-guide/issues/120), [#121](https://github.com/ma3u/simpl-installation-guide/issues/121), [#135](https://github.com/ma3u/simpl-installation-guide/issues/135)).
+**Severity of the 25 new issues (23 from the MacBook, 1 from STACKIT, 1 from the credential check):** 3 high, 15 medium, 7 low. Security: 4 issues ([#119](https://github.com/ma3u/simpl-installation-guide/issues/119), [#120](https://github.com/ma3u/simpl-installation-guide/issues/120), [#121](https://github.com/ma3u/simpl-installation-guide/issues/121), [#135](https://github.com/ma3u/simpl-installation-guide/issues/135)), plus [#138](https://github.com/ma3u/simpl-installation-guide/issues/138) (credential formats, with a security aspect).
 
 ## Presentation
 
@@ -70,7 +70,7 @@ All Simpl keys are classical. JDK 25 with hybrid ML-KEM between participants is 
 
 ## 1. Issues filed for 4.1
 
-Filed on 10 Dec 2026 (#135 on 15 Dec). All are open. "Also on" names the same finding on STACKIT (S) or on OVHcloud 4.0 (O).
+Filed on 10 Dec 2026 (#135 on 15 Dec, #138 on 21 Dec). All are open. "Also on" names the same finding on STACKIT (S) or on OVHcloud 4.0 (O).
 
 ### Charts and services
 
@@ -79,6 +79,7 @@ Filed on 10 Dec 2026 (#135 on 15 Dec). All are open. "Also on" names the same fi
 | [#98](https://github.com/ma3u/simpl-installation-guide/issues/98) | **High** | `consumer-iaa-chart` | ClusterRole name has stray quotes, so the binding points to a role that doesn't exist and every sync of the Consumer hangs | L36 | | Create the ClusterRole under the name the binding expects ([24-fix-kubectl-job-role.yaml](local-lab/24-fix-kubectl-job-role.yaml)) |
 | [#121](https://github.com/ma3u/simpl-installation-guide/issues/121) | **High**, security | `tier-2-proxy` | Writes the Kafka password in clear text to its log on every start | L58 | | Lower the log level of `PropertyLoader`; rotate the logged passwords |
 | [#135](https://github.com/ma3u/simpl-installation-guide/issues/135) | **High**, security | quality-scoring-service chart (`authority-gaia-x-edc` 1.2.8) | Public Ingress without any authentication; no value to turn it off | S10 | STACKIT | Ingress disabled and deleted ([05-lockdown-quality-scoring.sh](stackit/05-lockdown-quality-scoring.sh)); access via tier-1 `/qss/**` with a token |
+| [#138](https://github.com/ma3u/simpl-installation-guide/issues/138) | Medium, standards (security aspect) | `issuer-service-be` 1.4.0, `signer-service-be` 1.6.0, `catalogue-be` 1.1.2 | Self-descriptions use VC Data Model 1.1 and the outdated proof types `Ed25519Signature2020` / `JsonWebSignature2020` instead of `DataIntegrityProof` or `vc+jwt`; JWS header `"alg":"Undefined"`; a JSON-LD context from a personal website | — | MacBook, STACKIT | none; needs an upstream change |
 | [#119](https://github.com/ma3u/simpl-installation-guide/issues/119) | Medium, security | `authority-iaa-chart` | walt.id verifier ConfigMap ships an example EC private key; Keycloak realms allow RSA1_5 and PKCE `plain` | L56 | | RSA1_5 off and PKCE `S256` required ([35-crypto-hardening.sh](local-lab/35-crypto-hardening.sh), [PQC-B3-B4](local-lab/security/PQC-B3-B4.md)); the example key is still there |
 | [#120](https://github.com/ma3u/simpl-installation-guide/issues/120) | Medium, security | `kafka-chart` | Simpl services talk to Kafka with SASL/PLAIN on the plaintext listener | L56 | | Extra SASL/PLAIN-over-TLS listener on 9095, all clients switched ([36-kafka-tls.sh](local-lab/36-kafka-tls.sh), [PQC-B2-KAFKA](local-lab/security/PQC-B2-KAFKA.md)) |
 | [#94](https://github.com/ma3u/simpl-installation-guide/issues/94) | Medium | `authority-iaa-chart` | Keycloak downloads its extensions from code.europa.eu and rebuilds itself on every start | L26, L37 | | Own optimised Keycloak image ([keycloak-optimized/](local-lab/keycloak-optimized/), [18-keycloak-optimized.yaml](local-lab/18-keycloak-optimized.yaml)); SIMPL-34141 in IAA 1.9.27 only verifies the download |
